@@ -1,0 +1,66 @@
+# Build progress — standalone I Am Legend
+
+Last reviewed: 2026-12-29  
+Working branch: `main` only  
+Current source baseline: original **I Am Legend Beta 4.3c** Warcraft III map  
+Target: independent, single-player HTML5/browser recreation. Warcraft III is the source container, not the target engine.
+
+## Overall estimate
+
+**Approximately 45% of the planned single-player feature conversion is implemented.** This is a reasoned project estimate, not a percentage of source files parsed or automated test coverage. The map's primary terrain and placement payloads are embedded, and several core combat, pickup, infected, and mode systems are present. The remaining work is weighted toward large gameplay systems and validation, so the remaining 55% is not simply a list of small finishing touches.
+
+There are **8 major conversion workstreams remaining**. Several have partial implementations; none should be treated as complete until source behavior and browser behavior have both been checked.
+
+## What is already in the game
+
+| Area | Current integration |
+|---|---|
+| World data | Original 257 × 257 W3E terrain (66,049 vertices) and 6,063 regular W3D placements embedded in the runtime |
+| Player start | Original Player 0 start translated into browser world coordinates |
+| Modes and infected | Partial Last Stand and Survival, six night spawn regions, Day/Night cleanup, jumper behavior, House infected and stair portals |
+| Weapons | Seven browser weapon slots |
+| Fixed pickups | 217 original fixed item placements: 53 Ammo Boxes plus 164 other placements |
+| Weapon pickups | 49 fixed placements equip one of the seven browser weapons |
+| Ammo Drop | 12 fixed I00E items deploy nine Ammo Boxes each; Q drops one for 50 reserve |
+| Stimpack | Six fixed I006 pickups; 15-second duration is source-confirmed, 1.35× speed is provisional |
+| Periodic supplies | Source 34-item batch every 130 seconds |
+| Story reference | 16 original Story trigger records surfaced in the Quest Journal; not playable mission logic |
+| Source preservation | Original JASS, structured audits, 162-record archive, and canonical workbench ZIP retained |
+
+The remaining 97 of the 164 non-ammo fixed placements are inspect-only. Their source names, base-item IDs, and descriptions are available, but effects are not invented.
+
+## Remaining workstreams — 8
+
+1. **WPM pathing and collision — highest priority.** Validate the 1024 × 1024 grid's row/axis orientation and raw flag meanings against known walkable and blocked landmarks. Then convert it into browser movement collision and infected navigation. Current browser collision only checks simplified building and gate rectangles.
+2. **World/object fidelity.** Resolve standard and custom object IDs, imported models, destructible behavior, water, shadows, and remaining terrain semantics. The current runtime embeds placements, but many model definitions are unresolved.
+3. **Remaining items, Tank, and vehicles.** Port verified effects for the 97 inspect-only placements; implement the two original Tank units and their ownership/acquisition rules; finish vehicle interactions. Source Tank evidence includes a 400-unit attack area and 400–500 damage, but no Tank behavior is yet integrated.
+4. **Infected AI and lifecycle.** Complete remaining infected abilities, spawn/lifecycle transitions, target behavior, and source-derived stats. Some inherited unit values and current browser AI remain provisional.
+5. **Story campaign.** Convert the 16 indexed Story triggers into playable mission progression, regions, objectives, dialogue, escorts, and win/fail conditions.
+6. **Death Match.** Port the source mode selection, respawn, scoring, and related rules. The source includes a 10-second hero respawn at a random playable-map location and a separate kill/XP trigger; these are not yet a playable browser mode.
+7. **Buffs, upgrades, ranks, and persistence.** Recover and implement source-confirmed buffs/upgrades, rank/progression, save/load, and session state. Do not infer rules from names alone.
+8. **Full verification and polish.** Browser play-throughs, movement/collision checks, balancing of provisional values, performance checks, mobile controls, and regression tests across the completed systems.
+
+## Pathing conversion checkpoint
+
+The canonical workbench contains the original `war3map.wpm`. The consolidated audit records:
+
+- Format: `MP3W`, version 0.
+- Dimensions: 1024 × 1024 (1,048,576 cells).
+- Raw flag histogram: 10 distinct byte values, preserved in `source_audit_summary.json`.
+
+A new standard-library inspection tool, `tools/inspect_wpm.py`, reads the WPM directly from the canonical ZIP and verifies its header, dimensions, payload length, and exact raw flag histogram. CI now runs this check.
+
+**Important boundary:** this validates the extracted bytes and prevents accidental source drift. It does not prove row orientation, flag meanings, walkability, or collision. The raw grid is not yet used as runtime collision truth.
+
+## Additional source findings recorded for the next passes
+
+- Original Tank unit rawcode is `h00B`; two fixed units are created at source coordinates (-13,899, 6,561.9) and (-13,855, 5,953.2). The source attack trigger applies randomized 400–500 damage within 400 world units to units not owned by player slots 0–7.
+- The two Tank acquisition triggers require hero level 60, at least 7,200 gold, entry into their respective regions, and an unused vehicle slot. The source assigns ownership of one of the two fixed Tank units to the entering player's owner. These requirements must be represented or explicitly adapted before claiming Tank parity.
+- Death Match mode selection enables the source `dm2` hero-respawn trigger and the `Dm` kill/XP trigger. `dm2` waits 10 seconds, revives the dying hero at a random playable-map location, and pans that player's camera. The browser mode still needs its complete source setup and scoring loop.
+
+## Verification and deletion policy
+
+- GitHub Actions syntax and structural checks are not a full interactive browser play-through.
+- Keep source-derived facts separate from browser adaptations and provisional values.
+- Do not delete a source file until its unique information is integrated into the runtime or another canonical structured source, all consumers are updated, and CI verifies the change.
+- Keep all work on `main`; do not create branches or pull requests.
