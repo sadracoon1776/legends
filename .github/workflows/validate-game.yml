@@ -145,7 +145,10 @@ jobs:
           assert "[7680,27760]" in game
           assert "nightSpawnClock=60" in game
           assert "const count=6*survivalModeX" in game
-          assert "return t>=.75||t<=.25" in game
+          assert "function sourceTimeOfDayMinutes()" in game
+          assert "return minutes>=1080||minutes<=360" in game
+          assert "function queueStoryCampaignWave(tier)" in game
+          assert "sourceStorySetCampaignWaveTier(2)" in game
           assert "const DAY_CLEANUP_TYPES=new Set(['nzom','e001','u004','u000','ugho','uabo','u001','u006'])" in game
           assert "sourceDayCleanup()" in game
           assert "const SOURCE_STAIR_PORTALS=[" in game

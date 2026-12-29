@@ -300,7 +300,7 @@ These are **external reference baselines**, not values extracted from this map's
 
 The Story mode source starts with gg_trg_Night enabled. Its 60-second periodic trigger creates six groups of 6 × udg_ModeX nzom at the six source spawn-region centers. Group delays after each spawn are 1, 1, 0, 1, 1, and 5 seconds. Story mode selection does not disable this trigger.
 
-Mission 3 success enables gg_trg_Lvl_2. On its next 60-second event, Lvl_2 disables gg_trg_Night and, during the source night window (18:00–06:00 inclusive), creates the six tier-2 groups from the source catalog. Each of those six groups is separated by a 1-second wait except the final group. Lvl_3 and Lvl_4 use the same 60-second timer cadence and replace the preceding tier when their respective Mission 7 and Mission 9 progression events enable them.
+Mission 3 success enables gg_trg_Lvl_2. On its next 60-second event, Lvl_2 disables gg_trg_Night and, during the source night window (18:00–06:00 inclusive), creates the six tier-2 groups from the source catalog. Tier 2 and Tier 3 wait 1 second after each of their first five groups and do not wait after the final group. Tier 4 waits 1 second after all six groups, including the final group. Lvl_3 and Lvl_4 use the same 60-second timer cadence and replace the preceding tier when their respective Mission 7 and Mission 9 progression events enable them.
 
 The browser now models that progression:
 - Before Mission 3 completes, Story uses the source generic Night composition (six nzom groups).

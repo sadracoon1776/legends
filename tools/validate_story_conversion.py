@@ -400,7 +400,11 @@ assert all(g["count"] == "6 * udg_ModeX" for g in night_base["spawn_groups"])
 assert night_base["group_delays_after_spawn_seconds"] == [1,1,0,1,1,5]
 assert support["campaign_wave_scheduler"]["timer_interval_seconds"] == 60
 assert [x["tier"] for x in support["campaign_wave_scheduler"]["progression"]] == [0,2,3,4]
-assert all(w["timer_interval_seconds"] == 60 and w["group_delays_after_spawn_seconds"] == [1,1,1,1,1,0] for w in support["campaign_wave_triggers"])
+wave_delays = {w["trigger"]: w["group_delays_after_spawn_seconds"] for w in support["campaign_wave_triggers"]}
+assert wave_delays["gg_trg_Lvl_2"] == [1,1,1,1,1,0]
+assert wave_delays["gg_trg_Lvl_3"] == [1,1,1,1,1,0]
+assert wave_delays["gg_trg_Lvl_4"] == [1,1,1,1,1,1]
+assert all(w["timer_interval_seconds"] == 60 for w in support["campaign_wave_triggers"])
 assert "function sourceTimeOfDayMinutes()" in game
 assert "return minutes>=1080||minutes<=360" in game
 assert "function sourceStorySetCampaignWaveTier(tier)" in game
