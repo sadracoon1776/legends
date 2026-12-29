@@ -9,9 +9,11 @@
     "jszip": "3.10.1"
   },
   "scripts": {
-    "build:preview": "node build_preview.mjs"
+    "build:preview": "node build_preview.mjs",
+    "test:viewer": "node smoke_viewer.mjs"
   },
   "devDependencies": {
-    "esbuild": "0.25.5"
+    "esbuild": "0.25.5",
+    "playwright": "1.57.0"
   }
 }

@@ -25,6 +25,8 @@ jobs:
         run: node --check tools/model-catalog/catalog_models.mjs
       - name: Build standalone MDX viewer with literal-safe inlining
         run: npm run --prefix tools/model-catalog build:preview
+      - name: Install Chromium for offline viewer smoke test
+        run: ./tools/model-catalog/node_modules/.bin/playwright install chromium
       - name: Install BLP conversion dependency
         run: python3 -m pip install Pillow
       - name: Recover all anonymous MPQ assets and WAVE audio from preserved W3X
@@ -39,6 +41,8 @@ jobs:
         run: |
           cp /tmp/iamlegend-anonymous-assets/model_catalog.csv model_catalog.csv
           cp /tmp/iamlegend-anonymous-assets/candidate_model_basename_matches.csv candidate_model_basename_matches.csv
+      - name: Smoke test recovered models in offline viewer
+        run: npm run --prefix tools/model-catalog test:viewer
       - name: Verify clean MDX geometry names and structural classification
         run: python3 tests/test_anonymous_asset_recovery.py
       - name: Generate verified source pathing payload

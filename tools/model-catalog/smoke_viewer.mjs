@@ -1,0 +1,64 @@
+import { chromium } from "playwright";
+import path from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const viewerPath = path.join(root, "dist", "index.html");
+const bundlePath = path.resolve(root, "..", "..", "I_Am_Legend_Anonymous_Asset_Recovery.zip");
+const browser = await chromium.launch({
+    headless: true,
+    args: [
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
+        "--enable-webgl",
+        "--enable-unsafe-swiftshader",
+        "--use-gl=angle",
+        "--use-angle=swiftshader"
+    ]
+});
+try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const pageErrors = [];
+    page.on("pageerror", error => pageErrors.push(error.message));
+    await page.goto(pathToFileURL(viewerPath).href);
+    await page.locator("#bundle").setInputFiles(bundlePath);
+    await page.waitForFunction(
+        () => document.getElementById("status")?.textContent?.startsWith("Loaded "),
+        null,
+        { timeout: 60000 }
+    );
+    const policeValue = await page.locator("#model").evaluate(select =>
+        Array.from(select.options).find(option => option.textContent.includes("Police car"))?.value || null
+    );
+    if (!policeValue) throw new Error("Police car model was not listed in the recovered model catalog.");
+    await page.locator("#model").selectOption(policeValue);
+    await page.waitForFunction(
+        () => document.getElementById("status")?.textContent?.includes("Loaded Police car"),
+        null,
+        { timeout: 60000 }
+    );
+    await page.waitForTimeout(1000);
+    const stats = await page.evaluate(() => {
+        const canvas = document.getElementById("canvas");
+        const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+        if (!gl) return { webgl: false };
+        gl.finish();
+        const pixels = new Uint8Array(canvas.width * canvas.height * 4);
+        gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+        let changedPixels = 0;
+        for (let i = 0; i < pixels.length; i += 16) {
+            if (Math.abs(pixels[i] - 9) > 8 || Math.abs(pixels[i + 1] - 14) > 8 || Math.abs(pixels[i + 2] - 19) > 8) {
+                changedPixels++;
+            }
+        }
+        return { webgl: true, width: canvas.width, height: canvas.height, changedPixels };
+    });
+    if (!stats.webgl || stats.changedPixels < 10) {
+        throw new Error("The recovered Police car model did not visibly render: " + JSON.stringify(stats));
+    }
+    if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join("; "));
+    console.log("Offline model viewer smoke test passed: " + JSON.stringify(stats));
+    await page.close();
+} finally {
+    await browser.close();
+}
