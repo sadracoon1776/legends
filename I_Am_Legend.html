@@ -273,9 +273,59 @@ function draw(){
   const h0=(a.h-8192)/4,h1=(b.h-8192)/4,h2=(c.h-8192)/4,h3=(d.h-8192)/4;const pts=[[x,y,h0],[x+step,y,h1],[x+step,y+step,h2],[x,y+step,h3]];
   ctx.beginPath();pts.forEach((q,i)=>{const p=iso(q[0],q[1]);const py=p.y-q[2]*.7;if(!i)ctx.moveTo(p.x,py);else ctx.lineTo(p.x,py)});ctx.closePath();const tid=(a.g>>4)&15,avg=(h0+h1+h2+h3)/4;ctx.fillStyle=terrainPalette[tid];ctx.globalAlpha=clamp(.92+avg/2600,.68,1.18);ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle='rgba(12,18,14,.12)';ctx.lineWidth=.55;ctx.stroke();
  }
- // Exact placement locations and rawcodes; generic glyphs stand in where source models are unavailable.
+ // Recovered custom doodad definitions. Model files are not in the MPQ, so these
+ // are deliberately simple browser silhouettes, not claims of model-level parity.
+ const SOURCE_CUSTOM_DOODADS={
+  D000:{name:'Jeep',model:'war3mapImported\\Jeep.mdl'},
+  D008:{name:'Farm',model:'war3mapImported\\ViligeFarm.mdl'},
+  D00B:{name:'vette',model:'war3mapImported\\Vette.mdl'},
+  D00C:{name:'Blood',model:'war3mapImported\\blood.mdl'},
+  D00E:{name:'Torture',model:'war3mapImported\\TortureTableCorpse.mdl'},
+  D00G:{name:'Wall',model:'war3mapImported\\Wall01.mdl'},
+  D00O:{name:'Iron Fence',model:'IronFence.mdl'},
+  D00P:{name:'Iron Fence Corner',model:'IronFenceCorner.mdl'},
+  D00R:{name:'PoliceCar',model:'war3mapImported\\Police car.mdl'},
+  D00S:{name:'Ford Falcon',model:'war3mapImported\\Ford Falcon.mdl'}
+ };
+ function drawSourceObject(o){
+  const p=iso(o.x,o.y),meta=SOURCE_CUSTOM_DOODADS[o.id];
+  p.y-=o.z*.35;
+  if(!meta){let hash=0;for(let i=0;i<o.id.length;i++)hash=(hash*31+o.id.charCodeAt(i))&255;const size=clamp((Math.abs(o.sx)+Math.abs(o.sy))*2.2,3.2,11);ctx.fillStyle=`hsla(${92+(hash%55)},18%,${28+(hash%18)}%,.9)`;ctx.beginPath();ctx.moveTo(p.x,p.y-size);ctx.lineTo(p.x+size,p.y);ctx.lineTo(p.x,p.y+size);ctx.lineTo(p.x-size,p.y);ctx.closePath();ctx.fill();return}
+  const s=clamp((Math.abs(o.sx)+Math.abs(o.sy)+Math.abs(o.sz))/3,.5,5);
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(o.a-Math.PI/4);
+  if(o.id==='D00C'){
+   ctx.fillStyle='#55251f';ctx.beginPath();ctx.ellipse(0,0,9*s,4.5*s,-.18,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#9c3026';ctx.beginPath();ctx.ellipse(-2*s,-.5*s,5*s,2.8*s,.2,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#b34a38';ctx.fillRect(3*s,-2*s,2*s,1.2*s);
+  }else if(o.id==='D00O'||o.id==='D00P'){
+   const w=16*s,h=7*s;ctx.strokeStyle='#65736b';ctx.lineWidth=Math.max(1,s*.65);
+   ctx.beginPath();ctx.moveTo(-w,0);ctx.lineTo(w,0);ctx.moveTo(-w,-h);ctx.lineTo(w,-h);ctx.moveTo(-w,-h*.5);ctx.lineTo(w,-h*.5);
+   for(let x=-w;x<=w;x+=Math.max(5,5*s)){ctx.moveTo(x,-h-2*s);ctx.lineTo(x,2*s)}ctx.stroke();
+   if(o.id==='D00P'){ctx.beginPath();ctx.moveTo(-w,0);ctx.lineTo(-w,-h);ctx.lineTo(0,-h);ctx.stroke()}
+  }else if(o.id==='D000'||o.id==='D00B'||o.id==='D00R'||o.id==='D00S'){
+   const w=(o.id==='D00B'?17:o.id==='D000'?15:o.id==='D00R'?16:18)*s,h=(o.id==='D000'?9:8)*s;
+   ctx.fillStyle='#171d19';ctx.beginPath();ctx.ellipse(0,2*s,w*.62,h*.8,0,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle=o.id==='D00R'?'#d6d8d0':o.id==='D000'?'#596b4c':o.id==='D00B'?'#526b70':'#8a4b35';ctx.fillRect(-w/2,-h/2,w,h);
+   ctx.fillStyle='#273a3b';ctx.fillRect(-w*.18,-h*.37,w*.38,h*.74);
+   ctx.fillStyle='#d4d0ae';ctx.fillRect(w*.36,-h*.28,2*s,2*s);ctx.fillRect(w*.36,h*.12,2*s,2*s);
+   if(o.id==='D00R'){ctx.fillStyle='#b7c8d5';ctx.fillRect(-3*s,-h*.5,6*s,1.5*s)}
+  }else if(o.id==='D00G'){
+   const w=14*s,h=9*s;ctx.fillStyle='#343b36';ctx.fillRect(-w,-h,w*2,h);
+   ctx.fillStyle='#6d756c';ctx.fillRect(-w,-h-2*s,w*2,h*.7);
+   ctx.strokeStyle='#252c27';ctx.lineWidth=1;ctx.strokeRect(-w,-h-2*s,w*2,h*.7);
+  }else if(o.id==='D00E'){
+   ctx.fillStyle='#342a22';ctx.fillRect(-12*s,-4*s,24*s,8*s);
+   ctx.fillStyle='#7a6045';ctx.fillRect(-13*s,-6*s,26*s,3*s);
+   ctx.fillStyle='#51413a';ctx.beginPath();ctx.ellipse(0,-8*s,7*s,2.5*s,0,0,Math.PI*2);ctx.fill();
+  }else if(o.id==='D008'){
+   ctx.fillStyle='#574936';ctx.fillRect(-15*s,-10*s,30*s,18*s);
+   ctx.fillStyle='#7b6c50';ctx.beginPath();ctx.moveTo(-18*s,-10*s);ctx.lineTo(0,-20*s);ctx.lineTo(18*s,-10*s);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#252e28';ctx.fillRect(-3*s,-7*s,6*s,15*s);
+  }
+  ctx.restore();
+ }
  const sourceVisible=SOURCE.objects.filter(o=>o.x>focusWorld.x-range&&o.x<focusWorld.x+range&&o.y>focusWorld.y-range&&o.y<focusWorld.y+range).sort((a,b)=>(a.x+a.y)-(b.x+b.y));
- for(const o of sourceVisible){const p=iso(o.x,o.y);p.y-=o.z*.35;const size=clamp((Math.abs(o.sx)+Math.abs(o.sy))*2.2,3.2,11);let hash=0;for(let i=0;i<o.id.length;i++)hash=(hash*31+o.id.charCodeAt(i))&255;ctx.fillStyle=`hsla(${92+(hash%55)},18%,${28+(hash%18)}%,.9)`;ctx.beginPath();ctx.moveTo(p.x,p.y-size);ctx.lineTo(p.x+size,p.y);ctx.lineTo(p.x,p.y+size);ctx.lineTo(p.x-size,p.y);ctx.closePath();ctx.fill();}
+ for(const o of sourceVisible)drawSourceObject(o);
  // Live actors and interactable placeholders are sorted by projected ground depth.
  const things=[];for(const g of gates)things.push({d:g.x+g.y,kind:'gate',o:g});for(const b of buildings)things.push({d:b.x+b.y,kind:'building',o:b});for(const v of vehicles)things.push({d:v.x+v.y,kind:'vehicle',o:v});for(const l of loot)if(!l.taken)things.push({d:l.x+l.y,kind:'loot',o:l});for(const z of infected)things.push({d:z.x+z.y,kind:'infected',o:z});if(!player.vehicle)things.push({d:player.x+player.y,kind:'player',o:player});things.sort((a,b)=>a.d-b.d);
  for(const t of things){const o=t.o,p=iso(o.x,o.y);if(t.kind==='gate')drawGate(o);else if(t.kind==='gate')drawGate(o);else if(t.kind==='building')drawBuilding(o);else if(t.kind==='vehicle')drawVehicle(o);else if(t.kind==='loot'){if(o.sourceRawcode==='I00C'){ctx.fillStyle='#80633b';ctx.fillRect(p.x-9,p.y-13,18,14);ctx.fillStyle='#c7a45e';ctx.fillRect(p.x-9,p.y-9,18,4);ctx.fillStyle='#ead39a';ctx.fillRect(p.x-2,p.y-13,4,14);ctx.strokeStyle='#f0e9c9';ctx.strokeRect(p.x-9,p.y-13,18,14);if(SOURCE_AMMO_ICON.complete&&SOURCE_AMMO_ICON.naturalWidth>0){ctx.fillStyle='#10170f';ctx.fillRect(p.x-10,p.y-37,20,20);ctx.drawImage(SOURCE_AMMO_ICON,p.x-9,p.y-36,18,18)}}else if(o.type==='source-item'){ctx.fillStyle=o.sourceRawcode==='I007'?'#9ebd8a':o.sourceRawcode==='I009'?'#c48b62':o.sourceRawcode==='I004'?'#a7a7a0':'#b7aa75';ctx.beginPath();ctx.moveTo(p.x,p.y-10);ctx.lineTo(p.x+7,p.y);ctx.lineTo(p.x,p.y+10);ctx.lineTo(p.x-7,p.y);ctx.closePath();ctx.fill();ctx.strokeStyle='#e7dfc8';ctx.stroke()}else{ctx.fillStyle=o.type==='medical'?'#b5c9a1':'#d2b66b';ctx.fillRect(p.x-7,p.y-12,14,12);ctx.strokeStyle='#f0e9c9';ctx.strokeRect(p.x-8,p.y-13,16,14)}}else if(t.kind==='infected'){ctx.fillStyle=o.flash?'#e4e7c7':'#87977a';ctx.beginPath();ctx.ellipse(p.x,p.y-5,o.r*.72,o.r*.95,0,0,7);ctx.fill();ctx.fillStyle='#202a20';ctx.fillRect(p.x-4,p.y-9,2,2);ctx.fillRect(p.x+2,p.y-9,2,2)}else if(t.kind==='player'){ctx.save();ctx.translate(p.x,p.y-7);ctx.rotate(player.angle-Math.PI/4);ctx.fillStyle='#111712';ctx.beginPath();ctx.ellipse(2,5,12,7,0,0,7);ctx.fill();ctx.fillStyle=player.invuln>0?'#e8b4a1':'#d6ddca';ctx.fillRect(-7,-13,14,17);ctx.fillStyle='#b8c696';ctx.fillRect(1,-10,19,5);ctx.fillStyle='#39463b';ctx.fillRect(-5,-17,10,5);ctx.restore()}}
