@@ -648,8 +648,8 @@
     "condition_owner_player_slot": 11,
     "source_unit_placements_function": "CreateUnitsForPlayer11",
     "source_unit_placements_lines": [
-      2930,
-      2964
+      2931,
+      2966
     ],
     "xp_base": 9000,
     "xp_formula": "9000 + udg_ExpBoost",
@@ -695,9 +695,588 @@
     "source_status": "Condition and action recovered. Browser does not yet instantiate these 22 targets with source-accurate life/combat mechanics; no all-dead gameplay gate is claimed.",
     "limitations": [
       "The 22 emtg units are Player(11) preplacements, but inherited unit stats and life/death behavior are unresolved.",
-      "Six additional unnamed emtg units are created in the same source function but are not referenced by the Mission 7 all-dead condition.",
+      "Sixteen additional unnamed emtg units are created in the same source function but are not referenced by the Mission 7 all-dead condition.",
       "The 9000 + difficulty XP award is group-wide in the original; browser squad/hero XP semantics are not implemented.",
       "gg_trg_Lvl_3 and gg_trg_Prevent_Copy effects are not converted."
+    ],
+    "source_function_lines": [
+      2925,
+      3146
+    ],
+    "total_emtg_created_in_function": 38,
+    "condition_target_placements": [
+      {
+        "source_ref": "gg_unit_emtg_0063",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -10264.6,
+          -3781.9
+        ],
+        "browser_position": [
+          6119.4,
+          12602.1
+        ],
+        "facing_degrees": 183.411,
+        "source_line": 2939
+      },
+      {
+        "source_ref": "gg_unit_emtg_0064",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -10276.4,
+          -4267.2
+        ],
+        "browser_position": [
+          6107.6,
+          12116.8
+        ],
+        "facing_degrees": 357.352,
+        "source_line": 2940
+      },
+      {
+        "source_ref": "gg_unit_emtg_0059",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -10293.4,
+          -4707
+        ],
+        "browser_position": [
+          6090.6,
+          11677
+        ],
+        "facing_degrees": 141.212,
+        "source_line": 2935
+      },
+      {
+        "source_ref": "gg_unit_emtg_0065",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -10070,
+          -4592.9
+        ],
+        "browser_position": [
+          6314,
+          11791.1
+        ],
+        "facing_degrees": 51.099,
+        "source_line": 2941
+      },
+      {
+        "source_ref": "gg_unit_emtg_0061",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9870.5,
+          -4742.6
+        ],
+        "browser_position": [
+          6513.5,
+          11641.4
+        ],
+        "facing_degrees": 16.172,
+        "source_line": 2937
+      },
+      {
+        "source_ref": "gg_unit_emtg_0062",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9807.4,
+          -4178.2
+        ],
+        "browser_position": [
+          6576.6,
+          12205.8
+        ],
+        "facing_degrees": 266.482,
+        "source_line": 2938
+      },
+      {
+        "source_ref": "gg_unit_emtg_0066",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9642.8,
+          -4813.2
+        ],
+        "browser_position": [
+          6741.2,
+          11570.8
+        ],
+        "facing_degrees": 304.803,
+        "source_line": 2942
+      },
+      {
+        "source_ref": "gg_unit_emtg_0056",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9377.3,
+          -4544.6
+        ],
+        "browser_position": [
+          7006.7,
+          11839.4
+        ],
+        "facing_degrees": 119.172,
+        "source_line": 2932
+      },
+      {
+        "source_ref": "gg_unit_emtg_0060",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9921.6,
+          -5205.2
+        ],
+        "browser_position": [
+          6462.4,
+          11178.8
+        ],
+        "facing_degrees": 323.579,
+        "source_line": 2936
+      },
+      {
+        "source_ref": "gg_unit_emtg_0055",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9713.5,
+          -5400.4
+        ],
+        "browser_position": [
+          6670.5,
+          10983.6
+        ],
+        "facing_degrees": 47.88,
+        "source_line": 2931
+      },
+      {
+        "source_ref": "gg_unit_emtg_0057",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9158.8,
+          -5477.1
+        ],
+        "browser_position": [
+          7225.2,
+          10906.9
+        ],
+        "facing_degrees": 151.253,
+        "source_line": 2933
+      },
+      {
+        "source_ref": "gg_unit_emtg_0058",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9165.2,
+          -5015.6
+        ],
+        "browser_position": [
+          7218.8,
+          11368.4
+        ],
+        "facing_degrees": 278.798,
+        "source_line": 2934
+      },
+      {
+        "source_ref": "gg_unit_emtg_0108",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1481.8,
+          -12825.6
+        ],
+        "browser_position": [
+          14902.2,
+          3558.4
+        ],
+        "facing_degrees": 194.035,
+        "source_line": 2966
+      },
+      {
+        "source_ref": "gg_unit_emtg_0105",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1368.5,
+          -12532.1
+        ],
+        "browser_position": [
+          15015.5,
+          3851.9
+        ],
+        "facing_degrees": 272.436,
+        "source_line": 2963
+      },
+      {
+        "source_ref": "gg_unit_emtg_0107",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1222.5,
+          -12398.5
+        ],
+        "browser_position": [
+          15161.5,
+          3985.5
+        ],
+        "facing_degrees": 221.293,
+        "source_line": 2965
+      },
+      {
+        "source_ref": "gg_unit_emtg_0106",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1001.1,
+          -12825.6
+        ],
+        "browser_position": [
+          15382.9,
+          3558.4
+        ],
+        "facing_degrees": 306.77,
+        "source_line": 2964
+      },
+      {
+        "source_ref": "gg_unit_emtg_0100",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -2491.2,
+          6486.5
+        ],
+        "browser_position": [
+          13892.8,
+          22870.5
+        ],
+        "facing_degrees": 221.337,
+        "source_line": 2958
+      },
+      {
+        "source_ref": "gg_unit_emtg_0103",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1844.9,
+          6414
+        ],
+        "browser_position": [
+          14539.1,
+          22798
+        ],
+        "facing_degrees": 281.478,
+        "source_line": 2961
+      },
+      {
+        "source_ref": "gg_unit_emtg_0104",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1662.8,
+          5851.8
+        ],
+        "browser_position": [
+          14721.2,
+          22235.8
+        ],
+        "facing_degrees": 282.434,
+        "source_line": 2962
+      },
+      {
+        "source_ref": "gg_unit_emtg_0099",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -2258.7,
+          5723.9
+        ],
+        "browser_position": [
+          14125.3,
+          22107.9
+        ],
+        "facing_degrees": 133.048,
+        "source_line": 2957
+      },
+      {
+        "source_ref": "gg_unit_emtg_0098",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -2907.5,
+          5763.4
+        ],
+        "browser_position": [
+          13476.5,
+          22147.4
+        ],
+        "facing_degrees": 216.415,
+        "source_line": 2956
+      },
+      {
+        "source_ref": "gg_unit_emtg_0097",
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -3009.1,
+          6323.8
+        ],
+        "browser_position": [
+          13374.9,
+          22707.8
+        ],
+        "facing_degrees": 139.761,
+        "source_line": 2955
+      }
+    ],
+    "additional_unreferenced_placements": [
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9388.9,
+          -4881.1
+        ],
+        "browser_position": [
+          6995.1,
+          11502.9
+        ],
+        "facing_degrees": 304.803,
+        "source_line": 2982
+      },
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9666.6,
+          -5090.7
+        ],
+        "browser_position": [
+          6717.4,
+          11293.3
+        ],
+        "facing_degrees": 304.803,
+        "source_line": 2983
+      },
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9445.5,
+          -5257.8
+        ],
+        "browser_position": [
+          6938.5,
+          11126.2
+        ],
+        "facing_degrees": 304.803,
+        "source_line": 2984
+      },
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1145.3,
+          -12951.4
+        ],
+        "browser_position": [
+          15238.7,
+          3432.6
+        ],
+        "facing_degrees": 194.035,
+        "source_line": 2989
+      },
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1389.6,
+          -12775.5
+        ],
+        "browser_position": [
+          14994.4,
+          3608.5
+        ],
+        "facing_degrees": 194.035,
+        "source_line": 2990
+      },
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1269.8,
+          -12991.7
+        ],
+        "browser_position": [
+          15114.2,
+          3392.3
+        ],
+        "facing_degrees": 194.035,
+        "source_line": 2991
+      },
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1414.5,
+          -13048.7
+        ],
+        "browser_position": [
+          14969.5,
+          3335.3
+        ],
+        "facing_degrees": 194.035,
+        "source_line": 2992
+      },
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1284.5,
+          -13251.9
+        ],
+        "browser_position": [
+          15099.5,
+          3132.1
+        ],
+        "facing_degrees": 194.035,
+        "source_line": 2993
+      },
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -2879.5,
+          6521.5
+        ],
+        "browser_position": [
+          13504.5,
+          22905.5
+        ],
+        "facing_degrees": 139.761,
+        "source_line": 2994
+      },
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -2731.9,
+          5700.4
+        ],
+        "browser_position": [
+          13652.1,
+          22084.4
+        ],
+        "facing_degrees": 139.761,
+        "source_line": 2995
+      },
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -2415.3,
+          6302.2
+        ],
+        "browser_position": [
+          13968.7,
+          22686.2
+        ],
+        "facing_degrees": 139.761,
+        "source_line": 2996
+      },
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1463,
+          6486.2
+        ],
+        "browser_position": [
+          14921,
+          22870.2
+        ],
+        "facing_degrees": 139.761,
+        "source_line": 2997
+      },
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1334.5,
+          6119
+        ],
+        "browser_position": [
+          15049.5,
+          22503
+        ],
+        "facing_degrees": 139.761,
+        "source_line": 2998
+      },
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1331.9,
+          5755.1
+        ],
+        "browser_position": [
+          15052.1,
+          22139.1
+        ],
+        "facing_degrees": 139.761,
+        "source_line": 2999
+      },
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1867.2,
+          5740.4
+        ],
+        "browser_position": [
+          14516.8,
+          22124.4
+        ],
+        "facing_degrees": 139.761,
+        "source_line": 3000
+      },
+      {
+        "source_ref": null,
+        "rawcode": "emtg",
+        "owner_player_slot": 11,
+        "source_position": [
+          14832.8,
+          -2266.7
+        ],
+        "browser_position": [
+          31216.8,
+          14117.3
+        ],
+        "facing_degrees": 67.777,
+        "source_line": 3144
+      }
     ]
   },
   "mission_7_targets": [
