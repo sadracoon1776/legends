@@ -99,3 +99,8 @@ Important unresolved areas:
 ### Original Ammo Box icon
 
 `BTNRifle Ammo.png` is no longer reference-only: the standalone runtime loads it and renders it as the item badge for the 53 source-placed I00C Ammo Boxes. The world crate remains a browser placeholder, not a recovered Warcraft model. Pickup quantity (+18 reserve) remains provisional.
+
+
+### Static map item placements
+
+The runtime now embeds the 164 fixed item placements other than I00C Ammo Boxes from `CreateAllItems` (source JASS). It renders them as inspectable objects and reports their source item names; it does not consume them or simulate their effects. The 53 Ammo Boxes remain on the dedicated collectible path. All source coordinates use the established +16,384 translation.
