@@ -4,6 +4,8 @@ This file records what has been merged into the standalone game, what remains as
 
 ## Merged into the active game
 
+- **Original survivor start:** the controlled browser player now initializes from Player 0 in recovered `map_info.json`: raw W3I coordinates `(-2,752, 640)` translated by the verified terrain-origin offset `+16,384` to browser coordinates `(13,632, 17,024)`. The runtime stores this as `SOURCE_PLAYER_START`; CI asserts both the source record and runtime binding. Other original player slots remain source metadata, not selectable browser characters yet.
+
 | Source evidence | Active-game integration | Boundary |
 |---|---|---|
 | war3map.w3e / terrain.json | Packed into window.IAL_SOURCE; 257 × 257 terrain vertices render in the 2.5D world | Water, shadow, full texture rendering, and pathing are not yet ported |
