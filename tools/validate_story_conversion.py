@@ -548,10 +548,11 @@ for offset, line in enumerate(jass_function, start=jass_start + 1):
         x, y, facing = map(float, match.groups()[1:])
         parsed7.append({"source_ref": None if match.group(1) == "u" else match.group(1), "source_position": [x, y], "browser_position": [round(x + 16384, 1), round(y + 16384, 1)], "facing_degrees": facing, "source_line": offset})
 assert len(parsed7) == 38
-parsed_targets7 = [item for item in parsed7 if item["source_ref"] is not None]
+parsed_by_ref7 = {item["source_ref"]: item for item in parsed7 if item["source_ref"] is not None}
 parsed_extras7 = [item for item in parsed7 if item["source_ref"] is None]
-assert [item["source_ref"] for item in parsed_targets7] == [item["source_ref"] for item in targets7]
-for actual, expected in zip(parsed_targets7, targets7):
+assert set(parsed_by_ref7) == set(mission7["condition_unit_refs"])
+for expected in targets7:
+    actual = parsed_by_ref7[expected["source_ref"]]
     assert actual == {key: expected[key] for key in ("source_ref", "source_position", "browser_position", "facing_degrees", "source_line")}
 for actual, expected in zip(parsed_extras7, extras7):
     assert actual == {key: expected[key] for key in ("source_ref", "source_position", "browser_position", "facing_degrees", "source_line")}
