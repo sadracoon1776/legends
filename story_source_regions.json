@@ -61,8 +61,80 @@
       ],
       "jass_line": 3221,
       "trigger": "InitTrig_Mission_3"
+    },
+    {
+      "key": "school1",
+      "jass_id": "gg_rct_School_1",
+      "source_bounds": [
+        2112,
+        -7456,
+        2240,
+        -7136
+      ],
+      "browser_bounds": [
+        18496,
+        8928,
+        18624,
+        9248
+      ],
+      "jass_line": 3222,
+      "trigger": "InitTrig_Mission_4"
+    },
+    {
+      "key": "school3",
+      "jass_id": "gg_rct_School_3",
+      "source_bounds": [
+        3040,
+        -8224,
+        3264,
+        -8000
+      ],
+      "browser_bounds": [
+        19424,
+        8160,
+        19648,
+        8384
+      ],
+      "jass_line": 3222,
+      "trigger": "InitTrig_Mission_4"
+    },
+    {
+      "key": "radioTower",
+      "jass_id": "gg_rct_Radio_Tower",
+      "source_bounds": [
+        -14496,
+        2432,
+        -13056,
+        3584
+      ],
+      "browser_bounds": [
+        1888,
+        18816,
+        3328,
+        19968
+      ],
+      "jass_line": 3222,
+      "trigger": "InitTrig_Mission_4"
+    },
+    {
+      "key": "inRadio",
+      "jass_id": "gg_rct_In_Radio",
+      "source_bounds": [
+        -13728,
+        2752,
+        -13248,
+        3104
+      ],
+      "browser_bounds": [
+        2656,
+        19136,
+        3136,
+        19488
+      ],
+      "jass_line": 3222,
+      "trigger": "InitTrig_Mission_4"
     }
   ],
   "source_status": "Coordinates transcribed from original war3map.j; mission event and entity references cross-checked against mission_trigger_catalog.json.",
-  "runtime_status": "Drop Zone and Robert mission region events, Robert/Sam source placements and order, and the School_2 dawn objective/ping region are integrated. Mission 3 success actions are partially converted; Robert death/failure, actual NPC combat/locomotion, multiplayer XP, and the level-2 trigger remain pending."
+  "runtime_status": "Drop Zone, Robert, School_2, School_1, School_3, Radio_Tower, and In_Radio source rectangles are integrated. Mission 4 starts on School_1 hero entry, transfers the nine source-placed survivor actors, applies the three source gate state changes, sequences source dialogue, records the 12-unit nvil spawn/order event, and marks Radio_Tower. Survivor combat/escort locomotion, nvil combat/AI, and the enabled follow-on trigger remain pending."
 }

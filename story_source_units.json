@@ -43,7 +43,153 @@
       ],
       "facing_degrees": 198.64,
       "base_stats": "Not recovered; the map's original-table modification only renames the base unit."
-    }
+    },
+    "schoolSurvivors": [
+      {
+        "source_ref": "gg_unit_nvl2_0019",
+        "rawcode": "nvl2",
+        "name": "School survivor",
+        "owner_player_slot": 8,
+        "source_position": [
+          1536.9,
+          -6866.8
+        ],
+        "browser_position": [
+          17920.9,
+          9517.2
+        ],
+        "facing_degrees": 200.869,
+        "base_stats": "Not recovered; source unit placement and rawcode are confirmed, but inherited unit statistics/model are not resolved."
+      },
+      {
+        "source_ref": "gg_unit_nvl2_0047",
+        "rawcode": "nvl2",
+        "name": "School survivor",
+        "owner_player_slot": 8,
+        "source_position": [
+          1959.6,
+          -6830.9
+        ],
+        "browser_position": [
+          18343.6,
+          9553.1
+        ],
+        "facing_degrees": 135.26,
+        "base_stats": "Not recovered; source unit placement and rawcode are confirmed, but inherited unit statistics/model are not resolved."
+      },
+      {
+        "source_ref": "gg_unit_nvl2_0048",
+        "rawcode": "nvl2",
+        "name": "School survivor",
+        "owner_player_slot": 8,
+        "source_position": [
+          1819.4,
+          -7004.1
+        ],
+        "browser_position": [
+          18203.4,
+          9379.9
+        ],
+        "facing_degrees": 133.78,
+        "base_stats": "Not recovered; source unit placement and rawcode are confirmed, but inherited unit statistics/model are not resolved."
+      },
+      {
+        "source_ref": "gg_unit_nvl2_0049",
+        "rawcode": "nvl2",
+        "name": "School survivor",
+        "owner_player_slot": 8,
+        "source_position": [
+          1663.6,
+          -6856.7
+        ],
+        "browser_position": [
+          18047.6,
+          9527.3
+        ],
+        "facing_degrees": 310.66,
+        "base_stats": "Not recovered; source unit placement and rawcode are confirmed, but inherited unit statistics/model are not resolved."
+      },
+      {
+        "source_ref": "gg_unit_nvl2_0050",
+        "rawcode": "nvl2",
+        "name": "School survivor",
+        "owner_player_slot": 8,
+        "source_position": [
+          1576.3,
+          -7140.3
+        ],
+        "browser_position": [
+          17960.3,
+          9243.7
+        ],
+        "facing_degrees": 73.56,
+        "base_stats": "Not recovered; source unit placement and rawcode are confirmed, but inherited unit statistics/model are not resolved."
+      },
+      {
+        "source_ref": "gg_unit_nvl2_0051",
+        "rawcode": "nvl2",
+        "name": "School survivor",
+        "owner_player_slot": 8,
+        "source_position": [
+          1945.9,
+          -7066
+        ],
+        "browser_position": [
+          18329.9,
+          9318
+        ],
+        "facing_degrees": 242.56,
+        "base_stats": "Not recovered; source unit placement and rawcode are confirmed, but inherited unit statistics/model are not resolved."
+      },
+      {
+        "source_ref": "gg_unit_nvl2_0052",
+        "rawcode": "nvl2",
+        "name": "School survivor",
+        "owner_player_slot": 8,
+        "source_position": [
+          1923.8,
+          -7253.2
+        ],
+        "browser_position": [
+          18307.8,
+          9130.8
+        ],
+        "facing_degrees": 29.44,
+        "base_stats": "Not recovered; source unit placement and rawcode are confirmed, but inherited unit statistics/model are not resolved."
+      },
+      {
+        "source_ref": "gg_unit_nvl2_0053",
+        "rawcode": "nvl2",
+        "name": "School survivor",
+        "owner_player_slot": 8,
+        "source_position": [
+          1775.7,
+          -7280
+        ],
+        "browser_position": [
+          18159.7,
+          9104
+        ],
+        "facing_degrees": 115.02,
+        "base_stats": "Not recovered; source unit placement and rawcode are confirmed, but inherited unit statistics/model are not resolved."
+      },
+      {
+        "source_ref": "gg_unit_nvl2_0054",
+        "rawcode": "nvl2",
+        "name": "School survivor",
+        "owner_player_slot": 8,
+        "source_position": [
+          1702.6,
+          -7157.6
+        ],
+        "browser_position": [
+          18086.6,
+          9226.4
+        ],
+        "facing_degrees": 78.47,
+        "base_stats": "Not recovered; source unit placement and rawcode are confirmed, but inherited unit statistics/model are not resolved."
+      }
+    ]
   },
   "mission_2_order": {
     "source_function": "Trig_Mission_2_Actions",
@@ -122,6 +268,80 @@
     "limitations": [
       "Robert has no recovered base life/armor/attack stats and no browser damage/death loop; the alive/failure branch is not yet playable.",
       "The source gg_trg_Lvl_2 enable and gg_trg_Prevent disable are recorded but their dependent gameplay is not ported."
+    ]
+  },
+  "mission_4": {
+    "source_function": "Trig_Mission_4_Actions",
+    "source_line": 9464,
+    "initializer_line": 9528,
+    "event_api": "TriggerRegisterEnterRectSimple",
+    "event_region": "gg_rct_School_1",
+    "condition": "IsUnitType(GetEnteringUnit(), UNIT_TYPE_HERO) == true",
+    "survivor_source_refs": [
+      "gg_unit_nvl2_0019",
+      "gg_unit_nvl2_0047",
+      "gg_unit_nvl2_0048",
+      "gg_unit_nvl2_0049",
+      "gg_unit_nvl2_0050",
+      "gg_unit_nvl2_0051",
+      "gg_unit_nvl2_0052",
+      "gg_unit_nvl2_0053",
+      "gg_unit_nvl2_0054"
+    ],
+    "survivor_transfer": "SetUnitOwner(each survivor, GetOwningPlayer(GetEnteringUnit()), true)",
+    "gate_refs": [
+      "DTg5_0576",
+      "DTg7_0810",
+      "DTg7_0577"
+    ],
+    "gate_initial_action": "SetDestructableInvulnerableBJ(gate,false); ModifyGateBJ(bj_GATEOPERATION_CLOSE,gate)",
+    "dialogue": [
+      "Base Command: What is Going On We Have Been Picking Up Strange Activity in your Area.",
+      "Marine: It Seems We Have Been Trapped All THe Doors Have Been Locked.",
+      "Marine: Wait Whats That Noise....",
+      "Marine: Base Command We Have Contact.",
+      "Base Command: Protect Those Survivors.",
+      "Next Mission: Escape the School and Escort The Survivors To The Radio Tower."
+    ],
+    "dialogue_waits_seconds": [
+      5,
+      2,
+      5,
+      5,
+      8
+    ],
+    "hostile_spawn": {
+      "count": 12,
+      "rawcode": "nvil",
+      "owner_player_slot": 11,
+      "spawn_region": "gg_rct_School_3",
+      "source_spawn_center": [
+        3152,
+        -8112
+      ],
+      "browser_spawn_center": [
+        19536,
+        8272
+      ],
+      "order": "attack",
+      "target_region": "gg_rct_School_2",
+      "source_target_center": [
+        1712,
+        -7120
+      ],
+      "browser_target_center": [
+        18096,
+        9264
+      ]
+    },
+    "radio_ping_region": "gg_rct_Radio_Tower",
+    "radio_ping_duration_seconds": 100,
+    "final_gate_destroy": "DTg7_0810",
+    "enabled_followup_trigger": "gg_trg_Untitled_Trigger_006",
+    "limitations": [
+      "Nine survivor placements/rawcodes/facings are source-confirmed; inherited stats and original models are unresolved.",
+      "The 12 nvil units are source-created at the exact School_3 center and ordered to attack the School_2 center; browser actor combat, pathing, and AI are not yet implemented.",
+      "The enabled gg_trg_Untitled_Trigger_006 follow-on trigger is not yet converted."
     ]
   }
 }

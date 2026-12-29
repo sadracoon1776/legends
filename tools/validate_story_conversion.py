@@ -41,6 +41,21 @@ assert "sourceStoryUpdate(dt);" in game
 assert "storyTransitionTimer=10.3" in game
 assert "storyStage===2&&sourceStoryInside('robert')" in game
 assert "const SOURCE_STORY_UNITS=" in game
+assert runtime["school1"]["sourceBounds"] == [2112, -7456, 2240, -7136]
+assert runtime["school1"]["x1"] == 18496 and runtime["school1"]["y1"] == 8928
+assert runtime["school1"]["x2"] == 18624 and runtime["school1"]["y2"] == 9248
+assert runtime["school3"]["sourceBounds"] == [3040, -8224, 3264, -8000]
+assert runtime["radioTower"]["sourceBounds"] == [-14496, 2432, -13056, 3584]
+assert len(source_units["actors"]["schoolSurvivors"]) == 9
+assert all(a["rawcode"] == "nvl2" and a["owner_player_slot"] == 8 for a in source_units["actors"]["schoolSurvivors"])
+assert source_units["mission_4"]["hostile_spawn"]["count"] == 12
+assert source_units["mission_4"]["hostile_spawn"]["rawcode"] == "nvil"
+assert source_units["mission_4"]["hostile_spawn"]["browser_spawn_center"] == [19536, 8272]
+assert source_units["mission_4"]["hostile_spawn"]["browser_target_center"] == [18096, 9264]
+assert "storyStage===5&&!storyMission4Triggered&&sourceStoryInside('school1')" in game
+assert "storyMission4HostileSpawn={...s,sourceEventRecorded:true}" in game
+assert "storyRadioPinged=true" in game
+assert "storyMission4Complete=true" in game
 unit_marker = "const SOURCE_STORY_UNITS="
 unit_start = game.find(unit_marker) + len(unit_marker)
 runtime_units, unit_end = json.JSONDecoder().raw_decode(game, unit_start)
