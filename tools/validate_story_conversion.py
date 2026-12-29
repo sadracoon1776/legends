@@ -41,6 +41,10 @@ assert "sourceStoryUpdate(dt);" in game
 assert "storyTransitionTimer=10.3" in game
 assert "storyStage===2&&sourceStoryInside('robert')" in game
 assert "const SOURCE_STORY_UNITS=" in game
+unit_marker = "const SOURCE_STORY_UNITS="
+unit_start = game.find(unit_marker) + len(unit_marker)
+runtime_units, unit_end = json.JSONDecoder().raw_decode(game, unit_start)
+source_units = json.loads((ROOT / "story_source_units.json").read_text(encoding="utf-8"))
 assert runtime["school1"]["sourceBounds"] == [2112, -7456, 2240, -7136]
 assert runtime["school1"]["x1"] == 18496 and runtime["school1"]["y1"] == 8928
 assert runtime["school1"]["x2"] == 18624 and runtime["school1"]["y2"] == 9248
@@ -56,15 +60,13 @@ assert "storyStage===5&&!storyMission4Triggered&&sourceStoryInside('school1')" i
 assert "storyMission4HostileSpawn={...s,sourceEventRecorded:true}" in game
 assert "storyRadioPinged=true" in game
 assert "storyMission4Complete=true" in game
-unit_marker = "const SOURCE_STORY_UNITS="
-unit_start = game.find(unit_marker) + len(unit_marker)
-runtime_units, unit_end = json.JSONDecoder().raw_decode(game, unit_start)
-source_units = json.loads((ROOT / "story_source_units.json").read_text(encoding="utf-8"))
+assert "storyActors=Object.values(SOURCE_STORY_UNITS.actors).flatMap" in game
+assert "sourceRef:a.source_ref" in game
 assert runtime_units == source_units, "Runtime Robert/Sam source data differs from source catalog"
 assert runtime_units["actors"]["robert"]["source_position"] == [-4988.8, -6029.7]
 assert runtime_units["actors"]["dog"]["source_position"] == [-5138.7, -6034.6]
 assert runtime_units["mission_2_order"]["browser_target_bounds"] == [10176, 10368, 10496, 10592]
-assert "storyActors=Object.values(SOURCE_STORY_UNITS.actors)" in game
+assert "storyActors=Object.values(SOURCE_STORY_UNITS.actors).flatMap" in game
 assert "storyOrderTarget={x:rand(r[0],r[2]),y:rand(r[1],r[3])}" in game
 assert "for(const a of storyActors)a.orderTarget={...storyOrderTarget}" in game
 assert "storyXp+=SOURCE_STORY_UNITS.mission_2_order.source_xp_award" in game
