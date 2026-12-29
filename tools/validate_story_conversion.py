@@ -15,6 +15,10 @@ start = game.find(marker)
 assert start >= 0, "Runtime Story region catalog missing"
 start += len(marker)
 runtime, end = json.JSONDecoder().raw_decode(game, start)
+unit_marker = "const SOURCE_STORY_UNITS="
+unit_start = game.find(unit_marker) + len(unit_marker)
+runtime_units, unit_end = json.JSONDecoder().raw_decode(game, unit_start)
+source_units = json.loads((ROOT / "story_source_units.json").read_text(encoding="utf-8"))
 assert len(catalog["triggers"]) == 16, "Expected all 16 source Story trigger records"
 
 by_name = {item["trigger"]: item for item in catalog["triggers"]}
@@ -70,10 +74,6 @@ assert runtime_units == source_units, "Runtime Story unit catalog differs from s
 assert "storyTransitionTimer=10.3" in game
 assert "storyStage===2&&sourceStoryInside('robert')" in game
 assert "const SOURCE_STORY_UNITS=" in game
-unit_marker = "const SOURCE_STORY_UNITS="
-unit_start = game.find(unit_marker) + len(unit_marker)
-runtime_units, unit_end = json.JSONDecoder().raw_decode(game, unit_start)
-source_units = json.loads((ROOT / "story_source_units.json").read_text(encoding="utf-8"))
 assert runtime["school1"]["sourceBounds"] == [2112, -7456, 2240, -7136]
 assert runtime["school1"]["x1"] == 18496 and runtime["school1"]["y1"] == 8928
 assert runtime["school1"]["x2"] == 18624 and runtime["school1"]["y2"] == 9248
