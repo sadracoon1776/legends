@@ -38,6 +38,8 @@ jobs:
           assert "objectCount:6063" in game
           assert "const SOURCE_PLAYER_START={x:13632,y:17024,sourceRaw:{x:-2752,y:640},translation:16384}" in game
           assert "player={x:SOURCE_PLAYER_START.x,y:SOURCE_PLAYER_START.y" in game
+          assert "const SOURCE_AMMO_BOXES_RAW=" in game
+          assert game.count("sourceRawcode:'I00C'") == 1
           assert 'id="sourceMissionToggle"' in game
           match = re.search(r"const SOURCE_MISSIONS=(\[.*?\]);\s*let showSourceMissionLog", game, re.S)
           assert match, "Embedded Story source index not found"
