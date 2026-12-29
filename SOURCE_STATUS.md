@@ -61,3 +61,6 @@ Important unresolved areas:
 - I_Am_Legend_Source_Workbench.zip preserves the canonical extracted-data, tools, and tests bundle.
 - Structured JSON/CSV and original JASS are retained while their data is still needed for unfinished conversion.
 - Generated HTML audit views, superseded ZIP snapshots, an unrelated arcade ZIP, a stale duplicate status file, and a byte-identical duplicate PNG were removed. Git history retains the removed snapshots; the canonical source bundles remain in the current tree.
+
+
+- **Infected jumper blink:** implemented the recovered `gg_trg_Jumping` behavior in the browser runtime. Every 25 seconds, source rawcode `u003` infected within 1,000 world units of the controlled hero blink toward them. Because this port currently has one controlled hero and collision-safe browser placement, jumpers land at nearby clear points rather than stacking on the hero. Source evidence: `war3map.j` lines 8913–8950; object/ability linkage is recorded in `infected_lifecycle_audit.json`. This is a browser adaptation of the source order, not a Warcraft III runtime equivalence claim.

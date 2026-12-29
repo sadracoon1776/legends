@@ -44,3 +44,6 @@ WASD move/drive · Mouse aim · Click fire · R reload · Shift sprint · E inte
 - Keep source-confirmed behavior distinct from browser adaptations and unresolved values.
 - Do not delete original evidence until the relevant data has been incorporated and independently preserved in a canonical source bundle.
 - Run the repository validation workflow before calling a code change verified.
+
+
+The infected jumper behavior is also source-derived: `u003` infected within 1,000 world units blink toward the player on a 25-second trigger cadence, using collision-safe landing positions in the single-player browser port.

@@ -40,3 +40,6 @@ These files are not safe to delete because their information is not fully repres
 - IRON_HORIZON_Arcade_Build.zip, an unrelated project artifact.
 
 No original W3X, JASS, pathing, object-table, or unresolved source evidence was deleted from the canonical source archive/workbench.
+
+
+- **Infected jumper blink:** implemented the recovered `gg_trg_Jumping` behavior in the browser runtime. Every 25 seconds, source rawcode `u003` infected within 1,000 world units of the controlled hero blink toward them. Because this port currently has one controlled hero and collision-safe browser placement, jumpers land at nearby clear points rather than stacking on the hero. Source evidence: `war3map.j` lines 8913–8950; object/ability linkage is recorded in `infected_lifecycle_audit.json`. This is a browser adaptation of the source order, not a Warcraft III runtime equivalence claim.

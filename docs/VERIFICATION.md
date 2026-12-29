@@ -23,3 +23,6 @@ The historical extracted Python test suite previously reported **63 passed, 1 fa
 - GOLD-to-“Zombies Killed” source custom-skin mapping is reflected by one kill-score HUD counter.
 - index.html and I_Am_Legend.html are kept byte-identical.
 - Full interactive browser play-through, pathing collision equivalence, Story, Death Match, and full source feature parity remain unverified.
+
+
+- The validation workflow syntax-checks the inline game scripts and checks the standalone HTML mirror. The infected jumper blink is source-derived and should receive a browser play-test for range, collision, and cadence; automated structural checks do not prove its in-game feel.
