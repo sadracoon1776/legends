@@ -5,7 +5,7 @@ import { ModelRenderer, parseMDX, decodeBLP, getBLPImageData } from "war3-model"
 const el = Object.fromEntries(["bundle","status","bundle-info","model","sequence","play","frame","zoom","team","wire","export","canvas","placeholder","metadata","texture-status"].map(id => [id, document.getElementById(id)]));
 const state = {
     zip: null, catalog: [], modelEntries: new Map(), textureEntries: new Map(),
-    model: null, renderer: null, gl: null, lastTime: 0,
+    model: null, sequences: [], renderer: null, gl: null, lastTime: 0,
     cameraTheta: Math.PI / 4, cameraPhi: Math.PI / 4, zoom: 3.5, drag: null
 };
 const modelPrefix = "recovered/named/models/";
@@ -85,6 +85,9 @@ async function loadModel(item) {
     const entry = state.modelEntries.get(normalize(item.path));
     if (!entry) throw new Error("Model file not found in ZIP: " + item.path);
     const model = parseMDX(await entry.async("arraybuffer"));
+    const sequences = Array.isArray(model.Sequences) ? model.Sequences.filter(sequence => Array.isArray(sequence.Interval) && sequence.Interval.length >= 2) : [];
+    state.sequences = sequences;
+    model.Sequences = sequences.length ? sequences : [{ Name: "Static", Interval: [0, 1], NonLooping: false, MoveSpeed: 0, Rarity: 0, SyncPoint: 0 }];
     const gl = initGL();
     const renderer = new ModelRenderer(model);
     renderer.initGL(gl);
@@ -115,7 +118,6 @@ async function loadModel(item) {
     state.model = model;
     state.renderer = renderer;
     renderer.setTeamColor(parseTeamColor(el.team.value));
-    const sequences = model.Sequences || [];
     el.sequence.innerHTML = "";
     sequences.forEach((sequence, index) => {
         const option = document.createElement("option");
@@ -147,7 +149,7 @@ async function loadModel(item) {
     draw();
 }
 function setFrameRange(index) {
-    const sequence = state.model?.Sequences?.[index];
+    const sequence = state.sequences?.[index];
     if (!sequence) return;
     const interval = sequence.Interval || [0, 1];
     el.frame.min = String(interval[0] ?? 0);
@@ -204,7 +206,7 @@ function draw() {
 function tick(timestamp) {
     const delta = state.lastTime ? Math.min(timestamp - state.lastTime, 100) : 0;
     state.lastTime = timestamp;
-    if (state.renderer && el.play.checked && state.model?.Sequences?.length) state.renderer.update(delta);
+    if (state.renderer && el.play.checked && state.sequences.length) state.renderer.update(delta);
     draw();
     requestAnimationFrame(tick);
 }
