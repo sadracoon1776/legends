@@ -24,7 +24,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 
 | File | Role | Game integration | Decision |
 |---|---|---|---|
-| `war3map.j` | Recovered original JASS | Trigger source for implemented and pending mechanics | Keep until all relevant triggers are ported and verified |
+| `war3map.j` | Recovered original JASS | Trigger source; 217 fixed map item placements are now parsed into runtime pickups (53 Ammo Boxes are collectible; 164 other items are inspectable pending effects) | Keep until all relevant triggers and item effects are ported and verified |
 | `inspect_mpq.py` | MPQ inspection utility | Supports source extraction/recovery | Keep with source tooling |
 
 ## Gameplay and trigger evidence
@@ -93,7 +93,7 @@ The tracked tree has one exact duplicate-content group: `index.html` and `I_Am_L
 
 Earlier committed cleanup already removed superseded generated HTML reports, old packaged snapshots, redundant placement exports, the flattened object catalog, duplicate images, obsolete random-spawn code, and unrelated artifacts. Those deletions are recorded in the commit history and integration documentation.
 
-No other current file is safe to delete merely because some of its contents have been used. The remaining machine-readable source records, audits, images, and extraction diagnostics support unfinished Story, Death Match, pathing/collision, object/model, infected lifecycle, vehicle/weapon, buff, upgrade, and progression work. The canonical archive/workbench preserve recovery options, while the top-level structured files keep active conversion and review practical.
+No other current file is safe to delete merely because some of its contents have been used. The remaining machine-readable source records, audits, images, and extraction diagnostics support unfinished Story, Death Match, pathing/collision, object/model, infected lifecycle, vehicle/weapon, buff, upgrade, and progression work. The 164 additional static item placements are represented in the runtime, but their item effects remain unported. The canonical archive/workbench preserve recovery options, while the top-level structured files keep active conversion and review practical.
 
 
 ### Consolidated repository architecture and preservation rules
