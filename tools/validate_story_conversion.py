@@ -580,3 +580,56 @@ for expected in mission8["condition_target_placements"] + [mission9["event_targe
 assert all(item["rawcode"] == "h003" for item in mission8["condition_target_placements"])
 assert mission9["event_target_placement"]["rawcode"] == "h006"
 print("Validated six Mission 8 h003 placements and the Mission 9 h006 placement against JASS.")
+
+# Cross-check the late-campaign catalog against the original JASS trigger bodies.
+def source_function(name):
+    marker = f"function {name} takes"
+    start = next(i for i, line in enumerate(jass_lines) if line.startswith(marker))
+    end = next(i for i in range(start + 1, len(jass_lines)) if jass_lines[i].strip() == "endfunction")
+    return "\\n".join(jass_lines[start:end + 1])
+
+mission7_condition_jass = source_function("Trig_Mission_7_Func037C")
+mission7_jass_refs = re.findall(r"GetUnitStateSwap\\(UNIT_STATE_LIFE,(gg_unit_emtg_\\d+)\\)==0\\.00", mission7_condition_jass)
+assert mission7_jass_refs == mission7["condition_unit_refs"], "Mission 7 all-dead JASS predicate differs from the 22-handle catalog"
+mission8_condition_jass = source_function("Trig_Mission_8_Conditions")
+mission8_jass_refs = re.findall(r"GetUnitStateSwap\\(UNIT_STATE_LIFE,(gg_unit_h003_\\d+)\\)==0\\.00", mission8_condition_jass)
+assert mission8_jass_refs == mission8["condition_unit_refs"], "Mission 8 all-dead JASS predicate differs from the six-handle catalog"
+mission8_lights_condition_jass = source_function("Trig_Mission_8New_Conditions")
+assert "GetSpellAbilityId()=='A00Y'" in mission8_lights_condition_jass
+assert "CountUnitsInGroup(GetUnitsInRectMatching(gg_rct_Region_067" in source_function("Trig_Mission_8New_Func034C")
+assert "CountUnitsInGroup(GetUnitsInRectMatching(gg_rct_Region_068" in source_function("Trig_Mission_8New_Func034C")
+mission8_lights_actions_jass = source_function("Trig_Mission_8New_Actions")
+assert "AddHeroXPSwapped((7000+udg_ExpBoost)" in mission8_lights_actions_jass
+assert "SetDestructableInvulnerableBJ(gg_dest_DTg7_1403,false)" in mission8_lights_actions_jass
+assert "GetRectCenter(gg_rct_Region_083)" in mission8_lights_actions_jass
+mission9_init_jass = source_function("InitTrig_Mission_9")
+assert "TriggerRegisterUnitEvent(gg_trg_Mission_9,gg_unit_h006_0137,EVENT_UNIT_DEATH)" in mission9_init_jass
+sample_condition_jass = source_function("Trig_Mission__9_Func013C")
+sample_jass_slots = re.findall(r"UnitItemInSlotBJ\\(GetEnteringUnit\\(\\),(\\d+)\\)=='I00A'", sample_condition_jass)
+assert sample_jass_slots == ["1", "2", "3", "4", "5", "6"]
+assert "RemoveItem(GetItemOfTypeFromUnitBJ(GetEnteringUnit(),'I00A'))" in source_function("Trig_Mission__9_Actions")
+cure_condition_jass = source_function("Trig_Mission___9_Func024C")
+cure_jass_slots = re.findall(r"UnitItemInSlotBJ\\(GetEnteringUnit\\(\\),(\\d+)\\)=='I00D'", cure_condition_jass)
+assert cure_jass_slots == ["1", "2", "3", "4", "5", "6"]
+cure_actions_jass = source_function("Trig_Mission___9_Actions")
+assert "StartTimerBJ(udg_CureTimer,false,300.00)" in cure_actions_jass
+assert "SetTimeOfDay(18.00)" in cure_actions_jass
+assert "SetUnitPositionLocFacingBJ(gg_unit_nenf_0009,udg_Point2,90.00)" in cure_actions_jass
+assert "ModifyGateBJ(bj_GATEOPERATION_CLOSE,gg_dest_DTg3_2747)" in cure_actions_jass
+mission10_condition_jass = source_function("Trig_Mission_10_Func002C")
+assert "GetUnitStateSwap(UNIT_STATE_LIFE,gg_unit_nenf_0009)>0.00" in mission10_condition_jass
+mission10_init_jass = source_function("InitTrig_Mission_10")
+assert "TriggerRegisterTimerExpireEventBJ(gg_trg_Mission_10,udg_CureTimer)" in mission10_init_jass
+mission10_actions_jass = source_function("Trig_Mission_10_Actions")
+for required in [
+    "CreateNUnitsAtLoc(12,'nzom',Player(11)",
+    "SetUnitInvulnerable(GetEnumUnit(),true)",
+    "ModifyGateBJ(bj_GATEOPERATION_CLOSE,gg_dest_DTg3_2747)",
+    "CreateNUnitsAtLoc(1,'h007',Player(8)",
+    "ModifyGateBJ(bj_GATEOPERATION_DESTROY,gg_dest_DTg3_2747)",
+    "EnableTrigger(gg_trg_Untitled_Trigger_003)",
+    "CustomDefeatBJ(Player(0),\"TRIGSTR_782\")",
+    "CustomDefeatBJ(Player(7),\"TRIGSTR_789\")",
+]:
+    assert required in mission10_actions_jass, f"Mission 10 JASS action missing: {required}"
+print("Cross-checked Mission 7–10 death predicates, UV-light build condition, sample inventory slots, cure timer, and both Mission 10 branches against original JASS.")
