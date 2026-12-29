@@ -28,14 +28,14 @@ Generated HTML report duplicates and superseded ZIP snapshots were removed durin
 - Seven browser weapons: M16, SMG, Shotgun, Minigun, Laser Gun, Flamethrower, and Sniper Rifle. The two added weapons use source-confirmed item mappings and magazine/reload values; Flamethrower area damage is source-derived. Sniper damage/cadence remain explicitly provisional.
 - 49 fixed weapon pickups now equip the matching browser weapon, including 1 Flamethrower and 5 Sniper Rifle placements, plus the existing M16, SMG, Shotgun, Minigun, and Laser pickups. This adapts source item-use triggers to browser interaction; it does not reproduce Warcraft inventory or unit morphing.
 - All 53 original I00C Ammo Box placements are restored with source-derived identity and icon. The +18 reserve pickup amount remains provisional.
-- All 217 fixed source item placements are restored. The other 103 non-ammo placements remain inspectable pending their effects; these include mines, medical items, grenades, barricades, revive kits, and turrets. The 12 original I00E Ammo Drop items now deploy nine Ammo Boxes each when used.
+- All 217 fixed source item placements are restored. The 49 weapon pickups equip browser weapons, 12 Ammo Drop items deploy nine Ammo Boxes each, and six source I006 Stimpack pickups apply the source-documented 15-second movement-speed boost (the 1.35× multiplier is a provisional browser value). The remaining 97 non-ammo placements remain inspectable pending their effects.
 - House/Lab/Rooms portals with source stair counters and night House infected behavior.
 - Source-derived gate destructibles, infected data, and +1 score for each qualifying infected death, displayed as Zombies Killed.
 - In-game Quest Journal containing 16 recovered Story trigger records. This is a source index, not a complete Story simulation.
 
 ## Remaining conversion work
 
-Original pathing/collision, many object definitions and imported models, 103 remaining static item effects, Tank weapon behavior, infected abilities/lifecycle, buff/upgrade systems, Story mission mechanics, and Death Match remain unfinished. The WPM pathing data is preserved but its orientation and flag semantics are not yet verified for collision. Some inherited unit stats, browser movement/targeting, projectile damage/timing, and world interactions remain provisional.
+Original pathing/collision, many object definitions and imported models, 97 remaining static item effects, Tank weapon behavior, infected abilities/lifecycle, buff/upgrade systems, Story mission mechanics, and Death Match remain unfinished. The WPM pathing data is preserved but its orientation and flag semantics are not yet verified for collision. Some inherited unit stats, browser movement/targeting, projectile damage/timing, and world interactions remain provisional.
 
 Persistent progression/save-load and multiplayer behavior are not yet ported.
 
