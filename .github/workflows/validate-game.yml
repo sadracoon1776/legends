@@ -146,3 +146,13 @@ jobs:
 
       - name: Verify original WPM pathing payload
         run: python3 tools/inspect_wpm.py
+      - name: Verify WPM orientation against original player starts
+        run: python3 tools/validate_pathing_alignment.py
+      - name: Export verified WPM cells for pathing analysis
+        run: python3 tools/inspect_wpm.py --export-grid /tmp/war3map-pathing.bin
+      - name: Preserve WPM analysis artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: war3map-wpm-grid
+          path: /tmp/war3map-pathing.bin
+          retention-days: 1
