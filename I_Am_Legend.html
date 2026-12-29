@@ -396,7 +396,8 @@ function sourceStoryUpdate(dt){if(gameMode!=='story')return;if(sourceStoryApplyB
   storyMission6Triggered=true;storyMission6Phase=1;storyMission6Timer=10.3;storyStage=8;storyInRadioPinged=false;
   toast('SOURCE RADIO MESSAGE · TRIGSTR_643');updateQuestUI();
  }
- sourceStoryMission6Update(dt);\n if(storyMission6Triggered&&storyMission6Phase>0&&storyMission6Phase<4){
+ sourceStoryMission6Update(dt);
+ if(storyMission6Triggered&&storyMission6Phase>0&&storyMission6Phase<4){
   storyMission6Timer-=dt;
   if(storyMission6Timer<=0){
    if(storyMission6Phase===1){storyMission6Phase=2;storyMission6Timer=30.3;toast('SOURCE RADIO MESSAGE · TRIGSTR_644')}
