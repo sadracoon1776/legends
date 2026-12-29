@@ -43,6 +43,9 @@ jobs:
           assert "sourceName:'Ammo Box',sourceBaseRawcode:'pghe',sourceIcon:'BTNRifle Ammo.png'" in game
           assert "E — PICK UP AMMO BOX" in game
           assert "o.sourceRawcode==='I00C'" in game
+          assert "const SOURCE_AMMO_ICON=new Image();SOURCE_AMMO_ICON.src='BTNRifle Ammo.png'" in game
+          assert "ctx.drawImage(SOURCE_AMMO_ICON,p.x-9,p.y-36,18,18)" in game
+          assert pathlib.Path("BTNRifle Ammo.png").is_file()
           assert 'id="sourceMissionToggle"' in game
           match = re.search(r"const SOURCE_MISSIONS=(\[.*?\]);\s*let showSourceMissionLog", game, re.S)
           assert match, "Embedded Story source index not found"
