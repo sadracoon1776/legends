@@ -223,4 +223,6 @@ The CI workflow now launches the standalone game in Chromium and smoke-tests all
 
 The Mission 7 roster audit now parses the complete CreateUnitsForPlayer11 function: 38 Player(11) emtg placements are present, but only 22 named handles participate in the five-second all-dead condition. Sixteen additional local-handle emtg placements are preserved separately. The inherited emtg life/combat statistics remain unresolved, so these units are not yet simulated as killable browser actors.
 
-Verified CI run: https://github.com/sadracoon1776/legends/actions/runs/52555267004 (success). The browser entry points remain byte-identical.
+The Story validator now cross-checks the late-campaign catalog against the original JASS function bodies: Mission 7's 22-unit all-dead predicate; Mission 8's six Parasite death handles and A00Y/two-site UV-light condition; Mission 9's six-slot I00A/I00D inventory checks and 300-second cure timer; and Mission 10's Robert life gate, zombie/gate actions, and success/failure branches. These checks verify source extraction and catalog fidelity only; they do not claim that the corresponding combat, inventory, cure, cinematic, or ending systems are playable in the browser.
+
+Verified CI run: https://github.com/sadracoon1776/legends/actions/runs/52559480110 (success). The browser entry points remain byte-identical.
