@@ -66,7 +66,7 @@ def encode_no_walk(flags: bytes) -> str:
     blocked = (1 if value & 0x02 else 0 for value in flags)
     iterator = iter(blocked)
     current = next(iterator)
-    run_length = 0
+    run_length = 1
     packed = bytearray()
 
     def flush(value: int, length: int) -> None:
