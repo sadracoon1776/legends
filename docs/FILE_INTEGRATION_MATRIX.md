@@ -7,7 +7,7 @@ Audited against the complete `main` tree: 46 tracked files across 4 directories 
 | File | Role | Game integration | Decision |
 |---|---|---|---|
 | `index.html` | GitHub Pages launch point | Byte-identical to the active game | Keep; Pages requires this name |
-| `I_Am_Legend.html` | Standalone game runtime | Canonical playable build; terrain, placements, and converted mechanics embedded | Keep; direct standalone entry point |
+| `I_Am_Legend.html` | Standalone game runtime | Canonical playable build; terrain, placements, 22 source gate instances, and converted mechanics embedded | Keep; direct standalone entry point |
 
 The two HTML files intentionally have identical content but distinct deployment roles. Deleting either would break a supported launch route.
 
@@ -24,7 +24,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 
 | File | Role | Game integration | Decision |
 |---|---|---|---|
-| `war3map.j` | Recovered original JASS | Trigger source; 217 fixed map item placements are parsed into runtime pickups (53 Ammo Boxes are collectible; among the other 164, 49 equip weapons, 12 deploy Ammo Boxes, 6 apply the source-documented Stimpack duration with provisional speed magnitude, and 97 remain inspect-only) | Keep until all relevant triggers and item effects are ported and verified |
+| `war3map.j` | Recovered original JASS | Trigger source; 22 exact gate placements and their initial states are integrated; 217 fixed map item placements are parsed into runtime pickups (53 Ammo Boxes are collectible; among the other 164, 49 equip weapons, 12 deploy Ammo Boxes, 6 apply the source-documented Stimpack duration with provisional speed magnitude, and 97 remain inspect-only) | Keep until all relevant triggers and item effects are ported and verified |
 | `inspect_mpq.py` | MPQ inspection utility | Supports source extraction/recovery | Keep with source tooling |
 | `tools/inspect_wpm.py` | Reproducible WPM payload inspector | Reads the canonical workbench ZIP and validates MP3W header, 1024 × 1024 dimensions, payload size, and raw flag histogram; does not infer axis orientation or flag semantics | Keep; CI pathing-source integrity check |
 | `tools/validate_pathing_alignment.py` | WPM row-orientation landmark validator | Cross-checks all 11 W3I player starts against all 11 type-2 minimap markers and verifies top-down Y inversion; does not claim full cell collision validation | Keep; CI geometry check |
@@ -56,8 +56,8 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | File | Role | Game integration | Decision |
 |---|---|---|---|
 | `terrain.json` | Original W3E terrain grid | 257×257 terrain embedded in the game | Keep as editable source |
-| `doodads.json` | Original W3D placement records | 6,063 placements embedded in the game; 521 custom-matched placements now use type-specific browser silhouettes | Keep as editable source |
-| `resolved_doodad_placements.json` | Resolved placement data | 521 custom-matched placements (516 doodads, 5 destructibles) drive procedural browser silhouettes; 5,542 remain unmatched to custom definitions | Keep |
+| `doodads.json` | Original W3D placement records | 6,063 placements embedded in the game; 516 custom doodads and B000 bridge-like object use type-specific browser silhouettes | Keep as editable source |
+| `resolved_doodad_placements.json` | Resolved placement data | 521 custom-matched placements (516 doodads, 5 destructibles); custom visuals are procedural approximations. 5,542 remain unmatched to custom definitions | Keep |
 
 | `source_object_manifest.json` | Custom object definitions | Runtime embeds a compact item catalog (rawcode, base-item ID, and recovered descriptions) for in-game inspection; unresolved object definitions remain | Keep; canonical source for item metadata |
 | `map_info.json` | Original map metadata | Used for source map identity and configuration | Keep |
