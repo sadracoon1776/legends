@@ -60,7 +60,7 @@ A new standard-library inspection tool, `tools/inspect_wpm.py`, reads the WPM di
 
 ## Additional source findings recorded for the next passes
 
-- Original Tank unit rawcode is `h00B`; two fixed units are created at source coordinates (-13,899, 6,561.9) and (-13,855, 5,953.2). The source attack trigger applies randomized 400–500 damage within 400 world units to units not owned by player slots 0–7.
+- Original Tank unit rawcode is `h00B`; two fixed units are created at source coordinates (-13899.0, 6561.9) and (-13855.0, 5953.2). The source attack trigger applies randomized 400–500 damage within 400 world units to units not owned by player slots 0–7.
 - The two Tank acquisition triggers require hero level 60, at least 7,200 gold, entry into their respective regions, and an unused vehicle slot. The source assigns ownership of one of the two fixed Tank units to the entering player's owner. These requirements must be represented or explicitly adapted before claiming Tank parity.
 - Death Match mode selection enables the source `dm2` hero-respawn trigger and the `Dm` kill/XP trigger. `dm2` waits 10 seconds, revives the dying hero at a random playable-map location, and pans that player's camera. The browser mode still needs its complete source setup and scoring loop.
 
