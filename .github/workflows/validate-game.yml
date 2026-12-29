@@ -42,6 +42,19 @@ jobs:
           archive = pathlib.Path("I_Am_Legend_Source_Archive.html")
           workbench = pathlib.Path("I_Am_Legend_Source_Workbench.zip")
           assert "objectCount:6063" in game
+          resolved = json.loads(pathlib.Path("resolved_doodad_placements.json").read_text(encoding="utf-8"))
+          placements = resolved["placements"]
+          resolved_counts = Counter(p["raw_id"] for p in placements if p["resolved"])
+          unresolved_count = sum(not p["resolved"] for p in placements)
+          assert len(placements) == 6063
+          assert sum(resolved_counts.values()) == 521
+          assert unresolved_count == 5542
+          assert resolved_counts == Counter({"D00C":366,"D00O":84,"D00P":4,"D00E":5,"D00B":5,"D00S":14,"D00G":24,"D008":1,"D00R":8,"D000":5,"B002":3,"B005":1,"B000":1})
+          assert "const SOURCE_CUSTOM_DOODADS={" in game
+          assert "const SOURCE_CUSTOM_DESTRUCTIBLES={" in game
+          assert "function drawSourceObject(o)" in game
+          assert "for(const o of sourceVisible)drawSourceObject(o)" in game
+          assert "Model files are not in the MPQ" in game
           assert "const SOURCE_PLAYER_START={x:13632,y:17024,sourceRaw:{x:-2752,y:640},translation:16384}" in game
           assert "player={x:SOURCE_PLAYER_START.x,y:SOURCE_PLAYER_START.y" in game
           assert "const SOURCE_AMMO_BOXES_RAW=" in game
