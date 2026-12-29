@@ -103,9 +103,17 @@ Important unresolved areas:
 
 ### Static map item placements
 
-The runtime now embeds the 164 fixed item placements other than I00C Ammo Boxes from `CreateAllItems` (source JASS). It renders them as inspectable objects and reports their source item names; it does not consume them or simulate their effects. The 53 Ammo Boxes remain on the dedicated collectible path. All source coordinates use the established +16,384 translation.
+The runtime embeds all 164 fixed non-ammo placements from `CreateAllItems` (source JASS): 49 equip browser weapons, 12 I00E Ammo Drop items deploy nine Ammo Boxes, and the remaining 103 are inspect-only. The 53 I00C Ammo Boxes remain on the dedicated collectible path. All source coordinates use the established +16,384 translation.
 
 
 ## Source weapon pickup merge
 
-The source item-use triggers confirm these fixed pickup mappings: `I003` → M16/`N00A`, `I00J` → SMG/`N00C`, `I002` → Shotgun/`N009`, `I00B` → Minigun/`N002`, and `I00F` → Laser Gun/`N006`. The browser now equips the corresponding existing weapon when one of the 43 fixed placements is interacted with, then consumes that pickup. This is a browser adaptation of the source item-use event; Warcraft inventory, unit replacement, attachment effects, and multiplayer semantics are not recreated. Flamethrower (`I000`) and Sniper Rifle (`I001`) are now selectable browser weapons. The other 115 non-ammo static placements remain inspect-only pending source effects.
+The source item-use triggers confirm these fixed pickup mappings: `I003` → M16/`N00A`, `I00J` → SMG/`N00C`, `I002` → Shotgun/`N009`, `I00B` → Minigun/`N002`, and `I00F` → Laser Gun/`N006`. The browser now equips the corresponding existing weapon when one of the 49 fixed placements is interacted with, then consumes that pickup. This is a browser adaptation of the source item-use event; Warcraft inventory, unit replacement, attachment effects, and multiplayer semantics are not recreated. Flamethrower (`I000`) and Sniper Rifle (`I001`) are now selectable browser weapons. The other 103 non-ammo static placements remain inspect-only pending source effects.
+
+
+## Source Ammo Drop integration
+
+- All 12 fixed `I00E` Ammo Drop placements now deploy nine `I00C` Ammo Boxes at the player's position, following `Trig_Ammo_Drop_Actions` in `war3map.j`.
+- The original `A00B` Drop Clip spell is represented by the `Q` control: it spends 50 reserve and drops one Ammo Box, matching the source cost and creation count.
+- The browser's +18 reserve amount per Ammo Box remains provisional because the source I00C charge count has not been resolved from the object table.
+- The remaining 103 non-ammo fixed placements are inspect-only pending their own verified effects.

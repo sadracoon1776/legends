@@ -24,7 +24,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 
 | File | Role | Game integration | Decision |
 |---|---|---|---|
-| `war3map.j` | Recovered original JASS | Trigger source; 217 fixed map item placements are now parsed into runtime pickups (53 Ammo Boxes are collectible; 164 other items are inspectable pending effects) | Keep until all relevant triggers and item effects are ported and verified |
+| `war3map.j` | Recovered original JASS | Trigger source; 217 fixed map item placements are parsed into runtime pickups (53 Ammo Boxes are collectible; among the other 164, 49 equip weapons, 12 deploy Ammo Boxes, and 103 remain inspect-only) | Keep until all relevant triggers and item effects are ported and verified |
 | `inspect_mpq.py` | MPQ inspection utility | Supports source extraction/recovery | Keep with source tooling |
 
 ## Gameplay and trigger evidence
@@ -98,7 +98,7 @@ The tracked tree has one exact duplicate-content group: `index.html` and `I_Am_L
 
 Earlier committed cleanup already removed superseded generated HTML reports, old packaged snapshots, redundant placement exports, the flattened object catalog, duplicate images, obsolete random-spawn code, unrelated artifacts, and the now-consolidated `docs/PROJECT_LAYOUT.md` summary. This pass merged `pathing_summary.json`, `resolved_doodad_summary.json`, `shadow_map_audit.json`, and `aux_object_tables_summary.json` without loss into `source_audit_summary.json`, then removed the four standalone summary files. Those deletions are recorded in the commit history and integration documentation.
 
-No other current file is safe to delete merely because some of its contents have been used. The remaining machine-readable source records, audits, images, and extraction diagnostics support unfinished Story, Death Match, pathing/collision, object/model, infected lifecycle, vehicle/weapon, buff, upgrade, and progression work. The 164 additional static item placements are represented in the runtime: 49 source weapon pickups now equip browser weapons through source-trigger mappings, while 115 remain inspectable pending effects. The canonical archive/workbench preserve recovery options, while the top-level structured files keep active conversion and review practical.
+No other current file is safe to delete merely because some of its contents have been used. The remaining machine-readable source records, audits, images, and extraction diagnostics support unfinished Story, Death Match, pathing/collision, object/model, infected lifecycle, vehicle/weapon, buff, upgrade, and progression work. The 164 additional static item placements are represented in the runtime: 49 source weapon pickups now equip browser weapons through source-trigger mappings, while 103 remain inspectable pending effects. The canonical archive/workbench preserve recovery options, while the top-level structured files keep active conversion and review practical.
 
 
 ### Consolidated repository architecture and preservation rules

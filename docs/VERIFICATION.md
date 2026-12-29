@@ -83,3 +83,10 @@ CI verifies that the browser runtime embeds 164 additional fixed item placements
 - Flamethrower magazine/reload values are 50/50 from the source attack trigger. Its 300-unit area callback applies randomized 3–7 damage to eligible infected; the browser uses that callback on projectile impact.
 - Sniper magazine/reload values are 10/10 from the source AWP trigger. The source item tooltip says high damage but does not provide a resolved numeric value in the inspected records; browser damage (120) and cadence are explicitly provisional.
 - CI checks both pickup mappings, the source Flamethrower area-damage range, the source ammo/reload values, the explicit Sniper provisional note, and the seven weapon controls.
+
+
+## Ammo Drop source-trigger integration
+
+- CI checks that all 12 fixed I00E placements are represented by the source item array and that interacting with I00E deploys nine I00C Ammo Boxes.
+- The Q action spends exactly 50 reserve and creates one Ammo Box, matching source ability A00B's cost and one-item creation. The browser action is a keyboard adaptation of the source spell.
+- Ammo Box reserve yield remains provisional at +18 because source item charges remain unresolved.
