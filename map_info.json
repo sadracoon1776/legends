@@ -1,0 +1,369 @@
+{
+  "format": "war3map.w3i",
+  "file_size": 770,
+  "versions": {
+    "file": 25,
+    "editor": 1069,
+    "map": 6059
+  },
+  "map": {
+    "name": {
+      "raw": "TRIGSTR_001",
+      "resolved": "I Am Legend Beta 4.3c",
+      "is_trigger_string": true
+    },
+    "author": {
+      "raw": "TRIGSTR_004",
+      "resolved": "|c00804040Secret_Bryan|r|n",
+      "is_trigger_string": true
+    },
+    "description": {
+      "raw": "TRIGSTR_003",
+      "resolved": "It is the year 2012. In the ruins of New York city. Robert Neville who is a military scientist who is the lone survivor of a biochemical disease which was supposed to cure cancer 3 years previous. Robert is trying to discover a cure for this disease.",
+      "is_trigger_string": true
+    },
+    "recommended_players": {
+      "raw": "TRIGSTR_427",
+      "resolved": "+5 Survivors",
+      "is_trigger_string": true
+    },
+    "playable_dimensions_tiles": {
+      "width": 242,
+      "height": 245
+    },
+    "flags_raw": 122090,
+    "tileset_code": "Y",
+    "camera_bounds_raw": [
+      -14976.0,
+      -15616.0,
+      14976.0,
+      15232.0,
+      -14976.0,
+      15232.0,
+      14976.0,
+      -15616.0
+    ],
+    "camera_complements_raw": [
+      7,
+      7,
+      4,
+      7
+    ],
+    "loading_screen": {
+      "index": -1,
+      "model": "LoadingScreen.mdx"
+    },
+    "prologue": {
+      "text": {
+        "raw": "TRIGSTR_501",
+        "resolved": "|c000000FFIt is the year 2012. In the ruins of New York city. Robert Neville who is a military scientist who is the lone survivor of a biochemical disease which was supposed to cure cancer 3 years previous. With only blood thirsty zombies as his neighbors and his trusty dog, Samantha, Robert is trying to discover a cure for this disease and to find out any other people who might have also survived.|r",
+        "is_trigger_string": true
+      },
+      "title": {
+        "raw": "TRIGSTR_502",
+        "resolved": "By : |c00804040Secret_Bryan|r|n",
+        "is_trigger_string": true
+      },
+      "subtitle": {
+        "raw": "TRIGSTR_500",
+        "resolved": "I Am Legend 4.3c",
+        "is_trigger_string": true
+      }
+    },
+    "environment": {
+      "fog_type_raw": 2,
+      "fog_start_raw": 0.0,
+      "fog_end_raw": 0.0,
+      "fog_density_raw": 3000.0,
+      "fog_color_rgba": [
+        0,
+        64,
+        156,
+        69
+      ],
+      "global_weather_fourcc_raw": "\u0000\u0000\u0000?",
+      "sound_environment_raw": "",
+      "light_environment_raw": "\u0000",
+      "water_color_rgba": [
+        0,
+        255,
+        0,
+        0
+      ]
+    }
+  },
+  "player_records": [
+    {
+      "internal_number": 0,
+      "type_raw": 1,
+      "type_label": "Human",
+      "race_raw": 1,
+      "race_label": "Human",
+      "fixed_start_position_raw": 1,
+      "name": {
+        "raw": "TRIGSTR_830",
+        "resolved": "M.I.A",
+        "is_trigger_string": true
+      },
+      "starting_position": {
+        "x": -2752.0,
+        "y": 640.0
+      },
+      "ally_low_priorities_raw": 0,
+      "ally_high_priorities_raw": 0
+    },
+    {
+      "internal_number": 1,
+      "type_raw": 1,
+      "type_label": "Human",
+      "race_raw": 1,
+      "race_label": "Human",
+      "fixed_start_position_raw": 1,
+      "name": {
+        "raw": "TRIGSTR_830",
+        "resolved": "M.I.A",
+        "is_trigger_string": true
+      },
+      "starting_position": {
+        "x": 5120.0,
+        "y": 10048.0
+      },
+      "ally_low_priorities_raw": 0,
+      "ally_high_priorities_raw": 0
+    },
+    {
+      "internal_number": 2,
+      "type_raw": 1,
+      "type_label": "Human",
+      "race_raw": 1,
+      "race_label": "Human",
+      "fixed_start_position_raw": 1,
+      "name": {
+        "raw": "TRIGSTR_830",
+        "resolved": "M.I.A",
+        "is_trigger_string": true
+      },
+      "starting_position": {
+        "x": -7424.0,
+        "y": 13888.0
+      },
+      "ally_low_priorities_raw": 0,
+      "ally_high_priorities_raw": 0
+    },
+    {
+      "internal_number": 3,
+      "type_raw": 1,
+      "type_label": "Human",
+      "race_raw": 1,
+      "race_label": "Human",
+      "fixed_start_position_raw": 1,
+      "name": {
+        "raw": "TRIGSTR_830",
+        "resolved": "M.I.A",
+        "is_trigger_string": true
+      },
+      "starting_position": {
+        "x": -10112.0,
+        "y": 13632.0
+      },
+      "ally_low_priorities_raw": 0,
+      "ally_high_priorities_raw": 0
+    },
+    {
+      "internal_number": 4,
+      "type_raw": 1,
+      "type_label": "Human",
+      "race_raw": 1,
+      "race_label": "Human",
+      "fixed_start_position_raw": 1,
+      "name": {
+        "raw": "TRIGSTR_830",
+        "resolved": "M.I.A",
+        "is_trigger_string": true
+      },
+      "starting_position": {
+        "x": -6976.0,
+        "y": -15552.0
+      },
+      "ally_low_priorities_raw": 0,
+      "ally_high_priorities_raw": 0
+    },
+    {
+      "internal_number": 5,
+      "type_raw": 1,
+      "type_label": "Human",
+      "race_raw": 1,
+      "race_label": "Human",
+      "fixed_start_position_raw": 1,
+      "name": {
+        "raw": "TRIGSTR_830",
+        "resolved": "M.I.A",
+        "is_trigger_string": true
+      },
+      "starting_position": {
+        "x": 4928.0,
+        "y": -6272.0
+      },
+      "ally_low_priorities_raw": 0,
+      "ally_high_priorities_raw": 0
+    },
+    {
+      "internal_number": 6,
+      "type_raw": 1,
+      "type_label": "Human",
+      "race_raw": 1,
+      "race_label": "Human",
+      "fixed_start_position_raw": 1,
+      "name": {
+        "raw": "TRIGSTR_830",
+        "resolved": "M.I.A",
+        "is_trigger_string": true
+      },
+      "starting_position": {
+        "x": 3648.0,
+        "y": -11904.0
+      },
+      "ally_low_priorities_raw": 0,
+      "ally_high_priorities_raw": 0
+    },
+    {
+      "internal_number": 7,
+      "type_raw": 1,
+      "type_label": "Human",
+      "race_raw": 1,
+      "race_label": "Human",
+      "fixed_start_position_raw": 1,
+      "name": {
+        "raw": "TRIGSTR_830",
+        "resolved": "M.I.A",
+        "is_trigger_string": true
+      },
+      "starting_position": {
+        "x": 2816.0,
+        "y": -15552.0
+      },
+      "ally_low_priorities_raw": 0,
+      "ally_high_priorities_raw": 0
+    },
+    {
+      "internal_number": 8,
+      "type_raw": 2,
+      "type_label": "Computer",
+      "race_raw": 1,
+      "race_label": "Human",
+      "fixed_start_position_raw": 1,
+      "name": {
+        "raw": "TRIGSTR_831",
+        "resolved": "Citizens",
+        "is_trigger_string": true
+      },
+      "starting_position": {
+        "x": 1920.0,
+        "y": -8128.0
+      },
+      "ally_low_priorities_raw": 0,
+      "ally_high_priorities_raw": 2048
+    },
+    {
+      "internal_number": 10,
+      "type_raw": 2,
+      "type_label": "Computer",
+      "race_raw": 3,
+      "race_label": "Undead",
+      "fixed_start_position_raw": 0,
+      "name": {
+        "raw": "TRIGSTR_504",
+        "resolved": "Infected Humans",
+        "is_trigger_string": true
+      },
+      "starting_position": {
+        "x": -13952.0,
+        "y": 9088.0
+      },
+      "ally_low_priorities_raw": 0,
+      "ally_high_priorities_raw": 2048
+    },
+    {
+      "internal_number": 11,
+      "type_raw": 2,
+      "type_label": "Computer",
+      "race_raw": 3,
+      "race_label": "Undead",
+      "fixed_start_position_raw": 0,
+      "name": {
+        "raw": "TRIGSTR_504",
+        "resolved": "Infected Humans",
+        "is_trigger_string": true
+      },
+      "starting_position": {
+        "x": -13952.0,
+        "y": 7680.0
+      },
+      "ally_low_priorities_raw": 0,
+      "ally_high_priorities_raw": 1024
+    }
+  ],
+  "force_records": [
+    {
+      "index": 0,
+      "flags_raw": 11,
+      "player_mask_raw": 4294963967,
+      "member_player_numbers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "name": {
+        "raw": "TRIGSTR_747",
+        "resolved": "|c00FF0000Marines|r",
+        "is_trigger_string": true
+      }
+    },
+    {
+      "index": 1,
+      "flags_raw": 11,
+      "player_mask_raw": 3072,
+      "member_player_numbers": [
+        10,
+        11
+      ],
+      "name": {
+        "raw": "TRIGSTR_748",
+        "resolved": "|c005E0000Zombies|r",
+        "is_trigger_string": true
+      }
+    },
+    {
+      "index": 2,
+      "flags_raw": 3,
+      "player_mask_raw": 256,
+      "member_player_numbers": [
+        8
+      ],
+      "name": {
+        "raw": "TRIGSTR_831",
+        "resolved": "Citizens",
+        "is_trigger_string": true
+      }
+    }
+  ],
+  "trailing_sections": {
+    "player_count": 11,
+    "force_count": 3,
+    "opaque_bytes_before_players_hex": "0000005aff8080ff",
+    "optional_tail_hex": "ff",
+    "optional_tail_note": "The final 0xFF byte is retained as an opaque optional-section marker; no complete upgrade, tech, or random-table records follow."
+  },
+  "parser_boundary": {
+    "parsed_through": "force_records",
+    "parsed_bytes": 769,
+    "unparsed_tail_bytes": 1,
+    "unparsed_tail_hex": "ff",
+    "note": "Player and force records are parsed. An 8-byte pre-player block and the final optional-section marker are preserved without assigning undocumented meanings."
+  }
+}

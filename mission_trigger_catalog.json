@@ -1,0 +1,920 @@
+{
+  "source_file": "war3map.j",
+  "analysis": "Static extraction from recovered JASS. Not an execution trace.",
+  "trigger_count": 16,
+  "triggers": [
+    {
+      "trigger": "InitTrig_Mission_1",
+      "initializer_line": 9240,
+      "action": "Trig_Mission_1_Actions",
+      "action_line": 9228,
+      "event_registrations": [],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_605",
+          "text": "|c00D9D900Mission : |rA Supply Crate Has Just Been Dropped Go To The Drop Zone and Arm Yourselfs."
+        },
+        {
+          "id": "TRIGSTR_1202",
+          "text": "Go To The Drop Zone and Arm Yourselfs.\n\nType -ping at any time to ping your objective."
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_Drop_Zone"
+      ],
+      "source_unit_refs": [],
+      "item_rawcodes": [],
+      "xp_base_values": [],
+      "enables": [],
+      "disables": [],
+      "source_lines": {
+        "initializer": 9240,
+        "action": 9228
+      }
+    },
+    {
+      "trigger": "InitTrig_Mission__1",
+      "initializer_line": 9333,
+      "action": "Trig_Mission__1_Actions",
+      "action_line": 9302,
+      "event_registrations": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "source_refs": [
+            "gg_rct_Drop_Zone"
+          ]
+        }
+      ],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_616",
+          "text": "|c00D5D500Base Command : |rYour Team Has Succesfully Found the Supplies. Please Wait For Your Next Mission"
+        },
+        {
+          "id": "TRIGSTR_617",
+          "text": "|c0000CA00Next Mission : |rFind Robert Neville."
+        },
+        {
+          "id": "TRIGSTR_1203",
+          "text": "Secure Roberts location.\n\nType -ping at any time to ping your objective."
+        },
+        {
+          "id": "TRIGSTR_618",
+          "text": "|c00D5D500Base Command : |rWe Have Been Receiving Radio Transmissions From These Locations. We Believe That He is At One of These Locations."
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_Inside_Grave",
+        "gg_rct_Rect_047",
+        "gg_rct_Robert",
+        "gg_rct_Zombie_Spawn_2"
+      ],
+      "source_unit_refs": [],
+      "item_rawcodes": [],
+      "xp_base_values": [],
+      "enables": [
+        "gg_trg_Mission_2"
+      ],
+      "disables": [],
+      "source_lines": {
+        "initializer": 9333,
+        "action": 9302
+      }
+    },
+    {
+      "trigger": "InitTrig_Mission_2",
+      "initializer_line": 9382,
+      "action": "Trig_Mission_2_Actions",
+      "action_line": 9351,
+      "event_registrations": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "source_refs": [
+            "gg_rct_Robert"
+          ]
+        }
+      ],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_607",
+          "text": "|c008A8A00Mission Success.|r"
+        },
+        {
+          "id": "TRIGSTR_609",
+          "text": "|c0000CA00Next Mission : |rSurvive The Night and Protect Robert."
+        },
+        {
+          "id": "TRIGSTR_1204",
+          "text": "Survive the night and protect robert.\n\nType -ping at any time to ping your objective."
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_Rect_047",
+        "gg_rct_Rect_048"
+      ],
+      "source_unit_refs": [
+        "gg_unit_ndog_0016",
+        "gg_unit_nenf_0009"
+      ],
+      "item_rawcodes": [],
+      "xp_base_values": [],
+      "enables": [],
+      "disables": [],
+      "source_lines": {
+        "initializer": 9382,
+        "action": 9351
+      }
+    },
+    {
+      "trigger": "InitTrig_Mission_3",
+      "initializer_line": 9453,
+      "action": "Trig_Mission_3_Actions",
+      "action_line": 9401,
+      "event_registrations": [
+        {
+          "api": "TriggerRegisterGameStateEventTimeOfDay",
+          "source_refs": []
+        }
+      ],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_612",
+          "text": "|c008A8A00Mission Success.|r"
+        },
+        {
+          "id": "TRIGSTR_1278",
+          "text": "|c00D5D500Base Command : |rYou will be reciving your next mission is 180 seconds. Go search for supplies."
+        },
+        {
+          "id": "TRIGSTR_619",
+          "text": "|c00D5D500Base Command : |rThe High School Was Over Run With The Infection but We have been getting a Distress Call From inside the School."
+        },
+        {
+          "id": "TRIGSTR_620",
+          "text": "|c0000CA00Next Mission : |rLocate The Survivors That Are Sending Out The Distress Call."
+        },
+        {
+          "id": "TRIGSTR_1206",
+          "text": "Locate The Survivors That Are Sending Out The Distress Call.\n\nType -ping at any time to ping your objective."
+        },
+        {
+          "id": "TRIGSTR_717",
+          "text": "Mission Failed!"
+        },
+        {
+          "id": "TRIGSTR_718",
+          "text": "Mission Failed!"
+        },
+        {
+          "id": "TRIGSTR_719",
+          "text": "Mission Failed!"
+        },
+        {
+          "id": "TRIGSTR_720",
+          "text": "Mission Failed!"
+        },
+        {
+          "id": "TRIGSTR_721",
+          "text": "Mission Failed!"
+        },
+        {
+          "id": "TRIGSTR_722",
+          "text": "Mission Failed!"
+        },
+        {
+          "id": "TRIGSTR_723",
+          "text": "Mission Failed!"
+        },
+        {
+          "id": "TRIGSTR_724",
+          "text": "Mission Failed!"
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_School_2"
+      ],
+      "source_unit_refs": [
+        "gg_unit_nenf_0009"
+      ],
+      "item_rawcodes": [],
+      "xp_base_values": [
+        500
+      ],
+      "enables": [
+        "gg_trg_Lvl_2"
+      ],
+      "disables": [
+        "gg_trg_Prevent"
+      ],
+      "source_lines": {
+        "initializer": 9453,
+        "action": 9401
+      }
+    },
+    {
+      "trigger": "InitTrig_Mission_4",
+      "initializer_line": 9528,
+      "action": "Trig_Mission_4_Actions",
+      "action_line": 9464,
+      "event_registrations": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "source_refs": [
+            "gg_rct_School_1"
+          ]
+        }
+      ],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_622",
+          "text": "|c00D5D500Base Command : |rWhat is Going On We Have Been Picking Up Strange Activity in your Area."
+        },
+        {
+          "id": "TRIGSTR_623",
+          "text": "|c00D50000Marine : |rIt Seems We Have Been Trapped All THe Doors Have Been Locked."
+        },
+        {
+          "id": "TRIGSTR_624",
+          "text": "|c00D50000Marine : |rWait Whats That Noise...."
+        },
+        {
+          "id": "TRIGSTR_625",
+          "text": "|c00D50000Marine : |rBase Command We Have Contact."
+        },
+        {
+          "id": "TRIGSTR_626",
+          "text": "|c00D5D500Base Command : |rProtect Those Survivors."
+        },
+        {
+          "id": "TRIGSTR_627",
+          "text": "|c0000CA00Next Mission : |rEscape the School and Escort The Survivors To The Radio Tower."
+        },
+        {
+          "id": "TRIGSTR_1207",
+          "text": "Escape the School and Escort The Survivors To The Radio Tower.\n\nType -ping at any time to ping your objective."
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_In_Radio",
+        "gg_rct_Radio_Tower",
+        "gg_rct_School_2",
+        "gg_rct_School_3"
+      ],
+      "source_unit_refs": [
+        "gg_unit_nvl2_0019",
+        "gg_unit_nvl2_0047",
+        "gg_unit_nvl2_0048",
+        "gg_unit_nvl2_0049",
+        "gg_unit_nvl2_0050",
+        "gg_unit_nvl2_0051",
+        "gg_unit_nvl2_0052",
+        "gg_unit_nvl2_0053",
+        "gg_unit_nvl2_0054"
+      ],
+      "item_rawcodes": [
+        "nvil"
+      ],
+      "xp_base_values": [],
+      "enables": [
+        "gg_trg_Untitled_Trigger_006"
+      ],
+      "disables": [],
+      "source_lines": {
+        "initializer": 9528,
+        "action": 9464
+      }
+    },
+    {
+      "trigger": "InitTrig_Mission_5",
+      "initializer_line": 9635,
+      "action": "Trig_Mission_5_Actions",
+      "action_line": 9588,
+      "event_registrations": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "source_refs": [
+            "gg_rct_Radio_Tower"
+          ]
+        }
+      ],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_628",
+          "text": "|c008A8A00Mission Success.|r"
+        },
+        {
+          "id": "TRIGSTR_630",
+          "text": "|c00D5D500Base Command : |rGood Job. Your Job Has Only Just Begun."
+        },
+        {
+          "id": "TRIGSTR_631",
+          "text": "|c0000CA00Next Mission : |rGo into The Radio Station and Call for Extraction. Protect The Survivors Till They Arrive."
+        },
+        {
+          "id": "TRIGSTR_1208",
+          "text": "Go into The Radio Station and Call for Extraction. Protect The Survivors Till They Arrive.\n\nType -ping at any time to ping your objective."
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_In_Radio"
+      ],
+      "source_unit_refs": [],
+      "item_rawcodes": [],
+      "xp_base_values": [
+        2000
+      ],
+      "enables": [
+        "gg_trg_Mission_6"
+      ],
+      "disables": [
+        "gg_trg_Untitled_Trigger_006"
+      ],
+      "source_lines": {
+        "initializer": 9635,
+        "action": 9588
+      }
+    },
+    {
+      "trigger": "InitTrig_Mission_6",
+      "initializer_line": 9692,
+      "action": "Trig_Mission_6_Actions",
+      "action_line": 9649,
+      "event_registrations": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "source_refs": [
+            "gg_rct_In_Radio"
+          ]
+        }
+      ],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_643",
+          "text": "|c00D50000Marine : |rRequesting Extraction."
+        },
+        {
+          "id": "TRIGSTR_644",
+          "text": "|c00008000Extraxtion Team : |rWe will Be Their ASAP."
+        },
+        {
+          "id": "TRIGSTR_645",
+          "text": "|c00D5D500Base Command : |rProtect Those Survivors Until The Extraction Team Arrives."
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_Extraction",
+        "gg_rct_Radio_2",
+        "gg_rct_Rect_030"
+      ],
+      "source_unit_refs": [],
+      "item_rawcodes": [
+        "hmtt",
+        "zmar"
+      ],
+      "xp_base_values": [],
+      "enables": [],
+      "disables": [],
+      "source_lines": {
+        "initializer": 9692,
+        "action": 9649
+      }
+    },
+    {
+      "trigger": "InitTrig_Mission__6",
+      "initializer_line": 9838,
+      "action": "Trig_Mission__6_Actions",
+      "action_line": 9750,
+      "event_registrations": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "source_refs": [
+            "gg_rct_Radio_2"
+          ]
+        }
+      ],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_646",
+          "text": "|c008A8A00Mission Success.|r"
+        },
+        {
+          "id": "TRIGSTR_648",
+          "text": "|c00D5D500Base Command : |rNice Work. Please Stand By For Your next Mission,"
+        },
+        {
+          "id": "TRIGSTR_649",
+          "text": "|c0000CA00Next Mission : |rTerminate 3 Zombie Hideouts."
+        },
+        {
+          "id": "TRIGSTR_1209",
+          "text": "Terminate 3 Zombie Hideouts."
+        },
+        {
+          "id": "TRIGSTR_653",
+          "text": "|c00D5D500Base Command : |rYou Have Failed Us. All The Survivors Died"
+        },
+        {
+          "id": "TRIGSTR_654",
+          "text": "|c0000CA00Next Mission : |rTerminate 3 Zombie Hideouts."
+        },
+        {
+          "id": "TRIGSTR_1210",
+          "text": "Go into The Radio Station and Call for Extraction. Protect The Survivors Till They Arrive.\n\nType -ping at any time to ping your objective."
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_Extraction",
+        "gg_rct_Radio_2",
+        "gg_rct_Region_032",
+        "gg_rct_Region_033",
+        "gg_rct_Region_034"
+      ],
+      "source_unit_refs": [
+        "gg_unit_nvl2_0019",
+        "gg_unit_nvl2_0047",
+        "gg_unit_nvl2_0048",
+        "gg_unit_nvl2_0049",
+        "gg_unit_nvl2_0050",
+        "gg_unit_nvl2_0051",
+        "gg_unit_nvl2_0052",
+        "gg_unit_nvl2_0053",
+        "gg_unit_nvl2_0054"
+      ],
+      "item_rawcodes": [],
+      "xp_base_values": [
+        5000
+      ],
+      "enables": [
+        "gg_trg_Mission_7"
+      ],
+      "disables": [],
+      "source_lines": {
+        "initializer": 9838,
+        "action": 9750
+      }
+    },
+    {
+      "trigger": "InitTrig_Mission_7",
+      "initializer_line": 9962,
+      "action": "Trig_Mission_7_Actions",
+      "action_line": 9925,
+      "event_registrations": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "source_refs": []
+        }
+      ],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_655",
+          "text": "|c008A8A00Mission Success.|r"
+        },
+        {
+          "id": "TRIGSTR_711",
+          "text": "|c00D5D500Base Command : |rGood Work. Our Thermal Detectors Have Picked up Strange Objects Attached to the walls of the Sewage Plant."
+        },
+        {
+          "id": "TRIGSTR_712",
+          "text": "|c0000CA00Next Mission : |rGo To The Sewage Plant and Destroy the Things Attached to The Walls."
+        },
+        {
+          "id": "TRIGSTR_1211",
+          "text": "Go To The Sewage Plant and Destroy the Things Attached to The Walls.\n\nType -ping at any time to ping your objective."
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_Rect_046",
+        "gg_rct_Region_043"
+      ],
+      "source_unit_refs": [],
+      "item_rawcodes": [],
+      "xp_base_values": [
+        9000
+      ],
+      "enables": [
+        "gg_trg_Lvl_3",
+        "gg_trg_Mission_8"
+      ],
+      "disables": [
+        "gg_trg_Prevent_Copy"
+      ],
+      "source_lines": {
+        "initializer": 9962,
+        "action": 9925
+      }
+    },
+    {
+      "trigger": "InitTrig_Mission_8",
+      "initializer_line": 10033,
+      "action": "Trig_Mission_8_Actions",
+      "action_line": 9996,
+      "event_registrations": [
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "source_refs": [
+            "gg_unit_h003_0196"
+          ]
+        },
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "source_refs": [
+            "gg_unit_h003_0197"
+          ]
+        },
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "source_refs": [
+            "gg_unit_h003_0135"
+          ]
+        },
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "source_refs": [
+            "gg_unit_h003_0132"
+          ]
+        },
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "source_refs": [
+            "gg_unit_h003_0134"
+          ]
+        },
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "source_refs": [
+            "gg_unit_h003_0136"
+          ]
+        }
+      ],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_713",
+          "text": "|c008A8A00Mission Success.|r"
+        },
+        {
+          "id": "TRIGSTR_1368",
+          "text": "|c0000CA00Next Mission : |rGo to the docks and obtain the equiptment for next mission."
+        },
+        {
+          "id": "TRIGSTR_1369",
+          "text": "Go to the docks and obtain the equiptment for next mission.\n\nType -ping at any time to ping your objective."
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_Region_104"
+      ],
+      "source_unit_refs": [],
+      "item_rawcodes": [
+        "I00K"
+      ],
+      "xp_base_values": [
+        10000
+      ],
+      "enables": [
+        "gg_trg_Mission___8"
+      ],
+      "disables": [],
+      "source_lines": {
+        "initializer": 10033,
+        "action": 9996
+      }
+    },
+    {
+      "trigger": "InitTrig_Mission___8",
+      "initializer_line": 10068,
+      "action": "Trig_Mission___8_Actions",
+      "action_line": 10051,
+      "event_registrations": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "source_refs": [
+            "gg_rct_Region_104"
+          ]
+        }
+      ],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_1370",
+          "text": "|c00D5D500Base Command : |rNow take those Light down into the sewers and plant them on the locations."
+        },
+        {
+          "id": "TRIGSTR_1371",
+          "text": "Go into the sewers and plant the Lights in the 2 locations\n\nType -ping at any time to ping your objective."
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_Region_067",
+        "gg_rct_Region_068"
+      ],
+      "source_unit_refs": [],
+      "item_rawcodes": [],
+      "xp_base_values": [],
+      "enables": [
+        "gg_trg_Mission_8",
+        "gg_trg_Mission_8New"
+      ],
+      "disables": [],
+      "source_lines": {
+        "initializer": 10068,
+        "action": 10051
+      }
+    },
+    {
+      "trigger": "InitTrig_Mission_8New",
+      "initializer_line": 10139,
+      "action": "Trig_Mission_8New_Actions",
+      "action_line": 10105,
+      "event_registrations": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "source_refs": []
+        }
+      ],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_1364",
+          "text": "|c008A8A00Mission Success.|r"
+        },
+        {
+          "id": "TRIGSTR_1365",
+          "text": "|c00D5D500Base Command : |rOur Satalite Feed Have Been Picking Up a Large Moving Object North of Your Sector."
+        },
+        {
+          "id": "TRIGSTR_1366",
+          "text": "|c0000CA00Next Mission : |rGo and Eliminate The Large Moving Object."
+        },
+        {
+          "id": "TRIGSTR_1367",
+          "text": "Go and Eliminate The Large Moving Object.\n\nType -ping at any time to ping your objective."
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_Region_083"
+      ],
+      "source_unit_refs": [],
+      "item_rawcodes": [],
+      "xp_base_values": [
+        7000
+      ],
+      "enables": [],
+      "disables": [
+        "gg_trg_Prevent_Copy_2"
+      ],
+      "source_lines": {
+        "initializer": 10139,
+        "action": 10105
+      }
+    },
+    {
+      "trigger": "InitTrig_Mission_9",
+      "initializer_line": 10175,
+      "action": "Trig_Mission_9_Actions",
+      "action_line": 10152,
+      "event_registrations": [
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "source_refs": [
+            "gg_unit_h006_0137"
+          ]
+        }
+      ],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_725",
+          "text": "|c008A8A00Mission Success.|r"
+        },
+        {
+          "id": "TRIGSTR_727",
+          "text": "|c00D5D500Base Command : |rGrab a Sludge Sample From the Parasite and Take it Back to Robert."
+        },
+        {
+          "id": "TRIGSTR_1213",
+          "text": "Grab a Sludge Sample From the Parasite and Take it Back to Robert.\n\nType -ping at any time to ping your objective."
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_Rect_047"
+      ],
+      "source_unit_refs": [],
+      "item_rawcodes": [],
+      "xp_base_values": [
+        14000
+      ],
+      "enables": [],
+      "disables": [],
+      "source_lines": {
+        "initializer": 10175,
+        "action": 10152
+      }
+    },
+    {
+      "trigger": "InitTrig_Mission__9",
+      "initializer_line": 10221,
+      "action": "Trig_Mission__9_Actions",
+      "action_line": 10207,
+      "event_registrations": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "source_refs": [
+            "gg_rct_Rect_047"
+          ]
+        }
+      ],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_728",
+          "text": "|c00FF8000Robert : |rThank You. Go Back to The Area Where You Killed the Parasite and Seach the Eggs For a Zombie DNA Sample."
+        },
+        {
+          "id": "TRIGSTR_1214",
+          "text": "Go Back to The Area Where You Killed the Parasite and Seach the Eggs For a Zombie DNA Sample.\n\nType -ping at any time to ping your objective."
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_Region_083"
+      ],
+      "source_unit_refs": [],
+      "item_rawcodes": [
+        "I00A"
+      ],
+      "xp_base_values": [],
+      "enables": [
+        "gg_trg_Lvl_4",
+        "gg_trg_Mission___9"
+      ],
+      "disables": [],
+      "source_lines": {
+        "initializer": 10221,
+        "action": 10207
+      }
+    },
+    {
+      "trigger": "InitTrig_Mission___9",
+      "initializer_line": 10279,
+      "action": "Trig_Mission___9_Actions",
+      "action_line": 10254,
+      "event_registrations": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "source_refs": [
+            "gg_rct_Rect_047"
+          ]
+        }
+      ],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_733",
+          "text": "|c00FF8000Robert : |rThank You. Everyday I Get Even Closer to Finding the Cure."
+        },
+        {
+          "id": "TRIGSTR_780",
+          "text": "|c0000CA00Next Mission : |rProtect Robert Until He Finds The Cure."
+        },
+        {
+          "id": "TRIGSTR_1215",
+          "text": "Protect Robert Until He Finds The Cure.\n\nType -ping at any time to ping your objective."
+        },
+        {
+          "id": "TRIGSTR_781",
+          "text": "Time Till Robert Is Done"
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_Region_050",
+        "gg_rct_Region_051"
+      ],
+      "source_unit_refs": [
+        "gg_unit_nenf_0009"
+      ],
+      "item_rawcodes": [
+        "I00D"
+      ],
+      "xp_base_values": [],
+      "enables": [],
+      "disables": [],
+      "source_lines": {
+        "initializer": 10279,
+        "action": 10254
+      }
+    },
+    {
+      "trigger": "InitTrig_Mission_10",
+      "initializer_line": 10541,
+      "action": "Trig_Mission_10_Actions",
+      "action_line": 10367,
+      "event_registrations": [
+        {
+          "api": "TriggerRegisterTimerExpireEventBJ",
+          "source_refs": []
+        }
+      ],
+      "objective_text": [
+        {
+          "id": "TRIGSTR_790",
+          "text": "|c00FF8000Robert : |r Stop I Can Save You! I Have the Cure."
+        },
+        {
+          "id": "TRIGSTR_791",
+          "text": "|c00FF8000Robert : |rThey Are Not Going To Stop Till They Get What They Want. Which is Me."
+        },
+        {
+          "id": "TRIGSTR_792",
+          "text": "|c00D50000Marine : |rSo What Are We Gonna Do?"
+        },
+        {
+          "id": "TRIGSTR_793",
+          "text": "|c00FF8000Robert : |rIm Going to Give Them What They Want. Heres The Cure Take it to The Safe Zone and be careful."
+        },
+        {
+          "id": "TRIGSTR_794",
+          "text": "|c00D50000Marine : |rOk Sir. Lets Move Out."
+        },
+        {
+          "id": "TRIGSTR_1216",
+          "text": "Take the cure to the safe zone.\n\nType -ping at any time to ping your objective."
+        },
+        {
+          "id": "TRIGSTR_795",
+          "text": "|c00FF8000Robert : |rYou Basterds. *Pulls Pin*"
+        },
+        {
+          "id": "TRIGSTR_796",
+          "text": "|c00FF8000Robert : |rAHHHHHHHHHHH!!"
+        },
+        {
+          "id": "TRIGSTR_798",
+          "text": "|c00D5D500Base Command : |rGet To The Safe Zone as Fast As You Can."
+        },
+        {
+          "id": "TRIGSTR_782",
+          "text": "Mission Failed!"
+        },
+        {
+          "id": "TRIGSTR_783",
+          "text": "Mission Failed!"
+        },
+        {
+          "id": "TRIGSTR_784",
+          "text": "Mission Failed!"
+        },
+        {
+          "id": "TRIGSTR_785",
+          "text": "Mission Failed!"
+        },
+        {
+          "id": "TRIGSTR_786",
+          "text": "Mission Failed!"
+        },
+        {
+          "id": "TRIGSTR_787",
+          "text": "Mission Failed!"
+        },
+        {
+          "id": "TRIGSTR_788",
+          "text": "Mission Failed!"
+        },
+        {
+          "id": "TRIGSTR_789",
+          "text": "Mission Failed!"
+        }
+      ],
+      "source_rect_refs": [
+        "gg_rct_Region_050",
+        "gg_rct_Region_051",
+        "gg_rct_Region_052",
+        "gg_rct_Region_053",
+        "gg_rct_Region_055",
+        "gg_rct_Region_103"
+      ],
+      "source_unit_refs": [
+        "gg_unit_nenf_0009"
+      ],
+      "item_rawcodes": [
+        "N000",
+        "h002",
+        "h007",
+        "h008",
+        "h00A",
+        "h00B",
+        "nzom",
+        "o000"
+      ],
+      "xp_base_values": [],
+      "enables": [
+        "gg_trg_Untitled_Trigger_003"
+      ],
+      "disables": [],
+      "source_lines": {
+        "initializer": 10541,
+        "action": 10367
+      }
+    }
+  ],
+  "limitations": [
+    "Trigger order in the file is not necessarily the complete runtime mission order.",
+    "Trigger event registrations do not by themselves reveal all action conditions or success/failure predicates.",
+    "gg_rct_* and gg_unit_* names are source identifiers only; no world coordinates or browser map positions are inferred.",
+    "Enable/disable references describe explicit JASS calls, not proof that every trigger is reachable.",
+    "XP values are extracted only where the source expression explicitly adds udg_ExpBoost."
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "format": "war3map.mmp",
+  "version": 0,
+  "marker_count": 16,
+  "record_size_bytes": 16,
+  "coordinate_domain_assumption": "Raw coordinates are retained; normalized coordinates divide by 255 for preview overlay only.",
+  "marker_type_note": "Marker type and color are raw source values. Their gameplay/editor meanings have not been independently verified.",
+  "markers": [
+    {
+      "index": 0,
+      "type_raw": 1,
+      "x_raw": 149,
+      "y_raw": 122,
+      "color_raw_signed": -1,
+      "color_raw_hex": "0xFFFFFFFF",
+      "normalized": {
+        "x": 0.5843137254901961,
+        "y": 0.47843137254901963
+      },
+      "semantic_label": null
+    },
+    {
+      "index": 1,
+      "type_raw": 1,
+      "x_raw": 77,
+      "y_raw": 165,
+      "color_raw_signed": -1,
+      "color_raw_hex": "0xFFFFFFFF",
+      "normalized": {
+        "x": 0.30196078431372547,
+        "y": 0.6470588235294118
+      },
+      "semantic_label": null
+    },
+    {
+      "index": 2,
+      "type_raw": 1,
+      "x_raw": 80,
+      "y_raw": 165,
+      "color_raw_signed": -1,
+      "color_raw_hex": "0xFFFFFFFF",
+      "normalized": {
+        "x": 0.3137254901960784,
+        "y": 0.6470588235294118
+      },
+      "semantic_label": null
+    },
+    {
+      "index": 3,
+      "type_raw": 1,
+      "x_raw": 8,
+      "y_raw": 247,
+      "color_raw_signed": -1,
+      "color_raw_hex": "0xFFFFFFFF",
+      "normalized": {
+        "x": 0.03137254901960784,
+        "y": 0.9686274509803922
+      },
+      "semantic_label": null
+    },
+    {
+      "index": 4,
+      "type_raw": 1,
+      "x_raw": 10,
+      "y_raw": 246,
+      "color_raw_signed": -1,
+      "color_raw_hex": "0xFFFFFFFF",
+      "normalized": {
+        "x": 0.0392156862745098,
+        "y": 0.9647058823529412
+      },
+      "semantic_label": null
+    },
+    {
+      "index": 5,
+      "type_raw": 2,
+      "x_raw": 67,
+      "y_raw": 14,
+      "color_raw_signed": -14883143,
+      "color_raw_hex": "0xFF1CE6B9",
+      "normalized": {
+        "x": 0.2627450980392157,
+        "y": 0.054901960784313725
+      },
+      "semantic_label": null
+    },
+    {
+      "index": 6,
+      "type_raw": 2,
+      "x_raw": 150,
+      "y_raw": 254,
+      "color_raw_signed": -1746000,
+      "color_raw_hex": "0xFFE55BB0",
+      "normalized": {
+        "x": 0.5882352941176471,
+        "y": 0.996078431372549
+      },
+      "semantic_label": null
+    },
+    {
+      "index": 7,
+      "type_raw": 2,
+      "x_raw": 105,
+      "y_raw": 122,
+      "color_raw_signed": -64765,
+      "color_raw_hex": "0xFFFF0303",
+      "normalized": {
+        "x": 0.4117647058823529,
+        "y": 0.47843137254901963
+      },
+      "semantic_label": null
+    },
+    {
+      "index": 8,
+      "type_raw": 2,
+      "x_raw": 14,
+      "y_raw": 53,
+      "color_raw_signed": -15703482,
+      "color_raw_hex": "0xFF106246",
+      "normalized": {
+        "x": 0.054901960784313725,
+        "y": 0.20784313725490197
+      },
+      "semantic_label": null
+    },
+    {
+      "index": 9,
+      "type_raw": 2,
+      "x_raw": 169,
+      "y_raw": 45,
+      "color_raw_signed": -16760065,
+      "color_raw_hex": "0xFF0042FF",
+      "normalized": {
+        "x": 0.6627450980392157,
+        "y": 0.17647058823529413
+      },
+      "semantic_label": null
+    },
+    {
+      "index": 10,
+      "type_raw": 2,
+      "x_raw": 14,
+      "y_raw": 64,
+      "color_raw_signed": -11654652,
+      "color_raw_hex": "0xFF4E2A04",
+      "normalized": {
+        "x": 0.054901960784313725,
+        "y": 0.25098039215686274
+      },
+      "semantic_label": null
+    },
+    {
+      "index": 11,
+      "type_raw": 2,
+      "x_raw": 45,
+      "y_raw": 16,
+      "color_raw_signed": -11272063,
+      "color_raw_hex": "0xFF540081",
+      "normalized": {
+        "x": 0.17647058823529413,
+        "y": 0.06274509803921569
+      },
+      "semantic_label": null
+    },
+    {
+      "index": 12,
+      "type_raw": 2,
+      "x_raw": 71,
+      "y_raw": 254,
+      "color_raw_signed": -1023,
+      "color_raw_hex": "0xFFFFFC01",
+      "normalized": {
+        "x": 0.2784313725490196,
+        "y": 0.996078431372549
+      },
+      "semantic_label": null
+    },
+    {
+      "index": 13,
+      "type_raw": 2,
+      "x_raw": 168,
+      "y_raw": 178,
+      "color_raw_signed": -95730,
+      "color_raw_hex": "0xFFFE8A0E",
+      "normalized": {
+        "x": 0.6588235294117647,
+        "y": 0.6980392156862745
+      },
+      "semantic_label": null
+    },
+    {
+      "index": 14,
+      "type_raw": 2,
+      "x_raw": 157,
+      "y_raw": 224,
+      "color_raw_signed": -14630912,
+      "color_raw_hex": "0xFF20C000",
+      "normalized": {
+        "x": 0.615686274509804,
+        "y": 0.8784313725490196
+      },
+      "semantic_label": null
+    },
+    {
+      "index": 15,
+      "type_raw": 2,
+      "x_raw": 143,
+      "y_raw": 193,
+      "color_raw_signed": -6973801,
+      "color_raw_hex": "0xFF959697",
+      "normalized": {
+        "x": 0.5607843137254902,
+        "y": 0.7568627450980392
+      },
+      "semantic_label": null
+    }
+  ],
+  "parser_validation": {
+    "expected_file_size": 264,
+    "actual_file_size": 264,
+    "exact_size_match": true
+  }
+}

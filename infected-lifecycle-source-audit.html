@@ -1,0 +1,819 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Infected Lifecycle Source Audit</title><style>body{font:16px/1.5 system-ui;max-width:1100px;margin:30px auto;padding:0 18px;background:#111820;color:#e8edf2}section{border:1px solid #344351;border-radius:10px;padding:18px;margin:18px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1117;padding:14px;border-radius:8px;font-size:12px}h1,h2{color:#a9d5ef}.note{color:#b9c8d3}</style><h1>Infected Trigger Lifecycle &amp; Ability Linkage</h1><p class="note">Static evidence from the recovered JASS script and object tables. This is not a runtime simulation.</p><section><h2>Last Stand progression</h2><p>Initial day: 1. The 180-second timer advances days and changes the active tier trigger. The initial infected wave trigger runs every 30 seconds.</p><pre>5848: set udg_DayN=1
+5849: call MultiboardSetTitleText(udg_Multi,(&quot;Last Stand               Days Survived : &quot;+I2S(udg_DayN)))
+5850: set udg_Lvl1=&#x27;u003&#x27;
+5851: set udg_Lvl2=&#x27;u001&#x27;
+5852: call DisplayTextToForce(GetPlayersAll(),((&quot;|c00FF0000&quot;+(GetPlayerName(Player(0))+&quot;|r&quot;))+&quot; Has Chosen |c00FF0000Last Stand|r As Your Game Mode&quot;))
+5853: set udg_Point2=GetRectCenter(gg_rct_Hum_Start)
+5854: call PanCameraToTimedLocForPlayer(Player(0),udg_Point2,2.00)
+5855: call PanCameraToTimedLocForPlayer(Player(1),udg_Point2,2.00)
+5856: call PanCameraToTimedLocForPlayer(Player(2),udg_Point2,2.00)
+5857: call PanCameraToTimedLocForPlayer(Player(3),udg_Point2,2.00)
+5858: call PanCameraToTimedLocForPlayer(Player(4),udg_Point2,2.00)
+5859: call PanCameraToTimedLocForPlayer(Player(5),udg_Point2,2.00)
+5860: call PanCameraToTimedLocForPlayer(Player(6),udg_Point2,2.00)
+5861: call PanCameraToTimedLocForPlayer(Player(7),udg_Point2,2.00)
+5862: call RemoveLocation(udg_Point2)
+5863: call SetDestructableInvulnerableBJ(gg_dest_LTg3_6676,true)
+5864: call SetDestructableInvulnerableBJ(gg_dest_LTg3_6687,true)
+5865: call EnableTrigger(gg_trg_Revive)
+5866: call EnableTrigger(gg_trg_LS_zomb_2)
+5867: call EnableTrigger(gg_trg_Ls_Drops)
+5868: call EnableTrigger(gg_trg_Create)
+5869: call DisableTrigger(gg_trg_Mission___9)
+5870: call DisableTrigger(gg_trg_Mission__1)
+5871: call DisableTrigger(gg_trg_Mission__6)
+5872: call DisableTrigger(gg_trg_Mission__9)
+5873: call DisableTrigger(gg_trg_Mission_1)
+5874: call DisableTrigger(gg_trg_Mission_8New)
+5875: call DisableTrigger(gg_trg_Mission___8)
+5876: call DisableTrigger(gg_trg_Mission_2)
+5877: call DisableTrigger(gg_trg_Mission_3)
+5878: call DisableTrigger(gg_trg_Mission_4)
+5879: call DisableTrigger(gg_trg_Mission_5)
+5880: call DisableTrigger(gg_trg_Mission_6)
+5881: call DisableTrigger(gg_trg_Mission_7)
+5882: call DisableTrigger(gg_trg_Mission_8)
+5883: call DisableTrigger(gg_trg_Mission_9)
+5884: call DisableTrigger(gg_trg_Night)
+5885: call DisableTrigger(gg_trg_Day)
+5886: call EnableTrigger(gg_trg_Untitled_Trigger_007)
+5887: call EnableTrigger(gg_trg_Untitled_Trigger_008)
+5888: call DisableTrigger(gg_trg_Random)
+5889: call SetPlayerStateBJ(Player(0),PLAYER_STATE_RESOURCE_LUMBER,200)
+5890: call SetPlayerStateBJ(Player(1),PLAYER_STATE_RESOURCE_LUMBER,200)
+5891: call SetPlayerStateBJ(Player(2),PLAYER_STATE_RESOURCE_LUMBER,200)
+5892: call SetPlayerStateBJ(Player(3),PLAYER_STATE_RESOURCE_LUMBER,200)
+5893: call SetPlayerStateBJ(Player(4),PLAYER_STATE_RESOURCE_LUMBER,200)
+5894: call SetPlayerStateBJ(Player(5),PLAYER_STATE_RESOURCE_LUMBER,200)
+5895: call SetPlayerStateBJ(Player(6),PLAYER_STATE_RESOURCE_LUMBER,200)
+5896: call SetPlayerStateBJ(Player(7),PLAYER_STATE_RESOURCE_LUMBER,200)
+5897: call DisableTrigger(gg_trg_Night)
+5898: call EnableTrigger(gg_trg_Dead)
+5899: call DisableTrigger(gg_trg_Death)
+5900: call EnableTrigger(gg_trg_LS_ZOMB)
+--- day/tier transitions ---
+4653: function Trig_LS_zomb_2_Actions takes nothing returns nothing
+4654: set udg_DayN=(udg_DayN+1)
+4655: call DisplayTextToForce(GetPlayersAll(),(&quot; |c00FF0000Day : |r&quot;+I2S(udg_DayN)))
+4656: call MultiboardSetTitleText(udg_Multi,(&quot;Last Stand               Days Survived : &quot;+I2S(udg_DayN)))
+4657: if(Trig_LS_zomb_2_Func004C())then
+4658: call DisableTrigger(gg_trg_LS_ZOMB)
+4659: call EnableTrigger(gg_trg_Lvl_2_and_3)
+4660: else
+4661: if(Trig_LS_zomb_2_Func004Func001C())then
+4662: call DisableTrigger(gg_trg_Lvl_2_and_3)
+4663: call EnableTrigger(gg_trg_Ls_Lvl4)
+4664: else
+4665: if(Trig_LS_zomb_2_Func004Func001Func001C())then
+4666: call DisableTrigger(gg_trg_Ls_Lvl4)
+4667: call EnableTrigger(gg_trg_Ls_Lvl5)
+4668: else
+4669: if(Trig_LS_zomb_2_Func004Func001Func001Func001C())then
+4670: call DisableTrigger(gg_trg_Ls_Lvl5)
+4671: call EnableTrigger(gg_trg_Ls_Lvl6)
+4672: else
+4673: if(Trig_LS_zomb_2_Func004Func001Func001Func001Func001C())then
+4674: call DisableTrigger(gg_trg_Ls_Lvl6)
+4675: call EnableTrigger(gg_trg_Ls_Lvl7)
+4676: else
+4677: if(Trig_LS_zomb_2_Func004Func001Func001Func001Func001Func001C())then
+4678: call DisableTrigger(gg_trg_Ls_Lvl7)
+4679: call EnableTrigger(gg_trg_Ls_Lvl8)
+4680: else
+4681: if(Trig_LS_zomb_2_Func004Func001Func001Func001Func001Func001Func001C())then
+4682: call DisableTrigger(gg_trg_Ls_Lvl8)
+4683: call EnableTrigger(gg_trg_Ls_Lvl9)
+4684: else
+4685: if(Trig_LS_zomb_2_Func004Func001Func001Func001Func001Func001Func001Func001C())then
+4686: call DisableTrigger(gg_trg_Ls_Lvl9)
+4687: call EnableTrigger(gg_trg_Ls_Lvl10)
+4688: else
+4689: endif
+4690: endif
+4691: endif
+4692: endif
+4693: endif
+4694: endif
+4695: endif
+4696: endif
+4697: endfunction
+4698: function InitTrig_LS_zomb_2 takes nothing returns nothing
+4699: set gg_trg_LS_zomb_2=CreateTrigger()
+4700: call DisableTrigger(gg_trg_LS_zomb_2)
+4701: call TriggerRegisterTimerEventPeriodic(gg_trg_LS_zomb_2,180.00)
+4702: call TriggerAddAction(gg_trg_LS_zomb_2,function Trig_LS_zomb_2_Actions)
+--- initial wave ---
+4490: function Trig_LS_ZOMB_Actions takes nothing returns nothing
+4491: call SetTimeOfDayScalePercentBJ(150.00)
+4492: call RemoveAllGuardPositions(Player(PLAYER_NEUTRAL_PASSIVE))
+4493: set udg_Point2=GetRectCenter(gg_rct_Rect_074)
+4494: call CreateNUnitsAtLoc(12,&#x27;nzom&#x27;,Player(11),udg_Point2,bj_UNIT_FACING)
+4495: call RemoveLocation(udg_Point2)
+4496: set udg_Group1=GetLastCreatedGroup()
+4497: set udg_Point2=GetRectCenter(gg_rct_Rect_071)
+4498: call CreateNUnitsAtLoc(12,&#x27;nzom&#x27;,Player(11),udg_Point2,bj_UNIT_FACING)
+4499: call RemoveLocation(udg_Point2)
+4500: set udg_Group2=GetLastCreatedGroup()
+4501: set udg_Point2=GetRectCenter(gg_rct_Rect_073)
+4502: call CreateNUnitsAtLoc(12,&#x27;nzom&#x27;,Player(11),udg_Point2,bj_UNIT_FACING)
+4503: call RemoveLocation(udg_Point2)
+4504: set udg_Group3=GetLastCreatedGroup()
+4505: if(Trig_LS_ZOMB_Func016C())then
+4506: set udg_UnitGroup=udg_Group1
+4507: call GroupTargetDestructableOrder(udg_UnitGroup,&quot;attack&quot;,gg_dest_B002_6876)
+4508: call DestroyGroup(udg_UnitGroup)
+4509: set udg_UnitGroup=udg_Group2
+4510: call GroupTargetDestructableOrder(udg_UnitGroup,&quot;attack&quot;,gg_dest_B002_6876)
+4511: call DestroyGroup(udg_UnitGroup)
+4512: set udg_UnitGroup=udg_Group3
+4513: call GroupTargetDestructableOrder(udg_UnitGroup,&quot;attack&quot;,gg_dest_B002_6876)
+4514: call DestroyGroup(udg_UnitGroup)
+4515: else
+4516: set udg_UnitGroup=udg_Group1
+4517: set udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_LS_ZOMB_Func016Func002002001001002))))
+4518: call GroupPointOrderLocBJ(udg_UnitGroup,&quot;attack&quot;,udg_Point2)
+4519: call DestroyGroup(udg_UnitGroup)
+4520: set udg_UnitGroup=udg_Group2
+4521: call GroupPointOrderLocBJ(udg_UnitGroup,&quot;attack&quot;,udg_Point2)
+4522: call DestroyGroup(udg_UnitGroup)
+4523: set udg_UnitGroup=udg_Group3
+4524: call GroupPointOrderLocBJ(udg_UnitGroup,&quot;attack&quot;,udg_Point2)
+4525: call RemoveLocation(udg_Point2)
+4526: call DestroyGroup(udg_UnitGroup)
+4527: endif
+4528: endfunction
+4529: function InitTrig_LS_ZOMB takes nothing returns nothing
+4530: set gg_trg_LS_ZOMB=CreateTrigger()
+4531: call DisableTrigger(gg_trg_LS_ZOMB)
+4532: call TriggerRegisterTimerEventPeriodic(gg_trg_LS_ZOMB,30.00)
+4533: call TriggerAddCondition(gg_trg_LS_ZOMB,Condition(function Trig_LS_ZOMB_Conditions))
+4534: call TriggerAddAction(gg_trg_LS_ZOMB,function Trig_LS_ZOMB_Actions)
+4535: endfunction</pre><ul><li>The 180-second Last Stand day counter is not itself the spawn timer; the initial infected wave trigger is registered every 30 seconds.</li><li>The mode-selection branch enables both Last Stand triggers and sets DayN to 1.</li><li>The tier transition table records explicit equality checks and trigger calls, not an inferred difficulty curve.</li></ul></section><section><h2>gg_trg_Kills</h2><p>Initializer: InitTrig_Kills · disabled at initialization: True · timers: []</p><p>initialized disabled; no explicit EnableTrigger callsite exists in recovered JASS.</p><pre>[
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Kills&quot;,
+    &quot;function&quot;: &quot;InitTrig_Kills&quot;,
+    &quot;line&quot;: 3581,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Kills)&quot;
+  }
+]</pre></section><section><h2>gg_trg_Jump_System_2</h2><p>Initializer: InitTrig_Jump_System_2 · disabled at initialization: True · timers: [{&quot;seconds&quot;: 0.02, &quot;line&quot;: 3857}]</p><p>initialized disabled; enabled by Jump_System_1 when the active jump count transitions from zero.</p><pre>[
+  {
+    &quot;operation&quot;: &quot;enable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Jump_System_2&quot;,
+    &quot;function&quot;: &quot;Trig_Jump_System_1_Actions&quot;,
+    &quot;line&quot;: 3750,
+    &quot;source&quot;: &quot;call EnableTrigger(gg_trg_Jump_System_2)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Jump_System_2&quot;,
+    &quot;function&quot;: &quot;InitTrig_Jump_System_2&quot;,
+    &quot;line&quot;: 3856,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Jump_System_2)&quot;
+  }
+]</pre></section><section><h2>gg_trg_LS_ZOMB</h2><p>Initializer: InitTrig_LS_ZOMB · disabled at initialization: True · timers: [{&quot;seconds&quot;: 30.0, &quot;line&quot;: 4532}]</p><p></p><pre>[
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_LS_ZOMB&quot;,
+    &quot;function&quot;: &quot;InitTrig_LS_ZOMB&quot;,
+    &quot;line&quot;: 4531,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_LS_ZOMB)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_LS_ZOMB&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4658,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_LS_ZOMB)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;enable&quot;,
+    &quot;target&quot;: &quot;gg_trg_LS_ZOMB&quot;,
+    &quot;function&quot;: &quot;Trig_Mode_Selection_Actions&quot;,
+    &quot;line&quot;: 5900,
+    &quot;source&quot;: &quot;call EnableTrigger(gg_trg_LS_ZOMB)&quot;
+  }
+]</pre></section><section><h2>gg_trg_LS_zomb_2</h2><p>Initializer: InitTrig_LS_zomb_2 · disabled at initialization: True · timers: [{&quot;seconds&quot;: 180.0, &quot;line&quot;: 4701}]</p><p></p><pre>[
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_LS_zomb_2&quot;,
+    &quot;function&quot;: &quot;InitTrig_LS_zomb_2&quot;,
+    &quot;line&quot;: 4700,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_LS_zomb_2)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_LS_zomb_2&quot;,
+    &quot;function&quot;: &quot;Trig_Dead_Actions&quot;,
+    &quot;line&quot;: 5358,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_LS_zomb_2)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;enable&quot;,
+    &quot;target&quot;: &quot;gg_trg_LS_zomb_2&quot;,
+    &quot;function&quot;: &quot;Trig_Mode_Selection_Actions&quot;,
+    &quot;line&quot;: 5866,
+    &quot;source&quot;: &quot;call EnableTrigger(gg_trg_LS_zomb_2)&quot;
+  }
+]</pre></section><section><h2>gg_trg_Lvl_2_and_3</h2><p>Initializer: InitTrig_Lvl_2_and_3 · disabled at initialization: True · timers: [{&quot;seconds&quot;: 45.0, &quot;line&quot;: 4763}]</p><p></p><pre>[
+  {
+    &quot;operation&quot;: &quot;enable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Lvl_2_and_3&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4659,
+    &quot;source&quot;: &quot;call EnableTrigger(gg_trg_Lvl_2_and_3)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Lvl_2_and_3&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4662,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Lvl_2_and_3)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Lvl_2_and_3&quot;,
+    &quot;function&quot;: &quot;InitTrig_Lvl_2_and_3&quot;,
+    &quot;line&quot;: 4762,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Lvl_2_and_3)&quot;
+  }
+]</pre></section><section><h2>gg_trg_Ls_Lvl4</h2><p>Initializer: InitTrig_Ls_Lvl4 · disabled at initialization: True · timers: [{&quot;seconds&quot;: 45.0, &quot;line&quot;: 4830}]</p><p></p><pre>[
+  {
+    &quot;operation&quot;: &quot;enable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl4&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4663,
+    &quot;source&quot;: &quot;call EnableTrigger(gg_trg_Ls_Lvl4)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl4&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4666,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl4)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl4&quot;,
+    &quot;function&quot;: &quot;InitTrig_Ls_Lvl4&quot;,
+    &quot;line&quot;: 4829,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl4)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl4&quot;,
+    &quot;function&quot;: &quot;Trig_Dead_Actions&quot;,
+    &quot;line&quot;: 5360,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl4)&quot;
+  }
+]</pre></section><section><h2>gg_trg_Ls_Lvl5</h2><p>Initializer: InitTrig_Ls_Lvl5 · disabled at initialization: True · timers: [{&quot;seconds&quot;: 45.0, &quot;line&quot;: 4892}]</p><p></p><pre>[
+  {
+    &quot;operation&quot;: &quot;enable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl5&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4667,
+    &quot;source&quot;: &quot;call EnableTrigger(gg_trg_Ls_Lvl5)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl5&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4670,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl5)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl5&quot;,
+    &quot;function&quot;: &quot;InitTrig_Ls_Lvl5&quot;,
+    &quot;line&quot;: 4891,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl5)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl5&quot;,
+    &quot;function&quot;: &quot;Trig_Dead_Actions&quot;,
+    &quot;line&quot;: 5361,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl5)&quot;
+  }
+]</pre></section><section><h2>gg_trg_Ls_Lvl6</h2><p>Initializer: InitTrig_Ls_Lvl6 · disabled at initialization: True · timers: [{&quot;seconds&quot;: 45.0, &quot;line&quot;: 4954}]</p><p></p><pre>[
+  {
+    &quot;operation&quot;: &quot;enable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl6&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4671,
+    &quot;source&quot;: &quot;call EnableTrigger(gg_trg_Ls_Lvl6)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl6&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4674,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl6)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl6&quot;,
+    &quot;function&quot;: &quot;InitTrig_Ls_Lvl6&quot;,
+    &quot;line&quot;: 4953,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl6)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl6&quot;,
+    &quot;function&quot;: &quot;Trig_Dead_Actions&quot;,
+    &quot;line&quot;: 5362,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl6)&quot;
+  }
+]</pre></section><section><h2>gg_trg_Ls_Lvl7</h2><p>Initializer: InitTrig_Ls_Lvl7 · disabled at initialization: True · timers: [{&quot;seconds&quot;: 45.0, &quot;line&quot;: 5016}]</p><p></p><pre>[
+  {
+    &quot;operation&quot;: &quot;enable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl7&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4675,
+    &quot;source&quot;: &quot;call EnableTrigger(gg_trg_Ls_Lvl7)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl7&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4678,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl7)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl7&quot;,
+    &quot;function&quot;: &quot;InitTrig_Ls_Lvl7&quot;,
+    &quot;line&quot;: 5015,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl7)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl7&quot;,
+    &quot;function&quot;: &quot;Trig_Dead_Actions&quot;,
+    &quot;line&quot;: 5363,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl7)&quot;
+  }
+]</pre></section><section><h2>gg_trg_Ls_Lvl8</h2><p>Initializer: InitTrig_Ls_Lvl8 · disabled at initialization: True · timers: [{&quot;seconds&quot;: 45.0, &quot;line&quot;: 5078}]</p><p></p><pre>[
+  {
+    &quot;operation&quot;: &quot;enable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl8&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4679,
+    &quot;source&quot;: &quot;call EnableTrigger(gg_trg_Ls_Lvl8)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl8&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4682,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl8)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl8&quot;,
+    &quot;function&quot;: &quot;InitTrig_Ls_Lvl8&quot;,
+    &quot;line&quot;: 5077,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl8)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl8&quot;,
+    &quot;function&quot;: &quot;Trig_Dead_Actions&quot;,
+    &quot;line&quot;: 5364,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl8)&quot;
+  }
+]</pre></section><section><h2>gg_trg_Ls_Lvl9</h2><p>Initializer: InitTrig_Ls_Lvl9 · disabled at initialization: True · timers: [{&quot;seconds&quot;: 45.0, &quot;line&quot;: 5140}]</p><p></p><pre>[
+  {
+    &quot;operation&quot;: &quot;enable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl9&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4683,
+    &quot;source&quot;: &quot;call EnableTrigger(gg_trg_Ls_Lvl9)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl9&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4686,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl9)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl9&quot;,
+    &quot;function&quot;: &quot;InitTrig_Ls_Lvl9&quot;,
+    &quot;line&quot;: 5139,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl9)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl9&quot;,
+    &quot;function&quot;: &quot;Trig_Dead_Actions&quot;,
+    &quot;line&quot;: 5365,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl9)&quot;
+  }
+]</pre></section><section><h2>gg_trg_Ls_Lvl10</h2><p>Initializer: InitTrig_Ls_Lvl10 · disabled at initialization: True · timers: [{&quot;seconds&quot;: 45.0, &quot;line&quot;: 5202}]</p><p></p><pre>[
+  {
+    &quot;operation&quot;: &quot;enable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl10&quot;,
+    &quot;function&quot;: &quot;Trig_LS_zomb_2_Actions&quot;,
+    &quot;line&quot;: 4687,
+    &quot;source&quot;: &quot;call EnableTrigger(gg_trg_Ls_Lvl10)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl10&quot;,
+    &quot;function&quot;: &quot;InitTrig_Ls_Lvl10&quot;,
+    &quot;line&quot;: 5201,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl10)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Ls_Lvl10&quot;,
+    &quot;function&quot;: &quot;Trig_Dead_Actions&quot;,
+    &quot;line&quot;: 5359,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Ls_Lvl10)&quot;
+  }
+]</pre></section><section><h2>gg_trg_Dm</h2><p>Initializer: InitTrig_Dm · disabled at initialization: True · timers: []</p><p></p><pre>[
+  {
+    &quot;operation&quot;: &quot;enable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Dm&quot;,
+    &quot;function&quot;: &quot;Trig_Mode_Selection_Actions&quot;,
+    &quot;line&quot;: 5799,
+    &quot;source&quot;: &quot;call EnableTrigger(gg_trg_Dm)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Dm&quot;,
+    &quot;function&quot;: &quot;InitTrig_Dm&quot;,
+    &quot;line&quot;: 6014,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Dm)&quot;
+  }
+]</pre></section><section><h2>gg_trg_Night</h2><p>Initializer: InitTrig_Night · disabled at initialization: False · timers: [{&quot;seconds&quot;: 60.0, &quot;line&quot;: 8765}]</p><p></p><pre>[
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Night&quot;,
+    &quot;function&quot;: &quot;Trig_Mode_Selection_Actions&quot;,
+    &quot;line&quot;: 5835,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Night)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Night&quot;,
+    &quot;function&quot;: &quot;Trig_Mode_Selection_Actions&quot;,
+    &quot;line&quot;: 5884,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Night)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Night&quot;,
+    &quot;function&quot;: &quot;Trig_Mode_Selection_Actions&quot;,
+    &quot;line&quot;: 5897,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Night)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Night&quot;,
+    &quot;function&quot;: &quot;Trig_Random_Actions&quot;,
+    &quot;line&quot;: 6420,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Night)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Night&quot;,
+    &quot;function&quot;: &quot;Trig_Lvl_2_Actions&quot;,
+    &quot;line&quot;: 8232,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Night)&quot;
+  }
+]</pre></section><section><h2>gg_trg_Day</h2><p>Initializer: InitTrig_Day · disabled at initialization: False · timers: []</p><p></p><pre>[
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Day&quot;,
+    &quot;function&quot;: &quot;Trig_Mode_Selection_Actions&quot;,
+    &quot;line&quot;: 5885,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Day)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Day&quot;,
+    &quot;function&quot;: &quot;Trig_Random_Actions&quot;,
+    &quot;line&quot;: 6366,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Day)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;enable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Day&quot;,
+    &quot;function&quot;: &quot;Trig_Random_Actions&quot;,
+    &quot;line&quot;: 6419,
+    &quot;source&quot;: &quot;call EnableTrigger(gg_trg_Day)&quot;
+  }
+]</pre></section><section><h2>gg_trg_Dead</h2><p>Initializer: InitTrig_Dead · disabled at initialization: True · timers: [{&quot;seconds&quot;: 8.0, &quot;line&quot;: 5372}]</p><p></p><pre>[
+  {
+    &quot;operation&quot;: &quot;disable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Dead&quot;,
+    &quot;function&quot;: &quot;InitTrig_Dead&quot;,
+    &quot;line&quot;: 5371,
+    &quot;source&quot;: &quot;call DisableTrigger(gg_trg_Dead)&quot;
+  },
+  {
+    &quot;operation&quot;: &quot;enable&quot;,
+    &quot;target&quot;: &quot;gg_trg_Dead&quot;,
+    &quot;function&quot;: &quot;Trig_Mode_Selection_Actions&quot;,
+    &quot;line&quot;: 5898,
+    &quot;source&quot;: &quot;call EnableTrigger(gg_trg_Dead)&quot;
+  }
+]</pre></section><section><h2>gg_trg_Jumping</h2><p>Initializer: InitTrig_Jumping · disabled at initialization: False · timers: [{&quot;seconds&quot;: 25.0, &quot;line&quot;: 8949}]</p><p></p><pre>[]</pre></section><section><h2>nzom — Infected Human</h2><p>Base object: nzom · abilities: ACad, Apts</p><pre>[
+  {
+    &quot;rawcode&quot;: &quot;ACad&quot;,
+    &quot;map_local_definition&quot;: false,
+    &quot;note&quot;: &quot;No map-local ability override; behavior/name is inherited from Warcraft III base data.&quot;
+  },
+  {
+    &quot;rawcode&quot;: &quot;Apts&quot;,
+    &quot;map_local_definition&quot;: true,
+    &quot;note&quot;: &quot;Map-local ability definition exists.&quot;
+  }
+]</pre></section><section><h2>u001 — Infected Human</h2><p>Base object: ugho · abilities: ACad, Apts</p><pre>[
+  {
+    &quot;rawcode&quot;: &quot;ACad&quot;,
+    &quot;map_local_definition&quot;: false,
+    &quot;note&quot;: &quot;No map-local ability override; behavior/name is inherited from Warcraft III base data.&quot;
+  },
+  {
+    &quot;rawcode&quot;: &quot;Apts&quot;,
+    &quot;map_local_definition&quot;: true,
+    &quot;note&quot;: &quot;Map-local ability definition exists.&quot;
+  }
+]</pre></section><section><h2>u002 — Infected Human</h2><p>Base object: uabo · abilities: (none)</p><pre>[]</pre></section><section><h2>u003 — Infected Human</h2><p>Base object: ugho · abilities: Apts, AEbl</p><pre>[
+  {
+    &quot;rawcode&quot;: &quot;Apts&quot;,
+    &quot;map_local_definition&quot;: true,
+    &quot;note&quot;: &quot;Map-local ability definition exists.&quot;
+  },
+  {
+    &quot;rawcode&quot;: &quot;AEbl&quot;,
+    &quot;map_local_definition&quot;: true,
+    &quot;note&quot;: &quot;Map-local ability definition exists.&quot;
+  }
+]</pre></section><section><h2>u004 — Infected Human</h2><p>Base object: ugho · abilities: Apts, AEbl</p><pre>[
+  {
+    &quot;rawcode&quot;: &quot;Apts&quot;,
+    &quot;map_local_definition&quot;: true,
+    &quot;note&quot;: &quot;Map-local ability definition exists.&quot;
+  },
+  {
+    &quot;rawcode&quot;: &quot;AEbl&quot;,
+    &quot;map_local_definition&quot;: true,
+    &quot;note&quot;: &quot;Map-local ability definition exists.&quot;
+  }
+]</pre></section><section><h2>u006 — Jumper</h2><p>Base object: ugho · abilities: AEbl</p><pre>[
+  {
+    &quot;rawcode&quot;: &quot;AEbl&quot;,
+    &quot;map_local_definition&quot;: true,
+    &quot;note&quot;: &quot;Map-local ability definition exists.&quot;
+  }
+]</pre></section><section><h2>u000 — Infected Marine</h2><p>Base object: uabo · abilities: ACad, Acn2, Apts</p><pre>[
+  {
+    &quot;rawcode&quot;: &quot;ACad&quot;,
+    &quot;map_local_definition&quot;: false,
+    &quot;note&quot;: &quot;No map-local ability override; behavior/name is inherited from Warcraft III base data.&quot;
+  },
+  {
+    &quot;rawcode&quot;: &quot;Acn2&quot;,
+    &quot;map_local_definition&quot;: true,
+    &quot;note&quot;: &quot;Map-local ability definition exists.&quot;
+  },
+  {
+    &quot;rawcode&quot;: &quot;Apts&quot;,
+    &quot;map_local_definition&quot;: true,
+    &quot;note&quot;: &quot;Map-local ability definition exists.&quot;
+  }
+]</pre></section><section><h2>e001 — Infected Human</h2><p>Base object: emtg · abilities: (none)</p><pre>[]</pre></section><section><h2>Periodic infected auto-blink</h2><p>Every 25 seconds, the source selects a random hero and orders u003 infected units within 1,000 world units to blink toward that point.</p><pre>8913: function Trig_Jumping_Func001002001001002 takes nothing returns boolean
+8914: return(IsUnitType(GetFilterUnit(),UNIT_TYPE_HERO)==true)
+8915: endfunction
+8916: function Trig_Jumping_Func002002003001 takes nothing returns boolean
+8917: return(GetUnitTypeId(GetFilterUnit())==&#x27;u003&#x27;)
+8918: endfunction
+8919: function Trig_Jumping_Func002002003002001 takes nothing returns boolean
+8920: return(GetFilterUnit()==gg_unit_h006_0137)
+8921: endfunction
+8922: function Trig_Jumping_Func002002003002002001 takes nothing returns boolean
+8923: return(GetUnitTypeId(GetFilterUnit())==&#x27;u003&#x27;)
+8924: endfunction
+8925: function Trig_Jumping_Func002002003002002002 takes nothing returns boolean
+8926: return(GetUnitTypeId(GetFilterUnit())==&#x27;ugho&#x27;)
+8927: endfunction
+8928: function Trig_Jumping_Func002002003002002 takes nothing returns boolean
+8929: return GetBooleanOr(Trig_Jumping_Func002002003002002001(),Trig_Jumping_Func002002003002002002())
+8930: endfunction
+8931: function Trig_Jumping_Func002002003002 takes nothing returns boolean
+8932: return GetBooleanOr(Trig_Jumping_Func002002003002001(),Trig_Jumping_Func002002003002002())
+8933: endfunction
+8934: function Trig_Jumping_Func002002003 takes nothing returns boolean
+8935: return GetBooleanOr(Trig_Jumping_Func002002003001(),Trig_Jumping_Func002002003002())
+8936: endfunction
+8937: function Trig_Jumping_Func003002 takes nothing returns nothing
+8938: call IssuePointOrderLocBJ(GetEnumUnit(),&quot;blink&quot;,udg_Point2)
+8939: endfunction
+8940: function Trig_Jumping_Actions takes nothing returns nothing
+8941: set udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Jumping_Func001002001001002))))
+8942: set udg_UnitGroup=GetUnitsInRangeOfLocMatching(1000.00,udg_Point2,Condition(function Trig_Jumping_Func002002003))
+8943: call ForGroupBJ(udg_UnitGroup,function Trig_Jumping_Func003002)
+8944: call DestroyGroup(udg_UnitGroup)
+8945: call RemoveLocation(udg_Point2)
+8946: endfunction
+8947: function InitTrig_Jumping takes nothing returns nothing
+8948: set gg_trg_Jumping=CreateTrigger()
+8949: call TriggerRegisterTimerEventPeriodic(gg_trg_Jumping,25.00)
+8950: call TriggerAddAction(gg_trg_Jumping,function Trig_Jumping_Actions)
+8951: endfunction</pre><ul><li>The active group filter selects only u003 units; an adjacent compound filter helper is not used by the active GroupEnum call.</li><li>The target is a random hero anywhere in the playable map; eligible u003 units within 1,000 world units are ordered to blink toward that point.</li><li>This is separate from the AEbl spell-driven jump movement library.</li></ul></section><section><h2>Jump ability linkage</h2><p>u003 carries AEbl and the spell trigger tests AEbl. The shared movement library advances on a 0.02-second timer.</p><pre>3586: function Trig_Jump2_Func003C takes nothing returns boolean
+3587: if((GetSpellAbilityId()==&#x27;AEbl&#x27;))then
+3588: return true
+3589: endif
+3590: if((GetSpellAbilityId()==&#x27;A00I&#x27;))then
+3591: return true
+3592: endif
+3593: if((GetSpellAbilityId()==&#x27;AHfs&#x27;))then
+3594: return true
+3595: endif
+3596: return false
+3597: endfunction
+3598: function Trig_Jump2_Conditions takes nothing returns boolean
+3599: if(not Trig_Jump2_Func003C())then
+3600: return false
+3601: endif
+3602: return true
+3603: endfunction
+3604: function Trig_Jump2_Func002Func001Func001C takes nothing returns boolean
+3605: if((GetSpellAbilityId()==&#x27;AEbl&#x27;))then
+3606: return true
+3607: endif
+3608: if((GetSpellAbilityId()==&#x27;A00I&#x27;))then
+3609: return true
+3610: endif
+3611: return false
+3612: endfunction
+3613: function Trig_Jump2_Func002Func001Func002Func002001001 takes nothing returns boolean
+3614: return(GetOwningPlayer(GetSpellAbilityUnit())==GetFilterPlayer())
+3615: endfunction
+3616: function Trig_Jump2_Func002Func001Func002C takes nothing returns boolean
+3617: if(not(GetTerrainTypeBJ(udg_Point2)==udg_water))then
+3618: return false
+3619: endif
+3620: return true
+3621: endfunction
+3622: function Trig_Jump2_Func002Func001C takes nothing returns boolean
+3623: if(not Trig_Jump2_Func002Func001Func001C())then
+3624: return false
+3625: endif
+3626: return true
+3627: endfunction
+3628: function Trig_Jump2_Func002Func028002003001 takes nothing returns boolean
+3629: return(GetOwningPlayer(GetFilterUnit())!=Player(0))
+3630: endfunction
+3631: function Trig_Jump2_Func002Func028002003002001 takes nothing returns boolean
+3632: return(GetOwningPlayer(GetFilterUnit())!=Player(1))
+3633: endfunction
+3634: function Trig_Jump2_Func002Func028002003002002001 takes nothing returns boolean
+3635: return(GetOwningPlayer(GetFilterUnit())!=Player(2))
+3636: endfunction
+3637: function Trig_Jump2_Func002Func028002003002002002001 takes nothing returns boolean
+3638: return(GetOwningPlayer(GetFilterUnit())!=Player(3))
+3639: endfunction
+3640: function Trig_Jump2_Func002Func028002003002002002002001 takes nothing returns boolean
+3641: return(GetOwningPlayer(GetFilterUnit())!=Player(4))
+3642: endfunction
+3643: function Trig_Jump2_Func002Func028002003002002002002002001 takes nothing returns boolean
+3644: return(GetOwningPlayer(GetFilterUnit())!=Player(5))
+3645: endfunction
+3646: function Trig_Jump2_Func002Func028002003002002002002002002001 takes nothing returns boolean
+3647: return(GetOwningPlayer(GetFilterUnit())!=Player(6))
+3648: endfunction
+3649: function Trig_Jump2_Func002Func028002003002002002002002002002 takes nothing returns boolean
+3650: return(GetOwningPlayer(GetFilterUnit())!=Player(7))
+3651: endfunction
+3652: function Trig_Jump2_Func002Func028002003002002002002002002 takes nothing returns boolean
+3653: return GetBooleanAnd(Trig_Jump2_Func002Func028002003002002002002002002001(),Trig_Jump2_Func002Func028002003002002002002002002002())
+3654: endfunction
+3655: function Trig_Jump2_Func002Func028002003002002002002002 takes nothing returns boolean
+3656: return GetBooleanAnd(Trig_Jump2_Func002Func028002003002002002002002001(),Trig_Jump2_Func002Func028002003002002002002002002())
+3657: endfunction
+3658: function Trig_Jump2_Func002Func028002003002002002002 takes nothing returns boolean
+3659: return GetBooleanAnd(Trig_Jump2_Func002Func028002003002002002002001(),Trig_Jump2_Func002Func028002003002002002002002())
+3660: endfunction
+3661: function Trig_Jump2_Func002Func028002003002002002 takes nothing returns boolean
+3662: return GetBooleanAnd(Trig_Jump2_Func002Func028002003002002002001(),Trig_Jump2_Func002Func028002003002002002002())
+3663: endfunction
+3664: function Trig_Jump2_Func002Func028002003002002 takes nothing returns boolean
+3665: return GetBooleanAnd(Trig_Jump2_Func002Func028002003002002001(),Trig_Jump2_Func002Func028002003002002002())
+3666: endfunction
+3667: function Trig_Jump2_Func002Func028002003002 takes nothing returns boolean
+3668: return GetBooleanAnd(Trig_Jump2_Func002Func028002003002001(),Trig_Jump2_Func002Func028002003002002())
+3669: endfunction
+3670: function Trig_Jump2_Func002Func028002003 takes nothing returns boolean
+3671: return GetBooleanAnd(Trig_Jump2_Func002Func028002003001(),Trig_Jump2_Func002Func028002003002())
+3672: endfunction
+3673: function Trig_Jump2_Func002Func029002 takes nothing returns nothing
+3674: call UnitDamageTargetBJ(GetTriggerUnit(),GetEnumUnit(),GetRandomReal(450.00,650.00),ATTACK_TYPE_HERO,DAMAGE_TYPE_NORMAL)
+3675: endfunction
+3676: function Trig_Jump2_Func002C takes nothing returns boolean
+3677: if(not(GetSpellAbilityId()==&#x27;AHfs&#x27;))then
+3678: return false
+3679: endif
+3680: return true
+3681: endfunction
+3682: function Trig_Jump2_Actions takes nothing returns nothing
+3683: set udg_Point3=GetSpellTargetLoc()
+3684: if(Trig_Jump2_Func002C())then
+3685: call CreateTextTagUnitBJ(((&quot;|c008A8A00&quot;+(GetPlayerName(GetOwningPlayer(GetTriggerUnit()))+&quot;|r&quot;))+&quot; |c00FF0000: Fire in the hole!|r&quot;),GetTriggerUnit(),0,8.00,0.00,0.00,0.00,0)
+3686: call SetTextTagPermanentBJ(GetLastCreatedTextTag(),false)
+3687: call SetTextTagVelocityBJ(GetLastCreatedTextTag(),40.00,90)
+3688: call SetTextTagFadepointBJ(GetLastCreatedTextTag(),2.00)
+3689: call SetTextTagLifespanBJ(GetLastCreatedTextTag(),6.00)
+3690: set udg_JDA_JumpHigh_Distance=(0.33*I2R(GetUnitAbilityLevelSwapped(GetSpellAbilityId(),GetTriggerUnit())))
+3691: set udg_JDA_DestroyTrees_Dash=false
+3692: set udg_JDA_Collusion=false
+3693: set udg_JDA_TargetPoint=GetSpellTargetLoc()
+3694: set udg_Point2=GetUnitLoc(GetTriggerUnit())
+3695: call CreateNUnitsAtLoc(1,&#x27;h00K&#x27;,GetTriggerPlayer(),udg_Point2,90.00)
+3696: set udg_Nade=GetLastCreatedUnit()
+3697: call RemoveLocation(udg_Point2)
+3698: set udg_JDA_Unit=GetLastCreatedUnit()
+3699: set udg_JDA_Speed=12.00
+3700: set udg_JDA_SpecialEffect=&quot;none.mdl&quot;
+3701: set udg_JDA_Animation=&quot;walk&quot;
+3702: set udg_JDA_AnimationSpeed=0.60
+3703: call ConditionalTriggerExecute(gg_trg_Jump_System_1)
+3704: call TriggerSleepAction(1.00)
+3705: call KillUnit(udg_Nade)
+3706: set udg_Point2=udg_Point3
+3707: call CreateNUnitsAtLoc(1,&#x27;h007&#x27;,GetOwningPlayer(GetSpellAbilityUnit()),udg_Point2,bj_UNIT_FACING)
+3708: set udg_Nade=GetLastCreatedUnit()
+3709: call RemoveLocation(udg_Point2)
+3710: call UnitApplyTimedLifeBJ(7.00,&#x27;BTLF&#x27;,udg_Nade)
+3711: set udg_Temp_Group=GetUnitsInRangeOfLocMatching(700.00,GetUnitLoc(udg_Nade),Condition(function Trig_Jump2_Func002Func028002003))
+3712: call ForGroupBJ(udg_Temp_Group,function Trig_Jump2_Func002Func029002)
+3713: call DestroyGroup(udg_Temp_Group)
+3714: else
+3715: if(Trig_Jump2_Func002Func001C())then
+3716: if(Trig_Jump2_Func002Func001Func002C())then
+3717: call RemoveLocation(udg_Point2)
+3718: call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_Jump2_Func002Func001Func002Func002001001)),&quot;TRIGSTR_1398&quot;)
+3719: return
+3720: else
+3721: endif
+3722: set udg_JDA_JumpHigh_Distance=(0.40*I2R(GetUnitAbilityLevelSwapped(GetSpellAbilityId(),GetTriggerUnit())))
+3723: set udg_JDA_DestroyTrees_Dash=false
+3724: set udg_JDA_Collusion=false
+3725: set udg_JDA_TargetPoint=GetSpellTargetLoc()
+3726: set udg_JDA_Unit=GetSpellAbilityUnit()
+3727: set udg_JDA_Speed=11.00
+3728: set udg_JDA_SpecialEffect=&quot;none.mdl&quot;
+3729: set udg_JDA_Animation=&quot;walk&quot;
+3730: set udg_JDA_AnimationSpeed=0.60
+3731: call ConditionalTriggerExecute(gg_trg_Jump_System_1)
+3732: else
+3733: endif
+3734: endif
+3735: endfunction
+3736: function InitTrig_Jump2 takes nothing returns nothing
+3737: set gg_trg_Jump2=CreateTrigger()
+3738: call TriggerRegisterAnyUnitEventBJ(gg_trg_Jump2,EVENT_PLAYER_UNIT_SPELL_EFFECT)
+3739: call TriggerAddCondition(gg_trg_Jump2,Condition(function Trig_Jump2_Conditions))
+3740: call TriggerAddAction(gg_trg_Jump2,function Trig_Jump2_Actions)
+3741: endfunction
+3748: function Trig_Jump_System_1_Actions takes nothing returns nothing
+3749: if(Trig_Jump_System_1_Func001C())then
+3750: call EnableTrigger(gg_trg_Jump_System_2)
+3751: else
+3752: endif
+3753: set udg_JD_Integers[1]=(udg_JD_Integers[1]+1)
+3754: set udg_JD_Integers[2]=(udg_JD_Integers[2]+1)
+3755: set udg_JD_TempPoint[1]=GetUnitLoc(udg_JDA_Unit)
+3756: set udg_JD_Distances[udg_JD_Integers[2]]=DistanceBetweenPoints(udg_JD_TempPoint[1],udg_JDA_TargetPoint)
+3757: set udg_JD_ReachedDistance[udg_JD_Integers[2]]=0.00
+3758: set udg_JD_SpeedUnits[udg_JD_Integers[2]]=udg_JDA_Speed
+3759: set udg_JD_Unit[udg_JD_Integers[2]]=udg_JDA_Unit
+3760: set udg_JD_Angle[udg_JD_Integers[2]]=AngleBetweenPoints(udg_JD_TempPoint[1],udg_JDA_TargetPoint)
+3761: set udg_JD_Effect[udg_JD_Integers[2]]=udg_JDA_SpecialEffect
+3762: set udg_JD_Animations[udg_JD_Integers[2]]=udg_JDA_Animation
+3763: set udg_JD_TreesDestroy[udg_JD_Integers[2]]=udg_JDA_DestroyTrees_Dash
+3764: set udg_JD_HighSettings[udg_JD_Integers[2]]=(udg_JDA_JumpHigh_Distance*udg_JD_Distances[udg_JD_Integers[2]])
+3765: call SetUnitPathing(udg_JDA_Unit,false)
+3766: call SetUnitTimeScalePercent(udg_JDA_Unit,(udg_JDA_AnimationSpeed*100.00))
+3767: call SetUnitAnimation(udg_JDA_Unit,udg_JDA_Animation)
+3768: call GroupAddUnitSimple(udg_JDA_Unit,udg_JD_Group)
+3769: call UnitAddAbilityBJ(&#x27;Arav&#x27;,udg_JDA_Unit)
+3770: call UnitRemoveAbilityBJ(&#x27;Arav&#x27;,udg_JDA_Unit)
+3771: call RemoveLocation(udg_JD_TempPoint[1])
+3772: call RemoveLocation(udg_JDA_TargetPoint)
+3773: endfunction
+3774: function InitTrig_Jump_System_1 takes nothing returns nothing
+3775: set gg_trg_Jump_System_1=CreateTrigger()
+3776: call TriggerAddAction(gg_trg_Jump_System_1,function Trig_Jump_System_1_Actions)
+3777: endfunction
+3854: function InitTrig_Jump_System_2 takes nothing returns nothing
+3855: set gg_trg_Jump_System_2=CreateTrigger()
+3856: call DisableTrigger(gg_trg_Jump_System_2)
+3857: call TriggerRegisterTimerEventPeriodic(gg_trg_Jump_System_2,0.02)
+3858: call TriggerAddAction(gg_trg_Jump_System_2,function Trig_Jump_System_2_Actions)
+3859: endfunction</pre><ul><li>The unit object data gives u003 the AEbl ability, and the spell trigger explicitly tests AEbl.</li><li>This jump library is a player/ability-driven movement system; do not conflate it with the periodic 25-second u003 infected-targeting trigger.</li></ul></section><section><h2>Limitations</h2><ul><li>No Warcraft III runtime was executed.</li><li>Explicit EnableTrigger/DisableTrigger calls are catalogued; dynamic handles, ConditionalTriggerExecute, trigger destruction, and execution order can still affect runtime state.</li><li>Ability names and inherited values for abilities without map-local definitions require the Warcraft III base object data.</li><li>Object-editor values are modifications, not final combat stats after inheritance, armor, upgrades, or buffs.</li></ul></section></html>
