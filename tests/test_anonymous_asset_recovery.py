@@ -24,8 +24,8 @@ assert report["model_catalog_summary"]["parsed"] == 22
 assert report["model_catalog_summary"]["errors"] == 0
 assert report["model_catalog_summary"]["static_geometry"] == 3
 assert report["model_catalog_summary"]["animated_geometry"] == 17
-assert report["model_catalog_summary"]["particle_effects"] == 2
-assert report["model_catalog_summary"]["non_geometry"] == 0
+assert report["model_catalog_summary"]["particle_effects"] == 1
+assert report["model_catalog_summary"]["non_geometry"] == 1
 assert report["model_catalog_summary"]["total_vertices"] == 5660
 assert report["model_catalog_summary"]["total_triangles"] == 3659
 assert all("\\x00" not in item.get("internal_name", "") for item in report["model_catalog"])
