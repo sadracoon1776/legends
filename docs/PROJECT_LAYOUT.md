@@ -1,34 +1,28 @@
 # Repository layout and consolidation
 
-## Active game
+## Active runtime
 
 | Path | Role |
 |---|---|
-| `index.html` | Browser-hosting entry point; identical to the active standalone game file |
-| `I_Am_Legend.html` | Active, self-contained HTML5 game build |
-| `I_Am_Legend_Source_Archive.html` | Preserved previous archive-bearing build with the full 162-record offline source archive |
-| `SOURCE_STATUS.md` | Detailed source extraction and conversion status |
+| index.html | GitHub Pages entry point; byte-identical to the active game |
+| I_Am_Legend.html | Single-file HTML5 game runtime |
+| I_Am_Legend_Source_Archive.html | Full 162-record offline historical source archive |
+| I_Am_Legend_Source_Workbench.zip | Canonical extracted-data, tooling, and test bundle |
 
-The active `index.html` and `I_Am_Legend.html` files point to the same Git blob. The full archive-bearing artifact is kept separately so the playable build does not carry a second multi-megabyte copy of source records in its runtime payload. The active title screen links directly to the preserved archive-bearing build.
+The active HTML embeds the original W3E terrain grid and all 6,063 W3D placement records. The in-game Quest Journal contains the 16 recovered Story trigger records as source evidence, not as implemented Story logic.
 
-## Source evidence and conversion records
+## Structured source evidence
 
-The repository root retains the previously recovered structured catalogs, JSON/CSV source exports, audit reports, and preview images. These are retained in place for backwards compatibility with existing links and build scripts. The full archive-bearing HTML contains the original map archive and consolidated 162-record source collection.
+The repository retains structured JSON/CSV records needed for unfinished conversion: JASS/trigger catalogs, mission and dependency evidence, infected and weapon audits, object definitions/manifests, map metadata, minimap markers, custom-skin records, terrain and placement exports, and diagnostic previews.
 
-The `I_Am_Legend_*_Build.zip` files are historical snapshots and audit bundles. They are not separate game launchers and should not be treated as the current canonical build.
+The source workbench ZIP retains additional extracted payloads (including WPM pathing and object-table data), parser/build tools, and tests. The full HTML source archive preserves the historical 162-record collection.
+
+Generated HTML report views and old packaged snapshots were removed after their structured counterparts and canonical source bundles were retained. A stale duplicate status file, a duplicate PNG with identical blob content, and an unrelated arcade build ZIP were also removed.
 
 ## Provenance rules
 
 1. Original map data and extracted payloads are evidence, not automatically implemented gameplay.
-2. Source-derived behavior must be labelled separately from provisional browser behavior.
-3. Missing models, unresolved rawcodes, and unverified trigger behavior must remain explicitly unresolved until validated.
-4. The target is a standalone HTML5 game that reproduces the I Am Legend experience—not a Warcraft III runtime or platform clone.
-5. Keep the active game self-contained as one HTML file; keep the historical source archive as a separate preserved artifact.
-
-
-## Consolidation policy
-
-- `I_Am_Legend.html` and `index.html` are the only active runtime files and remain byte-identical. The W3E terrain and W3D placements are embedded in the active HTML.
-- The 16 source Story trigger records are embedded in the in-game Quest Journal as evidence, not as executable Story logic.
-- Structured JSON/CSV, original JASS, unresolved object/pathing data, previews, and extracted source evidence remain in the repository because they still support unfinished conversion work.
-- Generated HTML audit views, duplicate starter/field build ZIPs, superseded packaged build snapshots, an unrelated arcade ZIP, a stale duplicate status file, and a byte-identical duplicate PNG are removed. The full offline source archive remains preserved.
+2. Source-confirmed behavior must remain distinct from browser adaptations and unresolved values.
+3. Do not discard structured source data while its fields or semantics remain unimplemented.
+4. The target is a standalone HTML5 recreation of the I Am Legend experience, not a Warcraft III runtime/platform clone.
+5. Keep the active game self-contained in one HTML file; preserve source evidence in the canonical archive/workbench.

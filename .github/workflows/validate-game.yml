@@ -1,0 +1,49 @@
+name: Validate standalone game
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify active entry points are identical
+        run: cmp --silent index.html I_Am_Legend.html
+      - name: Check executable inline JavaScript
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, subprocess
+          html = pathlib.Path("I_Am_Legend.html").read_text(encoding="utf-8")
+          blocks = re.findall(r"<script\b([^>]*)>(.*?)</script>", html, re.I | re.S)
+          executable = [body for attrs, body in blocks if "application/octet-stream" not in attrs.lower()]
+          if len(executable) != 2:
+              raise SystemExit(f"Expected 2 executable inline scripts, found {len(executable)}")
+          for i, body in enumerate(executable):
+              path = pathlib.Path(f"/tmp/inline-{i}.js")
+              path.write_text(body, encoding="utf-8")
+              subprocess.run(["node", "--check", str(path)], check=True)
+          PY
+      - name: Verify embedded source integration
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re
+          game = pathlib.Path("I_Am_Legend.html").read_text(encoding="utf-8")
+          archive = pathlib.Path("I_Am_Legend_Source_Archive.html")
+          workbench = pathlib.Path("I_Am_Legend_Source_Workbench.zip")
+          assert "objectCount:6063" in game
+          assert 'id="sourceMissionToggle"' in game
+          match = re.search(r"const SOURCE_MISSIONS=(\[.*?\]);\s*let showSourceMissionLog", game, re.S)
+          assert match, "Embedded Story source index not found"
+          missions = json.loads(match.group(1))
+          assert len(missions) == 16, len(missions)
+          assert 'id="gold"' not in game and "GOLD EARNED" not in game
+          assert 'id="kills"' in game and "ZOMBIES KILLED:" in game
+          assert archive.exists() and archive.stat().st_size > 6_000_000
+          assert workbench.exists() and workbench.stat().st_size > 1_000_000
+          print(f"Validated {len(missions)} source Story trigger records.")
+          PY

@@ -1,0 +1,42 @@
+# Source integration and cleanup index
+
+This file records what has been merged into the standalone game, what remains as source evidence, and why the remaining source files are retained.
+
+## Merged into the active game
+
+| Source evidence | Active-game integration | Boundary |
+|---|---|---|
+| war3map.w3e / terrain.json | Packed into window.IAL_SOURCE; 257 × 257 terrain vertices render in the 2.5D world | Water, shadow, full texture rendering, and pathing are not yet ported |
+| war3map.doo / doodads.json / resolved placements | All 6,063 regular placement records embedded; raw IDs and transforms used by the renderer | 5,542 placements are not matched to custom definitions; model fidelity remains incomplete |
+| mission_trigger_catalog.json | 16 source trigger records shown in the in-game Quest Journal | Reference index only; no Story mission trigger simulation |
+| weapon_ammo_audit.json | Five weapon slots and source magazine/reserve handling | Firing damage/timing/effects remain provisional |
+| custom_skin.json | HUD uses source “Ammo:” label/tooltip and GOLD → “Zombies Killed” mapping | Original Warcraft UI skin itself is not reproduced |
+| infected_combat_audit.json | +1 score for each qualifying infected death, shown once as Zombies Killed | Per-run only; no persistent resource/save system |
+| infected_systems_audit.json / trigger catalogs | Last Stand and Survival source behavior partially implemented | AI targeting and inherited unit stats remain adaptations/provisional |
+
+## Retained as active source evidence
+
+These files are not safe to delete because their information is not fully represented in the browser runtime:
+
+- war3map.j, jass_source_audit.json, all_trigger_catalog.json, gameplay_source_spec.json, trigger_dependency_graph.json, and trigger_recovery_audit.json.
+- mission_trigger_catalog.json, weapon_ammo_audit.json, and infected combat/lifecycle/roster/systems audits.
+- source_object_manifest.json, source_object_catalog.csv, auxiliary object tables, and custom-skin asset audit.
+- terrain.json, doodads.json, resolved placement JSON/CSV, and world-grid alignment data. The active payload uses a compact subset; unresolved semantics and fields remain.
+- Map metadata, player/force records, minimap markers, pathing summaries, and diagnostic previews.
+- The canonical source workbench ZIP retains full WPM pathing, object-table payloads, parser tools, and test files. These have not been fully integrated into runtime collision or object rendering.
+
+## Canonical preservation
+
+- I_Am_Legend_Source_Archive.html: full 162-record offline archive, including the original W3X and recovered source records.
+- I_Am_Legend_Source_Workbench.zip: canonical extracted-data/tool/test bundle for future source recovery and repeatable audits.
+- Git commit history retains prior packaged snapshots and removed duplicate report files.
+
+## Removed in this cleanup
+
+- Superseded ZIP build snapshots, retaining the comprehensive source workbench bundle.
+- Generated HTML report/catalog views whose structured JSON/CSV counterparts remain.
+- SOURCE_STATUS(1).md, an obsolete duplicate that contradicted the recovered source status.
+- BTNRifle Ammo(1).png, a byte-identical duplicate of BTNRifle Ammo.png.
+- IRON_HORIZON_Arcade_Build.zip, an unrelated project artifact.
+
+No original W3X, JASS, pathing, object-table, or unresolved source evidence was deleted from the canonical source archive/workbench.
