@@ -11,7 +11,8 @@ This is the concise source-to-runtime ledger for the standalone HTML5 conversion
 - **Weapon pickup triggers:** source item-use handlers map `I000` to Flamethrower, `I001` to Sniper Rifle, `I003` to M16, `I00J` to SMG, `I002` to Shotgun, `I00B` to Minigun, and `I00F` to Laser Gun. All 49 fixed placements across these seven weapon rawcodes now equip the corresponding browser weapon and are consumed. This is a browser interaction adaptation of the source use-item triggers; it does not recreate Warcraft inventory/unit morphing.
 - **Ammo Boxes:** all 53 fixed `I00C` placements are restored and collectible. Source identity and original icon are integrated. The current +18 reserve award is provisional because the original item charge count remains unresolved.
 - **Ammo Drop:** all 12 fixed `I00E` placements now deploy nine `I00C` Ammo Boxes at the survivor's position, matching the source trigger's nine-item drop. The source spell `A00B` is also represented by `Q`, which spends 50 reserve and drops one Ammo Box. The amount awarded by each recovered box remains provisional (+18) because the source item charge value is unresolved.
-- **Other static items:** the remaining 103 of the 164 non-ammo fixed placements are visible and inspectable but do not yet apply effects. These include mines, medkits, grenades, barricades, revive kits, and turrets.
+- **Stimpack:** all six fixed `I006` placements are usable. The source object description says the Stimpack increases Marine movement speed for 15 seconds. The browser applies a 1.35× movement multiplier for 15 seconds; duration is source-confirmed, while the multiplier is a provisional browser value.
+- **Other static items:** the remaining 97 of the 164 non-ammo fixed placements are visible and inspectable but do not yet apply effects. These include mines, medkits, grenades, barricades, revive kits, and turrets.
 - **Story reference:** 16 recovered Story trigger records appear in the in-game Quest Journal. This is an index, not playable Story mission logic.
 - **Score/UI:** source +1 infected kill score is displayed as one Zombies Killed counter, following the recovered custom-skin mapping.
 
@@ -39,7 +40,7 @@ No remaining source file is removable merely because a portion of it has been us
 
 1. Validate WPM orientation and flags against known map landmarks; then implement tested collision/pathing.
 2. Resolve remaining custom/standard object definitions and imported models.
-3. Port the 103 remaining static item effects and resolve Tank weapon behavior; Flamethrower and Sniper Rifle are already selectable, with Sniper damage/cadence still provisional.
+3. Port the 97 remaining static item effects and resolve Tank weapon behavior; Flamethrower and Sniper Rifle are already selectable, with Sniper damage/cadence still provisional.
 4. Finish infected lifecycle/abilities, vehicle interactions, and buff/upgrade systems.
 5. Implement Story events and Death Match from their recovered trigger dependencies.
 6. Add persistent progression/save-load only after the source rules are corroborated.
