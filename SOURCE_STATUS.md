@@ -35,6 +35,13 @@ The recovered JASS source is war3map.j (589,956 bytes; 13,789 lines; 1,128 funct
 - The infected-death trigger awards +1 to the player GOLD resource for each qualifying infected death. The custom skin remaps GOLD to “Zombies Killed”; the browser HUD therefore displays one kill counter, not separate gold and kill counters.
 - Firing damage/timing and several weapon effects remain provisional.
 
+### Weapon area damage
+
+- The source Shotgun trigger is represented with a 250-world-unit splash around the attacked infected and randomized 100–175 damage to each eligible nearby infected.
+- Both source Minigun triggers are represented: a 300-unit splash for randomized 3–7 damage and a 500-unit splash for fixed 3 damage. Both source callbacks are retained as separate effects.
+- For multi-pellet browser shotgun fire, the source attack-event splash is applied once per shot, not once per pellet. Direct projectile damage and the rest of the browser weapon timing remain provisional adaptations.
+- Source Tank (`h00B`) and Flamethrower (`N003`) area effects remain unported because those weapon systems are not yet represented in the active browser loadout.
+
 ### House infected and stair portals
 
 - The four source stair/portal triggers are represented with their exact translated entry rectangles, destination centers, and `udg_UpStairs` / `udg_DownStairs` counter changes.

@@ -37,3 +37,11 @@ The historical extracted Python test suite previously reported **63 passed, 1 fa
 - Entering a portal updates the corresponding up/down stair counter by the source trigger's +1/-1 operation.
 - Every 10 seconds during night, a positive up/down counter spawns one source `u006` through the corresponding spawn/blink/attack regions.
 - The delayed attack-location behavior is an explicit browser adaptation; source JASS trigger references remain in `war3map.j` and the audit records.
+
+
+## Weapon area-damage integration
+
+- Shotgun hit events apply one source splash per browser shot: 250 world units, randomized 100–175 damage per eligible infected.
+- Minigun hit events apply both source trigger effects: 300 world units for randomized 3–7 damage, and 500 world units for fixed 3 damage.
+- The browser shotgun's six visual pellets share one source attack-event marker so the area-damage callback is not multiplied by pellet count.
+- Tank and Flamethrower callbacks remain source-evidence-only until those weapons exist in the active browser loadout.

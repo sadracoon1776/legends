@@ -9,7 +9,7 @@ This file records what has been merged into the standalone game, what remains as
 | war3map.w3e / terrain.json | Packed into window.IAL_SOURCE; 257 × 257 terrain vertices render in the 2.5D world | Water, shadow, full texture rendering, and pathing are not yet ported |
 | war3map.doo / doodads.json / resolved placements | All 6,063 regular placement records embedded; raw IDs and transforms used by the renderer | 5,542 placements are not matched to custom definitions; model fidelity remains incomplete |
 | mission_trigger_catalog.json | 16 source trigger records shown in the in-game Quest Journal | Reference index only; no Story mission trigger simulation |
-| weapon_ammo_audit.json | Five weapon slots and source magazine/reserve handling | Firing damage/timing/effects remain provisional |
+| weapon_ammo_audit.json | Five weapon slots and source magazine/reserve handling; Shotgun 250-unit 100–175 splash; Minigun 300-unit 3–7 and 500-unit fixed-3 splash | Direct projectile damage/timing remain provisional; Tank and Flamethrower source effects await those weapon systems |
 | custom_skin.json | HUD uses source “Ammo:” label/tooltip and GOLD → “Zombies Killed” mapping | Original Warcraft UI skin itself is not reproduced |
 | infected_combat_audit.json | +1 score for each qualifying infected death, shown once as Zombies Killed | Per-run only; no persistent resource/save system |
 | infected_systems_audit.json / trigger catalogs | Last Stand and Survival source behavior partially implemented | AI targeting and inherited unit stats remain adaptations/provisional |
@@ -49,6 +49,6 @@ No original W3X, JASS, pathing, object-table, or unresolved source evidence was 
 
 - **Prototype spawn cleanup:** removed the obsolete random-near-player `spawn()` routine, its unused timer, and its unused day/night cap. The source-derived six-region Night trigger is now the non-wave mode spawn path; there is no second generic spawn stream.
 
-- `resolved_doodad_placements.csv` was removed as a reduced duplicate of `resolved_doodad_placements.json` (same 6,063 placement records; JSON retains the richer resolved definitions). The full `world_grid_alignment.json`, raw `doodads.json`, terrain data, source archive, and workbench remain.
+- `resolved_doodad_placements.csv` was removed as a reduced duplicate of `resolved_doodad_placements.json` (same 6,063 placement records; JSON retains the richer resolved definitions). `world_grid_alignment_summary.json` was removed because it is an exact top-level subset of `world_grid_alignment.json` (same metadata and summary object). The full `world_grid_alignment.json`, raw `doodads.json`, terrain data, source archive, and workbench remain.
 - `source_object_catalog.csv` was removed after verifying all 433 rows map one-to-one to `source_object_manifest.json`; its flattened fields are recoverable from the manifest's object modifications. `aux_object_catalog.csv` remains because its 13 W3H/W3Q records are not represented in that manifest.
 - Stair portal and House infected behavior were merged from `gg_trg_House_To_Lab`, `gg_trg_Lab_To_House`, `gg_trg_House_to_Rooms`, `gg_trg_Rooms_to_House`, and `gg_trg_House`; their source regions and counters are now represented in the active runtime.

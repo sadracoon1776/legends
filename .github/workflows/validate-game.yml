@@ -59,6 +59,12 @@ jobs:
           assert "houseSpawnClock=10" in game
           assert "z.houseOrderDelay=10" in game
           assert "const dark=isNight()" in game
+          assert "function sourceAreaDamage(center,radius,minDamage,maxDamage)" in game
+          assert "sourceAreaDamage(center,250,100,175)" in game
+          assert "sourceAreaDamage(center,300,3,7)" in game
+          assert "sourceAreaDamage(center,500,3,3)" in game
+          assert "shotEvent={splashApplied:false}" in game
+          assert "sourceWeaponSplash(s.weapon,z,s.shotEvent)" in game
           assert "function spawn(){" not in game
           assert "spawnTimer=0" not in game
           assert "cap=dark?28:9" not in game
