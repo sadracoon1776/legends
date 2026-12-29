@@ -134,3 +134,8 @@ The source item-use triggers confirm these fixed pickup mappings: `I003` → M16
 - The browser's +18 reserve amount per Ammo Box remains provisional because the source I00C charge count has not been resolved from the object table.
 - Six fixed `I006` Stimpack pickups now apply a 15-second movement-speed boost, matching the original item description; the browser's 1.35× speed multiplier is provisional because the source does not specify a numeric increase.
 - The remaining 97 non-ammo fixed placements are inspect-only pending their own verified effects.
+
+
+## Story progression barriers
+
+The browser Story mode now applies all three source hero-only progression barriers using their exact JASS entry regions and teleport destinations (Region_088, Region_097, Region_094). Mission 3 releases the first barrier. Mission 7 and Mission 8 UV-light release states remain pending the conversion of those mission-success actions. CI checks the source conditions, regions, destinations, runtime definitions, and region geometry.

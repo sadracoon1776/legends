@@ -167,3 +167,10 @@ The 12 sectors that previously failed under compression mask `0x41` now decode t
 This improves source extraction and asset availability, but does not increase the gameplay-completion estimate: recovered models/textures still need mapping to world placements and browser rendering, and WAVE files need mapping to sound events. All previously identified gameplay workstreams remain open.
 
 CI regenerates the report and recovery bundle directly from the embedded original W3X in `I_Am_Legend_Source_Archive.html`, tests/vets the Go codec, converts BLP1 textures, validates WAVE files, and commits generated artifacts directly to `main`.
+
+
+## Story progression barrier increment — 2026-12-29
+
+The three source progression barriers are now active in browser Story mode. The JASS triggers `gg_trg_Prevent`, `gg_trg_Prevent_Copy`, and `gg_trg_Prevent_Copy_2` are hero-only entry-region triggers. They move the entering hero to the center of Region_088, Region_097, and Region_094 respectively. The browser uses the exact recovered Region_083/085/086/087/088/094/095/096/097 rectangles and a short teleport cooldown to prevent repeated application while the player is repositioned.
+
+The first barrier is released by the already-integrated Mission 3 success state. Separate release flags are reserved for Mission 7 and Mission 8 UV-light success; those remain active until the corresponding mission completion actions are converted. Entering these regions in a vehicle does not trigger the browser barrier, matching the source hero-only condition. This is a bounded world-progression integration, not a claim that the Story campaign is complete.

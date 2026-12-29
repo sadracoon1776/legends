@@ -37,10 +37,11 @@ Generated HTML report duplicates and superseded ZIP snapshots were removed durin
 - House/Lab/Rooms portals with source stair counters and night House infected behavior.
 - Source-derived gate destructibles, infected data, and +1 score for each qualifying infected death, displayed as Zombies Killed.
 - In-game Quest Journal containing 16 recovered Story trigger records. This is a source index, not a complete Story simulation.
+- Three source-backed, hero-only Story progression barriers with original entry regions and teleport destinations. Mission 3 releases the first barrier; Mission 7 and Mission 8 release logic is still pending.
 
 ## Remaining conversion work
 
-Original pathing/collision, many object definitions, mapping recovered models to world placements and browser rendering, 97 remaining static item effects, Tank weapon behavior, infected abilities/lifecycle, buff/upgrade systems, Story mission mechanics, and Death Match remain unfinished. The WPM pathing data is preserved but its orientation and flag semantics are not yet verified for collision. Some inherited unit stats, browser movement/targeting, projectile damage/timing, and world interactions remain provisional.
+Original WPM pathing/collision is integrated and source-checked; interactive movement tests remain. Many object definitions, mapping recovered models to world placements and gameplay rendering, 97 remaining static item effects, Tank acquisition/combat, infected abilities/lifecycle, buffs/upgrades, most Story mission mechanics, and Death Match remain unfinished. Three source-backed, hero-only Story progression barriers now use their original regions and teleport destinations; the Mission 7 and Mission 8 release conditions remain pending those mission implementations. Some inherited unit stats, browser movement/targeting, projectile damage/timing, and world interactions remain provisional.
 
 Persistent progression/save-load and multiplayer behavior are not yet ported.
 
@@ -53,3 +54,8 @@ WASD move/drive · Mouse aim · Click fire · R reload · Q drop one Ammo Box fo
 - Keep source-confirmed behavior distinct from browser adaptations and unresolved values.
 - Do not delete original evidence until its unique information has been incorporated and independently preserved in a canonical source bundle.
 - Run the repository validation workflow before calling a code change verified.
+
+
+## Recovered model tools
+
+The offline model viewer can inspect the recovered static and animated MDX assets with their BLP textures and export transparent eight-direction sprite sheets. These exports are an intermediate asset-conversion step; each model still needs a verified mapping to its original world object before it is used in gameplay.

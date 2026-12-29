@@ -287,6 +287,25 @@ assert [b["disabled_by"] for b in support["progression_barriers"]] == [
     "Mission 7 success (Trig_Mission_7_Actions).",
     "Mission 8 UV-light success (Trig_Mission_8New_Actions)."
 ]
+assert [b["event_regions"] for b in support["progression_barriers"]] == [
+    ["gg_rct_Region_085","gg_rct_Region_086","gg_rct_Region_087"],
+    ["gg_rct_Region_095","gg_rct_Region_096"],
+    ["gg_rct_Region_083"]
+]
+assert all(b["condition"] == "Entering unit is a hero." for b in support["progression_barriers"])
+assert [b["action"] for b in support["progression_barriers"]] == [
+    "Move entering hero to the center of gg_rct_Region_088.",
+    "Move entering hero to the center of gg_rct_Region_097.",
+    "Move entering hero to the center of gg_rct_Region_094."
+]
+assert "function sourceStoryApplyBarrier(dt)" in game
+assert "storyPreventCopyDisabled=false,storyPreventCopy2Disabled=false,storyBarrierCooldown=0" in game
+assert "{enabled:!storyPreventDisabled,regions:['region085','region086','region087'],destination:'region088'}" in game
+assert "{enabled:!storyPreventCopyDisabled,regions:['region095','region096'],destination:'region097'}" in game
+assert "{enabled:!storyPreventCopy2Disabled,regions:['region083'],destination:'region094'}" in game
+assert "if(sourceStoryApplyBarrier(dt))return" in game
+assert "storyBarrierCooldown=0.75" in game
+
 assert support["sewer_system"]["periodic_spawns"]["interval_seconds"] == 60
 assert sum(g["count"] for g in support["sewer_system"]["periodic_spawns"]["spawn_groups"]) == 15
 assert len(support["elevators"]) == 3

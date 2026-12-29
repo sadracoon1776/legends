@@ -104,3 +104,11 @@ CI verifies that the browser runtime embeds 164 additional fixed item placements
 - The active runtime embeds a compact catalog derived from custom item records in `source_object_manifest.json`, including rawcodes, base-item IDs, and recovered descriptions.
 - Inspecting an unported fixed item displays its source description and base-item ID when available. Items without a recovered description are labeled explicitly.
 - This integration does not grant unverified pickup effects: the remaining 97 non-ammo fixed placements remain inspect-only pending source behavior verification. CI checks the catalog and its use in the inspection path.
+
+
+## Story progression barriers
+
+- CI checks the three source barrier trigger regions, hero-only conditions, destination regions, and the corresponding `disabled_by` mission milestones against the recovered campaign-support catalog.
+- The runtime applies the exact Region_088, Region_097, and Region_094 centers, only in Story mode and only while the player is on foot (the source conditions require a hero).
+- Mission 3 success releases the first barrier. Mission 7 and Mission 8 release flags remain false until those mission success actions are implemented; the browser does not pretend those missions are complete.
+- CI checks the runtime barrier definitions, cooldown, and exact source-region geometry. This does not replace interactive browser play-testing.
