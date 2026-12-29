@@ -2401,13 +2401,32 @@
       "no_button_variable": "udg_No",
       "default_branch": null
     },
-    "source_status": "Post-Mission 10 hero transition, Region_057 end briefing, exact source dialogue strings, 30000+boost XP scope, camera setups, end dialog labels, and Yes/No selection branches recovered. Browser implementation is metadata-only; end transition, multi-unit teleport, source camera interpolation, group-wide XP, and modal choice are not yet playable.",
+    "source_status": "Post-Mission 10 hero transition, Region_057 end briefing, exact source dialogue strings, 30000+boost XP scope, camera setups, end dialog labels, and Yes/No selection branches recovered. Browser implements a single-player approximation of the hero exit, 30000+boost XP ledger award, ending text sequence, and Y/N choice. Camera interpolation, all-player/all-unit scope, and Warcraft dialog UI are not reproduced.",
     "limitations": [
-      "Browser does not implement this source ending sequence or final dialog.",
-      "Source player decision is registered only for Player(0); the source uses Player(0)'s name in the announcement.",
-      "Yes branch moves all heroes to Region_055, not an explicitly named city location; the 'back to city' label is the source's own narrative wording.",
-      "No branch destroys the selection trigger and performs no additional action."
-    ]
+      "Browser does not reproduce Warcraft camera interpolation, cinematic mode, or source sound playback.",
+      "Source awards XP to all units in the playable map whose owner is not Player(11); browser currently applies the amount to its single-player story XP ledger.",
+      "The source Yes branch relocates every hero to Region_055 and pans all player cameras; browser currently relocates only the local player.",
+      "The source dialog is a Warcraft dialog displayed to Player(0); browser uses Y/N keyboard input instead."
+    ],
+    "browser_status": {
+      "implemented": [
+        "Mission 10 final hero entry transition through Regions 055, 056, and 057",
+        "single-player story XP ledger award of 30000 + difficulty bonus",
+        "source ending text sequence and source wait timings",
+        "Y/N keyboard choice corresponding to Player(0) Yes/No branches"
+      ],
+      "approximations": [
+        "Region_056 teleport and Region_057 move order are represented as immediate single-player position changes around the source two-second wait",
+        "Camera_009 and Camera_010 are recorded as source references; camera interpolation is not simulated",
+        "XP is added to the browser's single-player story XP ledger rather than every source unit owned by Players 0-10",
+        "Yes branch moves the browser player to Region_055; it does not relocate every hero unit or reproduce the source dialog widget"
+      ],
+      "pending": [
+        "exact camera movement and cinematic presentation",
+        "source-wide hero relocation and player ownership semantics",
+        "source sound playback and Warcraft dialog presentation"
+      ]
+    }
   },
   "campaign_support": {
     "story_mode_entry": {
