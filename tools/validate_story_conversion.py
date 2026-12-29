@@ -167,7 +167,36 @@ assert "storyMission6Extraction={...SOURCE_STORY_UNITS.mission_6,sourceEventReco
 assert "spawned:false,sourceOrderRecorded:true" in game
 assert "storyMission6Phase===1" in game and "storyMission6Phase===2" in game
 assert "Mission 6 extraction deployment recorded" in game
-print("Validated Mission 6 radio-entry timing, extraction spawn/order metadata, vision parameters, arrival trigger conditions, and both survivor branches.")
+assert "function sourceStoryMission6HandleArrival(enteringUnit)" in game
+assert "enteringUnit.rawcode!==arrival.condition.entering_unit_rawcode" in game
+assert "enteringUnit.ownerPlayerSlot===11" in game
+assert "sourceStoryInside('radio2',enteringUnit.x,enteringUnit.y)" in game
+assert "remaining=survivors.filter(a=>a.alive!==false&&!a.removed)" in game
+assert "storyXp+=arrival.success_branch.xp_base+storyExpBoost" in game
+assert "for(const actor of survivors)actor.removed=true" in game
+assert "storyMission6ArrivalState={branch:'all_survivors_lost'" in game
+assert "arrival.no_survivors_branch.delay_seconds" in game
+assert "storyMission7Enabled=true" in game
+assert "storyMission6ArrivalState=null;storyMission7Enabled=false" in game
+assert "pendingUntilUnitsAreSimulated:true" in game
+assert "Mission 7 is enabled by the resolved Mission 6 survivor branch" in game
+assert "Mission 7 awaits the verified extraction outcome" in game
+
+# The branch evaluator must preserve the source gate: only a non-enemy hmtt
+# physically entering Radio_2 can resolve either survivor outcome.
+def _mission6_arrival_accepted(rawcode, owner_slot, inside_radio2):
+    return rawcode == arrival6["condition"]["entering_unit_rawcode"] and owner_slot != 11 and inside_radio2
+
+assert _mission6_arrival_accepted("hmtt", 8, True)
+assert _mission6_arrival_accepted("hmtt", 0, True)
+assert not _mission6_arrival_accepted("hmtt", 11, True)
+assert not _mission6_arrival_accepted("zmar", 8, True)
+assert not _mission6_arrival_accepted("hmtt", 8, False)
+assert arrival6["success_branch"]["xp_base"] == 5000
+assert arrival6["success_branch"]["delay_after_trigger_enabled_seconds"] == 30
+assert arrival6["no_survivors_branch"]["delay_seconds"] == 40
+assert len(arrival6["survivor_source_refs"]) == 9
+print("Validated Mission 6 radio-entry timing, extraction spawn/order metadata, vision parameters, source-gated arrival resolver, both survivor outcomes, and Mission 7 activation delays.")
 
 # Mission 7: source-authentic 22-target completion gate and objective regions.
 assert runtime['region043']['sourceBounds'] == [10112, 2528, 10176, 2688]
