@@ -605,11 +605,11 @@ assert "GetRectCenter(gg_rct_Region_083)" in mission8_lights_actions_jass
 mission9_init_jass = source_function("InitTrig_Mission_9")
 assert "TriggerRegisterUnitEvent(gg_trg_Mission_9,gg_unit_h006_0137,EVENT_UNIT_DEATH)" in mission9_init_jass
 sample_condition_jass = source_function("Trig_Mission__9_Func013C")
-sample_jass_slots = re.findall(r"UnitItemInSlotBJ\(GetEnteringUnit\(\),(\d+)\)=='I00A'", sample_condition_jass)
+sample_jass_slots = re.findall(r"GetItemTypeId\(UnitItemInSlotBJ\(GetEnteringUnit\(\),(\d+)\)\)=='I00A'", sample_condition_jass)
 assert sample_jass_slots == ["1", "2", "3", "4", "5", "6"]
 assert "RemoveItem(GetItemOfTypeFromUnitBJ(GetEnteringUnit(),'I00A'))" in source_function("Trig_Mission__9_Actions")
 cure_condition_jass = source_function("Trig_Mission___9_Func024C")
-cure_jass_slots = re.findall(r"UnitItemInSlotBJ\(GetEnteringUnit\(\),(\d+)\)=='I00D'", cure_condition_jass)
+cure_jass_slots = re.findall(r"GetItemTypeId\(UnitItemInSlotBJ\(GetEnteringUnit\(\),(\d+)\)\)=='I00D'", cure_condition_jass)
 assert cure_jass_slots == ["1", "2", "3", "4", "5", "6"]
 cure_actions_jass = source_function("Trig_Mission___9_Actions")
 assert "StartTimerBJ(udg_CureTimer,false,300.00)" in cure_actions_jass
