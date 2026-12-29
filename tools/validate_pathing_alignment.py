@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import math
+import zipfile
 from pathlib import Path
 
 
@@ -41,6 +42,22 @@ def main() -> None:
     info = json.loads(Path("map_info.json").read_text(encoding="utf-8"))
     minimap = json.loads(Path("minimap_markers.json").read_text(encoding="utf-8"))
     players = info["player_records"]
+    with zipfile.ZipFile("I_Am_Legend_Source_Workbench.zip") as archive:
+        wpm_names = [
+            name for name in archive.namelist()
+            if Path(name).name.lower() == "war3map.wpm"
+        ]
+        if len(wpm_names) != 1:
+            raise SystemExit(f"Expected one WPM source member, found {len(wpm_names)}")
+        wpm = archive.read(wpm_names[0])
+    if wpm[:4] != b"MP3W":
+        raise SystemExit("Invalid WPM magic")
+    version, width, height = __import__("struct").unpack_from("<III", wpm, 4)
+    if (version, width, height) != (0, GRID_SIZE, GRID_SIZE):
+        raise SystemExit(f"Unexpected WPM header: {(version, width, height)}")
+    flags = wpm[16:16 + GRID_SIZE * GRID_SIZE]
+    if len(flags) != GRID_SIZE * GRID_SIZE:
+        raise SystemExit("WPM cell array length mismatch")
     markers = [m for m in minimap["markers"] if m["type_raw"] == 2]
     if len(players) != len(markers):
         raise SystemExit(
@@ -88,6 +105,32 @@ def main() -> None:
         })
 
     max_error = max(errors)
+    walkable_landmarks = [
+        ("Player 0 start", -2752, 640),
+        ("Zombies_Spawn1", -8704, 11376),
+        ("Church", -14272, -5840),
+        ("Street_Corner", 496, 9200),
+        ("Zombie_Spawn_2", 4672, -15232),
+        ("In_Building", 5744, -3120),
+        ("Zombie_Spawn3", -11296, -8160),
+    ]
+    walkable_checks = []
+    for label, world_x, world_y in walkable_landmarks:
+        col = math.floor((world_x - ORIGIN) / CELL_SIZE)
+        row = GRID_SIZE - 1 - math.floor((world_y - ORIGIN) / CELL_SIZE)
+        value = flags[row * GRID_SIZE + col]
+        if value & 0x02:
+            raise SystemExit(
+                f"Expected walkable source landmark {label} has WPM flag 0x{value:02X}"
+            )
+        walkable_checks.append({"landmark": label, "cell": [col, row], "flag": value})
+    blocked_edges = [[0, 0], [0, 512], [512, 0], [1023, 1023]]
+    for col, row in blocked_edges:
+        value = flags[row * GRID_SIZE + col]
+        if not value & 0x02:
+            raise SystemExit(
+                f"Expected blocked WPM boundary at [{col}, {row}], got 0x{value:02X}"
+            )
     if max_error > MAX_MATCH_ERROR:
         raise SystemExit(
             f"Y-inverted WPM alignment exceeds tolerance: max error {max_error:.3f}"
@@ -108,6 +151,8 @@ def main() -> None:
             "row=1023-floor((world_y+16384)/32)"
         ),
         "y_inverted_max_marker_error": round(max_error, 3),
+        "walkable_landmark_checks": walkable_checks,
+        "blocked_boundary_checks": len(blocked_edges),
         "direct_y_total_marker_error": round(direct_total, 3),
         "matches": matches,
         "interpretation": (
