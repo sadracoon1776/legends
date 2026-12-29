@@ -1,6 +1,6 @@
 # Complete repository file integration matrix
 
-Audited against the complete `main` tree: 45 tracked files across 4 directories (49 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
+Audited against the complete `main` tree: 46 tracked files across 4 directories (50 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
 
 ## Runtime and canonical launch files
 
@@ -28,6 +28,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `inspect_mpq.py` | MPQ inspection utility | Supports source extraction/recovery | Keep with source tooling |
 | `tools/inspect_wpm.py` | Reproducible WPM payload inspector | Reads the canonical workbench ZIP and validates MP3W header, 1024 × 1024 dimensions, payload size, and raw flag histogram; does not infer axis orientation or flag semantics | Keep; CI pathing-source integrity check |
 | `tools/validate_pathing_alignment.py` | WPM row-orientation landmark validator | Cross-checks all 11 W3I player starts against all 11 type-2 minimap markers and verifies top-down Y inversion; does not claim full cell collision validation | Keep; CI geometry check |
+| `tools/build_pathing_payload.py` | WPM-to-browser collision payload builder | Extracts the validated 0x02 no-walk bit, run-length encodes the 1024 × 1024 grid, embeds it into both standalone HTML entry points, and verifies round-trip integrity | Keep; deterministic runtime data builder |
 
 ## Gameplay and trigger evidence
 
