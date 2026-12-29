@@ -16,7 +16,12 @@ try {
     await page.waitForSelector("#gameMode");
     await page.locator("#gameMode").selectOption(mode);
     await page.locator("#start").click();
-    try {\n      await page.waitForFunction(() => !document.querySelector("#hud").classList.contains("hidden"), null, { timeout: 5000 });\n    } catch (error) {\n      if (pageErrors.length) throw new Error("Browser runtime error in " + mode + ": " + pageErrors.join("; "));\n      throw error;\n    }
+    try {
+      await page.waitForFunction(() => !document.querySelector("#hud").classList.contains("hidden"), null, { timeout: 5000 });
+    } catch (error) {
+      if (pageErrors.length) throw new Error("Browser runtime error in " + mode + ": " + pageErrors.join("; "));
+      throw error;
+    }
     await page.waitForTimeout(250);
 
     const result = await page.evaluate(() => ({
