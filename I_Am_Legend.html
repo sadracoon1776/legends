@@ -479,8 +479,37 @@ function sourceStoryMission10Update(dt){
  const gate= g=>gates.find(o=>o.id===g);
  for(const id of ['DTg3_2747','DTg5_0001']){const o=gate(id);if(o)o.open=false}
  const destroyed=gate('DTg7_3460');if(destroyed){destroyed.destroyed=true;destroyed.open=false}
- storyMission10Followup={trigger:'gg_trg_Untitled_Trigger_003',pingRegion:'gg_rct_Region_055',pingDurationSeconds:20,sourceEnabled:true,browserImplemented:false,otherUnitRelocationRegion:'gg_rct_Region_053',cleanupRawcodes:['h002','h00A','h00B','h008','o000','nzom']};
+ storyMission10Followup={trigger:'gg_trg_Untitled_Trigger_003',pingRegion:'gg_rct_Region_055',pingDurationSeconds:20,sourceEnabled:false,enableTimer:56.3,heroEntryRegion:'gg_rct_Region_055',teleportRegion:'gg_rct_Region_056',moveOrderRegion:'gg_rct_Region_057',gate:'LTe1_2280',camera:'Camera_009',browserImplemented:true,otherUnitRelocationRegion:'gg_rct_Region_053',cleanupRawcodes:['h002','h00A','h00B','h008','o000','nzom'],entryWasInside:sourceStoryInside('region055'),phase:0,timer:0,completed:false};
+ storyMission10Followup.timer=storyMission10Followup.enableTimer;
  toast('MISSION 10 · SOURCE SUCCESS BRANCH RECORDED · FINAL CINEMATIC NOT SIMULATED');updateQuestUI();
+}
+function sourceStoryMission10FollowupUpdate(dt){
+ const f=storyMission10Followup;
+ if(!f||storyMission10Phase!==2||storyMission10Failure)return;
+ if(!f.sourceEnabled){
+  f.enableTimer=Math.max(0,f.enableTimer-dt);
+  if(f.enableTimer<=0){f.sourceEnabled=true;f.entryWasInside=sourceStoryInside('region055');toast('MISSION 10 · FINAL EXIT OPEN · REACH REGION 055');updateQuestUI()}
+  return;
+ }
+ const inside=sourceStoryInside('region055');
+ if(f.phase===0){
+  if(inside&&!f.entryWasInside){
+   const r=SOURCE_STORY_REGIONS.region056;
+   player.x=(r.x1+r.x2)/2;player.y=(r.y1+r.y2)/2;
+   f.phase=1;f.timer=2;f.heroEntered=true;f.teleported=true;f.cameraApplied='Camera_009';f.gateOpened=true;
+   toast('FINAL EXIT · TELEPORTED TO REGION 056');
+  }
+  f.entryWasInside=inside;
+ }else if(f.phase===1){
+  f.timer=Math.max(0,f.timer-dt);
+  if(f.timer<=0){
+   const r=SOURCE_STORY_REGIONS.region057;
+   player.x=(r.x1+r.x2)/2;player.y=(r.y1+r.y2)/2;
+   f.phase=2;f.moveOrderIssued=true;f.completed=true;
+   toast('FINAL EXIT · REGION 057 REACHED');
+   updateQuestUI();
+  }
+ }
 }
 function sourceStoryMission6Update(dt){
  const state=storyMission6ArrivalState;
@@ -612,6 +641,7 @@ function sourceStoryUpdate(dt){if(gameMode!=='story')return;if(sourceStoryApplyB
  sourceStoryMission6Update(dt);
  sourceStoryMission7Update(dt);
  sourceStoryMission8Update(dt);\n sourceStoryMission9Update(dt);\n sourceStoryMission10Update(dt);
+ sourceStoryMission10FollowupUpdate(dt);
  if(storyMission6Triggered&&storyMission6Phase>0&&storyMission6Phase<4){
   storyMission6Timer-=dt;
   if(storyMission6Timer<=0){
