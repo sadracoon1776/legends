@@ -350,9 +350,9 @@
       "action_function": "Trig_Untitled_Trigger_006_Actions",
       "action": "CustomDefeatBJ(ConvertedPlayer(GetForLoopIndexA()), TRIGSTR_1284) for loop indices 1 through 10.",
       "source_lines": {
-        "condition": 9274,
-        "action": 9284,
-        "initializer": 9294
+        "condition": 9244,
+        "action": 9280,
+        "initializer": 9289
       },
       "status": "Source-confirmed enable action; browser failure check pending until survivor damage/death is implemented."
     }

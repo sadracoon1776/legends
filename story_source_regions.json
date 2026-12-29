@@ -77,7 +77,7 @@
         18624,
         9248
       ],
-      "jass_line": 3222,
+      "jass_line": 3221,
       "trigger": "InitTrig_Mission_4"
     },
     {
@@ -95,7 +95,7 @@
         19648,
         8384
       ],
-      "jass_line": 3222,
+      "jass_line": 3221,
       "trigger": "InitTrig_Mission_4"
     },
     {
@@ -113,7 +113,7 @@
         3328,
         19968
       ],
-      "jass_line": 3222,
+      "jass_line": 3221,
       "trigger": "InitTrig_Mission_4"
     },
     {
@@ -131,7 +131,7 @@
         3136,
         19488
       ],
-      "jass_line": 3222,
+      "jass_line": 3221,
       "trigger": "InitTrig_Mission_4"
     }
   ],
