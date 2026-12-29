@@ -23,7 +23,7 @@ jobs:
         run: npm install --prefix tools/model-catalog --no-audit --no-fund
       - name: Check MDX catalog script
         run: node --check tools/model-catalog/catalog_models.mjs
-      - name: Build standalone recovered-model viewer
+      - name: Build and verify standalone recovered-model viewer
         run: npm run --prefix tools/model-catalog build:preview
       - name: Install BLP conversion dependency
         run: python3 -m pip install Pillow

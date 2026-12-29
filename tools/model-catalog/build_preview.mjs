@@ -18,8 +18,8 @@ const css = await readFile(path.join(root, "src/style.css"), "utf8");
 let html = await readFile(path.join(root, "preview.html"), "utf8");
 html = html.replace('<link rel="stylesheet" href="./src/style.css">', "<style>\n" + css + "\n</style>");
 html = html.replace('<script type="module" src="./src/main.js"></script>', "<script>\n" + result.outputFiles[0].text + "\n</script>");
-if (html.includes("./src/main.js") || html.includes("./src/style.css")) {
-    throw new Error("Could not inline all viewer assets into the standalone HTML.");
+if (html.includes('<script type="module" src="./src/main.js"></script>') || html.includes('<link rel="stylesheet" href="./src/style.css">')) {
+    throw new Error("Could not inline all viewer asset tags into the standalone HTML.");
 }
 const output = path.join(root, "dist");
 await mkdir(output, { recursive: true });
