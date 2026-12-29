@@ -14,6 +14,7 @@ The two active HTML files are byte-identical and self-contained. The active buil
 - [Full offline source archive](./I_Am_Legend_Source_Archive.html) — the preserved 162-record archive, including the original W3X map, recovered source payloads, audits, assets, tools, and tests.
 - [Source workbench ZIP](./I_Am_Legend_Source_Workbench.zip) — canonical extracted-data/tool/test bundle, including pathing and object-definition data not yet fully merged into the active runtime.
 - [Source integration index](./docs/SOURCE_INTEGRATION_INDEX.md) — integrated systems, remaining evidence, and conversion priorities.
+- [Consolidated source audit summary](./source_audit_summary.json) — combined pathing, object-resolution, shadow-payload, and auxiliary object-table summaries.
 - [Complete file integration matrix](./docs/FILE_INTEGRATION_MATRIX.md) — audit of every tracked file, its role, game-integration state, and retention decision.
 - [Conversion status](./SOURCE_STATUS.md) and [verification record](./docs/VERIFICATION.md).
 

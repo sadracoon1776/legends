@@ -45,7 +45,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `custom_skin.json` | Original UI/skin strings | HUD labels and kill-score mapping partly converted | Keep |
 | `custom_skin_asset_audit.json` | Skin asset verification | Reference and asset provenance | Keep |
 | `aux_object_catalog.csv` | Auxiliary W3H/W3Q records | Not represented by the main object manifest | Keep |
-| `aux_object_tables_summary.json` | Auxiliary table summary | Supports auxiliary object interpretation | Keep |
+
 
 ## World, terrain, objects and map geometry
 
@@ -54,10 +54,10 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `terrain.json` | Original W3E terrain grid | 257×257 terrain embedded in the game | Keep as editable source |
 | `doodads.json` | Original W3D placement records | 6,063 placements embedded in the game | Keep as editable source |
 | `resolved_doodad_placements.json` | Resolved placement data | Placement set embedded; unresolved models remain | Keep |
-| `resolved_doodad_summary.json` | Resolution counts/summary | Audit summary | Keep; useful for checking resolution coverage |
+
 | `source_object_manifest.json` | Custom object definitions | Only a subset resolves to custom definitions; unresolved objects remain | Keep |
 | `map_info.json` | Original map metadata | Used for source map identity and configuration | Keep |
-| `pathing_summary.json` | WPM header and flag counts | Summary only; full pathing grid remains in workbench | Keep |
+
 | `pathing_source_index.png` | Pathing visualization | Reference only; pathing/collision not yet ported | Keep |
 | `world_grid_alignment.json` | Terrain/pathing/placement coordinate alignment | Geometric candidate; axis orientation and raw flag semantics unverified | Keep |
 | `world_grid_alignment_preview.png` | Alignment diagnostic image | Reference only | Keep |
@@ -65,7 +65,13 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `terrain_source_index.png` | Terrain diagnostic image | Reference only | Keep |
 | `minimap_markers.json` | Original minimap markers | Map navigation/reference data | Keep |
 | `minimap_marker_overlay.png` | Marker overlay preview | Reference only | Keep |
-| `shadow_map_audit.json` | Shadow map extraction audit | Shadow semantics not yet ported | Keep |
+
+
+## Consolidated source audit summary
+
+| File | Role | Game integration | Decision |
+|---|---|---|---|
+| `source_audit_summary.json` | Canonical consolidation of WPM header/flag counts, resolved doodad coverage by FourCC, raw shadow payload audit, and auxiliary W3H/W3Q table summary | Preserves all four original summary records without discarding underlying source datasets | Keep as the single summary record |
 
 ## MPQ extraction diagnostics and source asset
 
@@ -90,7 +96,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 
 The tracked tree has one exact duplicate-content group: `index.html` and `I_Am_Legend.html`. They are deliberately retained because they are the Pages entry point and standalone game entry point, respectively.
 
-Earlier committed cleanup already removed superseded generated HTML reports, old packaged snapshots, redundant placement exports, the flattened object catalog, duplicate images, obsolete random-spawn code, unrelated artifacts, and the now-consolidated `docs/PROJECT_LAYOUT.md` summary. Those deletions are recorded in the commit history and integration documentation.
+Earlier committed cleanup already removed superseded generated HTML reports, old packaged snapshots, redundant placement exports, the flattened object catalog, duplicate images, obsolete random-spawn code, unrelated artifacts, and the now-consolidated `docs/PROJECT_LAYOUT.md` summary. This pass merged `pathing_summary.json`, `resolved_doodad_summary.json`, `shadow_map_audit.json`, and `aux_object_tables_summary.json` without loss into `source_audit_summary.json`, then removed the four standalone summary files. Those deletions are recorded in the commit history and integration documentation.
 
 No other current file is safe to delete merely because some of its contents have been used. The remaining machine-readable source records, audits, images, and extraction diagnostics support unfinished Story, Death Match, pathing/collision, object/model, infected lifecycle, vehicle/weapon, buff, upgrade, and progression work. The 164 additional static item placements are represented in the runtime: 43 source weapon pickups now equip browser weapons through source-trigger mappings, while 121 remain inspectable pending effects. The canonical archive/workbench preserve recovery options, while the top-level structured files keep active conversion and review practical.
 
