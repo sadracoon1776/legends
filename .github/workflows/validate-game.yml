@@ -143,3 +143,6 @@ jobs:
               assert not pathlib.Path(obsolete).exists(), f"Superseded summary remains: {obsolete}"
           print(f"Validated {len(missions)} source Story trigger records and consolidated source audit summary.")
           PY
+
+      - name: Verify original WPM pathing payload
+        run: python3 tools/inspect_wpm.py
