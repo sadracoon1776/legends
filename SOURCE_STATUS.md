@@ -8,6 +8,8 @@ The recovered JASS source is war3map.j (589,956 bytes; 13,789 lines; 1,128 funct
 
 ## Terrain and placements
 
+- The browser-controlled survivor starts at original map Player 0: W3I `(-2,752, 640)` plus the `16,384` world-coordinate translation gives `(13,632, 17,024)`. The active runtime uses a named source constant and CI checks the binding. Remaining player records are not yet exposed as character selection.
+
 - W3E terrain: version 11, custom tileset Y, 257 × 257 vertices (66,049 total).
 - Original terrain origin: (-16,384, -16,384); vertex spacing: 128 world units.
 - 6,063 regular W3D placements across 113 raw FourCC IDs, plus 7 special doodad entries.
