@@ -45,7 +45,7 @@ The historical extracted Python test suite previously reported **63 passed, 1 fa
 - Shotgun hit events apply one source splash per browser shot: 250 world units, randomized 100–175 damage per eligible infected.
 - Minigun hit events apply both source trigger effects: 300 world units for randomized 3–7 damage, and 500 world units for fixed 3 damage.
 - The browser shotgun's six visual pellets share one source attack-event marker so the area-damage callback is not multiplied by pellet count.
-- Tank and Flamethrower callbacks remain source-evidence-only until those weapons exist in the active browser loadout.
+- Tank (`h00B`) behavior remains source-evidence-only. Flamethrower (`N003`) is now in the browser loadout and applies the source-derived 300-unit, randomized 3–7 area callback on projectile impact (browser adaptation).
 
 
 ## Original ammunition box placement merge
@@ -74,7 +74,7 @@ CI verifies that the browser runtime embeds 164 additional fixed item placements
 - JASS item-use handlers identify `I003` as M16, `I00J` as SMG, `I002` as Shotgun, `I00B` as Minigun, and `I00F` as Laser Gun.
 - The 43 fixed placements across those five rawcodes now equip the corresponding browser weapon and are consumed on interaction. This is an explicit browser adaptation of source item-use behavior, not a claim of Warcraft inventory or unit-morph equivalence.
 - CI checks the rawcode-to-weapon mapping, consumption/equip path, prompt, and identical HTML launch files.
-- Flamethrower (`I000`) and Sniper Rifle (`I001`) remain inspect-only until their browser weapon systems are implemented. Other item effects also remain pending.
+- Flamethrower (`I000`/`N003`) and Sniper Rifle (`I001`/`N005`) now equip their browser weapons from the six fixed placements. Flamethrower area damage is source-derived; Sniper numeric damage/cadence remain provisional. The other 103 non-ammo item effects remain pending.
 
 
 ## Flamethrower and Sniper Rifle source weapon merge

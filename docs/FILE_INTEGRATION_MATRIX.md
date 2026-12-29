@@ -1,6 +1,6 @@
 # Complete repository file integration matrix
 
-Audited against the complete `main` tree: 45 tracked files across 3 directories (48 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
+Audited against the complete `main` tree: 42 tracked files across 3 directories (45 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
 
 ## Runtime and canonical launch files
 
@@ -98,7 +98,7 @@ The tracked tree has one exact duplicate-content group: `index.html` and `I_Am_L
 
 Earlier committed cleanup already removed superseded generated HTML reports, old packaged snapshots, redundant placement exports, the flattened object catalog, duplicate images, obsolete random-spawn code, unrelated artifacts, and the now-consolidated `docs/PROJECT_LAYOUT.md` summary. This pass merged `pathing_summary.json`, `resolved_doodad_summary.json`, `shadow_map_audit.json`, and `aux_object_tables_summary.json` without loss into `source_audit_summary.json`, then removed the four standalone summary files. Those deletions are recorded in the commit history and integration documentation.
 
-No other current file is safe to delete merely because some of its contents have been used. The remaining machine-readable source records, audits, images, and extraction diagnostics support unfinished Story, Death Match, pathing/collision, object/model, infected lifecycle, vehicle/weapon, buff, upgrade, and progression work. The 164 additional static item placements are represented in the runtime: 49 source weapon pickups now equip browser weapons through source-trigger mappings, while 103 remain inspectable pending effects. The canonical archive/workbench preserve recovery options, while the top-level structured files keep active conversion and review practical.
+No other current file is safe to delete merely because some of its contents have been used. The remaining machine-readable source records, audits, images, and extraction diagnostics support unfinished Story, Death Match, pathing/collision, object/model, infected lifecycle, Tank/vehicle behavior, the 103 remaining static item effects, buff, upgrade, and progression work. The 164 additional static item placements are represented in the runtime: 49 source weapon pickups now equip browser weapons through source-trigger mappings, while 103 remain inspectable pending effects. The canonical archive/workbench preserve recovery options, while the top-level structured files keep active conversion and review practical.
 
 
 ### Consolidated repository architecture and preservation rules

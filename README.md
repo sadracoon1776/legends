@@ -35,7 +35,7 @@ Generated HTML report duplicates and superseded ZIP snapshots were removed durin
 
 ## Remaining conversion work
 
-Original pathing/collision, many object definitions and imported models, Flamethrower and Sniper Rifle systems, other item effects, infected abilities/lifecycle, buff/upgrade systems, Story mission mechanics, and Death Match remain unfinished. The WPM pathing data is preserved but its orientation and flag semantics are not yet verified for collision. Some inherited unit stats, browser movement/targeting, projectile damage/timing, and world interactions remain provisional.
+Original pathing/collision, many object definitions and imported models, 103 remaining static item effects, Tank weapon behavior, infected abilities/lifecycle, buff/upgrade systems, Story mission mechanics, and Death Match remain unfinished. The WPM pathing data is preserved but its orientation and flag semantics are not yet verified for collision. Some inherited unit stats, browser movement/targeting, projectile damage/timing, and world interactions remain provisional.
 
 Persistent progression/save-load and multiplayer behavior are not yet ported.
 

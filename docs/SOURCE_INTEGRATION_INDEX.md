@@ -39,7 +39,7 @@ No remaining source file is removable merely because a portion of it has been us
 
 1. Validate WPM orientation and flags against known map landmarks; then implement tested collision/pathing.
 2. Resolve remaining custom/standard object definitions and imported models.
-3. Port remaining item effects and weapon systems, including Flamethrower and Sniper Rifle.
+3. Port the 103 remaining static item effects and resolve Tank weapon behavior; Flamethrower and Sniper Rifle are already selectable, with Sniper damage/cadence still provisional.
 4. Finish infected lifecycle/abilities, vehicle interactions, and buff/upgrade systems.
 5. Implement Story events and Death Match from their recovered trigger dependencies.
 6. Add persistent progression/save-load only after the source rules are corroborated.
