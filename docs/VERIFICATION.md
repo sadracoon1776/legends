@@ -20,3 +20,12 @@ The suite also contains environment-specific absolute paths for the original map
 
 - A full interactive browser play-through was not completed in this environment.
 - No claim is made that Story, Death Match, all original triggers, or all original models/animations have been fully converted.
+
+
+## Gameplay increment — infected kill bounty and archive split
+
+- Ported the source-confirmed infected death reward into the active single-file HTML5 build: +1 gold per infected killed by the player.
+- Added a visible `GOLD EARNED` run counter; it resets on page reload and is not a persistent economy/save system.
+- Source basis: `infected_combat_audit.json` (`infected_kill_reward`) and `war3map.j` lines 8603–8662.
+- Preserved the previous full 162-record archive-bearing HTML artifact at `I_Am_Legend_Source_Archive.html`; active `index.html` and `I_Am_Legend.html` are a compact runtime build and link to that preserved archive.
+- Full browser play-through remains unverified.

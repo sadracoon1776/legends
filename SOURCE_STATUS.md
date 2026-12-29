@@ -39,3 +39,15 @@ Important boundary: `war3map.doo` is now parsed with variable-length item-set ha
 - The original map preview is displayed on the start screen.
 
 The playable scene, object placements, building functions, vehicles, infected behavior, quests, dialogue, balance, and win/loss rules are **not yet verified against the original game**. The current synthetic city remains scaffolding. The next conversion work is to resolve the raw doodad/unit FourCCs against object definitions and imported visual resources, then map the original pathing and object placements into the 2.5D world before replacing the provisional city.
+
+
+## Latest gameplay conversion — infected kill bounty
+
+- Implemented the recovered `Untitled_Trigger_001` infected-death reward in the standalone browser game: each infected killed by the player awards +1 gold.
+- Source evidence: `infected_combat_audit.json`, system `infected_kill_reward`, JASS lines 8603–8662. The source trigger filters for hostile infected rawcodes and excludes neutral/passive or hostile killers before adding one player gold.
+- Browser implementation increments a visible `GOLD EARNED` counter alongside zombie kills. This is an in-run counter; save/load persistence and the broader Warcraft player economy are not yet ported.
+
+## Source archive preservation
+
+- The complete prior 162-record archive-bearing HTML build is preserved at `I_Am_Legend_Source_Archive.html`.
+- The active `I_Am_Legend.html` and `index.html` remain self-contained browser game files, but carry a compact archive notice instead of duplicating the multi-megabyte source archive payload. The title-screen link opens the preserved archive-bearing build.
