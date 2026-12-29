@@ -226,3 +226,12 @@ The Mission 7 roster audit parses the complete CreateUnitsForPlayer11 function: 
 The Story validator now cross-checks the late-campaign catalog against the original JASS function bodies: Mission 7's 22-unit all-dead predicate; Mission 8's six Parasite death handles and A00Y/two-site UV-light condition; Mission 9's six-slot I00A/I00D inventory checks and 300-second cure timer; and Mission 10's Robert life gate, zombie/gate actions, and success/failure branches. These checks verify source extraction and catalog fidelity only; they do not claim that the corresponding combat, inventory, cure, cinematic, or ending systems are playable in the browser.
 
 Verified CI run: https://github.com/sadracoon1776/legends/actions/runs/52559480110 (success). The browser entry points remain byte-identical.
+
+
+## Mission 8 browser gameplay increment — 2026-12-29
+
+Mission 8 now has a browser runtime sequence connected to Mission 7 completion. It deploys the six exact source-referenced `h003` Parasite placements and tracks all six deaths. The browser currently reuses the existing `e001` infected combat profile as a provisional stand-in; `h003` inherits `hpea` and its exact inherited combat statistics remain unresolved. The source Parasite model is also not yet reproduced in the browser renderer.
+
+After all six targets are defeated, the runtime follows the recovered dialogue/XP delay sequence and spawns four `I00K` UV Light items stacked at the exact center of Region_104. Entering Region_104 enables the build phase and marks Regions_068 and _067. The player can collect the four items and use the interaction key inside each region to place one `h00J` UV Light. When both sites contain a light, the browser follows the recovered 7,000 + difficulty XP sequence, releases `DTg7_1403`, and unlocks the Mission 9 objective.
+
+The build interaction is a browser adaptation of the source `A00Y` spell effect: the original ability's complete fields and casting semantics are not reconstructed, and the browser uses an explicit interaction at the two source regions. Group-wide Warcraft hero XP distribution is represented as Story XP, not simulated across multiple units. The source text IDs remain placeholders where resolved WTS text is unavailable. The validator now checks the six actor refs, four pickups, region-entry gate, both build sites, XP awards, cleanup protection, and Mission 9 transition. Both browser entry points are kept byte-identical.
