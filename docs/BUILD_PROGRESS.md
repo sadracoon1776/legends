@@ -7,7 +7,7 @@ Target: independent, single-player HTML5/browser recreation. Warcraft III is the
 
 ## Overall estimate
 
-**Approximately 45% of the planned single-player feature conversion is implemented.** This is a reasoned project estimate, not a percentage of source files parsed or automated test coverage. The map's primary terrain and placement payloads are embedded, and several core combat, pickup, infected, and mode systems are present. The remaining work is weighted toward large gameplay systems and validation, so the remaining 55% is not simply a list of small finishing touches.
+**Approximately 50% of the planned single-player feature conversion is implemented.** This is a reasoned project estimate, not a percentage of source files parsed or automated test coverage. The map's primary terrain and placement payloads are embedded, the seven-weapon/pickup systems are present, and the original WPM no-walk grid is now embedded in browser movement collision. The remaining work is weighted toward large gameplay systems and interactive verification, so the remaining 50% is not simply a list of small finishing touches.
 
 There are **8 major conversion workstreams remaining**. Several have partial implementations; none should be treated as complete until source behavior and browser behavior have both been checked.
 
@@ -31,7 +31,7 @@ The remaining 97 of the 164 non-ammo fixed placements are inspect-only. Their so
 
 ## Remaining workstreams — 8
 
-1. **WPM pathing and collision — highest priority.** Validate the 1024 × 1024 grid's row/axis orientation and raw flag meanings against known walkable and blocked landmarks. Then convert it into browser movement collision and infected navigation. Current browser collision only checks simplified building and gate rectangles.
+1. **WPM pathing and collision — integrated; needs play-testing and navigation.** The 1024 × 1024 no-walk grid is embedded in both HTML entry points and is now consulted by player, infected, and vehicle movement through the shared collision check. The source grid's top-down Y orientation is corroborated by all 11 W3I player starts against all 11 type-2 MMP markers (maximum mismatch 6.464 on the 255-unit minimap scale). CI also checks seven source-derived walkable landmarks and four blocked map-edge cells. Interactive browser tests are still needed for doors, stairs, tight passages, infected navigation, and false-positive blocking.
 2. **World/object fidelity.** Resolve standard and custom object IDs, imported models, destructible behavior, water, shadows, and remaining terrain semantics. The current runtime embeds placements, but many model definitions are unresolved.
 3. **Remaining items, Tank, and vehicles.** Port verified effects for the 97 inspect-only placements; implement the two original Tank units and their ownership/acquisition rules; finish vehicle interactions. Source Tank evidence includes a 400-unit attack area and 400–500 damage, but no Tank behavior is yet integrated.
 4. **Infected AI and lifecycle.** Complete remaining infected abilities, spawn/lifecycle transitions, target behavior, and source-derived stats. Some inherited unit values and current browser AI remain provisional.
@@ -50,7 +50,7 @@ The canonical workbench contains the original `war3map.wpm`. The consolidated au
 
 A new standard-library inspection tool, `tools/inspect_wpm.py`, reads the WPM directly from the canonical ZIP and verifies its header, dimensions, 1,048,576-cell payload, and exact raw flag histogram. The recovered file has a four-byte extension between the standard 12-byte MP3W header and the cell array; the inspector preserves and reports it as opaque. The 1,048,576-byte grid begins at byte offset 16, matching the preserved raw flag histogram. CI runs this check.
 
-**Important boundary:** the standard MP3W format assigns 0x02 = no walk, 0x04 = no fly, 0x08 = no build, 0x20 = blight, and 0x40 = no water; 0x01 and 0x10 are unused, while 0x80 is documented as unknown. The recovered four-byte extension is `00040000` and remains opaque. The source bytes and histogram now validate in CI, but this map's row/axis orientation still needs landmark checks before the 0x02 walk restriction is applied to browser movement. The raw grid is not yet used as runtime collision truth.
+**Important boundary:** the standard MP3W format assigns 0x02 = no walk, 0x04 = no fly, 0x08 = no build, 0x20 = blight, and 0x40 = no water; 0x01 and 0x10 are unused, while 0x80 is documented as unknown. The recovered four-byte extension is `00040000` and remains opaque. The source bytes and histogram validate in CI. The top-down row orientation is corroborated against all eleven source player starts and their eleven minimap markers; seven source-derived walkable landmarks and four blocked boundary cells also pass. The documented 0x02 no-walk bit is compressed into a 63,076-character base64 RLE payload, decoded at game startup, and consulted by the shared movement collision function. Interactive browser play-testing remains outstanding.
 
 ## Additional source findings recorded for the next passes
 
