@@ -16,7 +16,7 @@ The recovered JASS source is war3map.j (589,956 bytes; 13,789 lines; 1,128 funct
 - The active HTML embeds the 257 × 257 terrain payload and all 6,063 placement records in window.IAL_SOURCE.
 - The runtime preserves source terrain height/texture/cliff fields used by its renderer and the placement rawcodes/coordinates/transform fields. It does not yet implement all water-level, pathing, shadow, model, and object-definition semantics.
 - 521 regular placements match recovered custom object definitions; 5,542 remain unmatched to custom definitions. These may be standard objects or unrecovered definitions; they are not silently renamed.
-- World-grid alignment remains a geometric candidate; row/axis orientation and raw pathing flag semantics are not verified against live behavior.
+- World-grid alignment remains a geometric candidate. CI validates the WPM MP3W header, opaque four-byte extension, 1024 × 1024 payload, and raw flag histogram. Standard MP3W definitions identify 0x02 as no-walk; row/axis orientation still requires map-landmark validation before runtime collision is enabled.
 
 ## Gameplay merged into the active HTML
 
@@ -59,7 +59,7 @@ The recovered JASS source is war3map.j (589,956 bytes; 13,789 lines; 1,128 funct
 
 ## Source evidence retained for unfinished conversion
 
-Structured JSON/CSV, the original JASS source, source-object manifest, infected/weapon/mission/trigger audits, map metadata, minimap markers, custom-skin records, previews, and the canonical workbench bundle remain available. The workbench bundle also retains pathing, object-table data, extraction tools, and test files that are not yet present as root-level runtime inputs.
+Structured JSON/CSV, the original JASS source, source-object manifest, infected/weapon/mission/trigger audits, map metadata, minimap markers, custom-skin records, previews, the WPM inspection tool, and the canonical workbench bundle remain available. The workbench bundle also retains pathing, object-table data, extraction tools, and test files that are not yet present as root-level runtime inputs.
 
 Important unresolved areas:
 - Full WPM pathing integration and verified axis orientation.
