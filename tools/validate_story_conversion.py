@@ -650,4 +650,4 @@ assert "sourceStorySetCampaignWaveTier(3)" in game
 print("Validated Mission 7 runtime deployment: 38 source placements, 22 tracked handles, five-second all-dead polling, target survival through dawn cleanup, XP/mission progression.")
 
 assert "if(!state||storyMission7Started)return" in game
-assert "storyMission7Started=true;storyMission7Enabled=true" in game
+assert "storyMission7Started=true;\n storyMission7Enabled=true;" in game
