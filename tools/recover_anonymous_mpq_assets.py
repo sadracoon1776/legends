@@ -204,7 +204,7 @@ def main():
             "models": models, "named_model_files": named_models, "textures": blps, "named_texture_files": named_textures,
             "blocks": block_rows,
             "interpretation": {"path_resolution": "Filenames are assigned only after exact MPQ hash-table or object-manifest confirmation.",
-                "unresolved_blocks": f"{report['failed_anonymous_count']} blocks remain undecoded; exact failures are retained in the block ledger.",
+                "unresolved_blocks": f"{sum(row['status'] != 'decoded' for row in block_rows)} blocks remain undecoded; exact failures are retained in the block ledger.",
                 "integration": "Recovered assets are preserved for conversion; their presence does not imply browser-runtime integration.", "wave_codec": "MPQ mask 0x41 is decoded as Blizzard adaptive Huffman followed by mono IMA ADPCM."}}
         out.mkdir(parents=True, exist_ok=True)
         report_path = out / "anonymous_asset_recovery.json"
