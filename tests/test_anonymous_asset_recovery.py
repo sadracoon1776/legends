@@ -63,6 +63,7 @@ with zipfile.ZipFile(bundle_path) as archive:
     assert "recovered/model_catalog.json" in names
     assert "recovered/model_catalog.csv" in names
     assert "tools/model-catalog/catalog_models.mjs" in names
+    assert "tools/model-catalog/dist/index.html" in names
     assert "tools/recover_anonymous_mpq_assets.py" in names
     assert "tools/pkware.py" in names
     assert "tools/mpqcodec/go.mod" in names
@@ -71,3 +72,10 @@ with zipfile.ZipFile(bundle_path) as archive:
     assert embedded["source_sha256"] == report["source_sha256"]
 
 print("Verified all 89 anonymous MPQ blocks, including 20 WAVE files, 22 named MDX files, 20 named BLP textures, and 30 BLP-to-PNG conversions.")
+
+# The bundled model previewer must be a standalone offline HTML document.
+preview_path = Path("tools/model-catalog/dist/index.html")
+assert preview_path.exists(), "standalone model previewer was not built"
+preview_html = preview_path.read_text(encoding="utf-8")
+assert '<script type="module" src="./src/main.js"></script>' not in preview_html
+assert '<link rel="stylesheet" href="./src/style.css">' not in preview_html

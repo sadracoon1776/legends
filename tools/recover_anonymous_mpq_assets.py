@@ -321,7 +321,7 @@ def main():
                     if item.is_file():
                         bundle.write(item, Path("tools/mpqcodec") / item.relative_to(codec_root))
                 catalog_root = ROOT / "tools/model-catalog"
-                for name in ("catalog_models.mjs", "package.json", "package-lock.json", "NOTICE.md", "war3-model.LICENSE", ".gitignore"):
+                for name in ("catalog_models.mjs", "package.json", "package-lock.json", "NOTICE.md", "war3-model.LICENSE", ".gitignore", "preview.html", "build_preview.mjs", "src/main.js", "src/style.css", "dist/index.html"):
                     item = catalog_root / name
                     if item.exists():
                         bundle.write(item, Path("tools/model-catalog") / name)

@@ -23,6 +23,8 @@ jobs:
         run: npm install --prefix tools/model-catalog --no-audit --no-fund
       - name: Check MDX catalog script
         run: node --check tools/model-catalog/catalog_models.mjs
+      - name: Build standalone recovered-model viewer
+        run: npm run --prefix tools/model-catalog build:preview
       - name: Install BLP conversion dependency
         run: python3 -m pip install Pillow
       - name: Recover all anonymous MPQ assets and WAVE audio from preserved W3X
@@ -230,7 +232,7 @@ jobs:
       - name: Commit generated source payloads directly to main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          git add I_Am_Legend.html index.html anonymous_asset_recovery.json I_Am_Legend_Anonymous_Asset_Recovery.zip model_catalog.csv candidate_model_basename_matches.csv tools/model-catalog/package-lock.json
+          git add I_Am_Legend.html index.html anonymous_asset_recovery.json I_Am_Legend_Anonymous_Asset_Recovery.zip model_catalog.csv candidate_model_basename_matches.csv tools/model-catalog/package-lock.json tools/model-catalog/dist/index.html
           if git diff --cached --quiet; then
             echo "Generated game and source-recovery payloads are already current."
             exit 0

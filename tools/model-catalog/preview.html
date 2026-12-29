@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I Am Legend — Recovered Model Viewer</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Recovered Warcraft III model viewer</h1>
+      <p>Offline inspector for the recovered I Am Legend MDX, BLP, and animation assets.</p>
+    </div>
+    <label class="file-picker">Open recovery ZIP
+      <input id="bundle" type="file" accept=".zip,application/zip">
+    </label>
+  </header>
+  <div class="status-row">
+    <span id="status">Choose I_Am_Legend_Anonymous_Asset_Recovery.zip to begin.</span>
+    <span id="bundle-info"></span>
+  </div>
+  <main>
+    <section class="viewport">
+      <canvas id="canvas" aria-label="3D Warcraft model preview"></canvas>
+      <div id="placeholder">Load the recovery ZIP to inspect the 22 parsed models.</div>
+      <div class="viewport-hint">Drag to orbit · Scroll to zoom</div>
+    </section>
+    <aside>
+      <label>Model
+        <select id="model" disabled><option>Load recovery ZIP first</option></select>
+      </label>
+      <div id="metadata" class="metadata">No model selected.</div>
+      <label>Animation
+        <select id="sequence" disabled></select>
+      </label>
+      <label class="inline"><input id="play" type="checkbox" checked disabled> Play animation</label>
+      <label>Frame
+        <input id="frame" type="range" min="0" max="1" value="0" disabled>
+      </label>
+      <label>Zoom
+        <input id="zoom" type="range" min="1.5" max="8" step="0.1" value="3.5">
+      </label>
+      <label class="inline">Team color <input id="team" type="color" value="#e13d35"></label>
+      <label class="inline"><input id="wire" type="checkbox"> Wireframe</label>
+      <button id="export" disabled>Export current view as PNG</button>
+      <pre id="texture-status">Texture status will appear here.</pre>
+    </aside>
+  </main>
+  <footer>Model preview only — recovered source assets are not yet wired into gameplay. This page runs locally and does not contact external services.</footer>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
