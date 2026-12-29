@@ -149,9 +149,9 @@ mission7 = source_units['mission_7']
 assert mission7['event_api'] == 'TriggerRegisterTimerEventPeriodic'
 assert mission7['condition_check_interval_seconds'] == 5
 assert len(mission7['condition_unit_refs']) == 22
-assert len(source_units['actors']['mission7InfectedTargets']) == 22
-assert all(a['rawcode'] == 'emtg' and a['owner_player_slot'] == 11 for a in source_units['actors']['mission7InfectedTargets'])
-assert [a['source_ref'] for a in source_units['actors']['mission7InfectedTargets']] == mission7['condition_unit_refs']
+assert len(source_units['mission_7_targets']) == 22
+assert all(a['rawcode'] == 'emtg' and a['owner_player_slot'] == 11 for a in source_units['mission_7_targets'])
+assert [a['source_ref'] for a in source_units['mission_7_targets']] == mission7['condition_unit_refs']
 assert mission7['xp_base'] == 9000 and mission7['xp_formula'] == '9000 + udg_ExpBoost'
 assert mission7['destructibles_made_vulnerable'] == ['DTg5_1404', 'DTg5_1405']
 assert mission7['followup_trigger'] == 'gg_trg_Mission_8'
