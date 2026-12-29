@@ -19,7 +19,9 @@ const browser = await chromium.launch({
 try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     const pageErrors = [];
+    const consoleErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
+    page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
     await page.goto(pathToFileURL(viewerPath).href);
     await page.locator("#bundle").setInputFiles(bundlePath);
     await page.waitForTimeout(8000);
@@ -37,21 +39,16 @@ try {
     );
     if (!policeValue) throw new Error("Police car model was not listed in the recovered model catalog.");
     await page.locator("#model").selectOption(policeValue);
-    try {
-        await page.waitForFunction(
-            () => document.getElementById("status")?.textContent?.includes("Loaded Police car"),
-            null,
-            { timeout: 30000 }
-        );
-    } catch (error) {
-        const diagnostic = await page.evaluate(() => ({
-            status: document.getElementById("status")?.textContent || "",
-            model: document.getElementById("model")?.value || "",
-            metadata: document.getElementById("metadata")?.textContent || "",
-            textureStatus: document.getElementById("texture-status")?.textContent || ""
-        }));
+    await page.waitForTimeout(15000);
+    const diagnostic = await page.evaluate(() => ({
+        status: document.getElementById("status")?.textContent || "",
+        model: document.getElementById("model")?.value || "",
+        metadata: document.getElementById("metadata")?.textContent || "",
+        textureStatus: document.getElementById("texture-status")?.textContent || ""
+    }));
+    if (!diagnostic.status.includes("Loaded Police car")) {
         throw new Error("Police car model did not finish loading: " + JSON.stringify(diagnostic) +
-            "; page errors: " + pageErrors.join("; ") + "; wait error: " + error.message);
+            "; page errors: " + pageErrors.join("; ") + "; console errors: " + consoleErrors.join("; "));
     }
     await page.waitForTimeout(1000);
     const stats = await page.evaluate(() => {
