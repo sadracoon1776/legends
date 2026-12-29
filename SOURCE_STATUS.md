@@ -101,6 +101,12 @@ Important unresolved areas:
 `BTNRifle Ammo.png` is no longer reference-only: the standalone runtime loads it and renders it as the item badge for the 53 source-placed I00C Ammo Boxes. The world crate remains a browser placeholder, not a recovered Warcraft model. Pickup quantity (+18 reserve) remains provisional.
 
 
+### Periodic source supply drops
+
+- `Trig_Death_Actions` / `InitTrig_Death` in `war3map.j` runs every 130 seconds and creates a 34-item batch at random locations in the playable map rectangle. The browser runtime now reproduces that timer and batch: 3 Stimpacks, 3 Medkits, 3 Grenades, 5 Ammo Boxes, 2 Rifles, 2 Miniguns, 2 Shotguns, 2 Flamethrowers, 2 Sniper Rifles, 6 Barricades, and 4 unidentified `I00L` items.
+- Browser positions are sampled within the 32,768 × 32,768 world bounds. This is a coordinate-level adaptation of `GetRandomLocInRect(GetPlayableMapRect())`; exact engine RNG and Warcraft item physics are not reproduced.
+- Items whose effects remain unresolved still appear as inspect-only pickups. The existing +18 Ammo Box reserve award remains provisional, and Stimpack duration/multiplier retain their documented source-confirmed/provisional split.
+
 ### Static map item placements
 
 The runtime embeds all 164 fixed non-ammo placements from `CreateAllItems` (source JASS): 49 equip browser weapons, 12 I00E Ammo Drop items deploy nine Ammo Boxes, six I006 Stimpack pickups apply a 15-second movement-speed boost, and the remaining 97 are inspect-only. The 1.35× browser speed multiplier is provisional because the original object description specifies increased speed and duration but not magnitude. The 53 I00C Ammo Boxes remain on the dedicated collectible path. All source coordinates use the established +16,384 translation.
