@@ -27,7 +27,7 @@ The current build includes:
 
 This is an active conversion, not a claim of feature parity with Beta 4.3c. Some gameplay values and behaviors remain provisional. Survival spawn placement and fallback unit profiles are provisional; firing damage/timing are provisional; rawcode glyphs stand in for unavailable models. Story and Death Match are not yet fully converted. The source archive and audit records distinguish recovered facts from implemented, provisional, unresolved, and unverified behavior.
 
-See [SOURCE_STATUS.md](./SOURCE_STATUS.md) for the detailed extraction and conversion record, and [docs/PROJECT_LAYOUT.md](./docs/PROJECT_LAYOUT.md) for repository organization.
+See [SOURCE_STATUS.md](./SOURCE_STATUS.md) for the detailed extraction and conversion record, [docs/PROJECT_LAYOUT.md](./docs/PROJECT_LAYOUT.md) for repository organization, and [docs/VERIFICATION.md](./docs/VERIFICATION.md) for checks and known test limitations.
 
 ## Project contents
 
