@@ -64,6 +64,10 @@ jobs:
           assert "{id:'B002_6188',rawcode:'B002',x:11392,y:12992,angle:0,hp:2000}" in gate_block
           assert "{id:'B005_0894',rawcode:'B005',x:-9408,y:-5760,angle:270,hp:350,invulnerable:true}" in gate_block
           assert "gates=SOURCE_GATE_PLACEMENTS.map(g=>" in game
+          assert "function sourceCreateGateInstances(){return SOURCE_GATE_PLACEMENTS.map(g=>" in game
+          assert "gates=sourceCreateGateInstances();" in game
+          assert "gates=LS_GATES.map" not in game
+          assert "gates=sourceCreateGateInstances()" in game
           assert "gates.some(g=>!g.destroyed&&!g.open" in game
           assert "const lastStandGateAlive=gates.some(g=>(g.id==='B002_6876'||g.id==='B002_6877')&&g.hp>0);const gateTarget=gameMode==='laststand'&&lastStandGateAlive?gates.find(g=>g.id==='B002_6876')||null:null;" in game
           assert "function drawGate(g)" in game
