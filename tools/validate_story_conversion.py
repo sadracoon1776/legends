@@ -735,3 +735,23 @@ assert "sourceStoryMission10Update(dt);" in game
 assert "Final sequence staged · source cinematic pending" in game
 assert "rendered:false" in game
 print("Validated Mission 10 timer-expiry branch, 12 invulnerable zombie source placements, player/Robert/N000 relocation targets, gate operations, three h007 dummy placements, and explicitly unimplemented cinematic/follow-up behavior.")
+
+
+# Post-Mission 10 hero-entry trigger (gg_trg_Untitled_Trigger_003).
+post_mission_10 = source_units["post_mission_10_hero_entry"]
+assert post_mission_10["trigger"] == "gg_trg_Untitled_Trigger_003"
+assert post_mission_10["initial_state"] == "disabled"
+assert post_mission_10["event"] == "Any unit enters Region_055"
+assert post_mission_10["condition"] == "Entering unit is a hero"
+assert post_mission_10["teleport_region"] == "gg_rct_Region_056"
+assert post_mission_10["camera"] == "gg_cam_Camera_009"
+assert post_mission_10["gate_opened"] == "gg_dest_LTe1_2280"
+assert post_mission_10["wait_seconds"] == 2
+assert post_mission_10["move_order_region"] == "gg_rct_Region_057"
+assert "sourceStoryMission10FollowupUpdate(dt)" in game
+assert "heroEntryRegion:'gg_rct_Region_055'" in game
+assert "teleportRegion:'gg_rct_Region_056'" in game
+assert "moveOrderRegion:'gg_rct_Region_057'" in game
+assert "f.timer=2;f.heroEntered=true;f.teleported=true" in game
+assert "f.phase=2;f.moveOrderIssued=true;f.completed=true" in game
+print("Validated the disabled hero-entry trigger, Region_055 entry, Region_056 teleport, Camera_009/gate-open references, 2-second wait, and Region_057 move order.")
