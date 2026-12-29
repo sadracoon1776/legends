@@ -172,6 +172,8 @@ assert "enteringUnit.rawcode!==arrival.condition.entering_unit_rawcode" in game
 assert "enteringUnit.ownerPlayerSlot===11" in game
 assert "sourceStoryInside('radio2',enteringUnit.x,enteringUnit.y)" in game
 assert "remaining=survivors.filter(a=>a.alive!==false&&!a.removed)" in game
+assert "if(survivors.length!==arrival.survivor_source_refs.length)" in game
+assert "if(!a.removed)things.push({d:a.x+a.y,kind:'story-actor',o:a})" in game
 assert "storyXp+=arrival.success_branch.xp_base+storyExpBoost" in game
 assert "for(const actor of survivors)actor.removed=true" in game
 assert "storyMission6ArrivalState={branch:'all_survivors_lost'" in game
