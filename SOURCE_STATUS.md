@@ -15,7 +15,7 @@ The recovered JASS source is war3map.j (589,956 bytes; 13,789 lines; 1,128 funct
 - 6,063 regular W3D placements across 113 raw FourCC IDs, plus 7 special doodad entries.
 - The active HTML embeds the 257 × 257 terrain payload and all 6,063 placement records in window.IAL_SOURCE.
 - The runtime preserves source terrain height/texture/cliff fields used by its renderer and the placement rawcodes/coordinates/transform fields. It does not yet implement all water-level, pathing, shadow, model, and object-definition semantics.
-- 521 regular placements match recovered custom object definitions; 5,542 remain unmatched to custom definitions. These may be standard objects or unrecovered definitions; they are not silently renamed.
+- 521 regular placements match recovered custom object definitions: 516 custom doodads and 5 custom destructibles. The browser renders type-specific procedural silhouettes for all 521 placements across 10 doodad IDs and 3 destructible IDs. This is a browser visual approximation, not the recovered Warcraft model. The referenced imported model files were not found in the map archive. The remaining 5,542 placements are unmatched to custom definitions; they may be standard Warcraft objects or unrecovered definitions and are not silently renamed.
 - The WPM MP3W header, opaque four-byte extension, 1024 × 1024 payload, and raw flag histogram are CI-validated. All 11 W3I player starts align with all 11 type-2 minimap markers under top-down Y inversion (maximum mismatch 6.464/255); seven source-derived walkable landmarks and four blocked boundary cells also pass. The standard 0x02 no-walk bit is now embedded in the standalone game and used by shared movement collision. Interactive browser play-testing remains outstanding.
 
 ## Gameplay merged into the active HTML
@@ -62,9 +62,9 @@ The recovered JASS source is war3map.j (589,956 bytes; 13,789 lines; 1,128 funct
 Structured JSON/CSV, the original JASS source, source-object manifest, infected/weapon/mission/trigger audits, map metadata, minimap markers, custom-skin records, previews, the WPM inspection tool, and the canonical workbench bundle remain available. The workbench bundle also retains pathing, object-table data, extraction tools, and test files that are not yet present as root-level runtime inputs.
 
 Important unresolved areas:
-- Full WPM pathing integration and verified axis orientation.
+- Interactive browser verification of WPM pathing/collision and infected navigation.
 - Water-level and shadow behavior.
-- Resolution of standard/custom doodad and destructible IDs and original models.
+- Resolution of 5,542 unmatched placement IDs, recovery of original custom model assets, and true destructible health/state behavior. The 521 custom-matched placements currently use procedural silhouettes.
 - Missing imported assets and full custom object definitions.
 - Story mission mechanics and Death Match scoring/match rules.
 - Infected abilities, lifecycle beyond the ported jumper/House behaviors, and upgrade/buff systems.
