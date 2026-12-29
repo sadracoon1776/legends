@@ -31,7 +31,7 @@ jobs:
       - name: Verify embedded source integration
         run: |
           python3 - <<'PY'
-          import json, pathlib, re
+          import ast, json, pathlib, re
           from collections import Counter
           game = pathlib.Path("I_Am_Legend.html").read_text(encoding="utf-8")
           archive = pathlib.Path("I_Am_Legend_Source_Archive.html")
@@ -40,6 +40,14 @@ jobs:
           assert "const SOURCE_PLAYER_START={x:13632,y:17024,sourceRaw:{x:-2752,y:640},translation:16384}" in game
           assert "player={x:SOURCE_PLAYER_START.x,y:SOURCE_PLAYER_START.y" in game
           assert "const SOURCE_AMMO_BOXES_RAW=" in game
+          drop_match = re.search(r"const SOURCE_PERIODIC_DROP_BATCH=(\[.*?\]);", game)
+          assert drop_match, "Periodic source supply-drop batch missing"
+          drop_batch = ast.literal_eval(drop_match.group(1))
+          assert len(drop_batch) == 34, len(drop_batch)
+          assert Counter(drop_batch) == Counter({"I006":3,"I007":3,"I009":3,"I00C":5,"I003":2,"I00B":2,"I002":2,"I000":2,"I001":2,"I00H":6,"I00L":4})
+          assert "sourcePeriodicDropClock=130" in game
+          assert "sourcePeriodicDropClock-=dt;if(sourcePeriodicDropClock<=0){sourceSpawnPeriodicDrops();sourcePeriodicDropClock+=130}" in game
+          assert "sourcePeriodicDropClock=130;gameMode=" in game
           match_items = re.search(r"const SOURCE_STATIC_ITEMS_RAW=(\[.*?\]);", game)
           assert match_items, "Source static item placements missing"
           source_items = json.loads(match_items.group(1))
