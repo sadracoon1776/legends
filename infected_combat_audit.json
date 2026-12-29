@@ -1,0 +1,146 @@
+{
+  "title": "I Am Legend infected combat and death-trigger audit",
+  "source": "source_extracted/scripts/war3map.j",
+  "evidence_type": "static JASS source inspection",
+  "systems": [
+    {
+      "id": "infected_kill_reward",
+      "name": "Gold reward for killing infected",
+      "event": "EVENT_PLAYER_UNIT_DEATH",
+      "trigger": "Untitled_Trigger_001",
+      "evidence_lines": [
+        8603,
+        8665
+      ],
+      "conditions": {
+        "killer_owner_not_player": [
+          11,
+          8
+        ],
+        "dying_unit_owner": 11,
+        "dying_unit_rawcodes": [
+          "ugho",
+          "uabo",
+          "nzom",
+          "u001",
+          "u003",
+          "u002",
+          "u000",
+          "emtg",
+          "u004",
+          "e001",
+          "nvil",
+          "h00F",
+          "u006"
+        ]
+      },
+      "effect": "+1 PLAYER_STATE_RESOURCE_GOLD to the killing unit owner per qualifying infected death.",
+      "evidence": "8603: function Trig_Untitled_Trigger_001_Func005C takes nothing returns boolean\n8604: if((GetUnitTypeId(GetDyingUnit())=='ugho'))then\n8605: return true\n8606: endif\n8607: if((GetUnitTypeId(GetDyingUnit())=='uabo'))then\n8608: return true\n8609: endif\n8610: if((GetUnitTypeId(GetDyingUnit())=='nzom'))then\n8611: return true\n8612: endif\n8613: if((GetUnitTypeId(GetDyingUnit())=='u001'))then\n8614: return true\n8615: endif\n8616: if((GetUnitTypeId(GetDyingUnit())=='u003'))then\n8617: return true\n8618: endif\n8619: if((GetUnitTypeId(GetDyingUnit())=='u002'))then\n8620: return true\n8621: endif\n8622: if((GetUnitTypeId(GetDyingUnit())=='u000'))then\n8623: return true\n8624: endif\n8625: if((GetUnitTypeId(GetDyingUnit())=='emtg'))then\n8626: return true\n8627: endif\n8628: if((GetUnitTypeId(GetDyingUnit())=='u004'))then\n8629: return true\n8630: endif\n8631: if((GetUnitTypeId(GetDyingUnit())=='e001'))then\n8632: return true\n8633: endif\n8634: if((GetUnitTypeId(GetDyingUnit())=='nvil'))then\n8635: return true\n8636: endif\n8637: if((GetUnitTypeId(GetDyingUnit())=='h00F'))then\n8638: return true\n8639: endif\n8640: if((GetUnitTypeId(GetDyingUnit())=='u006'))then\n8641: return true\n8642: endif\n8643: return false\n8644: endfunction\n8645: function Trig_Untitled_Trigger_001_Conditions takes nothing returns boolean\n8646: if(not(GetOwningPlayer(GetKillingUnitBJ())!=Player(11)))then\n8647: return false\n8648: endif\n8649: if(not(GetOwningPlayer(GetKillingUnitBJ())!=Player(8)))then\n8650: return false\n8651: endif\n8652: if(not(GetOwningPlayer(GetDyingUnit())==Player(11)))then\n8653: return false\n8654: endif\n8655: if(not Trig_Untitled_Trigger_001_Func005C())then\n8656: return false\n8657: endif\n8658: return true\n8659: endfunction\n8660: function Trig_Untitled_Trigger_001_Actions takes nothing returns nothing\n8661: call SetPlayerStateBJ(GetOwningPlayer(GetKillingUnitBJ()),PLAYER_STATE_RESOURCE_GOLD,(GetPlayerState(GetOwningPlayer(GetKillingUnitBJ()),PLAYER_STATE_RESOURCE_GOLD)+1))\n8662: endfunction\n8663: function InitTrig_Untitled_Trigger_001 takes nothing returns nothing\n8664: set gg_trg_Untitled_Trigger_001=CreateTrigger()\n8665: call TriggerRegisterAnyUnitEventBJ(gg_trg_Untitled_Trigger_001,EVENT_PLAYER_UNIT_DEATH)",
+      "notes": [
+        "The trigger does not award gold when the killer belongs to Player 11 or Player 8.",
+        "The dying unit must belong to Player 11 and match one of the listed rawcodes.",
+        "The qualifying rawcode list is broader than the eight-entry infected spawn roster; do not assume every listed type is spawned by the audited wave triggers."
+      ]
+    },
+    {
+      "id": "weapon_kill_counters",
+      "name": "Per-weapon infected kill counters",
+      "event": "EVENT_PLAYER_UNIT_DEATH",
+      "trigger": "Kills",
+      "evidence_lines": [
+        3520,
+        3584
+      ],
+      "conditions": {
+        "dying_unit_owner": 11
+      },
+      "killer_rawcodes": {
+        "laser": "N006",
+        "rifle": "N00A",
+        "smg": "N00C",
+        "shotgun": "N009",
+        "sniper": "N005",
+        "flamethrower": "N003",
+        "minigun": "N002"
+      },
+      "effect": "Increments a per-player counter for the listed weapon class when the dying unit belongs to Player 11.",
+      "evidence": "3520: endfunction\n3521: function Trig_Kills_Conditions takes nothing returns boolean\n3522: if(not(GetOwningPlayer(GetDyingUnit())==Player(11)))then\n3523: return false\n3524: endif\n3525: return true\n3526: endfunction\n3527: function Trig_Kills_Func001001 takes nothing returns boolean\n3528: return(GetUnitTypeId(GetKillingUnitBJ())=='N006')\n3529: endfunction\n3530: function Trig_Kills_Func001003001 takes nothing returns boolean\n3531: return(GetUnitTypeId(GetKillingUnitBJ())=='N00A')\n3532: endfunction\n3533: function Trig_Kills_Func001003003001 takes nothing returns boolean\n3534: return(GetUnitTypeId(GetKillingUnitBJ())=='N00C')\n3535: endfunction\n3536: function Trig_Kills_Func001003003003001 takes nothing returns boolean\n3537: return(GetUnitTypeId(GetKillingUnitBJ())=='N009')\n3538: endfunction\n3539: function Trig_Kills_Func001003003003003001 takes nothing returns boolean\n3540: return(GetUnitTypeId(GetKillingUnitBJ())=='N005')\n3541: endfunction\n3542: function Trig_Kills_Func001003003003003003001 takes nothing returns boolean\n3543: return(GetUnitTypeId(GetKillingUnitBJ())=='N003')\n3544: endfunction\n3545: function Trig_Kills_Func001003003003003003003001 takes nothing returns boolean\n3546: return(GetUnitTypeId(GetKillingUnitBJ())=='N002')\n3547: endfunction\n3548: function Trig_Kills_Actions takes nothing returns nothing\n3549: if(Trig_Kills_Func001001())then\n3550: set udg_KillsLaser[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))]=(udg_KillsLaser[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))]+1)\n3551: else\n3552: if(Trig_Kills_Func001003001())then\n3553: set udg_KillsRifle[GetConvertedPlayerId(GetOwningPlayer(GetLearningUnit()))]=(udg_KillsRifle[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))]+1)\n3554: else\n3555: if(Trig_Kills_Func001003003001())then\n3556: set udg_KillsSMG[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))]=(udg_KillsSMG[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))]+1)\n3557: else\n3558: if(Trig_Kills_Func001003003003001())then\n3559: set udg_KillsShotgun[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))]=(udg_KillsShotgun[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))]+1)\n3560: else\n3561: if(Trig_Kills_Func001003003003003001())then\n3562: set udg_KillsSniper[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))]=(udg_KillsSniper[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))]+1)\n3563: else\n3564: if(Trig_Kills_Func001003003003003003001())then\n3565: set udg_KillsFlame[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))]=(udg_KillsFlame[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))]+1)\n3566: else\n3567: if(Trig_Kills_Func001003003003003003003001())then\n3568: set udg_KillsMini[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))]=(udg_KillsMini[GetConvertedPlayerId(GetOwningPlayer(GetKillingUnitBJ()))]+1)\n3569: else\n3570: return\n3571: endif\n3572: endif\n3573: endif\n3574: endif\n3575: endif\n3576: endif\n3577: endif\n3578: endfunction\n3579: function InitTrig_Kills takes nothing returns nothing\n3580: set gg_trg_Kills=CreateTrigger()\n3581: call DisableTrigger(gg_trg_Kills)\n3582: call TriggerRegisterAnyUnitEventBJ(gg_trg_Kills,EVENT_PLAYER_UNIT_DEATH)\n3583: call TriggerAddCondition(gg_trg_Kills,Condition(function Trig_Kills_Conditions))\n3584: call TriggerAddAction(gg_trg_Kills,function Trig_Kills_Actions)",
+      "notes": [
+        "The trigger is initialized disabled; activation state must be traced before assuming counters always run.",
+        "The rifle branch references GetOwningPlayer(GetLearningUnit()) for its array index, an anomalous expression compared with the other branches; preserve as source behavior pending runtime validation."
+      ]
+    },
+    {
+      "id": "jumper_blink",
+      "name": "Periodic Jumper blink behavior",
+      "event": "Periodic timer every 25 seconds",
+      "trigger": "Jumping",
+      "evidence_lines": [
+        8913,
+        8950
+      ],
+      "unit_rawcode": "u003",
+      "radius": 1000,
+      "target": "A randomly selected hero anywhere in the playable map.",
+      "effect": "Orders eligible u003 units within 1,000 world units of the selected hero to use the blink order toward that hero.",
+      "evidence": "8913: function Trig_Jumping_Func001002001001002 takes nothing returns boolean\n8914: return(IsUnitType(GetFilterUnit(),UNIT_TYPE_HERO)==true)\n8915: endfunction\n8916: function Trig_Jumping_Func002002003001 takes nothing returns boolean\n8917: return(GetUnitTypeId(GetFilterUnit())=='u003')\n8918: endfunction\n8919: function Trig_Jumping_Func002002003002001 takes nothing returns boolean\n8920: return(GetFilterUnit()==gg_unit_h006_0137)\n8921: endfunction\n8922: function Trig_Jumping_Func002002003002002001 takes nothing returns boolean\n8923: return(GetUnitTypeId(GetFilterUnit())=='u003')\n8924: endfunction\n8925: function Trig_Jumping_Func002002003002002002 takes nothing returns boolean\n8926: return(GetUnitTypeId(GetFilterUnit())=='ugho')\n8927: endfunction\n8928: function Trig_Jumping_Func002002003002002 takes nothing returns boolean\n8929: return GetBooleanOr(Trig_Jumping_Func002002003002002001(),Trig_Jumping_Func002002003002002002())\n8930: endfunction\n8931: function Trig_Jumping_Func002002003002 takes nothing returns boolean\n8932: return GetBooleanOr(Trig_Jumping_Func002002003002001(),Trig_Jumping_Func002002003002002())\n8933: endfunction\n8934: function Trig_Jumping_Func002002003 takes nothing returns boolean\n8935: return GetBooleanOr(Trig_Jumping_Func002002003001(),Trig_Jumping_Func002002003002())\n8936: endfunction\n8937: function Trig_Jumping_Func003002 takes nothing returns nothing\n8938: call IssuePointOrderLocBJ(GetEnumUnit(),\"blink\",udg_Point2)\n8939: endfunction\n8940: function Trig_Jumping_Actions takes nothing returns nothing\n8941: set udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Jumping_Func001002001001002))))\n8942: set udg_UnitGroup=GetUnitsInRangeOfLocMatching(1000.00,udg_Point2,Condition(function Trig_Jumping_Func002002003))\n8943: call ForGroupBJ(udg_UnitGroup,function Trig_Jumping_Func003002)\n8944: call DestroyGroup(udg_UnitGroup)\n8945: call RemoveLocation(udg_Point2)\n8946: endfunction\n8947: function InitTrig_Jumping takes nothing returns nothing\n8948: set gg_trg_Jumping=CreateTrigger()\n8949: call TriggerRegisterTimerEventPeriodic(gg_trg_Jumping,25.00)\n8950: call TriggerAddAction(gg_trg_Jumping,function Trig_Jumping_Actions)",
+      "notes": [
+        "The filter helper also contains an unused compound filter involving a placed unit and u003/ugho, but the active group enumeration calls the simpler u003-only filter.",
+        "This behavior is attached to rawcode u003 in this trigger, not the roster display name Jumper unless object-data evidence independently confirms that mapping."
+      ]
+    },
+    {
+      "id": "death_visual_effect",
+      "name": "Large undead death effect condition",
+      "event": "EVENT_PLAYER_UNIT_DEATH",
+      "trigger": "Bloody_Effect",
+      "evidence_lines": [
+        7861,
+        7890
+      ],
+      "condition_rawcodes": [
+        "uabo",
+        "emtg"
+      ],
+      "effect": "If the condition passes, plays the decay-flesh animation and emits three large undead death explosion effects, spaced 0.30 seconds apart.",
+      "evidence": "7861: function Trig_Bloody_Effect_Func001C takes nothing returns boolean\n7862: if(not(GetUnitTypeId(GetDyingUnit())=='uabo'))then\n7863: return false\n7864: endif\n7865: if(not(GetUnitTypeId(GetDyingUnit())=='emtg'))then\n7866: return false\n7867: endif\n7868: return true\n7869: endfunction\n7870: function Trig_Bloody_Effect_Actions takes nothing returns nothing\n7871: if(Trig_Bloody_Effect_Func001C())then\n7872: call SetUnitAnimation(GetDyingUnit(),\"decay flesh\")\n7873: set bj_forLoopAIndex=1\n7874: set bj_forLoopAIndexEnd=3\n7875: loop\n7876: exitwhen bj_forLoopAIndex>bj_forLoopAIndexEnd\n7877: call AddSpecialEffectLocBJ(GetUnitLoc(GetDyingUnit()),\"Objects\\\\Spawnmodels\\\\Undead\\\\UndeadLargeDeathExplode\\\\UndeadLargeDeathExplode.mdl\")\n7878: set udg_TempSFX=GetLastCreatedEffectBJ()\n7879: call TriggerSleepAction(0.30)\n7880: call DestroyEffectBJ(udg_TempSFX)\n7881: set bj_forLoopAIndex=bj_forLoopAIndex+1\n7882: endloop\n7883: else\n7884: endif\n7885: endfunction\n7886: function InitTrig_Bloody_Effect takes nothing returns nothing\n7887: set gg_trg_Bloody_Effect=CreateTrigger()\n7888: call TriggerRegisterAnyUnitEventBJ(gg_trg_Bloody_Effect,EVENT_PLAYER_UNIT_DEATH)\n7889: call TriggerAddAction(gg_trg_Bloody_Effect,function Trig_Bloody_Effect_Actions)\n7890: endfunction",
+      "notes": [
+        "The condition tests dying unit type equals uabo AND equals emtg. A single unit cannot satisfy both distinct rawcode tests simultaneously, so this action branch appears unreachable as written. Do not implement it as active without confirming source intent or Warcraft runtime behavior."
+      ]
+    },
+    {
+      "id": "infected_hero_kill_message",
+      "name": "Zombie kills hero message",
+      "event": "EVENT_PLAYER_UNIT_DEATH",
+      "trigger": "Dm",
+      "evidence_lines": [
+        5930,
+        6015
+      ],
+      "infected_killer_rawcodes": [
+        "u001",
+        "u003",
+        "u004",
+        "u000",
+        "nzom",
+        "ugho",
+        "uabo",
+        "emtg",
+        "nvil"
+      ],
+      "effect": "When the dying unit and killing unit are both heroes, the trigger handles PvP hero kill messaging and XP; otherwise, if the killing unit is one of the listed infected types, it displays a zombie-kill message for a hero victim.",
+      "evidence": "5930: set gg_trg_Mode_Selection=CreateTrigger()\n5931: call TriggerRegisterDialogEventBJ(gg_trg_Mode_Selection,udg_Box)\n5932: call TriggerAddAction(gg_trg_Mode_Selection,function Trig_Mode_Selection_Actions)\n5933: endfunction\n5934: function Trig_Dm_Func001Func001Func002C takes nothing returns boolean\n5935: if((GetUnitTypeId(GetKillingUnitBJ())=='u001'))then\n5936: return true\n5937: endif\n5938: if((GetUnitTypeId(GetKillingUnitBJ())=='u003'))then\n5939: return true\n5940: endif\n5941: if((GetUnitTypeId(GetKillingUnitBJ())=='u004'))then\n5942: return true\n5943: endif\n5944: if((GetUnitTypeId(GetKillingUnitBJ())=='u000'))then\n5945: return true\n5946: endif\n5947: if((GetUnitTypeId(GetKillingUnitBJ())=='nzom'))then\n5948: return true\n5949: endif\n5950: if((GetUnitTypeId(GetKillingUnitBJ())=='ugho'))then\n5951: return true\n5952: endif\n5953: if((GetUnitTypeId(GetKillingUnitBJ())=='uabo'))then\n5954: return true\n5955: endif\n5956: if((GetUnitTypeId(GetKillingUnitBJ())=='emtg'))then\n5957: return true\n5958: endif\n5959: if((GetUnitTypeId(GetKillingUnitBJ())=='nvil'))then\n5960: return true\n5961: endif\n5962: return false\n5963: endfunction\n5964: function Trig_Dm_Func001Func001C takes nothing returns boolean\n5965: if(not Trig_Dm_Func001Func001Func002C())then\n5966: return false\n5967: endif\n5968: return true\n5969: endfunction\n5970: function Trig_Dm_Func001Func002Func003002 takes nothing returns nothing\n5971: call AddHeroXPSwapped(-500,GetKillingUnitBJ(),false)\n5972: endfunction\n5973: function Trig_Dm_Func001Func002Func008002 takes nothing returns nothing\n5974: call AddHeroXPSwapped(1000,GetKillingUnitBJ(),false)\n5975: endfunction\n5976: function Trig_Dm_Func001Func002C takes nothing returns boolean\n5977: if(not(GetKillingUnitBJ()==GetDyingUnit()))then\n5978: return false\n5979: endif\n5980: return true\n5981: endfunction\n5982: function Trig_Dm_Func001C takes nothing returns boolean\n5983: if(not(IsUnitType(GetKillingUnitBJ(),UNIT_TYPE_HERO)==true))then\n5984: return false\n5985: endif\n5986: if(not(IsUnitType(GetDyingUnit(),UNIT_TYPE_HERO)==true))then\n5987: return false\n5988: endif\n5989: return true\n5990: endfunction\n5991: function Trig_Dm_Actions takes nothing returns nothing\n5992: if(Trig_Dm_Func001C())then\n5993: if(Trig_Dm_Func001Func002C())then\n5994: call DisplayTextToForce(GetPlayersAll(),(GetPlayerName(GetOwningPlayer(GetKillingUnitBJ()))+\"'s a Retard and killed Himself.\"))\n5995: set udg_UnitGroup=GetUnitsOfPlayerAll(GetOwningPlayer(GetKillingUnitBJ()))\n5996: call ForGroupBJ(udg_UnitGroup,function Trig_Dm_Func001Func002Func003002)\n5997: call DestroyGroup(udg_UnitGroup)\n5998: else\n5999: call DisplayTextToForce(GetPlayersAll(),(GetPlayerName(GetOwningPlayer(GetKillingUnitBJ()))+((\" Fragged \"+GetPlayerName(GetOwningPlayer(GetDyingUnit())))+(\"'s Ass\"+\".\"))))\n6000: set udg_UnitGroup=GetUnitsOfPlayerAll(GetOwningPlayer(GetKillingUnitBJ()))\n6001: call ForGroupBJ(udg_UnitGroup,function Trig_Dm_Func001Func002Func008002)\n6002: call DestroyGroup(udg_UnitGroup)\n6003: endif\n6004: else\n6005: if(Trig_Dm_Func001Func001C())then\n6006: call DisplayTextToForce(GetPlayersAll(),(\"A Zombie Just \"+((\" Fragged \"+GetPlayerName(GetOwningPlayer(GetDyingUnit())))+(\"'s Ass\"+\".\"))))\n6007: else\n6008: call DoNothing()\n6009: endif\n6010: endif\n6011: endfunction\n6012: function InitTrig_Dm takes nothing returns nothing\n6013: set gg_trg_Dm=CreateTrigger()\n6014: call DisableTrigger(gg_trg_Dm)\n6015: call TriggerRegisterAnyUnitEventBJ(gg_trg_Dm,EVENT_PLAYER_UNIT_DEATH)",
+      "notes": [
+        "This trigger is initialized disabled.",
+        "The branch that prints the zombie-kill message is not itself a damage mechanic or AI order."
+      ]
+    }
+  ],
+  "limitations": [
+    "No Warcraft III runtime was executed.",
+    "Static JASS does not establish final damage after armor, attack type, upgrades, or abilities.",
+    "The source has no direct EVENT_UNIT_DAMAGED or GetEventDamage handling in the inspected infected-specific triggers.",
+    "Some triggers are initialized disabled; runtime enable/disable paths still need tracing.",
+    "A source condition that is logically contradictory is recorded as written, not silently repaired."
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "title": "Infected Unit Roster \u2014 Source Object Audit",
+  "source": "war3map.w3u + scripts/war3map.j + war3map.wts",
+  "rawcodes": [
+    {
+      "rawcode": "e001",
+      "definitions": [
+        {
+          "table": "custom",
+          "base_rawcode": "emtg",
+          "new_rawcode": "e001",
+          "fields": {
+            "name": "Infected Human",
+            "abilities": "",
+            "hit_points": 2000,
+            "availability": "always",
+            "attack_1_damage_base": 150,
+            "movement_speed": 300
+          },
+          "modification_count": 7
+        }
+      ],
+      "resolution_status": "object-table-match"
+    },
+    {
+      "rawcode": "nzom",
+      "definitions": [
+        {
+          "table": "original",
+          "base_rawcode": "nzom",
+          "new_rawcode": "",
+          "fields": {
+            "hit_points": 350,
+            "name": "Infected Human",
+            "movement_speed": 350,
+            "default_active_ability": "",
+            "abilities": "ACad,Apts",
+            "attack_1_damage_base": 25,
+            "model_path": "units\\critters\\VillagerMan\\VillagerMan.mdl"
+          },
+          "modification_count": 12
+        }
+      ],
+      "resolution_status": "object-table-match"
+    },
+    {
+      "rawcode": "u000",
+      "definitions": [
+        {
+          "table": "custom",
+          "base_rawcode": "uabo",
+          "new_rawcode": "u000",
+          "fields": {
+            "hit_points": 750,
+            "name": "Infected Marine",
+            "movement_speed": 300,
+            "model_path": "war3mapImported\\ZombieMarine2.mdl",
+            "default_active_ability": "AUan",
+            "abilities": "ACad,Acn2,Apts",
+            "attack_1_damage_base": 100
+          },
+          "modification_count": 21
+        }
+      ],
+      "resolution_status": "object-table-match"
+    },
+    {
+      "rawcode": "u001",
+      "definitions": [
+        {
+          "table": "custom",
+          "base_rawcode": "ugho",
+          "new_rawcode": "u001",
+          "fields": {
+            "name": "Infected Human",
+            "movement_speed": 500,
+            "model_path": "war3mapImported\\Dorten.mdl",
+            "abilities": "ACad,Apts",
+            "default_active_ability": "AUan",
+            "attack_1_damage_base": 60,
+            "hit_points": 700
+          },
+          "modification_count": 11
+        }
+      ],
+      "resolution_status": "object-table-match"
+    },
+    {
+      "rawcode": "u002",
+      "definitions": [
+        {
+          "table": "custom",
+          "base_rawcode": "uabo",
+          "new_rawcode": "u002",
+          "fields": {
+            "hit_points": 750,
+            "name": "Infected Human",
+            "movement_speed": 400,
+            "availability": "night",
+            "default_active_ability": "",
+            "abilities": "",
+            "attack_1_damage_base": 80,
+            "mana_initial": 500,
+            "mana_max": 500,
+            "model_path": "units\\critters\\VillagerMan\\VillagerMan.mdl",
+            "collision_height": 120.0,
+            "collision_width": 120.0,
+            "shadow_width": 60.0,
+            "shadow_height": 60.0
+          },
+          "modification_count": 17
+        }
+      ],
+      "resolution_status": "object-table-match"
+    },
+    {
+      "rawcode": "u003",
+      "definitions": [
+        {
+          "table": "custom",
+          "base_rawcode": "ugho",
+          "new_rawcode": "u003",
+          "fields": {
+            "name": "Infected Human",
+            "movement_speed": 300,
+            "availability": "always",
+            "hit_points": 500,
+            "default_active_ability": "",
+            "abilities": "Apts,AEbl",
+            "attack_1_damage_base": 60,
+            "special_name": "jump2"
+          },
+          "modification_count": 10
+        }
+      ],
+      "resolution_status": "object-table-match"
+    },
+    {
+      "rawcode": "u004",
+      "definitions": [
+        {
+          "table": "custom",
+          "base_rawcode": "ugho",
+          "new_rawcode": "u004",
+          "fields": {
+            "name": "Infected Human",
+            "movement_speed": 400,
+            "availability": "always",
+            "hit_points": 900,
+            "default_active_ability": "",
+            "abilities": "Apts,AEbl",
+            "model_scale": 2.0,
+            "attack_1_damage_base": 70,
+            "special_name": "(jump)"
+          },
+          "modification_count": 13
+        }
+      ],
+      "resolution_status": "object-table-match"
+    },
+    {
+      "rawcode": "u006",
+      "definitions": [
+        {
+          "table": "custom",
+          "base_rawcode": "ugho",
+          "new_rawcode": "u006",
+          "fields": {
+            "name": "Jumper",
+            "movement_speed": 300,
+            "availability": "always",
+            "hit_points": 700,
+            "default_active_ability": "",
+            "abilities": "AEbl",
+            "attack_1_damage_base": 60,
+            "model_scale": 1.5,
+            "mana_max": 100,
+            "sight_day": 1800,
+            "sight_night": 1800
+          },
+          "modification_count": 13
+        }
+      ],
+      "resolution_status": "object-table-match"
+    }
+  ],
+  "field_notes": {
+    "hit_points": "uhpm object modification",
+    "movement_speed": "umvs object modification",
+    "attack_1_damage_base": "ua1b; base damage component only",
+    "attack_1_damage_dice": "ua1d",
+    "attack_1_damage_sides": "ua1s",
+    "model_path": "umdl path reference; presence/renderability not implied"
+  },
+  "limitations": [
+    "Only fields explicitly modified in war3map.w3u are listed; inherited base-game fields are not resolved.",
+    "The source attack damage fields may not alone describe final combat damage; dice, bonuses, armor, abilities and trigger logic can alter outcomes.",
+    "Model paths are references, not proof the model asset is extracted or browser-compatible.",
+    "nzom has both an original object modification and a custom replacement record; the custom rawcode n004 is the replacement new_id."
+  ]
+}

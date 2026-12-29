@@ -1,0 +1,643 @@
+{
+  "title": "Infected Systems \u2014 Source Audit",
+  "source": "scripts/war3map.j",
+  "source_file_bytes": 589956,
+  "verified_findings": [
+    {
+      "claim": "The infected faction is owned by computer player 11 in the documented spawn calls.",
+      "evidence_lines": [
+        4494,
+        4502,
+        4725,
+        8708
+      ],
+      "status": "source-confirmed"
+    },
+    {
+      "claim": "Night trigger is registered on a 60-second periodic timer; its action creates infected groups from six named regions.",
+      "evidence_lines": [
+        8702,
+        8707,
+        8717,
+        8726,
+        8734,
+        8743,
+        8752,
+        8763,
+        8766
+      ],
+      "status": "source-confirmed"
+    },
+    {
+      "claim": "Night spawn count is 6 \u00d7 udg_ModeX per region, not a fixed six in every mode.",
+      "evidence_lines": [
+        8708,
+        8717,
+        8726,
+        8734,
+        8743,
+        8752
+      ],
+      "status": "source-confirmed"
+    },
+    {
+      "claim": "Last Stand day counter advances every 180 seconds and updates the displayed day.",
+      "evidence_lines": [
+        4653,
+        4654,
+        4655,
+        4698,
+        4701,
+        4702
+      ],
+      "status": "source-confirmed"
+    },
+    {
+      "claim": "Last Stand wave triggers use 45-second periodic timers; individual tiers are enabled/disabled by day branches.",
+      "evidence_lines": [
+        4763,
+        4827,
+        4830,
+        4890,
+        4892,
+        4954,
+        5016,
+        5078
+      ],
+      "status": "source-confirmed"
+    },
+    {
+      "claim": "Last Stand first wave creates three groups at Rect_074, Rect_071 and Rect_073; 12 nzom at each location.",
+      "evidence_lines": [
+        4493,
+        4494,
+        4497,
+        4498,
+        4501,
+        4502
+      ],
+      "status": "source-confirmed"
+    },
+    {
+      "claim": "Wave groups attack destructible B002_6876 when either B002_6876 or B002_6877 has positive life; otherwise attack a randomly selected hero.",
+      "evidence_lines": [
+        4475,
+        4476,
+        4479,
+        4505,
+        4507,
+        4517,
+        4518
+      ],
+      "status": "source-confirmed"
+    },
+    {
+      "claim": "The House trigger runs every 10 seconds during the night window (time >=18 or <=6), and can create one u006 unit from each of two stair-state branches.",
+      "evidence_lines": [
+        8836,
+        8837,
+        8840,
+        8869,
+        8870,
+        8872,
+        8888,
+        8890,
+        8907,
+        8909
+      ],
+      "status": "source-confirmed"
+    },
+    {
+      "claim": "The initial Last Stand wave condition limits a count of units in Rect_070 (excluding h008) to <=300.",
+      "evidence_lines": [
+        4463,
+        4466,
+        4467
+      ],
+      "status": "source-confirmed"
+    }
+  ],
+  "night_spawn": {
+    "trigger": "Night",
+    "source_lines": [
+      8702,
+      8762
+    ],
+    "timer": {
+      "start_line": 8763,
+      "end_line": 8767,
+      "period_seconds": 60.0
+    },
+    "spawns": [
+      {
+        "count_expression": "(6*udg_ModeX)",
+        "unit_rawcode": "nzom",
+        "owner_player": 11
+      },
+      {
+        "count_expression": "(6*udg_ModeX)",
+        "unit_rawcode": "nzom",
+        "owner_player": 11
+      },
+      {
+        "count_expression": "(6*udg_ModeX)",
+        "unit_rawcode": "nzom",
+        "owner_player": 11
+      },
+      {
+        "count_expression": "(6*udg_ModeX)",
+        "unit_rawcode": "nzom",
+        "owner_player": 11
+      },
+      {
+        "count_expression": "(6*udg_ModeX)",
+        "unit_rawcode": "nzom",
+        "owner_player": 11
+      },
+      {
+        "count_expression": "(6*udg_ModeX)",
+        "unit_rawcode": "nzom",
+        "owner_player": 11
+      }
+    ],
+    "spawn_regions": [
+      "gg_rct_Zombies_Spawn1",
+      "gg_rct_Church",
+      "gg_rct_Street_Corner",
+      "gg_rct_Zombie_Spawn_2",
+      "gg_rct_In_Building",
+      "gg_rct_Zombie_Spawn3"
+    ],
+    "targets_destructibles": false,
+    "targets_random_heroes": true,
+    "evidence_excerpt": "function Trig_Night_Actions takes nothing returns nothing\ncall RemoveAllGuardPositions(Player(PLAYER_NEUTRAL_PASSIVE))\nif(Trig_Night_Func002C())then\ncall EnableTrigger(gg_trg_Sounds)\ncall PlaySoundBJ(gg_snd_UndeadDefeat)\nset udg_Point2=GetRectCenter(gg_rct_Zombies_Spawn1)\ncall CreateNUnitsAtLoc((6*udg_ModeX),'nzom',Player(11),udg_Point2,bj_UNIT_FACING)\nset udg_UnitGroup=GetLastCreatedGroup()\ncall RemoveLocation(udg_Point2)\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Night_Func002Func008002001001002))))\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall RemoveLocation(udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\ncall TriggerSleepAction(1.00)\nset udg_Point2=GetRectCenter(gg_rct_Church)\ncall CreateNUnitsAtLoc((6*udg_ModeX),'nzom',Player(11),udg_Point2,bj_UNIT_FACING)\nset udg_UnitGroup=GetLastCreatedGroup()\ncall RemoveLocation(udg_Point2)\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Night_Func002Func017002001001002))))\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall RemoveLocation(udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\ncall TriggerSleepAction(1.00)\nset udg_Point2=GetRectCenter(gg_rct_Street_Corner)\ncall CreateNUnitsAtLoc((6*udg_ModeX),'nzom',Player(11),udg_Point2,bj_UNIT_FACING)\nset udg_UnitGroup=GetLastCreatedGroup()\ncall RemoveLocation(udg_Point2)\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Night_Func002Func026002001001002))))\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall RemoveLocation(udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_Point2=GetRectCenter(gg_rct_Zombie_Spawn_2)\ncall CreateNUnitsAtLoc((6*udg_ModeX),'nzom',Player(11),udg_Point2,bj_UNIT_FACING)\nset udg_UnitGroup=GetLastCreatedGroup()\ncall RemoveLocation(udg_Point2)\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Night_Func002Func034002001001002))))\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall RemoveLocation(udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\ncall TriggerSleepAction(1.00)\nset udg_Point2=GetRectCenter(gg_rct_In_Building)\ncall CreateNUnitsAtLoc((6*udg_ModeX),'nzom',Player(11),udg_Point2,bj_UNIT_FACING)\nset udg_UnitGroup=GetLastCreatedGroup()\ncall RemoveLocation(udg_Point2)\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Night_Func002Func043002001001002))))\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall RemoveLocation(udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\ncall TriggerSleepAction(1.00)\nset udg_Point2=GetRectCenter(gg_rct_Zombie_Spawn3)\ncall CreateNUnitsAtLoc((6*udg_ModeX),'nzom',Player(11),udg_Point2,bj_UNIT_FACING)\nset udg_UnitGroup=GetLastCreatedGroup()\ncall RemoveLocation(udg_Point2)\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Night_Func002Func052002001001002))))\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall RemoveLocation(udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\ncall TriggerSleepAction(5.00)\nelse\nendif\nendfunction"
+  },
+  "last_stand_initial_wave": {
+    "trigger": "LS_ZOMB",
+    "source_lines": [
+      4490,
+      4528
+    ],
+    "timer": {
+      "start_line": 4529,
+      "end_line": 4535,
+      "period_seconds": 30.0
+    },
+    "spawns": [
+      {
+        "count_expression": "12",
+        "unit_rawcode": "nzom",
+        "owner_player": 11
+      },
+      {
+        "count_expression": "12",
+        "unit_rawcode": "nzom",
+        "owner_player": 11
+      },
+      {
+        "count_expression": "12",
+        "unit_rawcode": "nzom",
+        "owner_player": 11
+      }
+    ],
+    "spawn_regions": [
+      "gg_rct_Rect_074",
+      "gg_rct_Rect_071",
+      "gg_rct_Rect_073"
+    ],
+    "targets_destructibles": true,
+    "targets_random_heroes": true,
+    "evidence_excerpt": "function Trig_LS_ZOMB_Actions takes nothing returns nothing\ncall SetTimeOfDayScalePercentBJ(150.00)\ncall RemoveAllGuardPositions(Player(PLAYER_NEUTRAL_PASSIVE))\nset udg_Point2=GetRectCenter(gg_rct_Rect_074)\ncall CreateNUnitsAtLoc(12,'nzom',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group1=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_071)\ncall CreateNUnitsAtLoc(12,'nzom',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group2=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_073)\ncall CreateNUnitsAtLoc(12,'nzom',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group3=GetLastCreatedGroup()\nif(Trig_LS_ZOMB_Func016C())then\nset udg_UnitGroup=udg_Group1\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nelse\nset udg_UnitGroup=udg_Group1\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_LS_ZOMB_Func016Func002002001001002))))\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall RemoveLocation(udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nendif\nendfunction"
+  },
+  "last_stand_day_controller": {
+    "trigger": "LS_zomb_2",
+    "source_lines": [
+      4653,
+      4697
+    ],
+    "timer": {
+      "start_line": 4698,
+      "end_line": 4703,
+      "period_seconds": 180.0
+    },
+    "spawns": [],
+    "spawn_regions": [],
+    "targets_destructibles": false,
+    "targets_random_heroes": false,
+    "evidence_excerpt": "function Trig_LS_zomb_2_Actions takes nothing returns nothing\nset udg_DayN=(udg_DayN+1)\ncall DisplayTextToForce(GetPlayersAll(),(\" |c00FF0000Day : |r\"+I2S(udg_DayN)))\ncall MultiboardSetTitleText(udg_Multi,(\"Last Stand               Days Survived : \"+I2S(udg_DayN)))\nif(Trig_LS_zomb_2_Func004C())then\ncall DisableTrigger(gg_trg_LS_ZOMB)\ncall EnableTrigger(gg_trg_Lvl_2_and_3)\nelse\nif(Trig_LS_zomb_2_Func004Func001C())then\ncall DisableTrigger(gg_trg_Lvl_2_and_3)\ncall EnableTrigger(gg_trg_Ls_Lvl4)\nelse\nif(Trig_LS_zomb_2_Func004Func001Func001C())then\ncall DisableTrigger(gg_trg_Ls_Lvl4)\ncall EnableTrigger(gg_trg_Ls_Lvl5)\nelse\nif(Trig_LS_zomb_2_Func004Func001Func001Func001C())then\ncall DisableTrigger(gg_trg_Ls_Lvl5)\ncall EnableTrigger(gg_trg_Ls_Lvl6)\nelse\nif(Trig_LS_zomb_2_Func004Func001Func001Func001Func001C())then\ncall DisableTrigger(gg_trg_Ls_Lvl6)\ncall EnableTrigger(gg_trg_Ls_Lvl7)\nelse\nif(Trig_LS_zomb_2_Func004Func001Func001Func001Func001Func001C())then\ncall DisableTrigger(gg_trg_Ls_Lvl7)\ncall EnableTrigger(gg_trg_Ls_Lvl8)\nelse\nif(Trig_LS_zomb_2_Func004Func001Func001Func001Func001Func001Func001C())then\ncall DisableTrigger(gg_trg_Ls_Lvl8)\ncall EnableTrigger(gg_trg_Ls_Lvl9)\nelse\nif(Trig_LS_zomb_2_Func004Func001Func001Func001Func001Func001Func001Func001C())then\ncall DisableTrigger(gg_trg_Ls_Lvl9)\ncall EnableTrigger(gg_trg_Ls_Lvl10)\nelse\nendif\nendif\nendif\nendif\nendif\nendif\nendif\nendif\nendfunction"
+  },
+  "last_stand_wave_tiers": [
+    {
+      "trigger": "Lvl_2_and_3",
+      "source_lines": [
+        4722,
+        4759
+      ],
+      "timer": {
+        "start_line": 4760,
+        "end_line": 4765,
+        "period_seconds": 45.0
+      },
+      "spawns": [
+        {
+          "count_expression": "12",
+          "unit_rawcode": "nzom",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "12",
+          "unit_rawcode": "u003",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "12",
+          "unit_rawcode": "u001",
+          "owner_player": 11
+        }
+      ],
+      "spawn_regions": [
+        "gg_rct_Rect_074",
+        "gg_rct_Rect_071",
+        "gg_rct_Rect_073"
+      ],
+      "targets_destructibles": true,
+      "targets_random_heroes": true,
+      "evidence_excerpt": "function Trig_Lvl_2_and_3_Actions takes nothing returns nothing\ncall RemoveAllGuardPositions(Player(PLAYER_NEUTRAL_PASSIVE))\nset udg_Point2=GetRectCenter(gg_rct_Rect_074)\ncall CreateNUnitsAtLoc(12,'nzom',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group1=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_071)\ncall CreateNUnitsAtLoc(12,'u003',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group2=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_073)\ncall CreateNUnitsAtLoc(12,'u001',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group3=GetLastCreatedGroup()\nif(Trig_Lvl_2_and_3_Func014C())then\nset udg_UnitGroup=udg_Group1\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall RemoveLocation(udg_Point2)\nelse\nset udg_UnitGroup=udg_Group1\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Lvl_2_and_3_Func014Func003002001001002))))\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall RemoveLocation(udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nendif\nendfunction"
+    },
+    {
+      "trigger": "Ls_Lvl4",
+      "source_lines": [
+        4787,
+        4826
+      ],
+      "timer": {
+        "start_line": 4827,
+        "end_line": 4832,
+        "period_seconds": 45.0
+      },
+      "spawns": [
+        {
+          "count_expression": "12",
+          "unit_rawcode": "u001",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "12",
+          "unit_rawcode": "u001",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "6",
+          "unit_rawcode": "u002",
+          "owner_player": 11
+        }
+      ],
+      "spawn_regions": [
+        "gg_rct_Rect_074",
+        "gg_rct_Rect_071",
+        "gg_rct_Rect_073"
+      ],
+      "targets_destructibles": true,
+      "targets_random_heroes": true,
+      "evidence_excerpt": "function Trig_Ls_Lvl4_Actions takes nothing returns nothing\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Ls_Lvl4_Func001002001001002))))\ncall RemoveLocation(udg_Point2)\ncall RemoveAllGuardPositions(Player(PLAYER_NEUTRAL_PASSIVE))\nset udg_Point2=GetRectCenter(gg_rct_Rect_074)\ncall CreateNUnitsAtLoc(12,'u001',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group1=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_071)\ncall CreateNUnitsAtLoc(12,'u001',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group2=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_073)\ncall CreateNUnitsAtLoc(6,'u002',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group3=GetLastCreatedGroup()\nif(Trig_Ls_Lvl4_Func016C())then\nset udg_UnitGroup=udg_Group1\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nelse\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Ls_Lvl4_Func016Func001002001001002))))\nset udg_UnitGroup=udg_Group1\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall RemoveLocation(udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nendif\nendfunction"
+    },
+    {
+      "trigger": "Ls_Lvl5",
+      "source_lines": [
+        4851,
+        4888
+      ],
+      "timer": {
+        "start_line": 4889,
+        "end_line": 4894,
+        "period_seconds": 45.0
+      },
+      "spawns": [
+        {
+          "count_expression": "12",
+          "unit_rawcode": "u001",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "12",
+          "unit_rawcode": "u002",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "6",
+          "unit_rawcode": "u001",
+          "owner_player": 11
+        }
+      ],
+      "spawn_regions": [
+        "gg_rct_Rect_074",
+        "gg_rct_Rect_071",
+        "gg_rct_Rect_073"
+      ],
+      "targets_destructibles": true,
+      "targets_random_heroes": true,
+      "evidence_excerpt": "function Trig_Ls_Lvl5_Actions takes nothing returns nothing\ncall RemoveAllGuardPositions(Player(PLAYER_NEUTRAL_PASSIVE))\nset udg_Point2=GetRectCenter(gg_rct_Rect_074)\ncall CreateNUnitsAtLoc(12,'u001',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group1=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_071)\ncall CreateNUnitsAtLoc(12,'u002',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group2=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_073)\ncall CreateNUnitsAtLoc(6,'u001',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group3=GetLastCreatedGroup()\nif(Trig_Ls_Lvl5_Func014C())then\nset udg_UnitGroup=udg_Group1\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nelse\nset udg_UnitGroup=udg_Group1\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Ls_Lvl5_Func014Func003002001001002))))\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall RemoveLocation(udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nendif\nendfunction"
+    },
+    {
+      "trigger": "Ls_Lvl6",
+      "source_lines": [
+        4913,
+        4950
+      ],
+      "timer": {
+        "start_line": 4951,
+        "end_line": 4956,
+        "period_seconds": 45.0
+      },
+      "spawns": [
+        {
+          "count_expression": "12",
+          "unit_rawcode": "u002",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "12",
+          "unit_rawcode": "u004",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "6",
+          "unit_rawcode": "u002",
+          "owner_player": 11
+        }
+      ],
+      "spawn_regions": [
+        "gg_rct_Rect_074",
+        "gg_rct_Rect_071",
+        "gg_rct_Rect_073"
+      ],
+      "targets_destructibles": true,
+      "targets_random_heroes": true,
+      "evidence_excerpt": "function Trig_Ls_Lvl6_Actions takes nothing returns nothing\ncall RemoveAllGuardPositions(Player(PLAYER_NEUTRAL_PASSIVE))\nset udg_Point2=GetRectCenter(gg_rct_Rect_074)\ncall CreateNUnitsAtLoc(12,'u002',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group1=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_071)\ncall CreateNUnitsAtLoc(12,'u004',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group2=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_073)\ncall CreateNUnitsAtLoc(6,'u002',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group3=GetLastCreatedGroup()\nif(Trig_Ls_Lvl6_Func014C())then\nset udg_UnitGroup=udg_Group1\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nelse\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Ls_Lvl6_Func014Func001002001001002))))\nset udg_UnitGroup=udg_Group1\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall RemoveLocation(udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nendif\nendfunction"
+    },
+    {
+      "trigger": "Ls_Lvl7",
+      "source_lines": [
+        4975,
+        5012
+      ],
+      "timer": {
+        "start_line": 5013,
+        "end_line": 5018,
+        "period_seconds": 45.0
+      },
+      "spawns": [
+        {
+          "count_expression": "12",
+          "unit_rawcode": "u001",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "12",
+          "unit_rawcode": "u003",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "6",
+          "unit_rawcode": "u004",
+          "owner_player": 11
+        }
+      ],
+      "spawn_regions": [
+        "gg_rct_Rect_074",
+        "gg_rct_Rect_071",
+        "gg_rct_Rect_073"
+      ],
+      "targets_destructibles": true,
+      "targets_random_heroes": true,
+      "evidence_excerpt": "function Trig_Ls_Lvl7_Actions takes nothing returns nothing\ncall RemoveAllGuardPositions(Player(PLAYER_NEUTRAL_PASSIVE))\nset udg_Point2=GetRectCenter(gg_rct_Rect_074)\ncall CreateNUnitsAtLoc(12,'u001',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group1=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_071)\ncall CreateNUnitsAtLoc(12,'u003',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group2=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_073)\ncall CreateNUnitsAtLoc(6,'u004',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group3=GetLastCreatedGroup()\nif(Trig_Ls_Lvl7_Func014C())then\nset udg_UnitGroup=udg_Group1\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nelse\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Ls_Lvl7_Func014Func001002001001002))))\nset udg_UnitGroup=udg_Group1\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall RemoveLocation(udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nendif\nendfunction"
+    },
+    {
+      "trigger": "Ls_Lvl8",
+      "source_lines": [
+        5037,
+        5074
+      ],
+      "timer": {
+        "start_line": 5075,
+        "end_line": 5080,
+        "period_seconds": 45.0
+      },
+      "spawns": [
+        {
+          "count_expression": "12",
+          "unit_rawcode": "u004",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "12",
+          "unit_rawcode": "u004",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "3",
+          "unit_rawcode": "e001",
+          "owner_player": 11
+        }
+      ],
+      "spawn_regions": [
+        "gg_rct_Rect_074",
+        "gg_rct_Rect_071",
+        "gg_rct_Rect_073"
+      ],
+      "targets_destructibles": true,
+      "targets_random_heroes": true,
+      "evidence_excerpt": "function Trig_Ls_Lvl8_Actions takes nothing returns nothing\ncall RemoveAllGuardPositions(Player(PLAYER_NEUTRAL_PASSIVE))\nset udg_Point2=GetRectCenter(gg_rct_Rect_074)\ncall CreateNUnitsAtLoc(12,'u004',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group1=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_071)\ncall CreateNUnitsAtLoc(12,'u004',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group2=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_073)\ncall CreateNUnitsAtLoc(3,'e001',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group3=GetLastCreatedGroup()\nif(Trig_Ls_Lvl8_Func014C())then\nset udg_UnitGroup=udg_Group1\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nelse\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Ls_Lvl8_Func014Func003002001001002))))\nset udg_UnitGroup=udg_Group1\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\ncall RemoveLocation(udg_Point2)\nendif\nendfunction"
+    },
+    {
+      "trigger": "Ls_Lvl9",
+      "source_lines": [
+        5099,
+        5136
+      ],
+      "timer": {
+        "start_line": 5137,
+        "end_line": 5142,
+        "period_seconds": 45.0
+      },
+      "spawns": [
+        {
+          "count_expression": "8",
+          "unit_rawcode": "e001",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "12",
+          "unit_rawcode": "u004",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "8",
+          "unit_rawcode": "e001",
+          "owner_player": 11
+        }
+      ],
+      "spawn_regions": [
+        "gg_rct_Rect_074",
+        "gg_rct_Rect_071",
+        "gg_rct_Rect_073"
+      ],
+      "targets_destructibles": true,
+      "targets_random_heroes": true,
+      "evidence_excerpt": "function Trig_Ls_Lvl9_Actions takes nothing returns nothing\ncall RemoveAllGuardPositions(Player(PLAYER_NEUTRAL_PASSIVE))\nset udg_Point2=GetRectCenter(gg_rct_Rect_074)\ncall CreateNUnitsAtLoc(8,'e001',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group1=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_071)\ncall CreateNUnitsAtLoc(12,'u004',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group2=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_073)\ncall CreateNUnitsAtLoc(8,'e001',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group3=GetLastCreatedGroup()\nif(Trig_Ls_Lvl9_Func014C())then\nset udg_UnitGroup=udg_Group1\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nelse\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Ls_Lvl9_Func014Func001002001001002))))\nset udg_UnitGroup=udg_Group1\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\ncall RemoveLocation(udg_Point2)\nendif\nendfunction"
+    },
+    {
+      "trigger": "Ls_Lvl10",
+      "source_lines": [
+        5161,
+        5198
+      ],
+      "timer": {
+        "start_line": 5199,
+        "end_line": 5204,
+        "period_seconds": 45.0
+      },
+      "spawns": [
+        {
+          "count_expression": "8",
+          "unit_rawcode": "e001",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "6",
+          "unit_rawcode": "u000",
+          "owner_player": 11
+        },
+        {
+          "count_expression": "8",
+          "unit_rawcode": "e001",
+          "owner_player": 11
+        }
+      ],
+      "spawn_regions": [
+        "gg_rct_Rect_074",
+        "gg_rct_Rect_071",
+        "gg_rct_Rect_073"
+      ],
+      "targets_destructibles": true,
+      "targets_random_heroes": true,
+      "evidence_excerpt": "function Trig_Ls_Lvl10_Actions takes nothing returns nothing\ncall RemoveAllGuardPositions(Player(PLAYER_NEUTRAL_PASSIVE))\nset udg_Point2=GetRectCenter(gg_rct_Rect_074)\ncall CreateNUnitsAtLoc(8,'e001',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group1=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_071)\ncall CreateNUnitsAtLoc(6,'u000',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group2=GetLastCreatedGroup()\nset udg_Point2=GetRectCenter(gg_rct_Rect_073)\ncall CreateNUnitsAtLoc(8,'e001',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Group3=GetLastCreatedGroup()\nif(Trig_Ls_Lvl10_Func014C())then\nset udg_UnitGroup=udg_Group1\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupTargetDestructableOrder(udg_UnitGroup,\"attack\",gg_dest_B002_6876)\ncall DestroyGroup(udg_UnitGroup)\nelse\nset udg_Point2=GetUnitLoc(GroupPickRandomUnit(GetUnitsInRectMatching(GetPlayableMapRect(),Condition(function Trig_Ls_Lvl10_Func014Func001002001001002))))\nset udg_UnitGroup=udg_Group1\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group2\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nset udg_UnitGroup=udg_Group3\ncall GroupPointOrderLocBJ(udg_UnitGroup,\"attack\",udg_Point2)\ncall RemoveLocation(udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\nendif\nendfunction"
+    }
+  ],
+  "house_spawn": {
+    "trigger": "House",
+    "source_lines": [
+      8869,
+      8906
+    ],
+    "timer": {
+      "start_line": 8907,
+      "end_line": 8912,
+      "period_seconds": 10.0
+    },
+    "spawns": [
+      {
+        "count_expression": "1",
+        "unit_rawcode": "u006",
+        "owner_player": 11
+      },
+      {
+        "count_expression": "1",
+        "unit_rawcode": "u006",
+        "owner_player": 11
+      }
+    ],
+    "spawn_regions": [
+      "gg_rct_Region_103",
+      "gg_rct_Region_102",
+      "gg_rct_Region_101"
+    ],
+    "targets_destructibles": false,
+    "targets_random_heroes": false,
+    "evidence_excerpt": "function Trig_House_Actions takes nothing returns nothing\nif(Trig_House_Func002C())then\nset udg_Point2=GetRectCenter(gg_rct_Region_103)\ncall CreateNUnitsAtLoc(1,'u006',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Zomb[1]=GetLastCreatedGroup()\nset udg_UnitGroup=GetLastCreatedGroup()\nset udg_Point2=GetRandomLocInRect(gg_rct_Region_099)\ncall ForGroupBJ(udg_UnitGroup,function Trig_House_Func002Func007002)\ncall DestroyGroup(udg_UnitGroup)\ncall RemoveLocation(udg_Point2)\ncall TriggerSleepAction(10.00)\nset udg_Point2=GetRandomLocInRect(gg_rct_Region_100)\nset udg_Point2=GetRandomLocInRect(gg_rct_Region_100)\ncall GroupPointOrderLocBJ(udg_Zomb[1],\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\ncall RemoveLocation(udg_Point2)\nelse\nendif\nif(Trig_House_Func003C())then\nset udg_Point2=GetRectCenter(gg_rct_Region_102)\ncall CreateNUnitsAtLoc(1,'u006',Player(11),udg_Point2,bj_UNIT_FACING)\ncall RemoveLocation(udg_Point2)\nset udg_Zomb[2]=GetLastCreatedGroup()\nset udg_UnitGroup=GetLastCreatedGroup()\nset udg_Point2=GetRandomLocInRect(gg_rct_Region_098)\ncall ForGroupBJ(udg_UnitGroup,function Trig_House_Func003Func007002)\ncall DestroyGroup(udg_UnitGroup)\ncall DestroyGroup(udg_UnitGroup)\ncall TriggerSleepAction(10.00)\nset udg_Point2=GetRectCenter(gg_rct_Region_101)\nset udg_Point2=GetRandomLocInRect(gg_rct_Region_101)\ncall GroupPointOrderLocBJ(udg_Zomb[2],\"attack\",udg_Point2)\ncall DestroyGroup(udg_UnitGroup)\ncall RemoveLocation(udg_Point2)\nelse\nendif\nendfunction"
+  },
+  "last_stand_day_thresholds": [
+    {
+      "day": 2,
+      "enabled_wave_trigger": "Lvl_2_and_3",
+      "status": "source branch mapping; verify full chain"
+    },
+    {
+      "day": 3,
+      "enabled_wave_trigger": "Lvl_2_and_3",
+      "status": "source branch mapping; verify full chain"
+    },
+    {
+      "day": 4,
+      "enabled_wave_trigger": "Ls_Lvl4",
+      "status": "source branch mapping; verify full chain"
+    },
+    {
+      "day": 5,
+      "enabled_wave_trigger": "Ls_Lvl5",
+      "status": "source branch mapping; verify full chain"
+    },
+    {
+      "day": 6,
+      "enabled_wave_trigger": "Ls_Lvl5",
+      "status": "source branch mapping; verify full chain"
+    },
+    {
+      "day": 7,
+      "enabled_wave_trigger": "Ls_Lvl6",
+      "status": "source branch mapping; verify full chain"
+    },
+    {
+      "day": 8,
+      "enabled_wave_trigger": "Ls_Lvl6",
+      "status": "source branch mapping; verify full chain"
+    },
+    {
+      "day": 9,
+      "enabled_wave_trigger": "Ls_Lvl7",
+      "status": "source branch mapping; verify full chain"
+    },
+    {
+      "day": 10,
+      "enabled_wave_trigger": "Ls_Lvl8",
+      "status": "source branch mapping; verify full chain"
+    },
+    {
+      "day": 11,
+      "enabled_wave_trigger": "Ls_Lvl8",
+      "status": "source branch mapping; verify full chain"
+    },
+    {
+      "day": 12,
+      "enabled_wave_trigger": "Ls_Lvl8",
+      "status": "source branch mapping; verify full chain"
+    },
+    {
+      "day": 13,
+      "enabled_wave_trigger": "Ls_Lvl9",
+      "status": "source branch mapping; verify full chain"
+    },
+    {
+      "day": 14,
+      "enabled_wave_trigger": "Ls_Lvl9",
+      "status": "source branch mapping; verify full chain"
+    },
+    {
+      "day": 15,
+      "enabled_wave_trigger": "Ls_Lvl9",
+      "status": "source branch mapping; verify full chain"
+    },
+    {
+      "day": 16,
+      "enabled_wave_trigger": "Ls_Lvl10",
+      "status": "source branch mapping; verify full chain"
+    }
+  ],
+  "limitations": [
+    "Raw unit IDs are retained; visual names and stat values must be joined to the custom object definitions before implementation.",
+    "Timer registrations and spawn calls are source facts; actual in-game wall-clock cadence may be affected by Warcraft III trigger execution and sleeps.",
+    "The full targeting predicates and all tier 9\u201310 details require additional review; no browser AI, damage, health, speed, or animation behavior is inferred here.",
+    "Night trigger gating condition is not fully resolved in this audit; the 6 \u00d7 udg_ModeX spawn expression is preserved literally.",
+    "The Last Stand day-to-wave mapping is extracted from nested condition branches and should be treated as a trigger-switch schedule, not proof of balanced difficulty."
+  ]
+}
