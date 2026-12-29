@@ -21,7 +21,7 @@ jobs:
         run: cd tools/mpqcodec && go test ./... && go vet ./...
       - name: Install BLP conversion dependency
         run: python3 -m pip install Pillow
-      - name: Recover anonymous MPQ assets from preserved W3X
+      - name: Recover anonymous MPQ assets and WAVE audio from preserved W3X
         run: |
           python3 tools/recover_anonymous_mpq_assets.py \
             --source-archive-html I_Am_Legend_Source_Archive.html \

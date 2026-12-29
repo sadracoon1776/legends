@@ -19,6 +19,7 @@ assert report["failed_anonymous_count"] == 0
 assert len(report["models"]) == 35
 assert len(report["named_model_files"]) == 22
 assert len(report["textures"]) == 30
+assert len(report["audio_files"]) == 20
 assert len(report["named_texture_files"]) == 20
 assert len(report["object_manifest_asset_matches"]) == 10
 assert sum(1 for item in report["textures"] if item.get("png_conversion", {}).get("png")) == 30
@@ -34,10 +35,15 @@ with zipfile.ZipFile(bundle_path) as archive:
     models = [name for name in names if "/named/models/" in name and name.lower().endswith(".mdx")]
     textures = [name for name in names if "/named/textures/" in name and name.lower().endswith(".blp")]
     pngs = [name for name in names if name.endswith(".png")]
+    audio = [name for name in names if "/audio/block_" in name and name.endswith(".wav")]
     assert len(raw) == 89, len(raw)
     assert len(models) == 22, len(models)
     assert len(textures) == 20, len(textures)
     assert len(pngs) == 50, len(pngs)
+    assert len(audio) == 20, len(audio)
+    for name in audio:
+        wav = archive.read(name)
+        assert wav[:4] == b"RIFF" and wav[8:12] == b"WAVE"
     assert "recovered/anonymous_asset_recovery.json" in names
     assert "tools/recover_anonymous_mpq_assets.py" in names
     assert "tools/pkware.py" in names
@@ -46,4 +52,4 @@ with zipfile.ZipFile(bundle_path) as archive:
     embedded = json.loads(archive.read("recovered/anonymous_asset_recovery.json"))
     assert embedded["source_sha256"] == report["source_sha256"]
 
-print("Verified all 89 anonymous MPQ blocks, including the 12 Huffman+ADPCM blocks, 22 named MDX files, 20 named BLP textures, and 30 BLP-to-PNG conversions.")
+print("Verified all 89 anonymous MPQ blocks, including 20 WAVE files, 22 named MDX files, 20 named BLP textures, and 30 BLP-to-PNG conversions.")

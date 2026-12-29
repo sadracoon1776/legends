@@ -69,6 +69,39 @@ def blp_to_png(data: bytes, dest: Path):
     return {"width": width, "height": height, "png": dest.name}
 
 
+def wav_info(data: bytes, block_index: int):
+    if len(data) < 12 or data[:4] != b"RIFF" or data[8:12] != b"WAVE":
+        return None
+    pos, fmt, data_bytes, extra = 12, None, 0, b""
+    while pos + 8 <= len(data):
+        tag = data[pos:pos+4]
+        size = struct.unpack_from("<I", data, pos+4)[0]
+        chunk = data[pos+8:pos+8+size]
+        if len(chunk) != size:
+            break
+        if tag == b"fmt " and size >= 16:
+            fmt = struct.unpack_from("<HHIIHH", chunk, 0)
+            extra = chunk[16:]
+        elif tag == b"data":
+            data_bytes = size
+        pos += 8 + size + (size & 1)
+    if not fmt:
+        return None
+    tag, channels, rate, avg_bytes, align, bits = fmt
+    duration = (data_bytes / avg_bytes) if avg_bytes else None
+    samples_per_block = None
+    if tag == 0x11 and len(extra) >= 4:
+        samples_per_block = struct.unpack_from("<H", extra, 2)[0]
+        if align and rate:
+            duration = ((data_bytes + align - 1) // align) * samples_per_block / rate
+    return {"block_index": block_index, "file": f"block_{block_index:03d}.wav",
+            "format_tag": f"0x{tag:04X}", "channels": channels, "sample_rate": rate,
+            "average_bytes_per_second": avg_bytes, "block_align": align,
+            "bits_per_sample": bits, "samples_per_block": samples_per_block,
+            "data_bytes": data_bytes, "duration_seconds": duration,
+            "sha256": hashlib.sha256(data).hexdigest()}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source-archive-html", type=Path, default=ROOT / "I_Am_Legend_Source_Archive.html")
@@ -121,9 +154,10 @@ def main():
             idx = mpq.lookup(name)
             if idx is not None: named[idx] = name
 
-        out = args.out.resolve(); raw_dir = out / "raw"; png_dir = out / "png"
+        out = args.out.resolve(); raw_dir = out / "raw"; png_dir = out / "png"; audio_dir = out / "audio"
         raw_dir.mkdir(parents=True, exist_ok=True)
         if not args.no_png: png_dir.mkdir(parents=True, exist_ok=True)
+        audio_dir.mkdir(parents=True, exist_ok=True)
         extracted, block_rows = {}, []
         for idx, (_offset, packed, size, flags) in enumerate(mpq.block_entries):
             if not flags & EXISTS or idx in named: continue
@@ -194,6 +228,13 @@ def main():
             blps.append({"block_index": idx, "resolved_texture_paths": paths,
                          "name_resolution": "exact_hash_lookup" if paths else None, "png_conversion": png_info})
 
+        audio_files = []
+        for idx, data in extracted.items():
+            info = wav_info(data, idx)
+            if info:
+                (audio_dir / info["file"]).write_bytes(data)
+                audio_files.append(info)
+
         counts = Counter(r.get("magic", "") for r in block_rows if r["status"] == "decoded")
         report = {
             "schema": "iamlegend.anonymous-mpq-recovery.v1", "source_map": map_path.name,
@@ -203,11 +244,11 @@ def main():
             "anonymous_block_count": len(block_rows), "decoded_anonymous_count": sum(r["status"] == "decoded" for r in block_rows),
             "failed_anonymous_count": sum(r["status"] != "decoded" for r in block_rows),
             "decoded_magic_counts": dict(sorted(counts.items())), "object_manifest_asset_matches": object_matches,
-            "models": models, "named_model_files": named_models, "textures": blps, "named_texture_files": named_textures,
+            "models": models, "named_model_files": named_models, "textures": blps, "named_texture_files": named_textures, "audio_files": audio_files,
             "blocks": block_rows,
             "interpretation": {"path_resolution": "Filenames are assigned only after exact MPQ hash-table or object-manifest confirmation.",
                 "unresolved_blocks": f"{sum(row['status'] != 'decoded' for row in block_rows)} blocks remain undecoded; exact failures are retained in the block ledger.",
-                "integration": "Recovered assets are preserved for conversion; their presence does not imply browser-runtime integration.", "wave_codec": "MPQ mask 0x41 is decoded as Blizzard adaptive Huffman followed by mono IMA ADPCM."}}
+                "integration": "Recovered assets are preserved for conversion; their presence does not imply browser-runtime integration.", "wave_codec": "MPQ mask 0x41 is decoded as Blizzard adaptive Huffman followed by mono IMA ADPCM.", "audio_names": "Recovered RIFF/WAVE files retain anonymous numeric block IDs; original filenames are not inferred."}}
         out.mkdir(parents=True, exist_ok=True)
         report_path = out / "anonymous_asset_recovery.json"
         report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
