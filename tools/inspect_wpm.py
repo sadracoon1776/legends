@@ -12,7 +12,7 @@ import json
 import struct
 import zipfile
 from collections import Counter
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 
 
 EXPECTED_FLAGS = {
@@ -31,6 +31,11 @@ EXPECTED_FLAGS = {
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--export-grid",
+        metavar="PATH",
+        help="write the validated raw cell bytes to PATH for analysis",
+    )
     parser.add_argument(
         "workbench",
         nargs="?",
@@ -70,6 +75,9 @@ def main() -> None:
         raise SystemExit("Recovered WPM header extension is missing or truncated")
     if trailer:
         raise SystemExit(f"Unexpected trailing WPM bytes: {len(trailer)}")
+
+    if args.export_grid:
+        Path(args.export_grid).write_bytes(flags)
 
     counts = Counter(flags)
     if dict(counts) != EXPECTED_FLAGS:
