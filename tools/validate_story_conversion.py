@@ -325,9 +325,40 @@ assert profiles["u004"]["base_rawcode"] == "ugho"
 assert (profiles["u004"]["fields"]["hit_points"],profiles["u004"]["fields"]["movement_speed"],profiles["u004"]["fields"]["attack_1_damage_base"],profiles["u004"]["fields"]["model_scale"]) == (900,400,70,2.0)
 assert profiles["e001"]["base_rawcode"] == "emtg"
 assert (profiles["e001"]["fields"]["hit_points"],profiles["e001"]["fields"]["movement_speed"],profiles["e001"]["fields"]["attack_1_damage_base"]) == (2000,300,150)
-assert profiles["uabo"]["resolution_status"] == "inherited-base-fields-unresolved"
-assert profiles["ugho"]["resolution_status"] == "inherited-base-fields-unresolved"
+assert profiles["uabo"]["resolution_status"] == "map-local-appearance-overrides; inherited-combat-fields-unresolved"
+assert profiles["ugho"]["resolution_status"] == "map-local-name-override; inherited-combat-fields-unresolved"
 counts = {x["trigger"]:x["counts_by_difficulty"] for x in support["wave_count_calculations"]["tiers"]}
 assert counts["gg_trg_Lvl_2"] == {"Easy":30,"Medium":30,"Hard":60,"Legendary":60}
 assert counts["gg_trg_Lvl_3"] == {"Easy":66,"Medium":66,"Hard":66,"Legendary":66}
 assert counts["gg_trg_Lvl_4"] == {"Easy":40,"Medium":40,"Hard":50,"Legendary":50}
+
+
+# Inherited base-unit object overrides and source jump ability linkage.
+base_profiles = {p["rawcode"]: p for p in support["campaign_wave_unit_profiles"]}
+assert base_profiles["uabo"]["table"] == "original"
+assert base_profiles["uabo"]["map_local_modifications"] == {
+    "unam": "Infected Human",
+    "umdl": "units\\critters\\VillagerMan\\VillagerMan.mdl"
+}
+assert base_profiles["uabo"]["resolution_status"] == "map-local-appearance-overrides; inherited-combat-fields-unresolved"
+assert base_profiles["ugho"]["table"] == "original"
+assert base_profiles["ugho"]["map_local_modifications"] == {"unam": "Infected Human"}
+assert base_profiles["ugho"]["resolution_status"] == "map-local-name-override; inherited-combat-fields-unresolved"
+assert base_profiles["u000"]["base_rawcode"] == "uabo"
+assert base_profiles["u004"]["base_rawcode"] == "ugho"
+assert not ({"hit_points","movement_speed","attack_1_damage_base"} & set(base_profiles["uabo"]["fields"]))
+assert not ({"hit_points","movement_speed","attack_1_damage_base"} & set(base_profiles["ugho"]["fields"]))
+jump = support["jump_ability_system"]
+assert jump["ability"]["rawcode"] == "AEbl"
+assert jump["ability"]["map_local_modifications"] == {"asat": ""}
+assert jump["assigned_unit_rawcodes"] == ["u003","u004","u006"]
+assert jump["spell_event_trigger"]["accepted_ability_rawcodes"] == ["AEbl","A00I","AHfs"]
+assert jump["ae_bl_branch"]["jump_parameters"]["speed_units_per_0_02_second"] == 11
+assert jump["ae_bl_branch"]["jump_parameters"]["jump_height_multiplier_of_distance"] == 0.4
+assert jump["ae_bl_branch"]["jump_parameters"]["collusion_flag"] is False
+assert jump["ae_bl_branch"]["movement_system"]["tick_interval_seconds"] == 0.02
+assert jump["periodic_infected_link"]["interval_seconds"] == 25
+assert jump["periodic_infected_link"]["order"] == "blink"
+assert "inferred" in jump["periodic_infected_link"]["source_status"]
+assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
+print("Validated uabo/ugho map-local overrides, unresolved inherited fields, AEbl jump-system parameters, and the inferred 25-second order-to-spell link.")

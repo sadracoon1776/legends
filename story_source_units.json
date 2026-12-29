@@ -2160,19 +2160,31 @@
       },
       {
         "rawcode": "uabo",
-        "table": "base-game-inherited",
+        "table": "original",
         "base_rawcode": "uabo",
-        "resolution_status": "inherited-base-fields-unresolved",
-        "fields": {},
-        "source_note": "The wave trigger uses the unmodified base rawcode uabo. The custom u000/u002 records are separate objects based on uabo and must not be substituted."
+        "resolution_status": "map-local-appearance-overrides; inherited-combat-fields-unresolved",
+        "fields": {
+          "name": "Infected Human",
+          "model_path": "units\\critters\\VillagerMan\\VillagerMan.mdl"
+        },
+        "source_note": "war3map.w3u original-table record changes only unam and umdl. Base-game combat, movement, armor, ability, and other fields are inherited and are not present in the map modification record.",
+        "map_local_modifications": {
+          "unam": "Infected Human",
+          "umdl": "units\\critters\\VillagerMan\\VillagerMan.mdl"
+        }
       },
       {
         "rawcode": "ugho",
-        "table": "base-game-inherited",
+        "table": "original",
         "base_rawcode": "ugho",
-        "resolution_status": "inherited-base-fields-unresolved",
-        "fields": {},
-        "source_note": "The wave trigger uses the unmodified base rawcode ugho. Custom u001/u003/u004/u006 records are separate objects based on ugho and must not be substituted."
+        "resolution_status": "map-local-name-override; inherited-combat-fields-unresolved",
+        "fields": {
+          "name": "Infected Human"
+        },
+        "source_note": "war3map.w3u original-table record changes only unam. Base-game model, combat, movement, armor, ability, and other fields are inherited and are not present in the map modification record.",
+        "map_local_modifications": {
+          "unam": "Infected Human"
+        }
       },
       {
         "rawcode": "u000",
@@ -2265,6 +2277,95 @@
           },
           "rawcode_totals": "(10*ModeX)*u000 + 12*e001 + 6*u004 + 12*uabo"
         }
+      ]
+    },
+    "jump_ability_system": {
+      "ability": {
+        "rawcode": "AEbl",
+        "table": "original",
+        "base_rawcode": "AEbl",
+        "map_local_modifications": {
+          "asat": ""
+        },
+        "resolution_status": "base-ability-fields-inherited; no map-local gameplay parameter override recovered",
+        "source_note": "The map's war3map.w3a original-table record for AEbl contains only an empty asat modification; inherited base ability parameters are not present in the map record."
+      },
+      "assigned_unit_rawcodes": [
+        "u003",
+        "u004",
+        "u006"
+      ],
+      "spell_event_trigger": {
+        "trigger": "gg_trg_Jump2",
+        "initializer": "InitTrig_Jump2",
+        "source_lines": [
+          3736,
+          3741
+        ],
+        "event": "Any unit spell-effect event",
+        "accepted_ability_rawcodes": [
+          "AEbl",
+          "A00I",
+          "AHfs"
+        ],
+        "source_status": "Source-confirmed JASS event filter."
+      },
+      "ae_bl_branch": {
+        "condition": "Spell ability rawcode is AEbl or A00I",
+        "source_lines": [
+          3604,
+          3627,
+          3715,
+          3734
+        ],
+        "terrain_check": "Tests GetTerrainTypeBJ(udg_Point2) against udg_water; when true, displays TRIGSTR_1398 to the owning player and returns. This branch does not assign udg_Point2 from the spell target before the check.",
+        "jump_parameters": {
+          "unit": "GetSpellAbilityUnit()",
+          "target": "GetSpellTargetLoc()",
+          "speed_units_per_0_02_second": 11,
+          "jump_height_multiplier_of_distance": 0.4,
+          "scaled_by_ability_level": true,
+          "destroy_trees": false,
+          "collusion_flag": false,
+          "special_effect": "none.mdl",
+          "animation": "walk",
+          "animation_speed": 0.6
+        },
+        "movement_system": {
+          "initializer": "InitTrig_Jump_System_1",
+          "source_lines": [
+            3748,
+            3777
+          ],
+          "tick_trigger": "gg_trg_Jump_System_2",
+          "tick_interval_seconds": 0.02,
+          "source_lines_tick": [
+            3854,
+            3859
+          ],
+          "per_tick_distance": 11,
+          "vertical_profile": "sinusoidal; amplitude = 0.4 * ability level * total horizontal distance",
+          "during_jump": "Pathing disabled; unit advances toward target at fixed angle; walk animation at 0.6 time scale.",
+          "completion": "Restore pathing; remove unit from jump group; restore animation time scale to 1.0; reset animation."
+        }
+      },
+      "periodic_infected_link": {
+        "trigger": "gg_trg_Jumping",
+        "initializer": "InitTrig_Jumping",
+        "source_lines": [
+          8940,
+          8951
+        ],
+        "interval_seconds": 25,
+        "target_selection": "Random hero from playable map",
+        "eligible_units": "u003 units within 1,000 world units of selected hero",
+        "order": "blink",
+        "source_status": "The trigger issues the blink point order to u003. Since u003 carries AEbl and gg_trg_Jump2 listens for AEbl spell effects, this is a source-linked likely path into the jump system; no Warcraft III runtime execution was performed, so order-to-event linkage remains inferred."
+      },
+      "limitations": [
+        "AEbl inherited base ability parameters are unresolved; the source map only clears asat.",
+        "The 25-second order-to-spell linkage is inferred from the shared order string and ability rawcode, not runtime-tested.",
+        "No browser jump behavior is implemented by this catalog update."
       ]
     }
   }

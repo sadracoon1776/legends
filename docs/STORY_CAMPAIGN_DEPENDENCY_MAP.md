@@ -243,12 +243,38 @@ The six rawcodes used across the campaign tiers resolve as follows from the exis
 | Rawcode | Definition | Explicit source fields relevant to simulation |
 |---|---|---|
 | `nzom` | Original object record | Infected Human; 350 HP; 350 movement speed; attack base 25; abilities ACad/Apts. The campaign trigger creates `nzom`, not the separate custom replacement `n004`. |
-| `uabo` | Base-game object | No map-local override found in this audit; inherited base fields remain unresolved. |
-| `ugho` | Base-game object | No map-local override found in this audit; inherited base fields remain unresolved. |
+| `uabo` | Original-table object record | Name changed to Infected Human; model changed to VillagerMan. Inherited combat/movement fields remain unresolved. |
+| `ugho` | Original-table object record | Name changed to Infected Human. Inherited model and combat/movement fields remain unresolved. |
 | `u000` | Custom object based on `uabo` | Infected Marine; 750 HP; 300 movement speed; attack base 100; abilities ACad/Acn2/Apts; source model path ZombieMarine2.mdl. |
 | `u004` | Custom object based on `ugho` | Infected Human; 900 HP; 400 movement speed; attack base 70; model scale 2.0; abilities Apts/AEbl; source special name “(jump)”. |
 | `e001` | Custom object based on `emtg` | Infected Human; 2,000 HP; 300 movement speed; attack base 150; no listed abilities. |
 
 **Important limits:** these are explicit map object modifications, not a complete Warcraft combat simulation. Attack base is only the `ua1b` component; dice/sides, bonuses, armor, abilities, and trigger damage can affect final damage. `uabo` and `ugho` inherit Warcraft base data not resolved by this audit. Model paths are references, not confirmation that assets are present or browser-renderable. The custom `u004` ability list includes `AEbl`; browser blink/jump behavior has not been implemented as part of this catalog update.
 
-The six profiles, source difficulty selector, per-tier count calculations, and explicit unresolved-inheritance markers are now included in `story_source_units.json`, mirrored in the embedded browser source catalog, and checked by `tools/validate_story_conversion.py`. This is source-data integration only: the three campaign wave systems are still not playable in browser Story mode.
+The six profiles, source difficulty selector, per-tier count calculations, and explicit unresolved-inheritance markers are included in `story_source_units.json`, mirrored in the embedded browser source catalog, and checked by `tools/validate_story_conversion.py`. This is source-data integration only: the three campaign wave systems are still not playable in browser Story mode.
+
+
+## Inherited campaign unit data and AEbl jump-system trace — 2026-12-29
+
+The original-table object records show that uabo and ugho do have map-local changes, but those changes do not resolve their inherited combat statistics:
+
+| Rawcode | Original-table map modifications | What remains inherited / unresolved |
+|---|---|---|
+| uabo | unam = Infected Human; umdl = units\critters\VillagerMan\VillagerMan.mdl | Health, armor, movement, attacks, abilities, and other base fields are not supplied by the map record. |
+| ugho | unam = Infected Human | Model, health, armor, movement, attacks, abilities, and other base fields are not supplied by the map record. |
+
+These are original rawcodes used directly by campaign waves. The custom u000/u002 (based on uabo) and u001/u003/u004/u006 (based on ugho) remain distinct custom records; their modified values must not be substituted for the base objects. The recovered map object manifest contains modification records, not the Warcraft game-data base tables needed to resolve inherited values. Those stats therefore remain unresolved rather than guessed.
+
+### AEbl and infected jump linkage
+
+The original war3map.w3a record for AEbl is an original-table ability record whose only map-local modification is asat = empty string. The map does not provide its inherited ability parameters. The JASS does, however, define the movement behavior used when the spell-effect event carries ability rawcode AEbl:
+
+- gg_trg_Jump2 listens for any unit spell-effect event and accepts AEbl, A00I, or AHfs.
+- The AEbl/A00I branch targets the spell target location and moves the spell-ability unit through the shared jump system. Source parameters are speed 11 world units per 0.02-second tick, jump-height amplitude 0.4 × ability level × travel distance, pathing disabled during travel, tree destruction flag false, collision flag false, walk animation at 0.6 time scale, then pathing/animation restored at completion.
+- gg_trg_Jump_System_2 advances the movement every 0.02 seconds. Its source movement is a fixed-angle step with a sinusoidal vertical-height profile.
+- u003, u004, and u006 carry AEbl in their unit ability lists. The wave-spawned u004 is therefore equipped with this ability, but the source evidence does not establish that its AI autonomously casts it.
+- gg_trg_Jumping runs every 25 seconds, chooses a random hero in the playable map, selects u003 units within 1,000 units of that hero, and issues the point order blink. Because u003 carries AEbl and gg_trg_Jump2 listens for AEbl spell effects, this appears to feed the same jump system. The order-to-event link is marked inferred, not runtime-verified.
+
+The source also checks udg_Point2 against the water terrain type in the AEbl/A00I branch; the branch does not assign that point from the spell target before this check. This detail is retained rather than silently rewriting the condition as a target-point check.
+
+No Warcraft III runtime was executed. This update is a source audit only: it does not implement the jump animation, movement, collision/pathing state, or infected auto-blink in the browser. Inherited base unit/ability values remain open pending the exact game-data tables for the map's runtime version.
