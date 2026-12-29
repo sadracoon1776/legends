@@ -689,6 +689,9 @@ assert "storyMission9Inventory.length>=6" in game
 assert "sourceStoryMission9InventoryHas('I00A')" in game
 assert "sourceStoryMission9InventoryHas('I00D')" in game
 assert "storyMission9SludgeReturned&&!storyMission9DnaReturned" in game
+assert "storyMission9XpAwarded=true" in game
+assert "storyMission9DeathTimer=10.3" in game
+assert "SOURCE_STORY_UNITS.mission_9.xp_base+storyExpBoost" in game
 assert "storyMission9CureTimer=10.3" in game
 assert "storyMission9CureRemaining=300" in game
 assert "storyMission10Unlocked=true;storyStage=14" in game
