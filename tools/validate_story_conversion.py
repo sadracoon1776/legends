@@ -14,9 +14,7 @@ marker = "const SOURCE_STORY_REGIONS="
 start = game.find(marker)
 assert start >= 0, "Runtime Story region catalog missing"
 start += len(marker)
-end = game.find(";", start)
-assert end >= 0, "Runtime Story region catalog terminator missing"
-runtime = json.loads(game[start:end])
+runtime, end = json.JSONDecoder().raw_decode(game, start)
 assert len(catalog["triggers"]) == 16, "Expected all 16 source Story trigger records"
 
 by_name = {item["trigger"]: item for item in catalog["triggers"]}
