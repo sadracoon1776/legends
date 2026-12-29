@@ -8,7 +8,7 @@ const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] }
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   const pageErrors = [];
-  page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("pageerror", error => pageErrors.push(error.stack || error.message));
 
   const modes = ["laststand", "survival", "story", "deathmatch", "freeroam"];
   for (const mode of modes) {
