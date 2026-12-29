@@ -35,6 +35,12 @@ The recovered JASS source is war3map.j (589,956 bytes; 13,789 lines; 1,128 funct
 - The infected-death trigger awards +1 to the player GOLD resource for each qualifying infected death. The custom skin remaps GOLD to “Zombies Killed”; the browser HUD therefore displays one kill counter, not separate gold and kill counters.
 - Firing damage/timing and several weapon effects remain provisional.
 
+### House infected and stair portals
+
+- The four source stair/portal triggers are represented with their exact translated entry rectangles, destination centers, and `udg_UpStairs` / `udg_DownStairs` counter changes.
+- The House trigger runs on a 10-second night check. When the corresponding stair counter is positive, it spawns one `u006` at the source spawn region, blinks it to the source region, waits 10 seconds, then sends it toward the recovered attack region.
+- The browser implementation models the delayed point order as movement to the source target area, then resumes its ordinary infected pursuit. This is a bounded adaptation; full Warcraft unit order, blink ability, and multiplayer trigger semantics remain unverified.
+
 ### Story evidence
 
 - The 16 recovered Story mission trigger records are embedded in the in-game Quest Journal.
@@ -51,7 +57,7 @@ Important unresolved areas:
 - Resolution of standard/custom doodad and destructible IDs and original models.
 - Missing imported assets and full custom object definitions.
 - Story mission mechanics and Death Match scoring/match rules.
-- Infected abilities, lifecycle, house spawns, and upgrade/buff systems.
+- Infected abilities, lifecycle beyond the ported jumper/House behaviors, and upgrade/buff systems.
 - Persistent progression, save/load, and multiplayer behavior.
 
 ## Repository consolidation

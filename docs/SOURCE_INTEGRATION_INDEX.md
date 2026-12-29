@@ -13,6 +13,7 @@ This file records what has been merged into the standalone game, what remains as
 | custom_skin.json | HUD uses source “Ammo:” label/tooltip and GOLD → “Zombies Killed” mapping | Original Warcraft UI skin itself is not reproduced |
 | infected_combat_audit.json | +1 score for each qualifying infected death, shown once as Zombies Killed | Per-run only; no persistent resource/save system |
 | infected_systems_audit.json / trigger catalogs | Last Stand and Survival source behavior partially implemented | AI targeting and inherited unit stats remain adaptations/provisional |
+| `gg_trg_House` and stair portal triggers | Four source portal regions now teleport between the recovered House/Lab/Rooms centers and maintain the exact up/down stair counters; at night, each occupied stair branch spawns one `u006`, blinks it into its source region, then sends it toward the source attack region after 10 seconds | Browser point-order AI is an adaptation; original Warcraft blink/order timing and multiplayer unit triggers are not runtime-equivalent |
 
 ## Retained as active source evidence
 
@@ -21,7 +22,7 @@ These files are not safe to delete because their information is not fully repres
 - war3map.j, jass_source_audit.json, all_trigger_catalog.json, gameplay_source_spec.json, trigger_dependency_graph.json, and trigger_recovery_audit.json.
 - mission_trigger_catalog.json, weapon_ammo_audit.json, and infected combat/lifecycle/roster/systems audits.
 - source_object_manifest.json, source_object_catalog.csv, auxiliary object tables, and custom-skin asset audit.
-- terrain.json, doodads.json, resolved placement JSON/CSV, and world-grid alignment data. The active payload uses a compact subset; unresolved semantics and fields remain.
+- terrain.json, doodads.json, resolved placement JSON, and world-grid alignment data. The active payload uses a compact subset; unresolved semantics and fields remain.
 - Map metadata, player/force records, minimap markers, pathing summaries, and diagnostic previews.
 - The canonical source workbench ZIP retains full WPM pathing, object-table payloads, parser tools, and test files. These have not been fully integrated into runtime collision or object rendering.
 
@@ -49,3 +50,4 @@ No original W3X, JASS, pathing, object-table, or unresolved source evidence was 
 - **Prototype spawn cleanup:** removed the obsolete random-near-player `spawn()` routine, its unused timer, and its unused day/night cap. The source-derived six-region Night trigger is now the non-wave mode spawn path; there is no second generic spawn stream.
 
 - `resolved_doodad_placements.csv` was removed as a reduced duplicate of `resolved_doodad_placements.json` (same 6,063 placement records; JSON retains the richer resolved definitions). The full `world_grid_alignment.json`, raw `doodads.json`, terrain data, source archive, and workbench remain.
+- Stair portal and House infected behavior were merged from `gg_trg_House_To_Lab`, `gg_trg_Lab_To_House`, `gg_trg_House_to_Rooms`, `gg_trg_Rooms_to_House`, and `gg_trg_House`; their source regions and counters are now represented in the active runtime.

@@ -52,6 +52,13 @@ jobs:
           assert "return t>=.75||t<=.25" in game
           assert "const DAY_CLEANUP_TYPES=new Set(['nzom','e001','u004','u000','ugho','uabo','u001','u006'])" in game
           assert "sourceDayCleanup()" in game
+          assert "const SOURCE_STAIR_PORTALS=[" in game
+          assert "function sourcePortalTransition()" in game
+          assert "sourceUpStairs+=p.delta" in game and "sourceDownStairs+=p.delta" in game
+          assert "function sourceHouseSpawn()" in game
+          assert "houseSpawnClock=10" in game
+          assert "z.houseOrderDelay=10" in game
+          assert "const dark=isNight()" in game
           assert "function spawn(){" not in game
           assert "spawnTimer=0" not in game
           assert "cap=dark?28:9" not in game
