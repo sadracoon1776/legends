@@ -698,3 +698,40 @@ assert "storyMission10Unlocked=true;storyStage=14" in game
 assert "sourceStoryMission9Update(dt);" in game
 assert "CURE TIMER · '+Math.ceil(storyMission9CureRemaining)" in game
 print("Validated Mission 9 browser sequence: h006 death -> I00A, DTes destruction -> I00D, independent six-slot sample checks at Rect_047, 10.3-second source transition, 300-second cure, and Mission 10 unlock.")
+
+
+# Mission 10 cure-expiry conversion: preserve the source alive/dead branch and
+# explicitly record source-confirmed placements without claiming unsupported
+# Warcraft camera, dialogue, unit combat, or follow-up-trigger simulation.
+mission10 = source_units["mission_10"]
+assert mission10["event_api"] == "TriggerRegisterTimerExpireEventBJ"
+assert mission10["event_timer"] == "udg_CureTimer"
+assert "Robert nenf_0009 has UNIT_STATE_LIFE > 0.00" in mission10["condition"]
+assert mission10["zombie_spawn"] == {
+    "rawcode": "nzom", "owner_player_slot": 11, "count": 12,
+    "region": "gg_rct_Region_052", "invulnerable": True,
+    "attack_target": "DTg3_2747"
+}
+assert mission10["destroyed_unit_rawcodes"] == ["h002", "h00A", "h00B", "h008", "o000"]
+assert mission10["player_unit_relocation"]["owner_player_slots"] == list(range(8))
+assert mission10["player_unit_relocation"]["destination_region"] == "gg_rct_Region_103"
+assert mission10["other_unit_relocation"]["rawcode"] == "N000"
+assert mission10["other_unit_relocation"]["destination_region"] == "gg_rct_Region_053"
+assert mission10["robert"]["destination_region"] == "gg_rct_Region_052"
+assert mission10["gates_closed"] == ["DTg3_2747", "DTg5_0001"]
+assert mission10["gate_destroyed"] == "DTg3_2747"
+assert mission10["dummy_units"]["rawcode"] == "h007"
+assert mission10["dummy_units"]["regions"] == ["gg_rct_Region_050", "gg_rct_Region_052", "gg_rct_Region_051"]
+assert mission10["followup_trigger"] == "gg_trg_Untitled_Trigger_003"
+assert mission10["followup_ping_region"] == "gg_rct_Region_055"
+assert mission10["followup_ping_seconds"] == 20
+assert "storyMission10Phase=1;storyMission10Timer=.3;storyStage=15" in game
+assert "function sourceStoryMission10Update(dt)" in game
+assert "storyMission10Failure=true;storyMission10Phase=3" in game
+assert "storyMission10ZombieRecords=Array.from({length:12}" in game
+assert "storyMission10DummyRecords=[region050,region052,region051]" in game
+assert "storyMission10Followup={trigger:'gg_trg_Untitled_Trigger_003'" in game
+assert "sourceStoryMission10Update(dt);" in game
+assert "Final sequence staged · source cinematic pending" in game
+assert "rendered:false" in game
+print("Validated Mission 10 timer-expiry branch, 12 invulnerable zombie source placements, player/Robert/N000 relocation targets, gate operations, three h007 dummy placements, and explicitly unimplemented cinematic/follow-up behavior.")
