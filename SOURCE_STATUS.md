@@ -68,3 +68,12 @@ The playable scene, object placements, building functions, vehicles, infected be
 - The earlier interpretation that Night's six groups of `6 * ModeX` nzom represented Survival was superseded by this mode-selection trace and is not used by the active Survival implementation.
 
 - Browser Survival now preserves the source trigger's one-second pauses between its six sequential region groups by queueing one group per second after the first immediate group.
+
+
+## Repository consolidation — source data merged into active game
+
+- The active HTML embeds the original W3E terrain grid (257 × 257; 66,049 vertices) and all 6,063 W3D placement records in a compact binary payload. The original extracted JSON/CSV placement and terrain files remain as provenance and are not yet safe to delete: water-level fields, placement definitions, unresolved object IDs, and pathing alignment still require work.
+- Added the 16-trigger Story campaign evidence catalog to the in-game Quest Journal. Each record retains the recovered objective/dialogue strings, trigger identifier, and JASS line range. This is a source index only; it does not claim Story gameplay has been implemented.
+- Reconciled the custom-skin resource remapping: the original map labels the GOLD resource as “Zombies Killed”. The +1-per-infected reward is therefore shown once as the kill score; the duplicate “GOLD EARNED” counter was removed.
+- The original custom-skin ammunition labels (“Ammo:” and the ammo-box replenishment tooltip) are reflected in the HUD.
+- Structured JSON/CSV source audits remain the canonical working evidence. Generated HTML report duplicates and superseded ZIP build snapshots are removed in this consolidation commit; the 162-record archive-bearing HTML remains preserved as the offline historical source bundle.

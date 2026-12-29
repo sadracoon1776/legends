@@ -45,3 +45,12 @@ The suite also contains environment-specific absolute paths for the original map
 - `uabo` and `ugho` inherited stats remain provisional; the game marks these spawns accordingly.
 
 - Implemented the source trigger's one-second delay between the six region groups using a browser spawn queue; first group spawns immediately, subsequent groups one second apart.
+
+
+## Repository consolidation and in-game source index
+
+- Added the 16 recovered Story mission-trigger records to the in-game Quest Journal, preserving source objective/dialogue text, trigger identifiers, and JASS line ranges. These are reference records, not completed mission mechanics.
+- Applied the source custom-skin remapping: GOLD is displayed as “Zombies Killed”; removed the redundant duplicate gold HUD counter while retaining the source +1 infected-death score.
+- Kept raw terrain, placement, pathing, object, JASS, and audit evidence where not all fields are represented by the browser runtime. Active HTML embeds the source terrain and 6,063 placement records; the extracted records remain for unresolved water/pathing/object work.
+- Generated HTML audit views and superseded ZIP snapshots are removed; structured JSON/CSV evidence and the full 162-record archive-bearing HTML remain.
+- Browser runtime smoke test pending.
