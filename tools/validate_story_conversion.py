@@ -101,7 +101,7 @@ assert "if(gameMode==='story'){gates=sourceCreateGateInstances()}" in game
 assert "const robert=storyActors.find(a=>a.sourceRef==='gg_unit_nenf_0009')" in game
 assert "kind:'story-objective'" in game
 assert "SCHOOL DISTRESS CALL" in game
-assert "let mins=((gameMode==='story'?8:6)*60+Math.floor(elapsed*4.8))%1440" in game
+assert "let mins=sourceTimeOfDayMinutes();" in game
 
 assert source_units["mission_5"]["event_region"] == "gg_rct_Radio_Tower"
 assert source_units["mission_5"]["survivor_source_refs"] == source_units["mission_4"]["survivor_source_refs"]
