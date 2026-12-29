@@ -37,11 +37,22 @@ try {
     );
     if (!policeValue) throw new Error("Police car model was not listed in the recovered model catalog.");
     await page.locator("#model").selectOption(policeValue);
-    await page.waitForFunction(
-        () => document.getElementById("status")?.textContent?.includes("Loaded Police car"),
-        null,
-        { timeout: 30000 }
-    );
+    try {
+        await page.waitForFunction(
+            () => document.getElementById("status")?.textContent?.includes("Loaded Police car"),
+            null,
+            { timeout: 30000 }
+        );
+    } catch (error) {
+        const diagnostic = await page.evaluate(() => ({
+            status: document.getElementById("status")?.textContent || "",
+            model: document.getElementById("model")?.value || "",
+            metadata: document.getElementById("metadata")?.textContent || "",
+            textureStatus: document.getElementById("texture-status")?.textContent || ""
+        }));
+        throw new Error("Police car model did not finish loading: " + JSON.stringify(diagnostic) +
+            "; page errors: " + pageErrors.join("; ") + "; wait error: " + error.message);
+    }
     await page.waitForTimeout(1000);
     const stats = await page.evaluate(() => {
         const canvas = document.getElementById("canvas");
