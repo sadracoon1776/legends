@@ -1,0 +1,2765 @@
+{
+  "schema": "iamlegend.anonymous-mpq-recovery.v1",
+  "source_map": "I am Legend..w3x",
+  "source_bytes": 2394841,
+  "source_sha256": "0fe743aaa5566612ab1586b4a554aaa282a31b6ed30fd64c0e6332819a6bf06d",
+  "mpq_version": 0,
+  "occupied_block_count": 108,
+  "named_block_count": 19,
+  "named_files": [
+    {
+      "block_index": 0,
+      "path": "war3map.w3e"
+    },
+    {
+      "block_index": 1,
+      "path": "war3map.w3i"
+    },
+    {
+      "block_index": 2,
+      "path": "war3map.wts"
+    },
+    {
+      "block_index": 3,
+      "path": "scripts\\war3map.j"
+    },
+    {
+      "block_index": 4,
+      "path": "war3map.shd"
+    },
+    {
+      "block_index": 5,
+      "path": "war3mapMap.blp"
+    },
+    {
+      "block_index": 6,
+      "path": "war3map.mmp"
+    },
+    {
+      "block_index": 7,
+      "path": "war3map.wpm"
+    },
+    {
+      "block_index": 8,
+      "path": "war3map.doo"
+    },
+    {
+      "block_index": 9,
+      "path": "war3map.w3u"
+    },
+    {
+      "block_index": 10,
+      "path": "war3map.w3t"
+    },
+    {
+      "block_index": 11,
+      "path": "war3map.w3b"
+    },
+    {
+      "block_index": 12,
+      "path": "war3map.w3d"
+    },
+    {
+      "block_index": 13,
+      "path": "war3map.w3a"
+    },
+    {
+      "block_index": 14,
+      "path": "war3map.w3h"
+    },
+    {
+      "block_index": 15,
+      "path": "war3map.w3q"
+    },
+    {
+      "block_index": 17,
+      "path": "war3mapSkin.txt"
+    },
+    {
+      "block_index": 99,
+      "path": "war3mapPreview.tga"
+    },
+    {
+      "block_index": 107,
+      "path": "(listfile)"
+    }
+  ],
+  "anonymous_block_count": 89,
+  "decoded_anonymous_count": 77,
+  "failed_anonymous_count": 12,
+  "decoded_magic_counts": {
+    "\u0000\u0000\n\u0000": 3,
+    "BLP1": 30,
+    "MDLX": 35,
+    "RIFF": 8,
+    "[Mis": 1
+  },
+  "object_manifest_asset_matches": [
+    {
+      "path": "Konstrukt_FlameThrowerAttachment.MDX",
+      "block_index": 21
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNmarine.blp",
+      "block_index": 39
+    },
+    {
+      "path": "war3mapImported\\BTNM4A1.blp",
+      "block_index": 101
+    },
+    {
+      "path": "war3mapImported\\BTNMinigun.blp",
+      "block_index": 102
+    },
+    {
+      "path": "war3mapImported\\BTNPump-Action Shotgun.blp",
+      "block_index": 103
+    },
+    {
+      "path": "war3mapImported\\BTNRifle Ammo.blp",
+      "block_index": 104
+    },
+    {
+      "path": "war3mapImported\\BTNSniper Rifle.blp",
+      "block_index": 105
+    },
+    {
+      "path": "war3mapImported\\LaserRay.mdx",
+      "block_index": 68
+    },
+    {
+      "path": "war3mapImported\\NewMassiveEX.mdx",
+      "block_index": 23
+    },
+    {
+      "path": "war3mapImported\\PTR-5SniperRifle-Attachment.mdx",
+      "block_index": 19
+    }
+  ],
+  "models": [
+    {
+      "block_index": 18,
+      "internal_name": "ItemWeaponSniperRilfe",
+      "resolved_path": null,
+      "resolution_method": null,
+      "textures": [
+        {
+          "path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "GLBS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "GEOA",
+        "BONE",
+        "HELP",
+        "PIVT",
+        "CAMS"
+      ]
+    },
+    {
+      "block_index": 19,
+      "internal_name": "Konstrukt_SniperAttachment",
+      "resolved_path": "war3mapImported\\PTR-5SniperRifle-Attachment.mdx",
+      "resolution_method": "exact_object_manifest_hash_lookup",
+      "textures": [
+        {
+          "path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "GEOA",
+        "BONE",
+        "PIVT"
+      ]
+    },
+    {
+      "block_index": 20,
+      "internal_name": "Adwanced Marine Light",
+      "resolved_path": null,
+      "resolution_method": null,
+      "textures": [
+        {
+          "path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "GEOA",
+        "BONE",
+        "HELP",
+        "ATCH",
+        "PIVT",
+        "CAMS",
+        "CLID"
+      ]
+    },
+    {
+      "block_index": 21,
+      "internal_name": "Konstrukt_FlameThrowerAttachment",
+      "resolved_path": "Konstrukt_FlameThrowerAttachment.MDX",
+      "resolution_method": "exact_object_manifest_hash_lookup",
+      "textures": [
+        {
+          "path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\clouds_anim1_bw.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "GLBS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "HELP",
+        "PIVT",
+        "PRE2"
+      ]
+    },
+    {
+      "block_index": 22,
+      "internal_name": "Konstrukt_MinigunAttachment",
+      "resolved_path": "war3mapImported\\Konstrukt_MinigunAttachment.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "PIVT"
+      ]
+    },
+    {
+      "block_index": 23,
+      "internal_name": "MassiveExplosion",
+      "resolved_path": "war3mapImported\\NewMassiveEX.mdx",
+      "resolution_method": "exact_object_manifest_hash_lookup",
+      "textures": [
+        {
+          "path": "Textures\\Clouds8x8Fire.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Clouds8x8.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\GenericGlow64.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Shockwave10.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Shockwave1White.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Star7b.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\White_64_Foam1.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Flare.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Flame4.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "TEXS",
+        "BONE",
+        "PIVT",
+        "PREM",
+        "PRE2",
+        "CAMS",
+        "EVTS"
+      ]
+    },
+    {
+      "block_index": 24,
+      "internal_name": "Apache",
+      "resolved_path": null,
+      "resolution_method": null,
+      "textures": [
+        {
+          "path": "UsUnits.blp",
+          "block_index": 88,
+          "hash_match": true
+        },
+        {
+          "path": "Textures\\Smoke.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Clouds8x8Fire.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\DungeonDoodad0.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\LavaLump2.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Clouds8x8.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\GenericGlow64.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Shockwave10.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Shockwave1White.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Star7b.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\White_64_Foam1.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Flare.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "units\\Human\\GyroCopter\\CopterBladeBlur.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "GEOA",
+        "BONE",
+        "HELP",
+        "PIVT",
+        "PREM",
+        "PRE2",
+        "CAMS",
+        "EVTS"
+      ]
+    },
+    {
+      "block_index": 26,
+      "internal_name": "Humvee",
+      "resolved_path": null,
+      "resolution_method": null,
+      "textures": [
+        {
+          "path": "humvee.blp",
+          "block_index": 25,
+          "hash_match": true
+        },
+        {
+          "path": "Textures\\CloudSingleBlend.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "GEOA",
+        "BONE",
+        "PIVT",
+        "PREM",
+        "PRE2",
+        "CAMS"
+      ]
+    },
+    {
+      "block_index": 27,
+      "internal_name": "Konstrukt_MinigunMissile",
+      "resolved_path": "war3mapImported\\Konstrukt_MinigunMissile.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "Textures\\Yellow_Star_Dim.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\GenericGlowX.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "GEOA",
+        "BONE",
+        "HELP",
+        "PIVT",
+        "PRE2"
+      ]
+    },
+    {
+      "block_index": 28,
+      "internal_name": "Konstrukt_ShotgunMissile",
+      "resolved_path": "war3mapImported\\Konstrukt_ShotgunMissile.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "Textures\\Yellow_Star_Dim.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\GenericGlowX.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "GEOA",
+        "BONE",
+        "HELP",
+        "PIVT",
+        "PRE2"
+      ]
+    },
+    {
+      "block_index": 29,
+      "internal_name": "Konstrukt_SniperMissile01",
+      "resolved_path": "war3mapImported\\Konstrukt_SniperMissile01.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\clouds_anim1_bw.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Yellow_Star_Dim.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "GLBS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "GEOA",
+        "BONE",
+        "HELP",
+        "PIVT",
+        "PRE2"
+      ]
+    },
+    {
+      "block_index": 30,
+      "internal_name": "TortureTable",
+      "resolved_path": null,
+      "resolution_method": null,
+      "textures": [
+        {
+          "path": "Textures\\DungeonDoodad0.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\gutz.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "PIVT"
+      ]
+    },
+    {
+      "block_index": 32,
+      "internal_name": "Vette",
+      "resolved_path": "war3mapImported\\Vette.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "Vette.blp",
+          "block_index": 31,
+          "hash_match": true
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "ATCH",
+        "PIVT",
+        "CAMS"
+      ]
+    },
+    {
+      "block_index": 33,
+      "internal_name": "Etagere",
+      "resolved_path": "war3mapImported\\Etagere.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "etagereenbois.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "PIVT"
+      ]
+    },
+    {
+      "block_index": 34,
+      "internal_name": "Farm",
+      "resolved_path": null,
+      "resolution_method": null,
+      "textures": [
+        {
+          "path": "Buildings\\Human\\Farm\\House.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "PIVT"
+      ]
+    },
+    {
+      "block_index": 35,
+      "internal_name": "Blood",
+      "resolved_path": "war3mapImported\\Blood.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "textures\\BloodSplash.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "PIVT"
+      ]
+    },
+    {
+      "block_index": 36,
+      "internal_name": "Wall01",
+      "resolved_path": "war3mapImported\\Wall01.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "Textures\\HumanTower.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "PIVT"
+      ]
+    },
+    {
+      "block_index": 37,
+      "internal_name": "Untitled_recover",
+      "resolved_path": null,
+      "resolution_method": null,
+      "textures": [
+        {
+          "path": "desk.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "PIVT"
+      ]
+    },
+    {
+      "block_index": 44,
+      "internal_name": "Shrapnel Shards Missile",
+      "resolved_path": null,
+      "resolution_method": null,
+      "textures": [
+        {
+          "path": "Textures\\Clouds8x8.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\GenericGlow64.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Shockwave10.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Clouds8x8Fire.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Flare.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "TEXS",
+        "PIVT",
+        "PREM",
+        "PRE2",
+        "EVTS"
+      ]
+    },
+    {
+      "block_index": 53,
+      "internal_name": "Konstrukt_ShotgunAttachment",
+      "resolved_path": "war3mapImported\\Konstrukt_ShotgunAttachment.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "PIVT"
+      ]
+    },
+    {
+      "block_index": 54,
+      "internal_name": "Konstrukt_AssaultRifleAttachment",
+      "resolved_path": "war3mapImported\\Konstrukt_AssaultRifleAttachment.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "PIVT"
+      ]
+    },
+    {
+      "block_index": 65,
+      "internal_name": "IronFence",
+      "resolved_path": "IronFence.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "Textures\\Doodads0.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "PIVT"
+      ]
+    },
+    {
+      "block_index": 66,
+      "internal_name": "IronFenceCorner",
+      "resolved_path": "IronFenceCorner.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "Textures\\Doodads0.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "PIVT"
+      ]
+    },
+    {
+      "block_index": 67,
+      "internal_name": "Konstrukt_SniperAttachment",
+      "resolved_path": "war3mapImported\\Konstrukt_SniperAttachment.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "GEOA",
+        "BONE",
+        "PIVT"
+      ]
+    },
+    {
+      "block_index": 68,
+      "internal_name": "LaserRay",
+      "resolved_path": "war3mapImported\\LaserRay.mdx",
+      "resolution_method": "exact_object_manifest_hash_lookup",
+      "textures": [
+        {
+          "path": "Textures\\GenericGlow64.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "PIVT",
+        "RIBB"
+      ]
+    },
+    {
+      "block_index": 70,
+      "internal_name": "LoadingScreen",
+      "resolved_path": "LoadingScreen.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "IAL512x512.blp",
+          "block_index": 71,
+          "hash_match": true
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "TXAN",
+        "GEOS",
+        "BONE",
+        "PIVT"
+      ]
+    },
+    {
+      "block_index": 72,
+      "internal_name": "Vulcan",
+      "resolved_path": null,
+      "resolution_method": null,
+      "textures": [
+        {
+          "path": "Units\\Creeps\\HeroTinkerFactory\\TinkerBuilding.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Clouds8x8.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\LavaLump2.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Flame4.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\gyrocopter.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "GEOA",
+        "BONE",
+        "HELP",
+        "PIVT",
+        "PREM",
+        "PRE2",
+        "CAMS"
+      ]
+    },
+    {
+      "block_index": 73,
+      "internal_name": "WWII Tank1",
+      "resolved_path": null,
+      "resolution_method": null,
+      "textures": [
+        {
+          "path": "Units\\Creeps\\HeroTinker\\HeroTinkerTank.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Clouds8x8Fire.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Clouds8x8Fade.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Flame4.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Shockwave1.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Sun.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "GLBS",
+        "MTLS",
+        "TEXS",
+        "TXAN",
+        "GEOS",
+        "GEOA",
+        "BONE",
+        "ATCH",
+        "PIVT",
+        "PREM",
+        "PRE2",
+        "CAMS",
+        "EVTS"
+      ]
+    },
+    {
+      "block_index": 75,
+      "internal_name": "APC4",
+      "resolved_path": null,
+      "resolution_method": null,
+      "textures": [
+        {
+          "path": "apc.blp",
+          "block_index": 74,
+          "hash_match": true
+        },
+        {
+          "path": "ReplaceableTextures\\Weather\\Clouds8x8.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "PIVT",
+        "PREM",
+        "PRE2",
+        "CAMS"
+      ]
+    },
+    {
+      "block_index": 76,
+      "internal_name": "Konstrukt_SubmachinegunAttachment",
+      "resolved_path": "war3mapImported\\Konstrukt_SubmachinegunAttachment.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "PIVT"
+      ]
+    },
+    {
+      "block_index": 77,
+      "internal_name": "jeep",
+      "resolved_path": "war3mapImported\\jeep.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "jeep.blp",
+          "block_index": 83,
+          "hash_match": true
+        },
+        {
+          "path": "Textures\\Clouds8x8.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\Flame4.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "GEOA",
+        "BONE",
+        "PIVT",
+        "PRE2",
+        "CAMS"
+      ]
+    },
+    {
+      "block_index": 78,
+      "internal_name": "Police car",
+      "resolved_path": "war3mapImported\\Police car.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "Textures\\policecar.blp",
+          "block_index": 81,
+          "hash_match": true
+        },
+        {
+          "path": "Textures\\GenericGlow64.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Abilities\\Weapons\\FlamingArrow\\fire10022.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "GEOA",
+        "BONE",
+        "PIVT",
+        "PRE2",
+        "CAMS"
+      ]
+    },
+    {
+      "block_index": 79,
+      "internal_name": "Ford Falcon",
+      "resolved_path": "war3mapImported\\Ford Falcon.mdx",
+      "resolution_method": "exact_mpq_hash_lookup",
+      "textures": [
+        {
+          "path": "Textures\\Ford Falcon.blp",
+          "block_index": 80,
+          "hash_match": true
+        },
+        {
+          "path": "Abilities\\Weapons\\FlamingArrow\\fire10022.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "GEOA",
+        "BONE",
+        "PIVT",
+        "PRE2",
+        "CAMS"
+      ]
+    },
+    {
+      "block_index": 90,
+      "internal_name": "Marine",
+      "resolved_path": null,
+      "resolution_method": null,
+      "textures": [
+        {
+          "path": "ZombieMarine2.blp",
+          "block_index": 89,
+          "hash_match": true
+        },
+        {
+          "path": "Textures\\GenericGlowX.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\lensflare1Ax.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "ReplaceableTextures\\TeamColor\\TeamColor08.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Textures\\star2.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "BloodySkeleton.blp",
+          "block_index": 95,
+          "hash_match": true
+        },
+        {
+          "path": "Textures\\Abomination.blp",
+          "block_index": null,
+          "hash_match": false
+        },
+        {
+          "path": "Brains.blp",
+          "block_index": 96,
+          "hash_match": true
+        },
+        {
+          "path": "Heart.blp",
+          "block_index": 40,
+          "hash_match": true
+        },
+        {
+          "path": "BloodySkeleton.blp",
+          "block_index": 95,
+          "hash_match": true
+        },
+        {
+          "path": "Textures\\gutz.blp",
+          "block_index": null,
+          "hash_match": false
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "GEOA",
+        "BONE",
+        "LITE",
+        "HELP",
+        "ATCH",
+        "PIVT",
+        "PRE2",
+        "CAMS",
+        "EVTS"
+      ]
+    },
+    {
+      "block_index": 91,
+      "internal_name": "undeadwarlord",
+      "resolved_path": null,
+      "resolution_method": null,
+      "textures": [
+        {
+          "path": "undeadwarlord.blp",
+          "block_index": 92,
+          "hash_match": true
+        },
+        {
+          "path": "SkeletonSkinGreen.blp",
+          "block_index": 97,
+          "hash_match": true
+        },
+        {
+          "path": "SkeletonSkinGreen.blp",
+          "block_index": 97,
+          "hash_match": true
+        },
+        {
+          "path": "SkeletonSkinGreen.blp",
+          "block_index": 97,
+          "hash_match": true
+        }
+      ],
+      "chunk_tags": [
+        "VERS",
+        "MODL",
+        "SEQS",
+        "MTLS",
+        "TEXS",
+        "GEOS",
+        "BONE",
+        "HELP",
+        "ATCH",
+        "PIVT",
+        "CAMS",
+        "EVTS"
+      ]
+    }
+  ],
+  "named_model_files": [
+    {
+      "block_index": 19,
+      "path": "war3mapImported/PTR-5SniperRifle-Attachment.mdx",
+      "method": "exact_object_manifest_hash_lookup"
+    },
+    {
+      "block_index": 21,
+      "path": "Konstrukt_FlameThrowerAttachment.MDX",
+      "method": "exact_object_manifest_hash_lookup"
+    },
+    {
+      "block_index": 22,
+      "path": "war3mapImported/Konstrukt_MinigunAttachment.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 23,
+      "path": "war3mapImported/NewMassiveEX.mdx",
+      "method": "exact_object_manifest_hash_lookup"
+    },
+    {
+      "block_index": 27,
+      "path": "war3mapImported/Konstrukt_MinigunMissile.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 28,
+      "path": "war3mapImported/Konstrukt_ShotgunMissile.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 29,
+      "path": "war3mapImported/Konstrukt_SniperMissile01.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 32,
+      "path": "war3mapImported/Vette.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 33,
+      "path": "war3mapImported/Etagere.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 35,
+      "path": "war3mapImported/Blood.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 36,
+      "path": "war3mapImported/Wall01.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 53,
+      "path": "war3mapImported/Konstrukt_ShotgunAttachment.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 54,
+      "path": "war3mapImported/Konstrukt_AssaultRifleAttachment.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 65,
+      "path": "IronFence.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 66,
+      "path": "IronFenceCorner.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 67,
+      "path": "war3mapImported/Konstrukt_SniperAttachment.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 68,
+      "path": "war3mapImported/LaserRay.mdx",
+      "method": "exact_object_manifest_hash_lookup"
+    },
+    {
+      "block_index": 70,
+      "path": "LoadingScreen.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 76,
+      "path": "war3mapImported/Konstrukt_SubmachinegunAttachment.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 77,
+      "path": "war3mapImported/jeep.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 78,
+      "path": "war3mapImported/Police car.mdx",
+      "method": "exact_mpq_hash_lookup"
+    },
+    {
+      "block_index": 79,
+      "path": "war3mapImported/Ford Falcon.mdx",
+      "method": "exact_mpq_hash_lookup"
+    }
+  ],
+  "textures": [
+    {
+      "block_index": 25,
+      "resolved_texture_paths": [
+        "humvee.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_025.png"
+      }
+    },
+    {
+      "block_index": 31,
+      "resolved_texture_paths": [
+        "Vette.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_031.png"
+      }
+    },
+    {
+      "block_index": 38,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_038.png"
+      }
+    },
+    {
+      "block_index": 39,
+      "resolved_texture_paths": [
+        "ReplaceableTextures\\CommandButtons\\BTNmarine.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_039.png"
+      }
+    },
+    {
+      "block_index": 40,
+      "resolved_texture_paths": [
+        "Heart.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 128,
+        "height": 128,
+        "png": "block_040.png"
+      }
+    },
+    {
+      "block_index": 41,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 512,
+        "height": 256,
+        "png": "block_041.png"
+      }
+    },
+    {
+      "block_index": 42,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_042.png"
+      }
+    },
+    {
+      "block_index": 43,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_043.png"
+      }
+    },
+    {
+      "block_index": 45,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_045.png"
+      }
+    },
+    {
+      "block_index": 71,
+      "resolved_texture_paths": [
+        "IAL512x512.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 512,
+        "height": 512,
+        "png": "block_071.png"
+      }
+    },
+    {
+      "block_index": 74,
+      "resolved_texture_paths": [
+        "apc.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_074.png"
+      }
+    },
+    {
+      "block_index": 80,
+      "resolved_texture_paths": [
+        "Textures\\Ford Falcon.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_080.png"
+      }
+    },
+    {
+      "block_index": 81,
+      "resolved_texture_paths": [
+        "Textures\\policecar.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_081.png"
+      }
+    },
+    {
+      "block_index": 82,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_082.png"
+      }
+    },
+    {
+      "block_index": 83,
+      "resolved_texture_paths": [
+        "jeep.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_083.png"
+      }
+    },
+    {
+      "block_index": 88,
+      "resolved_texture_paths": [
+        "UsUnits.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 32,
+        "png": "block_088.png"
+      }
+    },
+    {
+      "block_index": 89,
+      "resolved_texture_paths": [
+        "ZombieMarine2.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_089.png"
+      }
+    },
+    {
+      "block_index": 92,
+      "resolved_texture_paths": [
+        "undeadwarlord.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_092.png"
+      }
+    },
+    {
+      "block_index": 93,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_093.png"
+      }
+    },
+    {
+      "block_index": 94,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_094.png"
+      }
+    },
+    {
+      "block_index": 95,
+      "resolved_texture_paths": [
+        "BloodySkeleton.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_095.png"
+      }
+    },
+    {
+      "block_index": 96,
+      "resolved_texture_paths": [
+        "Brains.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_096.png"
+      }
+    },
+    {
+      "block_index": 97,
+      "resolved_texture_paths": [
+        "SkeletonSkinGreen.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_097.png"
+      }
+    },
+    {
+      "block_index": 100,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_100.png"
+      }
+    },
+    {
+      "block_index": 101,
+      "resolved_texture_paths": [
+        "war3mapImported\\BTNM4A1.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_101.png"
+      }
+    },
+    {
+      "block_index": 102,
+      "resolved_texture_paths": [
+        "war3mapImported\\BTNMinigun.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_102.png"
+      }
+    },
+    {
+      "block_index": 103,
+      "resolved_texture_paths": [
+        "war3mapImported\\BTNPump-Action Shotgun.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_103.png"
+      }
+    },
+    {
+      "block_index": 104,
+      "resolved_texture_paths": [
+        "war3mapImported\\BTNRifle Ammo.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_104.png"
+      }
+    },
+    {
+      "block_index": 105,
+      "resolved_texture_paths": [
+        "war3mapImported\\BTNSniper Rifle.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_105.png"
+      }
+    },
+    {
+      "block_index": 106,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_106.png"
+      }
+    }
+  ],
+  "named_texture_files": [
+    {
+      "block_index": 25,
+      "path": "humvee.blp",
+      "method": "exact_model_texture_hash_lookup"
+    },
+    {
+      "block_index": 31,
+      "path": "Vette.blp",
+      "method": "exact_model_texture_hash_lookup"
+    },
+    {
+      "block_index": 39,
+      "path": "ReplaceableTextures/CommandButtons/BTNmarine.blp",
+      "method": "exact_object_manifest_hash_lookup"
+    },
+    {
+      "block_index": 40,
+      "path": "Heart.blp",
+      "method": "exact_model_texture_hash_lookup"
+    },
+    {
+      "block_index": 71,
+      "path": "IAL512x512.blp",
+      "method": "exact_model_texture_hash_lookup"
+    },
+    {
+      "block_index": 74,
+      "path": "apc.blp",
+      "method": "exact_model_texture_hash_lookup"
+    },
+    {
+      "block_index": 80,
+      "path": "Textures/Ford Falcon.blp",
+      "method": "exact_model_texture_hash_lookup"
+    },
+    {
+      "block_index": 81,
+      "path": "Textures/policecar.blp",
+      "method": "exact_model_texture_hash_lookup"
+    },
+    {
+      "block_index": 83,
+      "path": "jeep.blp",
+      "method": "exact_model_texture_hash_lookup"
+    },
+    {
+      "block_index": 88,
+      "path": "UsUnits.blp",
+      "method": "exact_model_texture_hash_lookup"
+    },
+    {
+      "block_index": 89,
+      "path": "ZombieMarine2.blp",
+      "method": "exact_model_texture_hash_lookup"
+    },
+    {
+      "block_index": 92,
+      "path": "undeadwarlord.blp",
+      "method": "exact_model_texture_hash_lookup"
+    },
+    {
+      "block_index": 95,
+      "path": "BloodySkeleton.blp",
+      "method": "exact_model_texture_hash_lookup"
+    },
+    {
+      "block_index": 96,
+      "path": "Brains.blp",
+      "method": "exact_model_texture_hash_lookup"
+    },
+    {
+      "block_index": 97,
+      "path": "SkeletonSkinGreen.blp",
+      "method": "exact_model_texture_hash_lookup"
+    },
+    {
+      "block_index": 101,
+      "path": "war3mapImported/BTNM4A1.blp",
+      "method": "exact_object_manifest_hash_lookup"
+    },
+    {
+      "block_index": 102,
+      "path": "war3mapImported/BTNMinigun.blp",
+      "method": "exact_object_manifest_hash_lookup"
+    },
+    {
+      "block_index": 103,
+      "path": "war3mapImported/BTNPump-Action Shotgun.blp",
+      "method": "exact_object_manifest_hash_lookup"
+    },
+    {
+      "block_index": 104,
+      "path": "war3mapImported/BTNRifle Ammo.blp",
+      "method": "exact_object_manifest_hash_lookup"
+    },
+    {
+      "block_index": 105,
+      "path": "war3mapImported/BTNSniper Rifle.blp",
+      "method": "exact_object_manifest_hash_lookup"
+    }
+  ],
+  "blocks": [
+    {
+      "block_index": 16,
+      "packed_bytes": 257,
+      "unpacked_bytes": 447,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "ef99bc1147e961caf42a1f81c8b3508f51578e5d3fe035f7ce654194d89c1a9f",
+      "magic": "[Mis"
+    },
+    {
+      "block_index": 18,
+      "packed_bytes": 5552,
+      "unpacked_bytes": 14878,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "45d786ec7f8a842ade11cea068a3ce60b619fcda1ae9283a184384b307243fbb",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 19,
+      "packed_bytes": 5248,
+      "unpacked_bytes": 13449,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "4ab4dc1486151f9eb8b2250e8032f538c00e35a8d4beff52b4a07df40498a1f8",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 20,
+      "packed_bytes": 45286,
+      "unpacked_bytes": 98704,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "9f371b9552f0aeb109ead471d743d5a0f0eb3b38c3bbeb6d9b1a0abd32b6d5c4",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 21,
+      "packed_bytes": 3467,
+      "unpacked_bytes": 9929,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "3f608861795f83aa1ddbb21b299f596461a7499a922b0e8951b5076a05685efc",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 22,
+      "packed_bytes": 3734,
+      "unpacked_bytes": 11010,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "42bb8cac5f8538431f424561a0bec2767d21f46d0597cdd76aaa6c10ae3d4d1e",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 23,
+      "packed_bytes": 2241,
+      "unpacked_bytes": 13642,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "58f95423bf37656512389e7c557a864b733bc3dcc69ad361cb3f89a75abcfd02",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 24,
+      "packed_bytes": 17913,
+      "unpacked_bytes": 50932,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "24c0acbcc3448c61007bb01a3eaea4fbf9439d43b30df6073b5fb4c7e8e66b1d",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 25,
+      "packed_bytes": 61131,
+      "unpacked_bytes": 62033,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "2dda75bc07bf77e8c90408bf1e0215b10c5f4d6d84708576474821d18499b83b",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 26,
+      "packed_bytes": 16225,
+      "unpacked_bytes": 42979,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "1c3150b681c11bac1848b186bd4cc703d54232e8a5ef876df2bdebb339646ff8",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 27,
+      "packed_bytes": 726,
+      "unpacked_bytes": 3271,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "56c53a8c9e572924b12e02b956a4ad2e9565a1fe13d3f13ef19d2e9c2f0c055d",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 28,
+      "packed_bytes": 1131,
+      "unpacked_bytes": 5115,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "4d91d9879d2a41229fce66833e8e400120e134b88837ab38625c789667fb0383",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 29,
+      "packed_bytes": 1190,
+      "unpacked_bytes": 4088,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "9787d4546f396b9f28b7f7e7549e89b326d301da6c2db16931d7321a36e36fd1",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 30,
+      "packed_bytes": 7144,
+      "unpacked_bytes": 18068,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "d448eb68b12b3673d230a57beb5c5fa9cc2b8a14e85eb5b896cb4def176c79d3",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 31,
+      "packed_bytes": 62798,
+      "unpacked_bytes": 67093,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "d4d03d24d8ae3cfba5d46e69e0aa36831cfd5040d6182cc1365717c75aa6b787",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 32,
+      "packed_bytes": 13993,
+      "unpacked_bytes": 30623,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "997085707f1471c88e009d4d92e0076e141f3b458b5c1ac7b91d6613c8c068b2",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 33,
+      "packed_bytes": 955,
+      "unpacked_bytes": 3504,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "65ac8456dfabd1d42210dae19d04eef13dfa9e823e9b7dbc1b15b3d75c59a1b6",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 34,
+      "packed_bytes": 5768,
+      "unpacked_bytes": 18516,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "d2382ab6ae871551ec66aed0de4425e1c35269c540103fd673cd8904f9380319",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 35,
+      "packed_bytes": 334,
+      "unpacked_bytes": 1296,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "cfa7bf8d9e6d68d59048dda11e49990a224bb1935cf3615c3ff316a8969dcd4e",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 36,
+      "packed_bytes": 1230,
+      "unpacked_bytes": 7102,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "38661f27ded32772afcb721236038b2b52ce4f5137dfabba438b5318f2f76a3f",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 37,
+      "packed_bytes": 13283,
+      "unpacked_bytes": 35311,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "e74b2b7ee14319234431754682327c349a08e27b3ee01b40a81c306370fe7b6e",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 38,
+      "packed_bytes": 4285,
+      "unpacked_bytes": 6545,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "2999a75035640eda75ac0d2b235805bdb38568b203f96e1e312718d75458e70d",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 39,
+      "packed_bytes": 6194,
+      "unpacked_bytes": 8299,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "43f796675c38b6e0231c938263b4b28b8f2c13732213ce0194dd75a372799dc5",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 40,
+      "packed_bytes": 13347,
+      "unpacked_bytes": 16423,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "9d0365fe0e450e6a8183a61ece786686ffbccb443a21d34bba67b83e66cde950",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 41,
+      "packed_bytes": 61143,
+      "unpacked_bytes": 70745,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "87e26a15d42a4ecdcd9e7d5d86d6eff7bbc5d7d76f960e802e5022c1fe12a029",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 42,
+      "packed_bytes": 163223,
+      "unpacked_bytes": 164971,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "d07bca5c7d2c8b7d4d6751e7eff0ae2c08b7d08d51a69a2afbb06d8530221ec7",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 43,
+      "packed_bytes": 76669,
+      "unpacked_bytes": 78301,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "e2f1a01593b8f08552eeae010de9e1b575e06f5dc342cc07f6bfea939b4da6b9",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 44,
+      "packed_bytes": 1074,
+      "unpacked_bytes": 5694,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "9ad5b5537b9e71aa76632900f63f9b9a6f808025b1ac81e1a4805ee1a6c49734",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 45,
+      "packed_bytes": 56219,
+      "unpacked_bytes": 66755,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "f3b3c40947d210075795c703092702aa7f8a12461ab58fe5777522723b9e1823",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 46,
+      "packed_bytes": 5542,
+      "unpacked_bytes": 7228,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "39f47e320ca293bc87f6ff205eb46ab2720cd700f69adeab780200badae4435f",
+      "magic": "RIFF"
+    },
+    {
+      "block_index": 47,
+      "packed_bytes": 13789,
+      "unpacked_bytes": 34846,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "failed",
+      "error": "unsupported MPQ compression mask 0x41",
+      "compression_mask": "41"
+    },
+    {
+      "block_index": 48,
+      "packed_bytes": 13836,
+      "unpacked_bytes": 33908,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "failed",
+      "error": "unsupported MPQ compression mask 0x41",
+      "compression_mask": "41"
+    },
+    {
+      "block_index": 49,
+      "packed_bytes": 20137,
+      "unpacked_bytes": 28246,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "ce1860764677a4ce37a42283dae2bb95878d1ffe30be2505321d3f7e5250bd18",
+      "magic": "RIFF"
+    },
+    {
+      "block_index": 50,
+      "packed_bytes": 12064,
+      "unpacked_bytes": 15880,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "4bdf6377789addb33811d06eacb150292337a5f7686681d11bb439e61e7db21b",
+      "magic": "RIFF"
+    },
+    {
+      "block_index": 51,
+      "packed_bytes": 1732,
+      "unpacked_bytes": 7842,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "06a59bf978d2e4610fb37748868ebcf8373e3845accf45465b31a3d3c977eb09",
+      "magic": "RIFF"
+    },
+    {
+      "block_index": 52,
+      "packed_bytes": 703,
+      "unpacked_bytes": 900,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "cb2e46da5c9e6103a5355084e01db78c833ae2f637c71e59342e14473976fd30",
+      "magic": "RIFF"
+    },
+    {
+      "block_index": 53,
+      "packed_bytes": 2130,
+      "unpacked_bytes": 5759,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "6ad7d620948b1953017ab749c99f61916ca99885fcec3a693c25cba57c590463",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 54,
+      "packed_bytes": 2530,
+      "unpacked_bytes": 7633,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "3b6618ce4f07976dfc6d76f317eafe52d208fc37278662b50ce13f1db1fe0bea",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 55,
+      "packed_bytes": 22855,
+      "unpacked_bytes": 68278,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "failed",
+      "error": "unsupported MPQ compression mask 0x41",
+      "compression_mask": "41"
+    },
+    {
+      "block_index": 56,
+      "packed_bytes": 4492,
+      "unpacked_bytes": 6296,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "4330635e162e227bec6ea238b091c6820b138d8b59caa2659b49b76f77cbcd71",
+      "magic": "RIFF"
+    },
+    {
+      "block_index": 57,
+      "packed_bytes": 18763,
+      "unpacked_bytes": 51092,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "failed",
+      "error": "unsupported MPQ compression mask 0x41",
+      "compression_mask": "41"
+    },
+    {
+      "block_index": 58,
+      "packed_bytes": 20347,
+      "unpacked_bytes": 56068,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "failed",
+      "error": "unsupported MPQ compression mask 0x41",
+      "compression_mask": "41"
+    },
+    {
+      "block_index": 59,
+      "packed_bytes": 15636,
+      "unpacked_bytes": 40968,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "failed",
+      "error": "unsupported MPQ compression mask 0x41",
+      "compression_mask": "41"
+    },
+    {
+      "block_index": 60,
+      "packed_bytes": 9923,
+      "unpacked_bytes": 22752,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "failed",
+      "error": "unsupported MPQ compression mask 0x41",
+      "compression_mask": "41"
+    },
+    {
+      "block_index": 61,
+      "packed_bytes": 9438,
+      "unpacked_bytes": 21826,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "failed",
+      "error": "unsupported MPQ compression mask 0x41",
+      "compression_mask": "41"
+    },
+    {
+      "block_index": 62,
+      "packed_bytes": 18765,
+      "unpacked_bytes": 51128,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "failed",
+      "error": "unsupported MPQ compression mask 0x41",
+      "compression_mask": "41"
+    },
+    {
+      "block_index": 63,
+      "packed_bytes": 3717,
+      "unpacked_bytes": 3824,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "53795467466e3faaad9b49f4d8fda61ea8f076cd4c97ea393671d8a8e0910b7d",
+      "magic": "RIFF"
+    },
+    {
+      "block_index": 64,
+      "packed_bytes": 14512,
+      "unpacked_bytes": 37508,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "failed",
+      "error": "unsupported MPQ compression mask 0x41",
+      "compression_mask": "41"
+    },
+    {
+      "block_index": 65,
+      "packed_bytes": 1291,
+      "unpacked_bytes": 6892,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "7ba1725ac4b4e30f575d378b2ce10e3f6b48bf6eb22aa2b4ffe9c6cb5f5f6091",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 66,
+      "packed_bytes": 1982,
+      "unpacked_bytes": 11722,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "f20273602feed1e83dc8944d51a23ca491a5b15a4b52779f8d95f99a09bccd61",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 67,
+      "packed_bytes": 5118,
+      "unpacked_bytes": 14873,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "3800278c5b49979e8b76b293a5682a5489042b194611b144d529cb24acf51a87",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 68,
+      "packed_bytes": 223,
+      "unpacked_bytes": 1180,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "5cafd80fa23f478935f36606fbd41a9abf672c863d63091330a413ae56798453",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 69,
+      "packed_bytes": 17308,
+      "unpacked_bytes": 53458,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "failed",
+      "error": "unsupported MPQ compression mask 0x41",
+      "compression_mask": "41"
+    },
+    {
+      "block_index": 70,
+      "packed_bytes": 327,
+      "unpacked_bytes": 1356,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "ab8e2d2f5814ea3cb6b56fb899e55738c53ed0bcd098bebf3585f40085df56f1",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 71,
+      "packed_bytes": 136195,
+      "unpacked_bytes": 139307,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "ea0147023cc9b14825fad23768787efcc3135539fe21a6b7f95589549ca4c2bb",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 72,
+      "packed_bytes": 15393,
+      "unpacked_bytes": 45522,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "033f3e026c6cddfef370642ea75ff98ef935791c85fd7cdca4706738fce268bc",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 73,
+      "packed_bytes": 8778,
+      "unpacked_bytes": 42435,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "fe123e1cf2c8409c4de500e5c2c23c86ceb005b591b7a0512e074bc0f2e811b6",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 74,
+      "packed_bytes": 67549,
+      "unpacked_bytes": 68738,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "4e074ffa94766b8ec1000958a6dc10daeef133a31a313c8b9b2b1681f2eba95e",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 75,
+      "packed_bytes": 13214,
+      "unpacked_bytes": 58109,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "42e605ea03956533e9151bde6964ad96003a7e139f50e8da134fa2d3b1decede",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 76,
+      "packed_bytes": 2504,
+      "unpacked_bytes": 6998,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "c1cde04151d3554d3903e0848e87474d48433c2416d4ec13a6f992cf8602b79e",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 77,
+      "packed_bytes": 17767,
+      "unpacked_bytes": 52231,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "8aa30e051406c3fca3d94f58a5850d588b7ba911a6941e5b51c53d82f3479bae",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 78,
+      "packed_bytes": 22478,
+      "unpacked_bytes": 80648,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "93b72f55837f6f622ffab6f79ae7bdefa06438df95b586539044fe0cb6441866",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 79,
+      "packed_bytes": 13412,
+      "unpacked_bytes": 32510,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "08bd4ed0114a38f2911d777dde1d4748ca4aefe9025b57e2bfee0fafb747e714",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 80,
+      "packed_bytes": 38787,
+      "unpacked_bytes": 44089,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "081d7cc11113352abe26ab291067587f1067e7720378714c40bd6d4fda64f314",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 81,
+      "packed_bytes": 49359,
+      "unpacked_bytes": 54324,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "ace4d26b8d830c3b01f7b9908656a31f6f125730f29dfbd60fccbc4a11f1aed9",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 82,
+      "packed_bytes": 49359,
+      "unpacked_bytes": 54324,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "ace4d26b8d830c3b01f7b9908656a31f6f125730f29dfbd60fccbc4a11f1aed9",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 83,
+      "packed_bytes": 52862,
+      "unpacked_bytes": 56403,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "5f6a35cb640a39b861c54979efdf9f47f92faa20a88ac40f7728047745bf68ae",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 84,
+      "packed_bytes": 46737,
+      "unpacked_bytes": 139836,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "failed",
+      "error": "unsupported MPQ compression mask 0x41",
+      "compression_mask": "41"
+    },
+    {
+      "block_index": 85,
+      "packed_bytes": 24589,
+      "unpacked_bytes": 49007,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "e32b518b10029cce1f9341da417fe3876be197526a3d92e2eefb6cc775ef9c40",
+      "magic": "\u0000\u0000\n\u0000"
+    },
+    {
+      "block_index": 86,
+      "packed_bytes": 53,
+      "unpacked_bytes": 444,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "1001f3a6a9fbf6b76801085863b8d3bc954d1f292af2fdfae559879531ab47bf",
+      "magic": "\u0000\u0000\n\u0000"
+    },
+    {
+      "block_index": 87,
+      "packed_bytes": 11920,
+      "unpacked_bytes": 21962,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "6e66c9654f44ab899b92e9f3c0d9b33fff45d6063f61ac7c82c8d6e06651858d",
+      "magic": "\u0000\u0000\n\u0000"
+    },
+    {
+      "block_index": 88,
+      "packed_bytes": 5270,
+      "unpacked_bytes": 6862,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "a1a75d7397806c95d1b12c0e0ceb85a2668432143db250399b1631e72f03db52",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 89,
+      "packed_bytes": 10682,
+      "unpacked_bytes": 11959,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "ead8a2ebf9b13a837b7bbf7c6d56f812b2b754d3559e705540c7982d75721d95",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 90,
+      "packed_bytes": 64221,
+      "unpacked_bytes": 128378,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "e7c36a0df87b2ad44762bed58fe9a75c81c3b5b8bb039631568eef904c02a49f",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 91,
+      "packed_bytes": 46762,
+      "unpacked_bytes": 115591,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "b8e22f4a5b277eb160ab27285f882719240d14c67c14897bf462f30b6964963e",
+      "magic": "MDLX"
+    },
+    {
+      "block_index": 92,
+      "packed_bytes": 98932,
+      "unpacked_bytes": 100664,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "cbb11cdf344a8e5849be1b1753f2e05dca0c2a0723d52b1977acb05b61f626fd",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 93,
+      "packed_bytes": 9832,
+      "unpacked_bytes": 11085,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "30c0ab28f1d81d96e8ba35fbef367e0c1320df47f7d1974461a3b7ae508a760a",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 94,
+      "packed_bytes": 10550,
+      "unpacked_bytes": 11815,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "323c09802b24121faf231860beec4ce03aeab3da1534b5c993a7a4ad96d31b35",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 95,
+      "packed_bytes": 11688,
+      "unpacked_bytes": 12894,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "da063997ea429ad2cd52246471d98c875c64e11b5ec42f2e29af349b1e20139d",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 96,
+      "packed_bytes": 7591,
+      "unpacked_bytes": 8830,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "51131d015771e1964bdda425d088fac344ebbea9183b981e1d9a49fd4f275ee0",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 97,
+      "packed_bytes": 13648,
+      "unpacked_bytes": 14862,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "6150e23dba3ab31afbadc324f07644cc356195debcfb46cbefecc0c4497c3652",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 98,
+      "packed_bytes": 4897,
+      "unpacked_bytes": 6820,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "5c25b9ce722b122b0367fd8be7c092bcf607ae8a7a93fc6adb987be7b46f9542",
+      "magic": "RIFF"
+    },
+    {
+      "block_index": 100,
+      "packed_bytes": 7270,
+      "unpacked_bytes": 9208,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "a462d7895b8705a94d410a8318cc3addfa7cbec6c96da81be0809d8097f84107",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 101,
+      "packed_bytes": 2220,
+      "unpacked_bytes": 4640,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "1b2543f815f77628fd72157f4038573dea8344094e10366c662b3a138113bb42",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 102,
+      "packed_bytes": 4375,
+      "unpacked_bytes": 6607,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "d18d414658e526750f14eabb365faca797944d6736139700e922bc2dfa7849bb",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 103,
+      "packed_bytes": 1617,
+      "unpacked_bytes": 4218,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "7921924181eea487c0df8abcdaca970e908695010d6385db160069bc935395a3",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 104,
+      "packed_bytes": 4840,
+      "unpacked_bytes": 7143,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "11dab30f26dbea1f52bf1b18dcfe6fde05904398cee41644c8e3e6c0ffb7e8b5",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 105,
+      "packed_bytes": 3094,
+      "unpacked_bytes": 5416,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "ee3375eca0c708b2f745b46f608107bcfd66e268dfa3ce243eeaa5aa7ae3e922",
+      "magic": "BLP1"
+    },
+    {
+      "block_index": 106,
+      "packed_bytes": 8201,
+      "unpacked_bytes": 10113,
+      "flags_hex": "0x80000200",
+      "encrypted": false,
+      "status": "decoded",
+      "sha256": "003ec2e2437b4bd007ecc56465feb405e8133e0eef687f9577ad991af7898fc3",
+      "magic": "BLP1"
+    }
+  ],
+  "interpretation": {
+    "path_resolution": "Filenames are assigned only after exact MPQ hash-table or object-manifest confirmation.",
+    "unresolved_blocks": "Twelve blocks using compression mask 0x41 remain undecoded; no filenames or payload types are guessed.",
+    "integration": "Recovered assets are preserved for conversion; their presence does not imply browser-runtime integration."
+  }
+}
