@@ -90,7 +90,7 @@ Coordinates are the original JASS rectangle bounds in Warcraft world coordinates
 
 **Not yet verified:** complete runtime activation path for action-only Trigger 1; exact full chain ordering where triggers are enabled externally; every condition/action inside the later trigger bodies; all NPC/hostile unit placements and stats; source timer durations and death conditions not represented in the compact catalog; faithful single-player squad/ownership semantics.
 
-**Browser status (2026-12-29):** a dedicated Story mode now implements the first two source-region checkpoints: entering `Drop_Zone` starts the 10.3-second source command delay, then enables the `Find Robert Neville` objective; entering `Robert` records the source trigger checkpoint. The unrelated three-step free-roam quest is disabled in Story mode. This is a partial playable conversion, not full mission parity: the Robert and dog unit orders, 200 XP award, Robert survival check, dawn event, and subsequent campaign systems remain pending. The browser runtime and its region data are checked against the source-derived catalog by `tools/validate_story_conversion.py`.
+**Browser status (2026-12-29):** a dedicated Story mode now implements the first two source-region checkpoints: entering `Drop_Zone` starts the 10.3-second source command delay, then enables the `Find Robert Neville` objective; entering `Robert` records the source trigger checkpoint. The unrelated three-step free-roam quest is disabled in Story mode. This is a partial playable conversion, not full mission parity: the Robert and dog unit orders, 200 XP award, Robert survival check, dawn event, and subsequent campaign systems remain pending. The browser runtime, region data, Robert/Sam placements, shared random move-order target, and delayed 200-point Story XP ledger are checked against source-derived records by `tools/validate_story_conversion.py`.
 
 ## Primary source files
 
@@ -98,3 +98,12 @@ Coordinates are the original JASS rectangle bounds in Warcraft world coordinates
 - `mission_trigger_catalog.json` — structured 16-trigger static extraction.
 - `I_Am_Legend.html` — current browser runtime and reference journal.
 - `docs/BUILD_PROGRESS.md` — overall conversion status.
+
+
+## Robert and Sam source-entity conversion checkpoint
+
+**Source-confirmed:** `CreateUnitsForPlayer8` creates Robert (`nenf`) at (-4988.8, -6029.7), facing 270°, and Sam (`ndog`) at (-5138.7, -6034.6), facing 198.64°, both owned by Player(8). The original unit object table changes their names to Robert Neville and Sam but supplies no stat overrides. On the Robert-region trigger, JASS creates one random point in `gg_rct_Rect_048` and sends both units the same `move` order. It then grants 200 XP to every unit in the playable map rectangle whose owner is not Player(11).
+
+**Browser conversion:** Story mode renders both source entities at the exact translated placements, records a shared random move-order target in the translated `Rect_048` bounds, and adds 200 points to a Story XP ledger after 7.3 seconds, preserving the source action's post-order dialogue delays. This is an explicit single-player adaptation, not the original multiplayer group award.
+
+**Still pending:** actual NPC locomotion (base movement speeds are inherited and were not recovered), source hero/squad XP and level semantics, Robert's death/health rules, and the night-protection/dawn phase.

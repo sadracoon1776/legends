@@ -1,0 +1,71 @@
+{
+  "source_file": "war3map.j",
+  "source_function": "CreateUnitsForPlayer8",
+  "source_line": 2904,
+  "coordinate_transform": {
+    "browser_offset": [
+      16384,
+      16384
+    ],
+    "angle_unit": "degrees"
+  },
+  "actors": {
+    "robert": {
+      "source_ref": "gg_unit_nenf_0009",
+      "rawcode": "nenf",
+      "name": "Robert Neville",
+      "name_source": "war3map.w3u.json original-table unam modification",
+      "owner_player_slot": 8,
+      "source_position": [
+        -4988.8,
+        -6029.7
+      ],
+      "browser_position": [
+        11395.2,
+        10354.3
+      ],
+      "facing_degrees": 270,
+      "base_stats": "Not recovered; the map's original-table modification only renames the base unit."
+    },
+    "dog": {
+      "source_ref": "gg_unit_ndog_0016",
+      "rawcode": "ndog",
+      "name": "Sam",
+      "name_source": "war3map.w3u.json original-table unam modification",
+      "owner_player_slot": 8,
+      "source_position": [
+        -5138.7,
+        -6034.6
+      ],
+      "browser_position": [
+        11245.3,
+        10349.4
+      ],
+      "facing_degrees": 198.64,
+      "base_stats": "Not recovered; the map's original-table modification only renames the base unit."
+    }
+  },
+  "mission_2_order": {
+    "source_function": "Trig_Mission_2_Actions",
+    "source_line": 9351,
+    "api": "IssuePointOrderLocBJ",
+    "order": "move",
+    "shared_random_target_region": "gg_rct_Rect_048",
+    "source_target_bounds": [
+      -6208,
+      -6016,
+      -5888,
+      -5792
+    ],
+    "browser_target_bounds": [
+      10176,
+      10368,
+      10496,
+      10592
+    ],
+    "target_selection": "One GetRandomLocInRect result is created and passed to both Robert and Sam.",
+    "source_xp_award": 200,
+    "xp_semantics": "AddHeroXPSwapped(200, GetEnumUnit(), false) for every unit in the playable map rect whose owner is not Player(11).",
+    "single_player_adaptation": "The browser records a 200-point Story XP ledger award to the player; it does not yet map Warcraft hero levels, squad members, or all eligible source units."
+  }
+}

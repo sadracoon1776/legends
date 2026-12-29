@@ -42,6 +42,21 @@ assert "function sourceStoryUpdate(dt)" in game
 assert "sourceStoryUpdate(dt);" in game
 assert "storyTransitionTimer=10.3" in game
 assert "storyStage===2&&sourceStoryInside('robert')" in game
-assert "The source trigger also orders Robert and the dog and awards 200 XP." in game
+assert "const SOURCE_STORY_UNITS=" in game
+unit_marker = "const SOURCE_STORY_UNITS="
+unit_start = game.find(unit_marker) + len(unit_marker)
+unit_end = game.find(";", unit_start)
+runtime_units = json.loads(game[unit_start:unit_end])
+source_units = json.loads((ROOT / "story_source_units.json").read_text(encoding="utf-8"))
+assert runtime_units == source_units, "Runtime Robert/Sam source data differs from source catalog"
+assert runtime_units["actors"]["robert"]["source_position"] == [-4988.8, -6029.7]
+assert runtime_units["actors"]["dog"]["source_position"] == [-5138.7, -6034.6]
+assert runtime_units["mission_2_order"]["browser_target_bounds"] == [10176, 10368, 10496, 10592]
+assert "storyActors=Object.values(SOURCE_STORY_UNITS.actors)" in game
+assert "storyOrderTarget={x:rand(r[0],r[2]),y:rand(r[1],r[3])}" in game
+assert "for(const a of storyActors)a.orderTarget={...storyOrderTarget}" in game
+assert "storyXp+=SOURCE_STORY_UNITS.mission_2_order.source_xp_award" in game
+assert "kind:'story-actor'" in game
+assert "The source trigger also orders Robert and the dog and awards 200 XP." not in game
 assert "if(gameMode==='story'){toast('Story objectives advance when you enter the original mission regions.');return}" in game
-print("Validated Story mode against 16 source triggers and 2 exact JASS region rectangles.")
+print("Validated Story mode against 16 source triggers, 2 mission rectangles, Robert/Sam placements, move-order target, and 200 XP ledger.")
