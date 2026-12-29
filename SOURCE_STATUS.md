@@ -25,6 +25,7 @@ The recovered JASS source is war3map.j (589,956 bytes; 13,789 lines; 1,128 funct
 - Level 3 source groups: uabo 12, u004 12, e001 12, u004 12, uabo 6, ugho 12.
 - Level 4 source groups: u000 5 × ModeX, u000 5 × ModeX, e001 6, e001 6, u004 6, uabo 12.
 - Both level triggers use night-only 60-second checks and one-second pauses between sequential spawn groups.
+- The first regular Night spawn center is source-derived as (7,680, 27,760), matching the `Zombies_Spawn1` rectangle; the browser Night and Survival modes now share this exact center.
 - Easy/Medium map to ModeX 1; Hard/Legendary map to ModeX 2.
 - Inherited uabo/ugho stats and browser collision/movement/targeting remain provisional.
 
