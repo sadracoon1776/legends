@@ -54,3 +54,6 @@ The historical extracted Python test suite previously reported **63 passed, 1 fa
 - Randomly positioned ammunition loot was removed in favor of the recovered source placements; medical loot remains a browser adaptation.
 - The source pickup trigger adds the item's charge count to player ammunition. The exact source charge value has not yet been verified, so the current +18 browser reserve award is explicitly provisional.
 - CI checks for the embedded source placement array, the single source rawcode integration point, and identical launch files.
+
+
+- The source object manifest identifies custom item `I00C` as `Ammo Box` (base item `pghe`) and references `war3mapImported\\BTNRifle Ammo.blp`; the browser pickup has a distinct visual, prompt, and item label. The current +18 reserve remains provisional because the source item's default charge count has not been independently decoded.
