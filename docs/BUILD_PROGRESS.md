@@ -181,3 +181,10 @@ The first barrier is released by the already-integrated Mission 3 success state.
 The source sewer entry and exit transitions are now active in the browser. Entering Rect_037 or Rect_038 moves the player to the center of Sewage_Enter; entering Rect_042 moves the player to the center of Region_043. The original source rectangles are used, the transitions apply in every game mode, and the browser also repositions the active vehicle because the source triggers accept any non-Player(11) entrant.
 
 The periodic sewer-spawn trigger remains unimplemented: the source timer fires every 60 seconds and creates five ugho, five nzom, and five uabo units at Rect_041, Rect_039, and Rect_040. The browser has no source-verified inherited combat statistics for ugho/uabo, so those waves are not replaced with guessed enemy values.
+
+
+## Recovered-model provenance crosswalk — 2026-12-29
+
+The build now emits two source-linked crosswalks. `source_model_asset_inventory.csv` records all 64 model paths referenced by the extracted object manifest, their MPQ recovery status, block index/local path, and exact object-table references. `recovered_model_usage_crosswalk.csv` classifies all 22 recovered MDX models by exact object-manifest reference, unverified same-basename candidate, or no direct object-manifest path match.
+
+Current verified counts: four recovered models have exact object-table references (nine object-field references across them); eleven models have basename-only candidate rows, including two that also have exact references; nine models have neither an exact path match nor a basename candidate. The crosswalk deliberately does not infer world placements from names.

@@ -58,4 +58,4 @@ WASD move/drive · Mouse aim · Click fire · R reload · Q drop one Ammo Box fo
 
 ## Recovered model tools
 
-The offline model viewer can inspect the recovered static and animated MDX assets with their BLP textures and export transparent eight-direction sprite sheets. These exports are an intermediate asset-conversion step; each model still needs a verified mapping to its original world object before it is used in gameplay.
+The offline model viewer can inspect the recovered static and animated MDX assets with their BLP textures and export transparent eight-direction sprite sheets. These exports are an intermediate asset-conversion step; each model still needs a verified mapping to its original world object before it is used in gameplay. The new source crosswalks keep 64 source model references separate from the 22 recovered models: four recovered models have exact object-table references, nine have only unverified same-basename candidates, and nine have no direct object-manifest path match. None of those candidate or unmatched models is silently assigned to a world object.

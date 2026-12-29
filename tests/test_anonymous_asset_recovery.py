@@ -60,6 +60,11 @@ with zipfile.ZipFile(bundle_path) as archive:
         assert wav[:4] == b"RIFF" and wav[8:12] == b"WAVE"
     assert "recovered/anonymous_asset_recovery.json" in names
     assert "recovered/candidate_model_basename_matches.csv" in names
+    assert "recovered/source_object_manifest.json" in names
+    assert "recovered/source_model_asset_inventory.csv" in names
+    assert "recovered/recovered_model_usage_crosswalk.csv" in names
+    assert "tools/export_model_crosswalks.py" in names
+    assert "tests/test_model_crosswalks.py" in names
     assert "recovered/model_catalog.json" in names
     assert "recovered/model_catalog.csv" in names
     assert "tools/model-catalog/catalog_models.mjs" in names

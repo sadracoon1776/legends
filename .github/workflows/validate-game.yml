@@ -41,6 +41,33 @@ jobs:
         run: |
           cp /tmp/iamlegend-anonymous-assets/model_catalog.csv model_catalog.csv
           cp /tmp/iamlegend-anonymous-assets/candidate_model_basename_matches.csv candidate_model_basename_matches.csv
+      - name: Build source-to-recovered model crosswalks
+        run: |
+          python3 tools/export_model_crosswalks.py \
+            --manifest source_object_manifest.json \
+            --catalog model_catalog.csv \
+            --candidates candidate_model_basename_matches.csv \
+            --asset-out source_model_asset_inventory.csv \
+            --usage-out recovered_model_usage_crosswalk.csv
+          python3 tests/test_model_crosswalks.py
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile
+
+          bundle = Path("I_Am_Legend_Anonymous_Asset_Recovery.zip")
+          additions = [
+              ("source_object_manifest.json", "recovered/source_object_manifest.json"),
+              ("source_model_asset_inventory.csv", "recovered/source_model_asset_inventory.csv"),
+              ("recovered_model_usage_crosswalk.csv", "recovered/recovered_model_usage_crosswalk.csv"),
+              ("tools/export_model_crosswalks.py", "tools/export_model_crosswalks.py"),
+              ("tests/test_model_crosswalks.py", "tests/test_model_crosswalks.py"),
+          ]
+          with ZipFile(bundle, "a", compression=ZIP_DEFLATED) as archive:
+              existing = set(archive.namelist())
+              for source, target in additions:
+                  if target not in existing:
+                      archive.write(source, target)
+          PY
       - name: Render MDX models with explicit missing-texture fallbacks
         run: npm run --prefix tools/model-catalog test:viewer
       - name: Verify clean MDX geometry names and structural classification
@@ -236,7 +263,7 @@ jobs:
       - name: Commit generated source payloads directly to main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          git add I_Am_Legend.html index.html anonymous_asset_recovery.json I_Am_Legend_Anonymous_Asset_Recovery.zip model_catalog.csv candidate_model_basename_matches.csv tools/model-catalog/package-lock.json tools/model-catalog/dist/index.html
+          git add I_Am_Legend.html index.html anonymous_asset_recovery.json I_Am_Legend_Anonymous_Asset_Recovery.zip model_catalog.csv candidate_model_basename_matches.csv source_model_asset_inventory.csv recovered_model_usage_crosswalk.csv tools/model-catalog/package-lock.json tools/model-catalog/dist/index.html
           if git diff --cached --quiet; then
             echo "Generated game and source-recovery payloads are already current."
             exit 0

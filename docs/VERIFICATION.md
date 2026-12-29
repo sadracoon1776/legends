@@ -119,3 +119,11 @@ CI verifies that the browser runtime embeds 164 additional fixed item placements
 - CI verifies the exact source bounds for Rect_037, Rect_038, Sewage_Enter, Rect_042, and Region_043.
 - The runtime teleports Rect_037/038 entrants to the Sewage_Enter center and Rect_042 entrants to the Region_043 center, with a cooldown and active-vehicle position synchronization.
 - The original 60-second sewer wave remains pending: five ugho, five nzom, and five uabo at the three source spawn regions. The unresolved ugho/uabo inherited statistics are not fabricated.
+
+
+## Recovered-model crosswalks
+
+- CI generates and tests the 64-row source model asset inventory and 22-row recovered-model usage crosswalk.
+- Four recovered MDX files have exact object-table references; nine recovered models have candidate-only matches; nine have no direct object-manifest path match.
+- Candidate matches retain the explicit `same_basename_only_path_or_extension_mismatch` evidence label. They are not promoted to confirmed model-to-world mappings.
+- The anonymous asset recovery ZIP includes the manifest, both crosswalks, generator, and crosswalk test.

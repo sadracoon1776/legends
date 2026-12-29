@@ -144,3 +144,8 @@ The browser Story mode now applies all three source hero-only progression barrie
 ## Sewer transit
 
 Browser sewer entry/exit now follows the source rectangles: Rect_037/038 -> Sewage_Enter and Rect_042 -> Region_043. Vehicle coordinates are synchronized because the source triggers accept any non-enemy entrant. The 60-second five-ugho/five-nzom/five-uabo spawn cycle remains pending while ugho/uabo inherited combat stats are unresolved.
+
+
+## Recovered-model provenance
+
+The asset pipeline now emits `source_model_asset_inventory.csv` (64 source model references) and `recovered_model_usage_crosswalk.csv` (22 recovered MDX models). Four recovered models have exact object-table references, nine have only basename candidates, and nine have no direct object-manifest path match. Candidate-only matches remain unverified; world-object placement is not inferred.
