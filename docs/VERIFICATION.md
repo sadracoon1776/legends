@@ -19,6 +19,7 @@ The historical extracted Python test suite previously reported **63 passed, 1 fa
 
 - The active HTML embeds 66,049 terrain vertices and 6,063 W3D placement records.
 - Survival source groups, six spawn centers, night-only 60-second checks, one-second group sequencing, and the 860-second Level 4 transition are statically represented.
+- The first Night/Survival spawn center is asserted as (7,680, 27,760), derived from the original `Zombies_Spawn1` rectangle.
 - The Story journal contains 16 recovered source trigger records with objective/dialogue text and JASS line references. Story gameplay is not implemented by the journal index.
 - GOLD-to-“Zombies Killed” source custom-skin mapping is reflected by one kill-score HUD counter.
 - index.html and I_Am_Legend.html are kept byte-identical.
