@@ -74,16 +74,6 @@ const SURVIVAL_SPAWN_POINTS=[
 ];
 let survivalModeX=1;
 function spawnSurvivalWave(){const perRegion=6*survivalModeX;for(const [cx,cy] of SURVIVAL_SPAWN_POINTS)sourceSpawnGroup('nzom',perRegion,cx,cy,34);const total=perRegion*SURVIVAL_SPAWN_POINTS.length;toast('NIGHT WAVE · '+total+' INFECTED · MODEX '+survivalModeX+'×')}
-// Survival wave composition is read from Trig_Lvl_3_Actions and Trig_Lvl_4_Actions.
-// Original spawn rects are known, but their world-grid transform is not yet calibrated here;
-// these groups therefore enter from the play-area perimeter rather than claiming exact rect placement.
-const SURVIVAL_LVL3=[['uabo',12],['u004',12],['e001',12],['u004',12],['uabo',6],['ugho',12]];
-const SURVIVAL_LVL4=[['u000',5],['u000',5],['e001',6],['e001',6],['u004',6],['uabo',12]];
-const SURVIVAL_FALLBACK={uabo:{hp:1100,speed:260,attack:100},ugho:{hp:400,speed:350,attack:35}};
-function sourceSurvivalSpawn(rawcode,x,y){const st=INFECTED_STATS[rawcode]||SURVIVAL_FALLBACK[rawcode];if(!st)return;infected.push({x,y,r:rawcode==='e001'?16:rawcode==='uabo'?17:13,hp:st.hp,maxHp:st.hp,speed:st.speed*.22,sourceSpeed:st.speed,sourceAttackBase:st.attack,rawcode,attack:rand(.1,.8),flash:0,provisionalStats:!INFECTED_STATS[rawcode]})}
-function spawnSurvivalWave(){const groups=survivalPhase===3?SURVIVAL_LVL3:SURVIVAL_LVL4;for(let g=0;g<groups.length;g++){const [rawcode,baseCount]=groups[g],count=(survivalPhase===4&&rawcode==='u000')?baseCount:baseCount;for(let n=0;n<count;n++){const a=(g/6)*Math.PI*2+rand(-.18,.18),d=rand(540,820),x=clamp(player.x+Math.cos(a)*d,30,W-30),y=clamp(player.y+Math.sin(a)*d,30,H-30);sourceSurvivalSpawn(rawcode,x,y)}}toast(`SURVIVAL · LEVEL ${survivalPhase} WAVE · ${groups.reduce((n,g)=>n+g[1],0)} UNITS`)}
-
-
 let vw=innerWidth,vh=innerHeight,dpr=1,last=0,elapsed=0,active=false,paused=false,dead=false,raf=0,spawnTimer=0,msgTimer=0,kills=0,gold=0,interior=null;
 const keys=new Set(),mouse={x:vw/2,y:vh/2,down:false};
 const player={x:13632,y:17024,r:12,hp:100,stamina:100,ammo:12,reserve:48,reload:0,cooldown:0,angle:0,invuln:0,vehicle:null};
