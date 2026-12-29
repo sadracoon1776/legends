@@ -25,7 +25,7 @@ Generated HTML report duplicates and superseded ZIP snapshots were removed durin
 - Original W3E terrain and 6,063 W3D placements embedded in the active HTML.
 - Partially ported Last Stand mode.
 - Source-grounded Survival Level 3/4 waves: six original regions, night-only 60-second checks, one-second group sequencing, and the 860-second Level 4 transition.
-- Five source weapon slots and ammunition/reload handling; all 53 original I00C Ammo Box placements are restored at source map coordinates (pickup quantity remains provisional).
+- Five source weapon slots and ammunition/reload handling; all 53 original I00C Ammo Box placements are restored at source map coordinates with source-derived identity and distinct presentation (pickup quantity remains provisional).
 - Source shotgun and minigun area-damage triggers: 250-unit shotgun splash (100–175 damage), plus minigun 300-unit (3–7) and 500-unit (3) splash effects.
 - House/Lab/Rooms stair portals with source stair counters and night House infected spawns.
 - Source-derived gate destructibles and infected data.
