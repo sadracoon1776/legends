@@ -71,7 +71,7 @@ jobs:
           assert source_weapon_counts["I000"] == 1 and source_weapon_counts["I001"] == 5
           assert sum(source_weapon_counts[k] for k in ("I000","I001","I002","I003","I00B","I00F","I00J")) == 49
           assert "E — EQUIP " in game
-          assert game.count("sourceRawcode:'I00C'") == 1
+          assert game.count("sourceRawcode:'I00C'") == 2
           assert "sourceName:'Ammo Box',sourceBaseRawcode:'pghe',sourceIcon:'BTNRifle Ammo.png'" in game
           assert "E — PICK UP AMMO BOX" in game
           assert "o.sourceRawcode==='I00C'" in game

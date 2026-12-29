@@ -24,7 +24,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 
 | File | Role | Game integration | Decision |
 |---|---|---|---|
-| `war3map.j` | Recovered original JASS | Trigger source; 217 fixed map item placements are now parsed into runtime pickups (53 Ammo Boxes are collectible; 164 other items are inspectable pending effects) | Keep until all relevant triggers and item effects are ported and verified |
+| `war3map.j` | Recovered original JASS | Trigger source; 217 fixed map item placements are parsed into runtime pickups (53 Ammo Boxes are collectible; among the other 164, 49 equip weapons, 12 deploy Ammo Boxes, and 103 remain inspect-only) | Keep until all relevant triggers and item effects are ported and verified |
 | `inspect_mpq.py` | MPQ inspection utility | Supports source extraction/recovery | Keep with source tooling |
 
 ## Gameplay and trigger evidence
