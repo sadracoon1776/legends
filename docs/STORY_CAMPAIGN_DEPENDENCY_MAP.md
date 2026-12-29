@@ -1,0 +1,100 @@
+# Story campaign source dependency map
+
+Last reviewed: 2026-12-29  
+Source baseline: I Am Legend Beta 4.3c, recovered `war3map.j` and `mission_trigger_catalog.json`  
+Status: **source audit / implementation plan — not playable campaign logic**
+
+## Scope and interpretation
+
+This map records the 16 Story trigger initializers catalogued from the original JASS. It is a static extraction, not an execution trace. Trigger names and order below are source identifiers; the sequence is inferred from the enable/disable links and objective text. Do not treat the order as a verified playthrough until all trigger conditions and external invocations have been traced.
+
+The original scenario is multiplayer: player slots 0–7, neutral/enemy slots, hero checks, ownership transfers, group-wide XP, and defeat calls. The browser target is a standalone single-player game. A conversion therefore needs an explicit one-player mapping for squad members, friendly survivors, hostile factions, XP, and failure conditions; simply replaying the text is not a faithful conversion.
+
+## Trigger inventory
+
+| Source trigger / JASS lines | Event / activation | Objective or main action | Source dependencies |
+|---|---|---|---|
+| `InitTrig_Mission_1` (9228–9240) | Action invoked externally / no event registered | Mission : A Supply Crate Has Just Been Dropped Go To The Drop Zone and Arm Yourselfs. / Go To The Drop Zone and Arm Yourselfs.  Type -ping at any time to ping your objective. | Regions: gg_rct_Drop_Zone; units: —; items: —; XP: —; links: — |
+| `InitTrig_Mission__1` (9302–9333) | TriggerRegisterEnterRectSimple: gg_rct_Drop_Zone | Secure Roberts location.  Type -ping at any time to ping your objective. / Base Command : We Have Been Receiving Radio Transmissions From These Locations. We Believe That He is At One of These Locations. | Regions: gg_rct_Inside_Grave, gg_rct_Rect_047, gg_rct_Robert, gg_rct_Zombie_Spawn_2; units: —; items: —; XP: —; links: enable gg_trg_Mission_2 |
+| `InitTrig_Mission_2` (9351–9382) | TriggerRegisterEnterRectSimple: gg_rct_Robert | Next Mission : Survive The Night and Protect Robert. / Survive the night and protect robert.  Type -ping at any time to ping your objective. | Regions: gg_rct_Rect_047, gg_rct_Rect_048; units: gg_unit_ndog_0016, gg_unit_nenf_0009; items: —; XP: —; links: — |
+| `InitTrig_Mission_3` (9401–9453) | TriggerRegisterGameStateEventTimeOfDay | Mission Failed! / Mission Failed! | Regions: gg_rct_School_2; units: gg_unit_nenf_0009; items: —; XP: 500; links: enable gg_trg_Lvl_2, disable gg_trg_Prevent |
+| `InitTrig_Mission_4` (9464–9528) | TriggerRegisterEnterRectSimple: gg_rct_School_1 | Next Mission : Escape the School and Escort The Survivors To The Radio Tower. / Escape the School and Escort The Survivors To The Radio Tower.  Type -ping at any time to ping your objective. | Regions: gg_rct_In_Radio, gg_rct_Radio_Tower, gg_rct_School_2, gg_rct_School_3; units: gg_unit_nvl2_0019, gg_unit_nvl2_0047, gg_unit_nvl2_0048, gg_unit_nvl2_0049, gg_unit_nvl2_0050, gg_unit_nvl2_0051, gg_unit_nvl2_0052, gg_unit_nvl2_0053, gg_unit_nvl2_0054; items: nvil; XP: —; links: enable gg_trg_Untitled_Trigger_006 |
+| `InitTrig_Mission_5` (9588–9635) | TriggerRegisterEnterRectSimple: gg_rct_Radio_Tower | Next Mission : Go into The Radio Station and Call for Extraction. Protect The Survivors Till They Arrive. / Go into The Radio Station and Call for Extraction. Protect The Survivors Till They Arrive.  Type -ping at any time to ping your objective. | Regions: gg_rct_In_Radio; units: —; items: —; XP: 2000; links: enable gg_trg_Mission_6, disable gg_trg_Untitled_Trigger_006 |
+| `InitTrig_Mission_6` (9649–9692) | TriggerRegisterEnterRectSimple: gg_rct_In_Radio | Extraxtion Team : We will Be Their ASAP. / Base Command : Protect Those Survivors Until The Extraction Team Arrives. | Regions: gg_rct_Extraction, gg_rct_Radio_2, gg_rct_Rect_030; units: —; items: hmtt, zmar; XP: —; links: — |
+| `InitTrig_Mission__6` (9750–9838) | TriggerRegisterEnterRectSimple: gg_rct_Radio_2 | Next Mission : Terminate 3 Zombie Hideouts. / Go into The Radio Station and Call for Extraction. Protect The Survivors Till They Arrive.  Type -ping at any time to ping your objective. | Regions: gg_rct_Extraction, gg_rct_Radio_2, gg_rct_Region_032, gg_rct_Region_033, gg_rct_Region_034; units: gg_unit_nvl2_0019, gg_unit_nvl2_0047, gg_unit_nvl2_0048, gg_unit_nvl2_0049, gg_unit_nvl2_0050, gg_unit_nvl2_0051, gg_unit_nvl2_0052, gg_unit_nvl2_0053, gg_unit_nvl2_0054; items: —; XP: 5000; links: enable gg_trg_Mission_7 |
+| `InitTrig_Mission_7` (9925–9962) | TriggerRegisterTimerEventPeriodic | Next Mission : Go To The Sewage Plant and Destroy the Things Attached to The Walls. / Go To The Sewage Plant and Destroy the Things Attached to The Walls.  Type -ping at any time to ping your objective. | Regions: gg_rct_Rect_046, gg_rct_Region_043; units: —; items: —; XP: 9000; links: enable gg_trg_Lvl_3, enable gg_trg_Mission_8, disable gg_trg_Prevent_Copy |
+| `InitTrig_Mission_8` (9996–10033) | TriggerRegisterUnitEvent: gg_unit_h003_0196; TriggerRegisterUnitEvent: gg_unit_h003_0197; TriggerRegisterUnitEvent: gg_unit_h003_0135; TriggerRegisterUnitEvent: gg_unit_h003_0132; TriggerRegisterUnitEvent: gg_unit_h003_0134; TriggerRegisterUnitEvent: gg_unit_h003_0136 | Next Mission : Go to the docks and obtain the equiptment for next mission. / Go to the docks and obtain the equiptment for next mission.  Type -ping at any time to ping your objective. | Regions: gg_rct_Region_104; units: —; items: I00K; XP: 10000; links: enable gg_trg_Mission___8 |
+| `InitTrig_Mission___8` (10051–10068) | TriggerRegisterEnterRectSimple: gg_rct_Region_104 | Base Command : Now take those Light down into the sewers and plant them on the locations. / Go into the sewers and plant the Lights in the 2 locations  Type -ping at any time to ping your objective. | Regions: gg_rct_Region_067, gg_rct_Region_068; units: —; items: —; XP: —; links: enable gg_trg_Mission_8, enable gg_trg_Mission_8New |
+| `InitTrig_Mission_8New` (10105–10139) | TriggerRegisterAnyUnitEventBJ | Next Mission : Go and Eliminate The Large Moving Object. / Go and Eliminate The Large Moving Object.  Type -ping at any time to ping your objective. | Regions: gg_rct_Region_083; units: —; items: —; XP: 7000; links: disable gg_trg_Prevent_Copy_2 |
+| `InitTrig_Mission_9` (10152–10175) | TriggerRegisterUnitEvent: gg_unit_h006_0137 | Base Command : Grab a Sludge Sample From the Parasite and Take it Back to Robert. / Grab a Sludge Sample From the Parasite and Take it Back to Robert.  Type -ping at any time to ping your objective. | Regions: gg_rct_Rect_047; units: —; items: —; XP: 14000; links: — |
+| `InitTrig_Mission__9` (10207–10221) | TriggerRegisterEnterRectSimple: gg_rct_Rect_047 | Robert : Thank You. Go Back to The Area Where You Killed the Parasite and Seach the Eggs For a Zombie DNA Sample. / Go Back to The Area Where You Killed the Parasite and Seach the Eggs For a Zombie DNA Sample.  Type -ping at any time to ping your objective. | Regions: gg_rct_Region_083; units: —; items: I00A; XP: —; links: enable gg_trg_Lvl_4, enable gg_trg_Mission___9 |
+| `InitTrig_Mission___9` (10254–10279) | TriggerRegisterEnterRectSimple: gg_rct_Rect_047 | Protect Robert Until He Finds The Cure.  Type -ping at any time to ping your objective. / Time Till Robert Is Done | Regions: gg_rct_Region_050, gg_rct_Region_051; units: gg_unit_nenf_0009; items: I00D; XP: —; links: — |
+| `InitTrig_Mission_10` (10367–10541) | TriggerRegisterTimerExpireEventBJ | Mission Failed! / Mission Failed! | Regions: gg_rct_Region_050, gg_rct_Region_051, gg_rct_Region_052, gg_rct_Region_053, gg_rct_Region_055, gg_rct_Region_103; units: gg_unit_nenf_0009; items: N000, h002, h007, h008, h00A, h00B, nzom, o000; XP: —; links: enable gg_trg_Untitled_Trigger_003 |
+
+## Recovered mission-region geometry
+
+Coordinates are the original JASS rectangle bounds in Warcraft world coordinates, in the order `minX, minY, maxX, maxY`. The browser's established map translation is +16,384 on each axis; when implementing, transform all four bounds and verify against the browser's terrain/pathing grid before using them. The table preserves source coordinates so the transformation remains auditable.
+
+| JASS region | Source bounds |
+|---|---|
+| `gg_rct_Drop_Zone` | -8032, -896, -7200, 64 |
+| `gg_rct_Extraction` | 14912, -15840, 15520, -15360 |
+| `gg_rct_In_Radio` | -13728, 2752, -13248, 3104 |
+| `gg_rct_Inside_Grave` | -11040, 10528, -10176, 11392 |
+| `gg_rct_Radio_2` | -13792, 1056, -13600, 2336 |
+| `gg_rct_Radio_Tower` | -14496, 2432, -13056, 3584 |
+| `gg_rct_Rect_030` | 13760, -15808, 14848, -15424 |
+| `gg_rct_Rect_046` | 9824, 4448, 9920, 4576 |
+| `gg_rct_Rect_047` | -5216, -6304, -4896, -6112 |
+| `gg_rct_Rect_048` | -6208, -6016, -5888, -5792 |
+| `gg_rct_Region_032` | -3168, 5600, -1248, 6592 |
+| `gg_rct_Region_033` | -1600, -13248, -864, -12320 |
+| `gg_rct_Region_034` | -9856, -4960, -9760, -4768 |
+| `gg_rct_Region_043` | 10112, 2528, 10176, 2688 |
+| `gg_rct_Region_050` | -5152, -5216, -4992, -5056 |
+| `gg_rct_Region_051` | -5472, -4928, -5184, -4672 |
+| `gg_rct_Region_052` | -5312, -5952, -4896, -5632 |
+| `gg_rct_Region_053` | -5408, -4064, -5184, -3840 |
+| `gg_rct_Region_055` | 64, 14976, 928, 15328 |
+| `gg_rct_Region_067` | 13760, -928, 14656, 192 |
+| `gg_rct_Region_068` | 12864, 1664, 13504, 2336 |
+| `gg_rct_Region_083` | -3040, 9248, -2816, 9888 |
+| `gg_rct_Region_103` | -13792, -14208, -13440, -13888 |
+| `gg_rct_Region_104` | 8672, -6240, 8992, -5600 |
+| `gg_rct_Robert` | -5312, -6432, -4800, -5856 |
+| `gg_rct_School_2` | 1408, -7392, 2016, -6848 |
+| `gg_rct_School_3` | 3040, -8224, 3264, -8000 |
+| `gg_rct_Zombie_Spawn_2` | 4320, -15488, 5024, -14976 |
+
+## Dependency clusters and implementation gates
+
+1. **Opening supply / Robert sequence (triggers 1–3).** Trigger 1 is an action-only initializer; its caller is not established by the catalog. Trigger 2 fires when a non-Player(11) unit enters `Drop_Zone`, then activates the Robert trigger after dialogue delays. Trigger 3 requires a non-Player(11) entrant to `Robert`; it orders the preplaced Robert and dog units toward `Rect_048`, grants 200 XP to eligible units, and changes the objective to protecting Robert. Trigger 3 then waits for the 06:00 time-of-day event. Its success branch requires Robert alive, awards 500 + `udg_ExpBoost` XP, enables the level-2 trigger, makes Robert invulnerable, disables `Prevent`, and opens three named gates; its failure branch defeats player slots 0–7.
+2. **School rescue and radio extraction (triggers 4–6 and the second extraction trigger).** The School_1 entry trigger transfers nine named marine/survivor units to the entering hero's owner, closes and unlocks three gates, and begins dialogue. Trigger 5 is tied to the Radio_Tower region; trigger 6 to In_Radio; the follow-on extraction trigger listens at Radio_2 and checks survivor outcomes. Source unit identities, ownership, survivor death checks, and extraction timing must be modelled, not replaced by a generic proximity counter.
+3. **Three hideouts and sewage plant (triggers 7–8 plus the sewer-light trigger).** Trigger 7 is periodic and links to Level 3 and Mission 8. Trigger 8 listens to six unit-death events and references `I00K`; the next trigger uses Region_104 and requires two sewer planting regions. The two placement targets and the death-count condition need to be recovered from the complete action bodies before coding.
+4. **Parasite, samples, Robert's cure, and finale (remaining triggers).** The later chain includes a large moving-object kill, a parasite/sludge sample returned to Robert, a zombie-DNA sample recovered from eggs, a timed Robert protection phase, and a cure hand-off to the safe zone. The source also contains cinematic sequences, unit creation, gate changes, timer expiry, and player defeat branches. Each needs source entity/trigger references and verified geometry before implementation.
+
+## Single-player conversion requirements
+
+- Add an explicit **Story** mode rather than silently reusing the current free-roam questline or Survival/Last Stand logic.
+- Replace the current unrelated three-stop police-radio / fuel / clinic quest definitions with source-derived objectives only when Story mode is selected; retain no false claim that those three stops came from the Warcraft map.
+- Implement a campaign state machine driven by source events and state guards, not by elapsed-time guesses. Keep source dialogue, objective text, and delays distinct from browser UI presentation.
+- Create or recover Robert, the dog, nine school survivors, extraction team, parasite, eggs, cure carrier, and other referenced units. Preserve their source rawcodes and placements where available.
+- Translate all region rectangles using the verified coordinate transform; add automated checks for region centers and bounds against the world grid.
+- Map original player ownership and XP semantics to the single-player player/squad model. Preserve the original multi-slot defeat logic as source evidence, but define the single-player fail state deliberately.
+- Port gate operations, timers, death-count triggers, item acquisition, unit orders, and cinematic transitions as separate testable behaviours.
+- Keep unknown unit models/stats and unresolved item effects explicitly provisional or inspect-only; do not fabricate them.
+
+## Verified versus pending
+
+**Source-confirmed:** 16 trigger records; their JASS line ranges, registered event APIs, referenced region/unit/item identifiers, objective strings, and enable/disable references as extracted in `mission_trigger_catalog.json`; rectangle bounds listed above where present in JASS.
+
+**Not yet verified:** complete runtime activation path for action-only Trigger 1; exact full chain ordering where triggers are enabled externally; every condition/action inside the later trigger bodies; all NPC/hostile unit placements and stats; source timer durations and death conditions not represented in the compact catalog; faithful single-player squad/ownership semantics.
+
+**Browser status:** the Quest Journal exposes the 16 original trigger records as a reference. The active three-step quest loop is placeholder free-roam content. No Story campaign is playable yet. This document is a source-backed dependency map, not a claim of implementation.
+
+## Primary source files
+
+- `war3map.j` — original JASS actions, conditions, initializers, region geometry.
+- `mission_trigger_catalog.json` — structured 16-trigger static extraction.
+- `I_Am_Legend.html` — current browser runtime and reference journal.
+- `docs/BUILD_PROGRESS.md` — overall conversion status.
