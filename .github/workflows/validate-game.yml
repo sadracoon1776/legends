@@ -47,12 +47,10 @@ jobs:
           assert all(item[0] != "I00C" for item in source_items)
           source_weapon_counts = Counter(item[0] for item in source_items)
           assert {k: source_weapon_counts[k] for k in ("I002","I003","I00B","I00F","I00J")} == {"I002":8,"I003":7,"I00B":7,"I00F":10,"I00J":11}
-          assert sum(source_weapon_counts[k] for k in ("I002","I003","I00B","I00F","I00J")) == 43
           assert "const SOURCE_ITEM_NAMES=" in game
           assert "type:'source-item',sourceRawcode:rawcode" in game
           assert "E — INSPECT '+nearLoot().sourceName.toUpperCase()" in game
           assert "SOURCE ITEM · '+l.sourceName+' · EFFECT NOT YET PORTED" in game
-          assert "const SOURCE_WEAPON_PICKUPS={I002:'shotgun',I003:'m16',I00B:'minigun',I00F:'laser',I00J:'smg'}" in game
           assert "l.taken=true;selectWeapon(weapon)" in game
           assert "const SOURCE_WEAPON_PICKUPS={I000:'flame',I001:'sniper',I002:'shotgun',I003:'m16',I00B:'minigun',I00F:'laser',I00J:'smg'}" in game
           assert "flame:{label:'FLAMETHROWER',mag:50,cost:50,perShot:1" in game
@@ -63,7 +61,7 @@ jobs:
           assert "6 FLAME" in game and "7 SNIPER" in game
           assert "{'1':'m16','2':'smg','3':'shotgun','4':'minigun','5':'laser','6':'flame','7':'sniper'}" in game
           assert source_weapon_counts["I000"] == 1 and source_weapon_counts["I001"] == 5
-          assert sum(source_weapon_counts[k] for k in ("I000","I001")) == 6
+          assert sum(source_weapon_counts[k] for k in ("I000","I001","I002","I003","I00B","I00F","I00J")) == 49
           assert "E — EQUIP " in game
           assert game.count("sourceRawcode:'I00C'") == 1
           assert "sourceName:'Ammo Box',sourceBaseRawcode:'pghe',sourceIcon:'BTNRifle Ammo.png'" in game

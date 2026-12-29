@@ -33,7 +33,7 @@ The recovered JASS source is war3map.j (589,956 bytes; 13,789 lines; 1,128 funct
 
 ### Weapons, ammunition, and infected score
 
-- Five browser weapon slots and ammunition/reload behavior are implemented using recovered source ammo costs and magazine values.
+- Seven browser weapon slots and ammunition/reload behavior are implemented using recovered source ammo costs and magazine values.
 - Source skin text maps LUMBER to “Ammo:” and its tooltip to “Ammo Can Be Replenished From Ammo Boxes.”
 - The infected-death trigger awards +1 to the player GOLD resource for each qualifying infected death. The custom skin remaps GOLD to “Zombies Killed”; the browser HUD therefore displays one kill counter, not separate gold and kill counters.
 - Firing damage/timing and several weapon effects remain provisional.
