@@ -215,3 +215,12 @@ This is deliberately a bounded trigger/state-machine increment, not a claim that
 The source InitTrig_dm2 trigger is represented in the browser Death Match mode. When the player is defeated, the run pauses for the source 10-second delay; the player then returns at a random walkable point within the browser map bounds with full player health and a short protection window. Random placement uses the integrated WPM no-walk collision mask so the browser adaptation does not deliberately place the player inside a blocked cell. This is a single-player translation of the source ReviveHeroLoc / random playable-map location sequence, not a claim that Warcraft hero stats or camera semantics are reproduced.
 
 The original Dm death trigger is also catalogued: it distinguishes hero-vs-hero kills, applies source XP changes to the killer's player group, and has a separate infected-kill message branch. Those multiplayer branches and the original multiboard are not simulated because this browser build has one player-controlled character and no other player heroes. tools/validate_deathmatch_conversion.py checks the source trigger dependencies, the 10-second delay, random walkable placement, and identical entry points.
+
+
+## Conversion validation update — 2026-12-29
+
+The CI workflow now launches the standalone game in Chromium and smoke-tests all five selectable modes (Last Stand, Survival, Story, Death Match, and Free Roam), including pause/resume. The Death Match source-respawn validator and Story source-catalog validator both pass. The source asset recovery bundle is written with fixed ZIP entry timestamps and is checked for byte-for-byte reproducibility, avoiding unnecessary binary changes and publication races.
+
+The Mission 7 roster audit now parses the complete CreateUnitsForPlayer11 function: 38 Player(11) emtg placements are present, but only 22 named handles participate in the five-second all-dead condition. Sixteen additional local-handle emtg placements are preserved separately. The inherited emtg life/combat statistics remain unresolved, so these units are not yet simulated as killable browser actors.
+
+Verified CI run: https://github.com/sadracoon1776/legends/actions/runs/52555267004 (success). The browser entry points remain byte-identical.
