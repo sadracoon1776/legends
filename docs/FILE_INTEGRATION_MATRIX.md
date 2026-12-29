@@ -41,7 +41,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `infected_lifecycle_audit.json` | Infected lifecycle evidence | Jumper blink and selected lifecycle behavior converted | Keep |
 | `infected_roster_audit.json` | Infected roster | Infected types partially represented | Keep |
 | `infected_systems_audit.json` | Infected system evidence | Day/night and spawn behavior partially converted | Keep |
-| `weapon_ammo_audit.json` | Weapon/ammunition source data | Five browser weapon slots, ammo/reload and selected splash effects converted; 53 original I00C Ammo Box placements embedded | Keep; weapon behavior and pickup quantity still have unresolved source details |
+| `weapon_ammo_audit.json` | Weapon/ammunition source data | Five browser weapon slots, ammo/reload and selected splash effects converted; 53 original I00C Ammo Box placements and item identity embedded | Keep; weapon behavior and pickup quantity still have unresolved source details |
 | `custom_skin.json` | Original UI/skin strings | HUD labels and kill-score mapping partly converted | Keep |
 | `custom_skin_asset_audit.json` | Skin asset verification | Reference and asset provenance | Keep |
 | `aux_object_catalog.csv` | Auxiliary W3H/W3Q records | Not represented by the main object manifest | Keep |
