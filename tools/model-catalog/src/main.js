@@ -91,6 +91,7 @@ async function loadModel(item) {
     const gl = initGL();
     const renderer = new ModelRenderer(model);
     renderer.initGL(gl);
+    renderer.update(0);
     const missing = [];
     const loaded = [];
     const seen = new Set();
