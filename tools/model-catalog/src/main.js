@@ -6,7 +6,7 @@ const el = Object.fromEntries(["bundle","status","bundle-info","model","sequence
 const state = {
     zip: null, catalog: [], modelEntries: new Map(), textureEntries: new Map(),
     model: null, sequences: [], renderer: null, gl: null, lastTime: 0,
-    cameraTheta: Math.PI / 4, cameraPhi: Math.PI / 4, zoom: 3.5, drag: null
+    cameraTheta: Math.PI / 4, cameraPhi: Math.PI / 4, zoom: 3.5, drag: null, captureBackground: false
 };
 const modelPrefix = "recovered/named/models/";
 const texturePrefix = "recovered/named/textures/";
@@ -214,7 +214,8 @@ function draw() {
         el.canvas.width = width; el.canvas.height = height;
     }
     gl.viewport(0, 0, width, height);
-    gl.clearColor(0, 0, 0, 0);
+    if (state.captureBackground) gl.clearColor(1, 0, 1, 1);
+    else gl.clearColor(0.035, 0.055, 0.075, 1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (!state.renderer || !state.model) return;
     const info = state.model.Info || {};
@@ -277,40 +278,61 @@ el.export.addEventListener("click", () => {
     anchor.click();
 });
 
-el["export-sheet"].addEventListener("click", async () => {
-    if (!state.model || !state.renderer || !state.gl) return;
+async function captureEightDirectionSheet() {
+    if (!state.model || !state.renderer || !state.gl) throw new Error("Load a model before exporting a sprite sheet.");
     const originalPhi = state.cameraPhi;
     const wasPlaying = el.play.checked;
     const frameValue = Number(el.frame.value);
-    el.play.checked = false;
-    if (state.sequences.length) state.renderer.setFrame(frameValue);
     const cellWidth = 320;
     const cellHeight = Math.max(1, Math.round(cellWidth * el.canvas.height / el.canvas.width));
     const sheet = document.createElement("canvas");
     sheet.width = cellWidth * 4;
     sheet.height = cellHeight * 2;
     const context = sheet.getContext("2d");
-    for (let direction = 0; direction < 8; direction++) {
-        state.cameraPhi = originalPhi + direction * Math.PI / 4;
-        draw();
-        await new Promise(resolve => requestAnimationFrame(resolve));
-        state.gl.finish();
-        context.drawImage(
-            el.canvas, 0, 0, el.canvas.width, el.canvas.height,
-            (direction % 4) * cellWidth, Math.floor(direction / 4) * cellHeight,
-            cellWidth, cellHeight
-        );
-    }
-    state.cameraPhi = originalPhi;
+    el.play.checked = false;
     if (state.sequences.length) state.renderer.setFrame(frameValue);
-    el.play.checked = wasPlaying;
-    draw();
-    const item = state.catalog.find(entry => entry.path === el.model.value);
-    const safeName = clean(item?.internal_name || "warcraft-model").replace(/[^a-z0-9_-]+/gi, "_");
-    const anchor = document.createElement("a");
-    anchor.download = safeName + "_8dir.png";
-    anchor.href = sheet.toDataURL("image/png");
-    anchor.click();
+    state.captureBackground = true;
+    try {
+        for (let direction = 0; direction < 8; direction++) {
+            state.cameraPhi = originalPhi + direction * Math.PI / 4;
+            draw();
+            await new Promise(resolve => requestAnimationFrame(resolve));
+            state.gl.finish();
+            context.drawImage(el.canvas, 0, 0, el.canvas.width, el.canvas.height,
+                (direction % 4) * cellWidth, Math.floor(direction / 4) * cellHeight, cellWidth, cellHeight);
+        }
+    } finally {
+        state.captureBackground = false;
+        state.cameraPhi = originalPhi;
+        if (state.sequences.length) state.renderer.setFrame(frameValue);
+        el.play.checked = wasPlaying;
+        draw();
+    }
+    const pixels = context.getImageData(0, 0, sheet.width, sheet.height);
+    for (let i = 0; i < pixels.data.length; i += 4) {
+        const r = pixels.data[i], g = pixels.data[i + 1], b = pixels.data[i + 2];
+        if (r > 240 && g < 15 && b > 240) pixels.data[i + 3] = 0;
+    }
+    context.putImageData(pixels, 0, 0);
+    window.__lastSpriteSheet = sheet;
+    return sheet;
+}
+el["export-sheet"].addEventListener("click", async () => {
+    try {
+        const sheet = await captureEightDirectionSheet();
+        const blob = await new Promise(resolve => sheet.toBlob(resolve, "image/png"));
+        if (!blob) throw new Error("Browser could not encode the sprite sheet as PNG.");
+        const item = state.catalog.find(entry => entry.path === el.model.value);
+        const safeName = clean(item?.internal_name || "warcraft-model").replace(/[^a-z0-9_-]+/gi, "_");
+        const url = URL.createObjectURL(blob);
+        const anchor = document.createElement("a");
+        anchor.download = safeName + "_8dir.png";
+        anchor.href = url;
+        anchor.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+        status(clean(error?.stack || error), true);
+    }
 });
 
 el.canvas.addEventListener("pointerdown", event => {
