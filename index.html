@@ -70,6 +70,24 @@ const SOURCE_STAIR_PORTALS=[
  {name:'Rooms to House',bounds:[1888,1536,2144,1920],counter:'up',delta:-1,target:{x:10368,y:10784}}
 ];
 function sourcePortalTransition(){if(sourcePortalCooldown>0||player.vehicle)return;const p=SOURCE_STAIR_PORTALS.find(q=>player.x>=q.bounds[0]&&player.x<=q.bounds[2]&&player.y>=q.bounds[1]&&player.y<=q.bounds[3]);if(!p)return;if(p.counter==='up')sourceUpStairs+=p.delta;else sourceDownStairs+=p.delta;player.x=p.target.x;player.y=p.target.y;sourcePortalCooldown=.75;toast('SOURCE PORTAL · '+p.name.toUpperCase())}
+function sourceSewerTransition(){
+ if(sourcePortalCooldown>0)return;
+ if(sourceStoryInside('sewerEntryA')||sourceStoryInside('sewerEntryB')){
+  const r=SOURCE_STORY_REGIONS.sewageEnter;
+  player.x=(r.x1+r.x2)/2;player.y=(r.y1+r.y2)/2;
+  if(player.vehicle){player.vehicle.x=player.x;player.vehicle.y=player.y}
+  sourcePortalCooldown=0.75;
+  toast('SEWER ACCESS · BELOW STREET LEVEL');
+  return;
+ }
+ if(sourceStoryInside('sewerExit')){
+  const r=SOURCE_STORY_REGIONS.region043;
+  player.x=(r.x1+r.x2)/2;player.y=(r.y1+r.y2)/2;
+  if(player.vehicle){player.vehicle.x=player.x;player.vehicle.y=player.y}
+  sourcePortalCooldown=0.75;
+  toast('SEWER EXIT · STREET LEVEL');
+ }
+}
 function sourceRandomPoint(bounds){return {x:rand(bounds[0],bounds[2]),y:rand(bounds[1],bounds[3])}}
 function sourceHouseSpawn(){
  const spawn=(origin,blinkBounds,attackBounds)=>{sourceSpawn('u006',origin.x,origin.y);const z=infected[infected.length-1];if(!z)return;const blink=sourceRandomPoint(blinkBounds),target=sourceRandomPoint(attackBounds);z.x=blink.x;z.y=blink.y;z.houseOrderDelay=10;z.houseOrderX=target.x;z.houseOrderY=target.y};
@@ -364,7 +382,7 @@ function update(dt){elapsed+=dt;sourcePeriodicDropClock-=dt;if(sourcePeriodicDro
  if(player.reload>0){player.reload-=dt;if(player.reload<=0){const w=weaponSpec();if(player.reserve>=w.cost&&player.ammo<w.mag){player.reserve-=w.cost;player.ammo=w.mag;weaponMags[selectedWeapon]=player.ammo;toast('RELOADED · '+w.label)}else toast('RELOAD FAILED · INSUFFICIENT RESERVE')}}
  let dx=(keys.has('d')?1:0)-(keys.has('a')?1:0),dy=(keys.has('s')?1:0)-(keys.has('w')?1:0),m=Math.hypot(dx,dy)||1,moving=!!(dx||dy),sprinting=keys.has('shift')&&moving&&player.stamina>0;
  if(player.vehicle){let v=player.vehicle;let throttle=(keys.has('w')?1:0)-(keys.has('s')?1:0),steer=(keys.has('d')?1:0)-(keys.has('a')?1:0);v.angle+=steer*2.05*dt*(.4+Math.abs(throttle)*.6);let speed=throttle*(v.type==='pickup'?260:230);if(v.fuel>0&&throttle){let nx=clamp(v.x+Math.cos(v.angle)*speed*dt,35,W-35),ny=clamp(v.y+Math.sin(v.angle)*speed*dt,35,H-35);if(!blocked(nx,ny,22)){v.x=nx;v.y=ny;v.fuel=Math.max(0,v.fuel-Math.abs(throttle)*.8*dt)}else{v.hp=Math.max(0,v.hp-5*dt);toast('VEHICLE COLLISION')}}player.x=v.x;player.y=v.y;player.angle=v.angle}else{let speed=(sprinting?250:164)*(player.stimpackTimer>0?1.35:1);if(sprinting)player.stamina=Math.max(0,player.stamina-30*dt);else player.stamina=Math.min(100,player.stamina+18*dt);move(player,dx/m*speed*dt,dy/m*speed*dt);{const sx=(mouse.x-vw/2)/ISO_SCALE,sy=(mouse.y-vh/2)/ISO_SCALE;const wx=sx/1.44+sy/.72,wy=sy/.72-sx/1.44;player.angle=Math.atan2(wy,wx)}if(mouse.down)fire()}
- sourceStoryUpdate(dt);sourcePortalCooldown=Math.max(0,sourcePortalCooldown-dt);sourcePortalTransition();
+ sourceStoryUpdate(dt);sourcePortalCooldown=Math.max(0,sourcePortalCooldown-dt);sourcePortalTransition();sourceSewerTransition();
  if(gameMode==='laststand'){lastStandClock-=dt;lastStandWaveClock-=dt;if(lastStandWaveClock<=0){spawnLastStandWave();lastStandWaveClock=lastStandDay===1?30:45}if(lastStandClock<=0){lastStandDay++;lastStandClock=180;lastStandWaveClock=45;toast(`LAST STAND · DAY ${lastStandDay} · ${lastStandTier(lastStandDay)||'INITIAL WAVE'}`)}}else if(gameMode==='survival'){survivalElapsed+=dt;survivalWaveClock-=dt;if(survivalElapsed>=860&&survivalPhase===3){survivalPhase=4;toast('SURVIVAL · LEVEL 4 UNLOCKED')}if(survivalWaveClock<=0){if(dark)spawnSurvivalWave();survivalWaveClock=60}if(survivalSpawnQueue.length){survivalSpawnTimer-=dt;if(survivalSpawnTimer<=0){spawnNextSurvivalGroup();survivalSpawnTimer=1}}}else{
   nightSpawnClock-=dt;
   if(nightSpawnClock<=0){

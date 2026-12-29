@@ -174,3 +174,10 @@ CI regenerates the report and recovery bundle directly from the embedded origina
 The three source progression barriers are now active in browser Story mode. The JASS triggers `gg_trg_Prevent`, `gg_trg_Prevent_Copy`, and `gg_trg_Prevent_Copy_2` are hero-only entry-region triggers. They move the entering hero to the center of Region_088, Region_097, and Region_094 respectively. The browser uses the exact recovered Region_083/085/086/087/088/094/095/096/097 rectangles and a short teleport cooldown to prevent repeated application while the player is repositioned.
 
 The first barrier is released by the already-integrated Mission 3 success state. Separate release flags are reserved for Mission 7 and Mission 8 UV-light success; those remain active until the corresponding mission completion actions are converted. Entering these regions in a vehicle does not trigger the browser barrier, matching the source hero-only condition. This is a bounded world-progression integration, not a claim that the Story campaign is complete.
+
+
+## Sewer transit increment — 2026-12-29
+
+The source sewer entry and exit transitions are now active in the browser. Entering Rect_037 or Rect_038 moves the player to the center of Sewage_Enter; entering Rect_042 moves the player to the center of Region_043. The original source rectangles are used, the transitions apply in every game mode, and the browser also repositions the active vehicle because the source triggers accept any non-Player(11) entrant.
+
+The periodic sewer-spawn trigger remains unimplemented: the source timer fires every 60 seconds and creates five ugho, five nzom, and five uabo units at Rect_041, Rect_039, and Rect_040. The browser has no source-verified inherited combat statistics for ugho/uabo, so those waves are not replaced with guessed enemy values.

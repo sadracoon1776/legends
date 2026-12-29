@@ -112,3 +112,10 @@ CI verifies that the browser runtime embeds 164 additional fixed item placements
 - The runtime applies the exact Region_088, Region_097, and Region_094 centers, only in Story mode and only while the player is on foot (the source conditions require a hero).
 - Mission 3 success releases the first barrier. Mission 7 and Mission 8 release flags remain false until those mission success actions are implemented; the browser does not pretend those missions are complete.
 - CI checks the runtime barrier definitions, cooldown, and exact source-region geometry. This does not replace interactive browser play-testing.
+
+
+## Sewer transit
+
+- CI verifies the exact source bounds for Rect_037, Rect_038, Sewage_Enter, Rect_042, and Region_043.
+- The runtime teleports Rect_037/038 entrants to the Sewage_Enter center and Rect_042 entrants to the Region_043 center, with a cooldown and active-vehicle position synchronization.
+- The original 60-second sewer wave remains pending: five ugho, five nzom, and five uabo at the three source spawn regions. The unresolved ugho/uabo inherited statistics are not fabricated.

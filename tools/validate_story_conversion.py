@@ -305,6 +305,17 @@ assert "{enabled:!storyPreventCopyDisabled,regions:['region095','region096'],des
 assert "{enabled:!storyPreventCopy2Disabled,regions:['region083'],destination:'region094'}" in game
 assert "if(sourceStoryApplyBarrier(dt))return" in game
 assert "storyBarrierCooldown=0.75" in game
+assert "function sourceSewerTransition()" in game
+assert "sourceStoryInside('sewerEntryA')||sourceStoryInside('sewerEntryB')" in game
+assert "const r=SOURCE_STORY_REGIONS.sewageEnter" in game
+assert "const r=SOURCE_STORY_REGIONS.region043" in game
+assert "sourceSewerTransition();" in game
+assert "player.vehicle.x=player.x;player.vehicle.y=player.y" in game
+assert runtime["sewerEntryA"]["sourceBounds"] == [10272,2752,10336,2848]
+assert runtime["sewerEntryB"]["sourceBounds"] == [10272,2336,10336,2400]
+assert runtime["sewageEnter"]["sourceBounds"] == [13280,6208,13568,6464]
+assert runtime["sewerExit"]["sourceBounds"] == [13408,6656,13632,6848]
+assert runtime["region043"]["sourceBounds"] == [10112,2528,10176,2688]
 
 assert support["sewer_system"]["periodic_spawns"]["interval_seconds"] == 60
 assert sum(g["count"] for g in support["sewer_system"]["periodic_spawns"]["spawn_groups"]) == 15

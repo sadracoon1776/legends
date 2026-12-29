@@ -139,3 +139,8 @@ The source item-use triggers confirm these fixed pickup mappings: `I003` → M16
 ## Story progression barriers
 
 The browser Story mode now applies all three source hero-only progression barriers using their exact JASS entry regions and teleport destinations (Region_088, Region_097, Region_094). Mission 3 releases the first barrier. Mission 7 and Mission 8 UV-light release states remain pending the conversion of those mission-success actions. CI checks the source conditions, regions, destinations, runtime definitions, and region geometry.
+
+
+## Sewer transit
+
+Browser sewer entry/exit now follows the source rectangles: Rect_037/038 -> Sewage_Enter and Rect_042 -> Region_043. Vehicle coordinates are synchronized because the source triggers accept any non-enemy entrant. The 60-second five-ugho/five-nzom/five-uabo spawn cycle remains pending while ugho/uabo inherited combat stats are unresolved.
