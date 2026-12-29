@@ -66,7 +66,7 @@ The game loads `BTNRifle Ammo.png` as the recovered original I00C Ammo Box icon 
 
 ## Static item placement integration
 
-CI verifies that the browser runtime embeds 164 additional fixed item placements parsed from `CreateAllItems` (excluding the 53 separately represented I00C Ammo Boxes), adds them to the world with the +16,384 coordinate translation, and labels unported items as inspectable rather than granting invented effects.
+CI verifies that the browser runtime embeds 164 additional fixed item placements parsed from `CreateAllItems` (excluding the 53 separately represented I00C Ammo Boxes), adds them to the world with the +16,384 coordinate translation, and labels unported items as inspectable rather than granting invented effects. The six source I006 Stimpack placements are an exception: CI verifies their 15-second duration, pickup consumption, and provisional 1.35× movement multiplier.
 
 
 ## Source weapon pickup integration
