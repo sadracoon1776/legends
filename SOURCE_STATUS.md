@@ -104,3 +104,8 @@ Important unresolved areas:
 ### Static map item placements
 
 The runtime now embeds the 164 fixed item placements other than I00C Ammo Boxes from `CreateAllItems` (source JASS). It renders them as inspectable objects and reports their source item names; it does not consume them or simulate their effects. The 53 Ammo Boxes remain on the dedicated collectible path. All source coordinates use the established +16,384 translation.
+
+
+## Source weapon pickup merge
+
+The source item-use triggers confirm these fixed pickup mappings: `I003` → M16/`N00A`, `I00J` → SMG/`N00C`, `I002` → Shotgun/`N009`, `I00B` → Minigun/`N002`, and `I00F` → Laser Gun/`N006`. The browser now equips the corresponding existing weapon when one of the 43 fixed placements is interacted with, then consumes that pickup. This is a browser adaptation of the source item-use event; Warcraft inventory, unit replacement, attachment effects, and multiplayer semantics are not recreated. Flamethrower (`I000`) and Sniper Rifle (`I001`) remain inspect-only because their browser weapon systems are not implemented. The other 121 non-ammo static placements remain inspect-only pending source effects.
