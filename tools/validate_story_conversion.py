@@ -725,7 +725,7 @@ assert mission10["dummy_units"]["regions"] == ["gg_rct_Region_050", "gg_rct_Regi
 assert mission10["followup_trigger"] == "gg_trg_Untitled_Trigger_003"
 assert mission10["followup_ping_region"] == "gg_rct_Region_055"
 assert mission10["followup_ping_seconds"] == 20
-assert "storyMission10Phase=1;storyMission10Timer=.3;storyStage=15" in game
+assert "storyMission10Phase=1;storyMission10Timer=0;storyStage=15" in game
 assert "function sourceStoryMission10Update(dt)" in game
 assert "storyMission10Failure=true;storyMission10Phase=3" in game
 assert "storyMission10ZombieRecords=Array.from({length:12}" in game
