@@ -29,7 +29,7 @@ jobs:
             --out /tmp/iamlegend-anonymous-assets \
             --report-out anonymous_asset_recovery.json \
             --bundle I_Am_Legend_Anonymous_Asset_Recovery.zip
-      - name: Verify anonymous MPQ recovery bundle
+      - name: Verify anonymous MPQ recovery bundle and model crosswalk
         run: python3 tests/test_anonymous_asset_recovery.py
       - name: Generate verified source pathing payload
         run: python3 tools/build_pathing_payload.py

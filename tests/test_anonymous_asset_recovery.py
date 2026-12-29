@@ -18,6 +18,8 @@ assert report["decoded_anonymous_count"] == 89
 assert report["failed_anonymous_count"] == 0
 assert len(report["models"]) == 35
 assert len(report["named_model_files"]) == 22
+assert len(report["candidate_model_basename_matches"]) == 11
+assert all(item["match_basis"] == "same_basename_only_path_or_extension_mismatch" for item in report["candidate_model_basename_matches"])
 assert len(report["textures"]) == 30
 assert len(report["audio_files"]) == 20
 assert len(report["named_texture_files"]) == 20
@@ -45,6 +47,7 @@ with zipfile.ZipFile(bundle_path) as archive:
         wav = archive.read(name)
         assert wav[:4] == b"RIFF" and wav[8:12] == b"WAVE"
     assert "recovered/anonymous_asset_recovery.json" in names
+    assert "recovered/candidate_model_basename_matches.csv" in names
     assert "tools/recover_anonymous_mpq_assets.py" in names
     assert "tools/pkware.py" in names
     assert "tools/mpqcodec/go.mod" in names

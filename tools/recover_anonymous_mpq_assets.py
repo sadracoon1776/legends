@@ -200,6 +200,28 @@ def main():
             elif suffix == ".blp":
                 object_texture_paths.add(path); texture_paths.setdefault(idx, []).append(path)
 
+        object_model_paths = [a.get("path") for a in object_data.get("assets", [])
+                              if a.get("path") and Path(a["path"]).suffix.lower() in (".mdl", ".mdx")]
+        def normalized_path(value):
+            return value.replace("/", "\\").casefold()
+        candidate_model_matches = []
+        for model in models:
+            recovered_path = model.get("resolved_path")
+            if not recovered_path:
+                continue
+            recovered_base = Path(recovered_path.replace("\\", "/")).stem.casefold()
+            for object_path in object_model_paths:
+                if normalized_path(object_path) == normalized_path(recovered_path):
+                    continue
+                object_base = Path(object_path.replace("\\", "/")).stem.casefold()
+                if object_base == recovered_base:
+                    candidate_model_matches.append({
+                        "object_path": object_path, "recovered_path": recovered_path,
+                        "block_index": model["block_index"],
+                        "match_basis": "same_basename_only_path_or_extension_mismatch"
+                    })
+        candidate_model_matches.sort(key=lambda item: (item["object_path"].casefold(), item["block_index"]))
+
         named_dir = out / "named"; named_dir.mkdir(parents=True, exist_ok=True)
         named_models = []
         for model in models:
@@ -244,11 +266,11 @@ def main():
             "anonymous_block_count": len(block_rows), "decoded_anonymous_count": sum(r["status"] == "decoded" for r in block_rows),
             "failed_anonymous_count": sum(r["status"] != "decoded" for r in block_rows),
             "decoded_magic_counts": dict(sorted(counts.items())), "object_manifest_asset_matches": object_matches,
-            "models": models, "named_model_files": named_models, "textures": blps, "named_texture_files": named_textures, "audio_files": audio_files,
+            "models": models, "named_model_files": named_models, "candidate_model_basename_matches": candidate_model_matches, "textures": blps, "named_texture_files": named_textures, "audio_files": audio_files,
             "blocks": block_rows,
             "interpretation": {"path_resolution": "Filenames are assigned only after exact MPQ hash-table or object-manifest confirmation.",
                 "unresolved_blocks": f"{sum(row['status'] != 'decoded' for row in block_rows)} blocks remain undecoded; exact failures are retained in the block ledger.",
-                "integration": "Recovered assets are preserved for conversion; their presence does not imply browser-runtime integration.", "wave_codec": "MPQ mask 0x41 is decoded as Blizzard adaptive Huffman followed by mono IMA ADPCM.", "audio_names": "Recovered RIFF/WAVE files retain anonymous numeric block IDs; original filenames are not inferred."}}
+                "integration": "Recovered assets are preserved for conversion; their presence does not imply browser-runtime integration.", "wave_codec": "MPQ mask 0x41 is decoded as Blizzard adaptive Huffman followed by mono IMA ADPCM.", "audio_names": "Recovered RIFF/WAVE files retain anonymous numeric block IDs; original filenames are not inferred.", "candidate_model_matches": "Same-basename object/model links are candidates only; path and/or extension differs, so they are not treated as exact asset resolutions."}}
         out.mkdir(parents=True, exist_ok=True)
         report_path = out / "anonymous_asset_recovery.json"
         report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
@@ -256,6 +278,10 @@ def main():
             fields = ["block_index", "status", "unpacked_bytes", "magic", "sha256", "error"]
             writer = csv.DictWriter(stream, fieldnames=fields); writer.writeheader()
             writer.writerows({k: row.get(k, "") for k in fields} for row in block_rows)
+        with (out / "candidate_model_basename_matches.csv").open("w", newline="", encoding="utf-8") as stream:
+            fields = ["object_path", "recovered_path", "block_index", "match_basis"]
+            writer = csv.DictWriter(stream, fieldnames=fields); writer.writeheader()
+            writer.writerows(candidate_model_matches)
         summary = (f"Recovered {report['decoded_anonymous_count']} of {report['anonymous_block_count']} anonymous MPQ blocks; "
                    f"{report['failed_anonymous_count']} remain undecoded. Found {len(models)} MDX models and {len(blps)} BLP1 textures.\n")
         (out / "README.txt").write_text(summary + "Exact paths require hash-table/object-manifest confirmation. Unresolved blocks retain numeric IDs.\n", encoding="utf-8")
