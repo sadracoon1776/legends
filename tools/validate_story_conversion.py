@@ -102,3 +102,16 @@ assert "const robert=storyActors.find(a=>a.sourceRef==='gg_unit_nenf_0009')" in 
 assert "kind:'story-objective'" in game
 assert "SCHOOL DISTRESS CALL" in game
 assert "let mins=((gameMode==='story'?8:6)*60+Math.floor(elapsed*4.8))%1440" in game
+
+assert source_units["mission_5"]["event_region"] == "gg_rct_Radio_Tower"
+assert source_units["mission_5"]["survivor_source_refs"] == source_units["mission_4"]["survivor_source_refs"]
+assert source_units["mission_5"]["xp_base"] == 2000
+assert source_units["mission_5"]["xp_formula"] == "2000 + udg_ExpBoost"
+assert source_units["mission_5"]["post_xp_delays_seconds"] == [10, 2]
+assert source_units["mission_5"]["followup_trigger"] == "gg_trg_Mission_6"
+assert "storyActors.some(a=>SOURCE_STORY_UNITS.mission_5.survivor_source_refs.includes(a.sourceRef)&&a.friendly&&a.alive!==false&&sourceStoryInside('radioTower',a.x,a.y))" in game
+assert "storyMission4FailureGuardEnabled=false" in game
+assert "storyXp+=SOURCE_STORY_UNITS.mission_5.xp_base+storyExpBoost" in game
+assert "storyInRadioPinged=true" in game
+assert "story-inradio-objective" in game
+assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"

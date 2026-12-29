@@ -356,5 +356,47 @@
       },
       "status": "Source-confirmed enable action; browser failure check pending until survivor damage/death is implemented."
     }
+  },
+  "mission_5": {
+    "source_function": "Trig_Mission_5_Actions",
+    "source_line": 9588,
+    "initializer_line": 9635,
+    "event_api": "TriggerRegisterEnterRectSimple",
+    "event_region": "gg_rct_Radio_Tower",
+    "condition": "GetEnteringUnit() is one of the nine source nvl2 survivor handles; the source also evaluates player ownership guards that both take DoNothing branches.",
+    "survivor_source_refs": [
+      "gg_unit_nvl2_0019",
+      "gg_unit_nvl2_0047",
+      "gg_unit_nvl2_0048",
+      "gg_unit_nvl2_0049",
+      "gg_unit_nvl2_0050",
+      "gg_unit_nvl2_0051",
+      "gg_unit_nvl2_0052",
+      "gg_unit_nvl2_0053",
+      "gg_unit_nvl2_0054"
+    ],
+    "failure_guard_action": "DisableTrigger(gg_trg_Untitled_Trigger_006)",
+    "xp_base": 2000,
+    "difficulty_xp_boost": {
+      "easy": 0,
+      "medium": 500,
+      "hard": 2000,
+      "legendary": 4000
+    },
+    "xp_formula": "2000 + udg_ExpBoost",
+    "xp_semantics": "AddHeroXPSwapped(2000 + udg_ExpBoost, each unit in playable map rect whose owner is not Player(11)).",
+    "post_xp_delays_seconds": [
+      10,
+      2
+    ],
+    "source_text_ids": [
+      "TRIGSTR_628",
+      "TRIGSTR_630",
+      "TRIGSTR_631",
+      "TRIGSTR_1208"
+    ],
+    "followup_trigger": "gg_trg_Mission_6",
+    "next_objective_region": "gg_rct_In_Radio",
+    "status": "Source condition and action recovered; browser event waits for actual survivor locomotion, which is not implemented yet."
   }
 }
