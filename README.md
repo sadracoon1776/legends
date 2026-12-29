@@ -17,6 +17,7 @@ The two active HTML files are byte-identical and self-contained. The active buil
 - [Consolidated source audit summary](./source_audit_summary.json) — combined pathing, object-resolution, shadow-payload, and auxiliary object-table summaries.
 - [Complete file integration matrix](./docs/FILE_INTEGRATION_MATRIX.md) — audit of every tracked file, its role, game-integration state, and retention decision.
 - [Conversion status](./SOURCE_STATUS.md) and [verification record](./docs/VERIFICATION.md).
+- [Build progress](./docs/BUILD_PROGRESS.md) — current conversion estimate and the 8 remaining workstreams.
 
 Generated HTML report duplicates and superseded ZIP snapshots were removed during consolidation. Structured source evidence and the two canonical source bundles remain.
 
