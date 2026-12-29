@@ -27,7 +27,7 @@ The following files remain because their unique information still supports unfin
 - `I_Am_Legend_Source_Archive.html`: canonical 162-record offline historical archive.
 - `I_Am_Legend_Source_Workbench.zip`: canonical extracted-data, parser, test, WPM pathing, and object-table workbench.
 
-The original WPM grid is retained but not yet used as collision truth. CI now validates its MP3W header, four-byte opaque extension, 1024 × 1024 cell payload, and raw flag histogram. Standard MP3W bit definitions identify 0x02 as no-walk; the map-specific row/axis orientation still needs validation against known walkable/blocked landmarks before runtime collision is enabled.
+The original WPM grid remains preserved in the workbench. CI validates its MP3W header, four-byte opaque extension, 1024 × 1024 cell payload, and raw flag histogram. All 11 W3I player starts corroborate top-down Y inversion against all 11 type-2 MMP markers; seven walkable source landmarks and four blocked boundary cells pass. The documented 0x02 no-walk bit is embedded in the standalone game and used by shared movement collision; interactive browser verification remains pending.
 
 ## Consolidation and deletion record
 
