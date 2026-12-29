@@ -633,3 +633,18 @@ for required in [
 ]:
     assert required in mission10_actions_jass, f"Mission 10 JASS action missing: {required}"
 print("Cross-checked Mission 7–10 death predicates, UV-light build condition, sample inventory slots, cure timer, and both Mission 10 branches against original JASS.")
+
+# Mission 7 now instantiates the complete source emtg roster and tracks only the
+# 22 named handles used by the original five-second completion predicate.
+assert mission7["total_emtg_created_in_function"] == 38
+assert len(mission7["condition_target_placements"]) == 22
+assert len(mission7["additional_unreferenced_placements"]) == 16
+assert "function sourceStorySpawnMission7()" in game
+assert "if(targets.length!==22||extras.length!==16)" in game
+assert "sourceSpawn('e001',placement.browser_position[0],placement.browser_position[1])" in game
+assert "storyMission7Targets.every(z=>z.hp<=0)" in game
+assert "storyMission7PollTimer=5" in game
+assert "||z.storyMission7Target" in game, "Dawn cleanup must not silently erase active named Mission 7 targets"
+assert "storyMission8Enabled=true;storyStage=11" in game
+assert "sourceStorySetCampaignWaveTier(3)" in game
+print("Validated Mission 7 runtime deployment: 38 source placements, 22 tracked handles, five-second all-dead polling, target survival through dawn cleanup, XP/mission progression.")
