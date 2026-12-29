@@ -118,6 +118,9 @@ async function loadModel(item) {
     state.model = model;
     state.renderer = renderer;
     renderer.setTeamColor(parseTeamColor(el.team.value));
+    // Initialize animated material-layer texture IDs even for static MDX models.
+    // The renderer normally populates these on update(); static models do not enter the animation loop.
+    renderer.update(0);
     el.sequence.innerHTML = "";
     sequences.forEach((sequence, index) => {
         const option = document.createElement("option");
