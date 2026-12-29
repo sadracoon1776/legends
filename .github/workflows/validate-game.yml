@@ -146,13 +146,13 @@ jobs:
           assert audit["aux_object_tables_summary"]["total_records"] == 13
           for obsolete in ("pathing_summary.json", "resolved_doodad_summary.json", "shadow_map_audit.json", "aux_object_tables_summary.json"):
               assert not pathlib.Path(obsolete).exists(), f"Superseded summary remains: {obsolete}"
-          print(f"Validated {len(missions)} source Story trigger records and consolidated source audit summary.")
-          PY
           assert "const SOURCE_PATHING_RLE_B64='" in game and "__SOURCE_PATHING_RLE_B64__" not in game
           assert "function decodeSourcePathingNoWalk()" in game
           assert "function sourcePathingCellBlocked(x,y)" in game
           assert "function sourcePathingBlocked(x,y,r)" in game
           assert "return sourcePathingBlocked(x,y,r)||buildings.some" in game
+          print(f"Validated {len(missions)} source Story trigger records and consolidated source audit summary.")
+          PY
 
       - name: Verify original WPM pathing payload
         run: python3 tools/inspect_wpm.py
