@@ -1826,6 +1826,107 @@
       "All six h003 Parasites are created for Player(11), but inherited hpea statistics and browser life/death behavior are unresolved.",
       "The original XP action distributes hero XP to eligible units across the playable map; the browser does not yet implement that group-wide award.",
       "Dialogue text IDs are retained because their resolved WTS strings are not available in the current extracted source catalog."
+    ],
+    "source_unit_placements_function": "CreateUnitsForPlayer11",
+    "source_function_lines": [
+      2925,
+      3146
+    ],
+    "condition_target_placements": [
+      {
+        "source_ref": "gg_unit_h003_0135",
+        "rawcode": "h003",
+        "owner_player_slot": 11,
+        "source_position": [
+          9455.4,
+          3921.1
+        ],
+        "browser_position": [
+          25839.4,
+          20305.1
+        ],
+        "facing_degrees": 180,
+        "source_line": 2971
+      },
+      {
+        "source_ref": "gg_unit_h003_0132",
+        "rawcode": "h003",
+        "owner_player_slot": 11,
+        "source_position": [
+          9498,
+          5344.3
+        ],
+        "browser_position": [
+          25882,
+          21728.3
+        ],
+        "facing_degrees": 90,
+        "source_line": 2969
+      },
+      {
+        "source_ref": "gg_unit_h003_0134",
+        "rawcode": "h003",
+        "owner_player_slot": 11,
+        "source_position": [
+          9874.6,
+          5313.5
+        ],
+        "browser_position": [
+          26258.6,
+          21697.5
+        ],
+        "facing_degrees": 90,
+        "source_line": 2970
+      },
+      {
+        "source_ref": "gg_unit_h003_0136",
+        "rawcode": "h003",
+        "owner_player_slot": 11,
+        "source_position": [
+          10275.3,
+          5294.9
+        ],
+        "browser_position": [
+          26659.3,
+          21678.9
+        ],
+        "facing_degrees": 90,
+        "source_line": 2972
+      },
+      {
+        "source_ref": "gg_unit_h003_0197",
+        "rawcode": "h003",
+        "owner_player_slot": 11,
+        "source_position": [
+          9931.1,
+          4481.6
+        ],
+        "browser_position": [
+          26315.1,
+          20865.6
+        ],
+        "facing_degrees": 180,
+        "source_line": 3012
+      },
+      {
+        "source_ref": "gg_unit_h003_0196",
+        "rawcode": "h003",
+        "owner_player_slot": 11,
+        "source_position": [
+          10207.3,
+          3842.6
+        ],
+        "browser_position": [
+          26591.3,
+          20226.6
+        ],
+        "facing_degrees": 180,
+        "source_line": 3011
+      }
+    ],
+    "source_unit_placements_lines": [
+      2969,
+      3012
     ]
   },
   "mission_8_region_entry": {
@@ -1960,6 +2061,30 @@
       "h006 inherits hpea statistics; source object data only overrides display name, model, tooltip, and icon.",
       "The browser does not yet simulate h006 combat or death, so the event is source metadata only.",
       "The original group-wide XP distribution is not implemented; the current browser Story XP ledger is single-player."
+    ],
+    "source_unit_placements_function": "CreateUnitsForPlayer11",
+    "source_function_lines": [
+      2925,
+      3146
+    ],
+    "event_target_placement": {
+      "source_ref": "gg_unit_h006_0137",
+      "rawcode": "h006",
+      "owner_player_slot": 11,
+      "source_position": [
+        -2069.9,
+        9260.6
+      ],
+      "browser_position": [
+        14314.1,
+        25644.6
+      ],
+      "facing_degrees": 131.3,
+      "source_line": 2973
+    },
+    "source_unit_placements_lines": [
+      2973,
+      2973
     ]
   },
   "mission_9_sample_return": {
