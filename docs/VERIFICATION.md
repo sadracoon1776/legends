@@ -57,3 +57,8 @@ The historical extracted Python test suite previously reported **63 passed, 1 fa
 
 
 - The source object manifest identifies custom item `I00C` as `Ammo Box` (base item `pghe`) and references `war3mapImported\\BTNRifle Ammo.blp`; the browser pickup has a distinct visual, prompt, and item label. The current +18 reserve remains provisional because the source item's default charge count has not been independently decoded.
+
+
+## Source item art integration
+
+The game loads `BTNRifle Ammo.png` as the recovered original I00C Ammo Box icon and draws it above source-placed Ammo Box pickups when the image has loaded. CI checks the runtime asset reference and the tracked PNG dependency.
