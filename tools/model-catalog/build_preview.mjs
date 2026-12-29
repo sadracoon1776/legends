@@ -19,8 +19,8 @@ let html = await readFile(path.join(root, "preview.html"), "utf8");
 if (!html.includes("/*__INLINE_CSS__*/") || !html.includes("/*__INLINE_JS__*/")) {
     throw new Error("Standalone viewer template is missing inline asset placeholders.");
 }
-html = html.replace("/*__INLINE_CSS__*/", css);
-html = html.replace("/*__INLINE_JS__*/", result.outputFiles[0].text);
+html = html.replace("/*__INLINE_CSS__*/", () => css);
+html = html.replace("/*__INLINE_JS__*/", () => result.outputFiles[0].text);
 if (html.includes("/*__INLINE_CSS__*/") || html.includes("/*__INLINE_JS__*/")) {
     throw new Error("Could not inline all viewer assets into the standalone HTML.");
 }
