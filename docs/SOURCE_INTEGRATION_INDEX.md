@@ -4,7 +4,7 @@ This is the concise source-to-runtime ledger for the standalone HTML5 conversion
 
 ## Integrated into the game
 
-- **World:** original 257 × 257 terrain payload and all 6,063 regular doodad placements are embedded. Model resolution, full terrain rendering, water, shadows, and collision are incomplete.
+- **World:** original 257 × 257 terrain payload and all 6,063 regular placements are embedded. The 521 placements matched to custom definitions (516 doodads, 5 destructibles) now render with type-specific browser silhouettes across 10 doodad IDs and 3 destructible IDs. These are procedural approximations: referenced imported model files were not recovered from the map archive, and destructible HP/state behavior is not implemented. The remaining 5,542 placements are unmatched to custom definitions and may include standard Warcraft objects.
 - **Player start:** Player 0's W3I start `(-2752, 640)`, translated by +16,384, initializes the browser player at `(13632, 17024)`.
 - **Modes and infected:** selected Last Stand and Survival wave groups, six-region night spawning, daybreak cleanup, jumper blink, House infected behavior, and stair/portal transitions are represented. Several inherited unit stats, AI behaviors, and timings remain browser adaptations or provisional.
 - **Weapons:** seven browser weapons are selectable. Source I000 maps to the Flamethrower (N003) with 50-round magazine, 50-ammo reload, and source-confirmed 300-unit area damage of 3–7 per eligible infected. Source I001 maps to the Sniper Rifle (N005) with 10-round magazine and 10-ammo reload. Sniper damage (120) and firing cadence are explicitly provisional browser adaptations because the source audit only describes it as high damage; its exact inherited attack value is unresolved. Existing weapons retain their prior magazine/reserve foundations and selected splash triggers.
@@ -40,7 +40,7 @@ No remaining source file is removable merely because a portion of it has been us
 ## Next conversion priorities
 
 1. Validate WPM row/axis orientation against known map landmarks; then apply the standard 0x02 no-walk flag to browser movement and implement tested collision/pathing.
-2. Resolve remaining custom/standard object definitions and imported models.
+2. Resolve the 5,542 unmatched standard/custom object placements, recover original model assets, and implement destructible behavior; the 521 custom-matched placements currently use procedural silhouettes.
 3. Port the 97 remaining static item effects and resolve Tank weapon behavior; Flamethrower and Sniper Rifle are already selectable, with Sniper damage/cadence still provisional.
 4. Finish infected lifecycle/abilities, vehicle interactions, and buff/upgrade systems.
 5. Implement Story events and Death Match from their recovered trigger dependencies.
