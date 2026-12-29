@@ -139,3 +139,21 @@ assert "spawned:false,sourceOrderRecorded:true" in game
 assert "storyMission6Phase===1" in game and "storyMission6Phase===2" in game
 assert "Mission 6 extraction deployment recorded" in game
 print("Validated Mission 6 radio-entry timing, extraction spawn/order metadata, vision parameters, arrival trigger conditions, and both survivor branches.")
+
+# Mission 7: source-authentic 22-target completion gate and objective regions.
+assert runtime['region043']['sourceBounds'] == [10112, 2528, 10176, 2688]
+assert runtime['rect046']['sourceBounds'] == [9824, 4448, 9920, 4576]
+assert runtime['region043']['x1'] == 26496 and runtime['region043']['y1'] == 18912
+assert runtime['rect046']['x1'] == 26208 and runtime['rect046']['y1'] == 20832
+mission7 = source_units['mission_7']
+assert mission7['event_api'] == 'TriggerRegisterTimerEventPeriodic'
+assert mission7['condition_check_interval_seconds'] == 5
+assert len(mission7['condition_unit_refs']) == 22
+assert len(source_units['actors']['mission7InfectedTargets']) == 22
+assert all(a['rawcode'] == 'emtg' and a['owner_player_slot'] == 11 for a in source_units['actors']['mission7InfectedTargets'])
+assert [a['source_ref'] for a in source_units['actors']['mission7InfectedTargets']] == mission7['condition_unit_refs']
+assert mission7['xp_base'] == 9000 and mission7['xp_formula'] == '9000 + udg_ExpBoost'
+assert mission7['destructibles_made_vulnerable'] == ['DTg5_1404', 'DTg5_1405']
+assert mission7['followup_trigger'] == 'gg_trg_Mission_8'
+assert runtime_units == source_units, 'Runtime Story unit catalog differs from source catalog'
+print('Validated Mission 7 five-second polling, all 22 emtg source references and placements, XP formula, gate actions, follow-up trigger, and objective/ping regions.')

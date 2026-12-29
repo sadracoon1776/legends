@@ -241,8 +241,44 @@
       ],
       "jass_line": 3225,
       "trigger": "InitTrig_Mission__6"
+    },
+    {
+      "key": "region043",
+      "jass_id": "gg_rct_Region_043",
+      "source_bounds": [
+        10112,
+        2528,
+        10176,
+        2688
+      ],
+      "browser_bounds": [
+        26496,
+        18912,
+        26560,
+        19072
+      ],
+      "jass_line": 3240,
+      "trigger": "InitTrig_Mission_7"
+    },
+    {
+      "key": "rect046",
+      "jass_id": "gg_rct_Rect_046",
+      "source_bounds": [
+        9824,
+        4448,
+        9920,
+        4576
+      ],
+      "browser_bounds": [
+        26208,
+        20832,
+        26304,
+        20960
+      ],
+      "jass_line": 3240,
+      "trigger": "Trig_Mission_7_Actions"
     }
   ],
-  "source_status": "Coordinates transcribed from original war3map.j; mission event and entity references cross-checked against mission_trigger_catalog.json.",
-  "runtime_status": "Drop Zone, Robert, School_2, School_1, School_3, Radio_Tower, In_Radio, Extraction, Radio_2, Rect_030, Region_032, Region_033, and Region_034 source rectangles are integrated. Mission 4–5 event logic and Mission 6 radio-entry timing/source spawn event are represented. Mission 6 spawned hmtt/zmar units are catalogued but not instantiated or moved; the follow-on hmtt arrival trigger is source-catalogued only. Survivor locomotion, combat/death, and extraction vehicle locomotion remain pending."
+  "source_status": "Coordinates transcribed from original war3map.j; mission event and entity references cross-checked against mission_trigger_catalog.json. Mission 7 objective and minimap-ping rectangles recovered from JASS.",
+  "runtime_status": "Drop Zone, Robert, School_2, School_1, School_3, Radio_Tower, In_Radio, Extraction, Radio_2, Rect_030, Region_032, Region_033, and Region_034 source rectangles are integrated. Mission 4–5 event logic and Mission 6 radio-entry timing/source spawn event are represented. Mission 6 spawned hmtt/zmar units are catalogued but not instantiated or moved; the follow-on hmtt arrival trigger is source-catalogued only. Survivor locomotion, combat/death, and extraction vehicle locomotion remain pending. Mission 7 Region_043 and Rect_046 are integrated into the runtime region catalog; the all-22-infected-dead condition remains source-catalogued, not playable."
 }

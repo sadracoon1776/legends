@@ -189,6 +189,360 @@
         "facing_degrees": 78.47,
         "base_stats": "Not recovered; source unit placement and rawcode are confirmed, but inherited unit statistics/model are not resolved."
       }
+    ],
+    "mission7InfectedTargets": [
+      {
+        "source_ref": "gg_unit_emtg_0063",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -10264.6,
+          -3781.9
+        ],
+        "browser_position": [
+          6119.4,
+          12602.1
+        ],
+        "facing_degrees": 183.411,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0064",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -10276.4,
+          -4267.2
+        ],
+        "browser_position": [
+          6107.6,
+          12116.8
+        ],
+        "facing_degrees": 357.352,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0059",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -10293.4,
+          -4707
+        ],
+        "browser_position": [
+          6090.6,
+          11677
+        ],
+        "facing_degrees": 141.212,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0065",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -10070,
+          -4592.9
+        ],
+        "browser_position": [
+          6314,
+          11791.1
+        ],
+        "facing_degrees": 51.099,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0061",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9870.5,
+          -4742.6
+        ],
+        "browser_position": [
+          6513.5,
+          11641.4
+        ],
+        "facing_degrees": 16.172,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0062",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9807.4,
+          -4178.2
+        ],
+        "browser_position": [
+          6576.6,
+          12205.8
+        ],
+        "facing_degrees": 266.482,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0066",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9642.8,
+          -4813.2
+        ],
+        "browser_position": [
+          6741.200000000001,
+          11570.8
+        ],
+        "facing_degrees": 304.803,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0056",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9377.3,
+          -4544.6
+        ],
+        "browser_position": [
+          7006.700000000001,
+          11839.4
+        ],
+        "facing_degrees": 119.172,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0060",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9921.6,
+          -5205.2
+        ],
+        "browser_position": [
+          6462.4,
+          11178.8
+        ],
+        "facing_degrees": 323.579,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0055",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9713.5,
+          -5400.4
+        ],
+        "browser_position": [
+          6670.5,
+          10983.6
+        ],
+        "facing_degrees": 47.88,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0057",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9158.8,
+          -5477.1
+        ],
+        "browser_position": [
+          7225.200000000001,
+          10906.9
+        ],
+        "facing_degrees": 151.253,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0058",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -9165.2,
+          -5015.6
+        ],
+        "browser_position": [
+          7218.799999999999,
+          11368.4
+        ],
+        "facing_degrees": 278.798,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0108",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1481.8,
+          -12825.6
+        ],
+        "browser_position": [
+          14902.2,
+          3558.3999999999996
+        ],
+        "facing_degrees": 194.035,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0105",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1368.5,
+          -12532.1
+        ],
+        "browser_position": [
+          15015.5,
+          3851.8999999999996
+        ],
+        "facing_degrees": 272.436,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0107",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1222.5,
+          -12398.5
+        ],
+        "browser_position": [
+          15161.5,
+          3985.5
+        ],
+        "facing_degrees": 221.293,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0106",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1001.1,
+          -12825.6
+        ],
+        "browser_position": [
+          15382.9,
+          3558.3999999999996
+        ],
+        "facing_degrees": 306.77,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0100",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -2491.2,
+          6486.5
+        ],
+        "browser_position": [
+          13892.8,
+          22870.5
+        ],
+        "facing_degrees": 221.337,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0103",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1844.9,
+          6414
+        ],
+        "browser_position": [
+          14539.1,
+          22798
+        ],
+        "facing_degrees": 281.478,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0104",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -1662.8,
+          5851.8
+        ],
+        "browser_position": [
+          14721.2,
+          22235.8
+        ],
+        "facing_degrees": 282.434,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0099",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -2258.7,
+          5723.9
+        ],
+        "browser_position": [
+          14125.3,
+          22107.9
+        ],
+        "facing_degrees": 133.048,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0098",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -2907.5,
+          5763.4
+        ],
+        "browser_position": [
+          13476.5,
+          22147.4
+        ],
+        "facing_degrees": 216.415,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      },
+      {
+        "source_ref": "gg_unit_emtg_0097",
+        "rawcode": "emtg",
+        "name": "Infected Human",
+        "owner_player_slot": 11,
+        "source_position": [
+          -3009.1,
+          6323.8
+        ],
+        "browser_position": [
+          13374.9,
+          22707.8
+        ],
+        "facing_degrees": 139.761,
+        "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
+      }
     ]
   },
   "mission_2_order": {
@@ -607,5 +961,97 @@
     },
     "final_delay_seconds": 1,
     "browser_status": "Source trigger and both branches catalogued only. The original hmtt entity is not yet represented as a controllable browser vehicle, and survivor life/death is not simulated; therefore the arrival condition and branch effects are not enabled in browser gameplay."
+  },
+  "mission_7": {
+    "source_function": "Trig_Mission_7_Actions",
+    "condition_function": "Trig_Mission_7_Func037C",
+    "initializer_line": 9962,
+    "source_lines": [
+      9845,
+      9968
+    ],
+    "activation": "Enabled by either branch of Trig_Mission__6 after a Player(8) hmtt enters Radio_2.",
+    "event_api": "TriggerRegisterTimerEventPeriodic",
+    "condition_check_interval_seconds": 5,
+    "condition": "All 22 specifically referenced emtg units have UNIT_STATE_LIFE == 0.00.",
+    "condition_unit_refs": [
+      "gg_unit_emtg_0063",
+      "gg_unit_emtg_0064",
+      "gg_unit_emtg_0059",
+      "gg_unit_emtg_0065",
+      "gg_unit_emtg_0061",
+      "gg_unit_emtg_0062",
+      "gg_unit_emtg_0066",
+      "gg_unit_emtg_0056",
+      "gg_unit_emtg_0060",
+      "gg_unit_emtg_0055",
+      "gg_unit_emtg_0057",
+      "gg_unit_emtg_0058",
+      "gg_unit_emtg_0108",
+      "gg_unit_emtg_0105",
+      "gg_unit_emtg_0107",
+      "gg_unit_emtg_0106",
+      "gg_unit_emtg_0100",
+      "gg_unit_emtg_0103",
+      "gg_unit_emtg_0104",
+      "gg_unit_emtg_0099",
+      "gg_unit_emtg_0098",
+      "gg_unit_emtg_0097"
+    ],
+    "condition_rawcode": "emtg",
+    "condition_owner_player_slot": 11,
+    "source_unit_placements_function": "CreateUnitsForPlayer11",
+    "source_unit_placements_lines": [
+      2930,
+      2964
+    ],
+    "xp_base": 9000,
+    "xp_formula": "9000 + udg_ExpBoost",
+    "xp_semantics": "AddHeroXPSwapped(9000 + udg_ExpBoost, each unit in playable map rect whose owner is not Player(11)).",
+    "actions_before_sequence": [
+      "DisableTrigger(GetTriggeringTrigger())",
+      "DisableTrigger(gg_trg_Prevent_Copy)",
+      "EnableTrigger(gg_trg_Lvl_3)"
+    ],
+    "post_xp_delays_seconds": [
+      10,
+      0.3,
+      10,
+      0.3,
+      1
+    ],
+    "source_text_ids": [
+      "TRIGSTR_655",
+      "TRIGSTR_711",
+      "TRIGSTR_712",
+      "TRIGSTR_1211"
+    ],
+    "objective_region": "gg_rct_Region_043",
+    "objective_region_source_bounds": [
+      10112,
+      2528,
+      10176,
+      2688
+    ],
+    "minimap_ping_region": "gg_rct_Rect_046",
+    "minimap_ping_source_bounds": [
+      9824,
+      4448,
+      9920,
+      4576
+    ],
+    "minimap_ping_radius": 20,
+    "destructibles_made_vulnerable": [
+      "DTg5_1404",
+      "DTg5_1405"
+    ],
+    "followup_trigger": "gg_trg_Mission_8",
+    "source_status": "Condition and action recovered. Browser does not yet instantiate these 22 targets with source-accurate life/combat mechanics; no all-dead gameplay gate is claimed.",
+    "limitations": [
+      "The 22 emtg units are Player(11) preplacements, but inherited unit stats and life/death behavior are unresolved.",
+      "Six additional unnamed emtg units are created in the same source function but are not referenced by the Mission 7 all-dead condition.",
+      "The 9000 + difficulty XP award is group-wide in the original; browser squad/hero XP semantics are not implemented.",
+      "gg_trg_Lvl_3 and gg_trg_Prevent_Copy effects are not converted."
+    ]
   }
 }
