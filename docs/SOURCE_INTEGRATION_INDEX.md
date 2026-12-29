@@ -21,13 +21,13 @@ This is the concise source-to-runtime ledger for the standalone HTML5 conversion
 
 The following files remain because their unique information still supports unfinished conversion or repeatable verification:
 
-- `war3map.j`, JASS function/trigger catalogs, dependency graph, recovery audit, and gameplay specification.
+- `war3map.j`, JASS function/trigger catalogs, dependency graph, recovery audit, gameplay specification, and `tools/inspect_wpm.py` (WPM source integrity check).
 - Mission, weapon/ammo, infected combat/lifecycle/roster/system audits, and custom-skin records.
 - Terrain, doodad placements, resolved placement records, object manifest, auxiliary object tables, map/player metadata, minimap markers, pathing/alignment data, and shadow/MPQ diagnostics.
 - `I_Am_Legend_Source_Archive.html`: canonical 162-record offline historical archive.
 - `I_Am_Legend_Source_Workbench.zip`: canonical extracted-data, parser, test, WPM pathing, and object-table workbench.
 
-The original WPM grid is retained but not yet used as collision truth: axis orientation and raw pathing flag meanings have not been independently validated against known walkable/blocked map landmarks.
+The original WPM grid is retained but not yet used as collision truth. CI now validates its MP3W header, four-byte opaque extension, 1024 × 1024 cell payload, and raw flag histogram. Standard MP3W bit definitions identify 0x02 as no-walk; the map-specific row/axis orientation still needs validation against known walkable/blocked landmarks before runtime collision is enabled.
 
 ## Consolidation and deletion record
 
@@ -39,7 +39,7 @@ No remaining source file is removable merely because a portion of it has been us
 
 ## Next conversion priorities
 
-1. Validate WPM orientation and flags against known map landmarks; then implement tested collision/pathing.
+1. Validate WPM row/axis orientation against known map landmarks; then apply the standard 0x02 no-walk flag to browser movement and implement tested collision/pathing.
 2. Resolve remaining custom/standard object definitions and imported models.
 3. Port the 97 remaining static item effects and resolve Tank weapon behavior; Flamethrower and Sniper Rifle are already selectable, with Sniper damage/cadence still provisional.
 4. Finish infected lifecycle/abilities, vehicle interactions, and buff/upgrade systems.
