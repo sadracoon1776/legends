@@ -90,6 +90,15 @@ async function loadModel(item) {
     model.Sequences = sequences.length ? sequences : [{ Name: "Static", Interval: [0, 1], NonLooping: false, MoveSpeed: 0, Rarity: 0, SyncPoint: 0 }];
     const gl = initGL();
     const renderer = new ModelRenderer(model);
+    // war3-model 4.0.1 destroy() calls this helper for optional environment
+    // shader programs even when they were never initialized. Guard those absent
+    // programs so switching models still releases every resource that exists.
+    const destroyShaderProgramObject = renderer.destroyShaderProgramObject?.bind(renderer);
+    if (destroyShaderProgramObject) {
+        renderer.destroyShaderProgramObject = program => {
+            if (program?.program) destroyShaderProgramObject(program);
+        };
+    }
     renderer.initGL(gl);
     renderer.update(0);
     const missing = [];
@@ -119,9 +128,6 @@ async function loadModel(item) {
     state.model = model;
     state.renderer = renderer;
     renderer.setTeamColor(parseTeamColor(el.team.value));
-    // Initialize animated material-layer texture IDs even for static MDX models.
-    // The renderer normally populates these on update(); static models do not enter the animation loop.
-    renderer.update(0);
     el.sequence.innerHTML = "";
     sequences.forEach((sequence, index) => {
         const option = document.createElement("option");
