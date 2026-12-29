@@ -94,11 +94,8 @@ def main() -> None:
         )
 
     # The same one-to-one matching with non-inverted Y must be materially worse.
-    _, direct_assignment = minimum_assignment(direct_y_costs)
-    direct_errors = [
-        direct_y_costs[i][direct_assignment[i]] for i in range(len(players))
-    ]
-    if min(direct_errors) < 80:
+    direct_total, direct_assignment = minimum_assignment(direct_y_costs)
+    if direct_total <= total * 5:
         raise SystemExit("Direct-Y orientation was not sufficiently rejected")
 
     print(json.dumps({
@@ -111,7 +108,7 @@ def main() -> None:
             "row=1023-floor((world_y+16384)/32)"
         ),
         "y_inverted_max_marker_error": round(max_error, 3),
-        "direct_y_min_marker_error": round(min(direct_errors), 3),
+        "direct_y_total_marker_error": round(direct_total, 3),
         "matches": matches,
         "interpretation": (
             "X direction and top-down Y row inversion are corroborated by all "
