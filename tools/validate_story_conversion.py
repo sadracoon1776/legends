@@ -239,3 +239,21 @@ for key, source_bounds, browser_bounds in [
     assert [runtime[key]["x1"],runtime[key]["y1"],runtime[key]["x2"],runtime[key]["y2"]] == browser_bounds
 assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
 print("Validated I00D six-slot cure handoff, 300-second cure timer, Mission 10 timer-expiry branches and source unit/gate actions, and eight source regions.")
+
+# Post-Mission 10 story ending and player choice.
+ending = source_units["story_ending"]
+assert [t["trigger"] for t in ending["source_triggers"]] == ["gg_trg_Untitled_Trigger_003","gg_trg_Untitled_Trigger_004","gg_trg_Selection"]
+assert ending["source_triggers"][0]["initial_state"] == "disabled"
+assert ending["source_triggers"][0]["source_gate"]["rawcode"] == "LTe1"
+assert ending["source_triggers"][1]["xp"]["base"] if "xp" in ending["source_triggers"][1] else ending["xp"]["base"] == 30000
+assert ending["xp"]["base"] == 30000 and ending["xp"]["eligible_owner"] == "not Player(11)"
+assert ending["ending_text"]["TRIGSTR_939"] == "Would You Like to Go Back To The City?"
+assert ending["ending_text"]["TRIGSTR_940"] == "Yes" and ending["ending_text"]["TRIGSTR_941"] == "No"
+selection = ending["source_triggers"][2]["actions"]
+assert "Move every hero unit in playable map to center of Region_055" in selection["yes"]
+assert selection["no"][-1] == "No additional action"
+assert runtime["region055"]["source"] == "gg_rct_Region_055"
+assert runtime["region056"]["source"] == "gg_rct_Region_056"
+assert runtime["region057"]["source"] == "gg_rct_Region_057"
+assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
+print("Validated post-Mission 10 hero transition, end briefing, exact ending strings, XP award scope, and Yes/No dialog branches.")

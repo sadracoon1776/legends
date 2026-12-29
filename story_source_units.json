@@ -1569,5 +1569,140 @@
       "Several destroyed unit rawcodes and h007 inherit object data not fully resolved; h007 model asset NewMassiveEX.mdl is not recovered.",
       "Camera setup and resolved dialogue strings are not available in the browser implementation."
     ]
+  },
+  "story_ending": {
+    "source_triggers": [
+      {
+        "trigger": "gg_trg_Untitled_Trigger_003",
+        "initializer": "InitTrig_Untitled_Trigger_003",
+        "source_lines": [
+          10482,
+          10500
+        ],
+        "initial_state": "disabled",
+        "event": "Any unit enters Region_055",
+        "condition": "Entering unit is a hero",
+        "actions": [
+          "Move entering hero to center of Region_056",
+          "Apply Camera_009 to entering hero owner's player over 0 seconds",
+          "Open gate destructable LTe1_2280",
+          "Wait 2 seconds",
+          "Order entering hero to move to center of Region_057"
+        ],
+        "source_gate": {
+          "rawcode": "LTe1",
+          "handle": "gg_dest_LTe1_2280",
+          "source_position": [
+            14592,
+            11520
+          ],
+          "facing": 90,
+          "scale": 1
+        }
+      },
+      {
+        "trigger": "gg_trg_Untitled_Trigger_004",
+        "initializer": "InitTrig_Untitled_Trigger_004",
+        "source_lines": [
+          10501,
+          10618
+        ],
+        "initial_state": "enabled",
+        "event": "Any unit enters Region_057",
+        "condition": "Entering unit is a hero",
+        "actions": [
+          "Disable this trigger",
+          "Display TRIGSTR_800 (Mission Success)",
+          "Wait 5 seconds",
+          "Award 30000 + udg_ExpBoost XP to every unit in playable map whose owner is not Player(11)",
+          "Apply Camera_010 to Player(0) through Player(7) over 15 seconds",
+          "Wait 5 seconds; display TRIGSTR_801",
+          "Wait 10 seconds; display TRIGSTR_802",
+          "Wait 10 seconds; display TRIGSTR_803",
+          "Wait 10 seconds",
+          "Set end dialog message TRIGSTR_939 and add Yes (TRIGSTR_940) / No (TRIGSTR_941) buttons",
+          "Display dialog to Player(0)",
+          "Destroy this trigger"
+        ]
+      },
+      {
+        "trigger": "gg_trg_Selection",
+        "initializer": "InitTrig_Selection",
+        "source_lines": [
+          10619,
+          10673
+        ],
+        "event": "Dialog button clicked on udg_End",
+        "condition": "Clicked button equals udg_Yes or udg_No",
+        "actions": {
+          "yes": [
+            "Display Player(0)'s name followed by 'Has Chosen To Go Back to The City.'",
+            "Disable gg_trg_Untitled_Trigger_003",
+            "Move every hero unit in playable map to center of Region_055",
+            "Pan cameras for Player(0) through Player(7) to Region_055 over 1 second",
+            "Destroy selection trigger"
+          ],
+          "no": [
+            "Display Player(0)'s name followed by 'Has Chosen Not To Go Back to The City.'",
+            "Destroy selection trigger",
+            "No additional action"
+          ]
+        }
+      }
+    ],
+    "ending_text": {
+      "TRIGSTR_800": "Mission Success.",
+      "TRIGSTR_801": "Robert Neville is A Hero.",
+      "TRIGSTR_802": "and This Is His Legend.",
+      "TRIGSTR_803": "Thanks For Playing. You have Beaten Story Mode. Save Your Character and Try to Rank Him Up in Some of The Other Game Modes.",
+      "TRIGSTR_939": "Would You Like to Go Back To The City?",
+      "TRIGSTR_940": "Yes",
+      "TRIGSTR_941": "No"
+    },
+    "camera_setups": {
+      "Camera_009": {
+        "source_position": [
+          14566.9,
+          10225.8
+        ],
+        "rotation": 90,
+        "angle_of_attack": 304,
+        "target_distance": 2196.2,
+        "field_of_view": 70,
+        "far_z": 5000
+      },
+      "Camera_010": {
+        "source_position": [
+          14543.8,
+          12550.2
+        ],
+        "rotation": 329.3,
+        "angle_of_attack": 297.6,
+        "target_distance": 3536.9,
+        "field_of_view": 70,
+        "far_z": 5000
+      }
+    },
+    "xp": {
+      "base": 30000,
+      "boost_variable": "udg_ExpBoost",
+      "eligible_owner": "not Player(11)",
+      "scope": "all units in playable map rect",
+      "source_status": "Group-wide source action recovered; browser's single-player XP ledger remains an adaptation."
+    },
+    "end_dialog": {
+      "variable": "udg_End",
+      "display_player_slot": 0,
+      "yes_button_variable": "udg_Yes",
+      "no_button_variable": "udg_No",
+      "default_branch": null
+    },
+    "source_status": "Post-Mission 10 hero transition, Region_057 end briefing, exact source dialogue strings, 30000+boost XP scope, camera setups, end dialog labels, and Yes/No selection branches recovered. Browser implementation is metadata-only; end transition, multi-unit teleport, source camera interpolation, group-wide XP, and modal choice are not yet playable.",
+    "limitations": [
+      "Browser does not implement this source ending sequence or final dialog.",
+      "Source player decision is registered only for Player(0); the source uses Player(0)'s name in the announcement.",
+      "Yes branch moves all heroes to Region_055, not an explicitly named city location; the 'back to city' label is the source's own narrative wording.",
+      "No branch destroys the selection trigger and performs no additional action."
+    ]
   }
 }

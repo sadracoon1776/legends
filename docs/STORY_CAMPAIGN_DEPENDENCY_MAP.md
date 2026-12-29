@@ -170,3 +170,13 @@ The follow-on return trigger checks `I00D` (“Zombie DNA Sample”, custom item
 Mission 10 runs on that timer's expiration. If Robert is alive, it creates 12 invulnerable Player(11) `nzom` units at `Region_052`, kills all units of types `h002`, `h00A`, `h00B`, `h008`, and `o000`, orders the created zombie group to attack `DTg3_2747`, relocates player-owned units to `Region_103`, `N000` units to `Region_053`, and Robert to `Region_052`, closes `DTg5_0001`, and runs a camera/dialogue sequence. It then destroys `DTg3_2747`, creates three Player(8) `h007` Dummy Units at Regions 050, 052, and 051, kills Robert and all `nzom` units, enables `Untitled_Trigger_003`, and pings `Region_055`. If Robert is dead at timer expiry, Player(0)–Player(7) are defeated.
 
 The exact source/runtime bounds for Regions 050–053, 055–057, and 103 have been added. Browser status is source metadata and validation only; no working cure timer, inventory delivery, Robert health/movement, zombie combat, mass relocation, or cinematic is claimed.
+
+## Post-Mission 10 ending and choice
+
+After Mission 10, the disabled hero-entry trigger at `Region_055` moves the entering hero to `Region_056`, applies source camera setup 009, opens `LTe1_2280`, waits two seconds, then orders the hero toward `Region_057`.
+
+Entering `Region_057` as a hero triggers the ending: Mission Success text, a source XP award of `30000 + udg_ExpBoost` to all eligible units in the playable map, camera setup 010 for Player(0)–Player(7), and the exact source dialogue: “Robert Neville is A Hero.”, “and This Is His Legend.”, and “Thanks For Playing. You have Beaten Story Mode. Save Your Character and Try to Rank Him Up in Some of The Other Game Modes.” The final dialog asks “Would You Like to Go Back To The City?” with Yes and No.
+
+Yes announces Player(0)'s choice, disables the Region_055 entry trigger, moves every hero to Region_055, pans the eight player cameras there, and destroys the selection trigger. No announces the choice and destroys the selection trigger without further action. The source describes the choice as returning to the city, but its actual destination is Region_055.
+
+All ending strings, camera parameters, trigger branches, and source XP scope are catalogued. Browser ending gameplay remains unimplemented.

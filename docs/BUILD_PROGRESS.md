@@ -144,3 +144,15 @@ When `udg_CureTimer` expires, Mission 10 checks Robert's life state. If alive, i
 The exact bounds of Regions 050–053, 055–057, and 103 are now included in the source/runtime region catalog.
 
 **Browser status:** the I00D source item definition, six-slot condition, exact cure timer and Robert/gate actions, Mission 10 timer-expiry condition and branches, unit type references, and source region geometries are recorded and validated. The browser does not yet implement the cure timer, inventory delivery, Robert life/movement, Mission 10 mass unit actions, or cinematic. The custom `h007` model asset is not recovered, and its inherited `hpea` data is not fully resolved.
+
+## Post-Mission 10 ending and city-return choice
+
+**Source-confirmed:** the initially disabled `Untitled_Trigger_003` activates after Mission 10. A hero entering `Region_055` is moved to `Region_056`, receives camera setup 009, opens destructable `LTe1_2280` (source position `[14592,11520]`, facing 90°, scale 1), waits two seconds, and is ordered to `Region_057`.
+
+A hero entering `Region_057` triggers the final briefing. It awards `30000 + udg_ExpBoost` XP to every eligible unit in the playable map (owners other than Player(11)), applies camera setup 010 to Player(0)–Player(7), displays the recovered ending text, and presents Player(0) with the dialog “Would You Like to Go Back To The City?” with Yes/No buttons.
+
+**Yes:** announces Player(0)'s city-return choice, disables the Region_055 transition trigger, moves every hero in the playable map to Region_055, pans all eight player cameras to Region_055, and destroys the dialog selection trigger. **No:** announces the choice not to return, destroys the selection trigger, and performs no additional action. The source's “city” label is preserved; the actual Yes-branch destination is Region_055.
+
+Recovered exact text: “Mission Success.”; “Robert Neville is A Hero.”; “and This Is His Legend.”; “Thanks For Playing. You have Beaten Story Mode. Save Your Character and Try to Rank Him Up in Some of The Other Game Modes.”; “Would You Like to Go Back To The City?”; “Yes”; “No”.
+
+**Browser status:** ending trigger metadata, source strings, camera values, XP scope, and both dialog branches are validated. The browser does not yet implement the ending sequence, modal, camera behavior, hero teleport, or group-wide XP award.
