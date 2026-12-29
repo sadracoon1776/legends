@@ -180,3 +180,40 @@ Entering `Region_057` as a hero triggers the ending: Mission Success text, a sou
 Yes announces Player(0)'s choice, disables the Region_055 entry trigger, moves every hero to Region_055, pans the eight player cameras there, and destroys the selection trigger. No announces the choice and destroys the selection trigger without further action. The source describes the choice as returning to the city, but its actual destination is Region_055.
 
 All ending strings, camera parameters, trigger branches, and source XP scope are catalogued. Browser ending gameplay remains unimplemented.
+
+
+## Complete Story dependency audit — 2026-12-29
+
+The 16 core mission/ending trigger records are not the entire Story-mode dependency chain. The source audit traced the Story button in `gg_trg_Mode_Selection` to the previously action-only `gg_trg_Mission_1`: after the selection announcement, the source waits 5 seconds, displays the `-ping` hint, waits 10 seconds, then executes Mission 1's intro/ping action. The intro sets the Drop Zone objective and minimap ping; the player then enters Drop_Zone to activate the Robert objective trigger.
+
+### Mission-linked night-wave tiers
+
+Three initially disabled 60-second periodic triggers are enabled by campaign milestones and only spawn when source time is night (`GetTimeOfDay() >= 18.00` or `<= 6.00`):
+
+- `gg_trg_Lvl_2` is enabled by Mission 3 success. It spawns six Player(11) groups at Zombies_Spawn1, Church, Street_Corner, Zombie_Spawn_2, In_Building, and Zombie_Spawn3. Group rawcodes are `nzom`, `uabo`, `ugho`, `nzom`, `ugho`, `ugho`; each group count is `5 * udg_ModeX`. Each group attacks a randomly selected hero. It disables the Night trigger.
+- `gg_trg_Lvl_3` is enabled by Mission 7 success, disables Lvl_2, and spawns counts 12/12/12/12/6/12 using rawcodes `uabo`, `u004`, `e001`, `u004`, `uabo`, `ugho` at those same six regions. Each group attacks a randomly selected hero.
+- `gg_trg_Lvl_4` is enabled when the Parasite Sludge (`I00A`) is returned in Mission 9; it disables Lvl_3 and spawns `u000` at the first two regions with `5 * udg_ModeX` each, then `e001` 6, `e001` 6, `u004` 6, and `uabo` 12 at the remaining regions. Each group attacks a randomly selected hero.
+
+These are campaign-linked enemy-wave systems, not the separate Last Stand/Survival wave scripts. The `udg_ModeX` multiplier and inherited unit stats are not resolved here, so the exact unit totals and combat strength for those multiplied groups remain unknown. Browser Story mode does not yet instantiate or run these source wave triggers.
+
+### Mission progression barriers
+
+Three hero-only teleport barriers are initialized enabled and are explicitly removed by mission success actions:
+
+- `gg_trg_Prevent`: entry to Region_085, Region_086, or Region_087 returns the hero to Region_088; Mission 3 success disables it.
+- `gg_trg_Prevent_Copy`: entry to Region_095 or Region_096 returns the hero to Region_097; Mission 7 success disables it.
+- `gg_trg_Prevent_Copy_2`: entry to Region_083 returns the hero to Region_094; Mission 8 UV-light success disables it.
+
+The eight barrier rectangles/destinations are now included in `story_source_regions.json` and the runtime source-region catalog. Their teleport behavior is catalogued, not yet implemented.
+
+### Sewer and elevator world support
+
+The source also has a sewer traversal/spawn subsystem: any unit entering Rect_037 or Rect_038 is moved to the center of Sewage_Enter; a non-Player(11) unit entering Sewage_Start enables a 60-second periodic trigger; each pulse creates 5 `ugho`, 5 `nzom`, and 5 `uabo` units at Rect_041, Rect_039, and Rect_040 respectively, ordering each group to attack a randomly selected hero. A non-Player(11) unit entering Rect_042 disables those spawns and is moved to Region_043. The source does not explicitly enable/disable these sewer triggers from Mission 8, so they remain classified as independent world-level support even though Mission 8's UV sites are in the broader sewage area.
+
+Three one-shot elevator triggers raise `gg_dest_DTrx_1771`, `gg_dest_DTrx_1773`, and `gg_dest_DTrx_1772` to height 3 when a unit enters Evli_1, Evli_2, or Evli_3, then destroy their own triggers. These are world traversal interactions, not campaign milestone triggers.
+
+### Trigger scope exclusions and remaining work
+
+The deceptively named `gg_trg_Story_multi` is a one-time 0.10-second initialization of a 3x9 multiboard showing player names, gold, and lumber; it is UI initialization, not a Story mission trigger. Vehicle acquisition, rank promotion, and the separate Last Stand/Survival wave tiers remain global/game-mode systems and are not folded into the campaign chain unless a direct Story dependency is source-confirmed.
+
+The additional 25 source rectangles (six night-wave spawn areas, eight progression barrier areas, eight sewer areas, and three elevator activators) are now catalogued and validated against the browser coordinate transform. Trigger behavior remains metadata-only: no source sewer teleport/spawn loop, elevator height change, progression barrier teleport, or campaign night-wave AI is claimed as playable.

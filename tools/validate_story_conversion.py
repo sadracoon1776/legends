@@ -257,3 +257,39 @@ assert runtime["region056"]["source"] == "gg_rct_Region_056"
 assert runtime["region057"]["source"] == "gg_rct_Region_057"
 assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
 print("Validated post-Mission 10 hero transition, end briefing, exact ending strings, XP award scope, and Yes/No dialog branches.")
+
+
+# Story support audit: mode entry, mission-linked waves/barriers, and world traversal.
+support = source_units["campaign_support"]
+entry = support["story_mode_entry"]
+assert entry["selected_button_variable"] == "udg_Story"
+assert entry["mission_intro_trigger"]["trigger"] == "gg_trg_Mission_1"
+assert "ConditionalTriggerExecute from the Story branch" in entry["mission_intro_trigger"]["event_registration"]
+assert [r["key"] for r in regions["regions"]][-25:] == [
+    "elevator1","elevator2","elevator3","sewageStart","sewageEnter",
+    "sewerEntryA","sewerEntryB","sewerSpawnA","sewerSpawnB","sewerSpawnC","sewerExit",
+    "region085","region086","region087","region088","region094","region095","region096","region097",
+    "zombiesSpawn1","church","streetCorner","zombieSpawn2","inBuilding","zombieSpawn3"
+]
+for record in regions["regions"][-25:]:
+    key = record["key"]
+    assert key in runtime and runtime[key]["source"] == record["jass_id"]
+    assert runtime[key]["sourceBounds"] == record["source_bounds"]
+    assert [runtime[key]["x1"],runtime[key]["y1"],runtime[key]["x2"],runtime[key]["y2"]] == record["browser_bounds"]
+waves = {w["trigger"]:w for w in support["campaign_wave_triggers"]}
+assert set(waves) == {"gg_trg_Lvl_2","gg_trg_Lvl_3","gg_trg_Lvl_4"}
+assert [g["rawcode"] for g in waves["gg_trg_Lvl_2"]["spawn_groups"]] == ["nzom","uabo","ugho","nzom","ugho","ugho"]
+assert [g["rawcode"] for g in waves["gg_trg_Lvl_3"]["spawn_groups"]] == ["uabo","u004","e001","u004","uabo","ugho"]
+assert [g["rawcode"] for g in waves["gg_trg_Lvl_4"]["spawn_groups"]] == ["u000","u000","e001","e001","u004","uabo"]
+assert all(w["initial_state"] == "disabled" and w["event"] == "Periodic timer every 60 seconds" for w in waves.values())
+assert [b["disabled_by"] for b in support["progression_barriers"]] == [
+    "Mission 3 success (Trig_Mission_3_Actions)",
+    "Mission 7 success (Trig_Mission_7_Actions)",
+    "Mission 8 UV-light success (Trig_Mission_8New_Actions)"
+]
+assert support["sewer_system"]["periodic_spawns"]["interval_seconds"] == 60
+assert sum(g["count"] for g in support["sewer_system"]["periodic_spawns"]["spawn_groups"]) == 15
+assert len(support["elevators"]) == 3
+assert support["global_ui_trigger"]["classification"].startswith("Global UI")
+assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
+print("Validated Story-mode entry caller, three campaign night-wave tiers, three progression barriers, 25 support regions, sewer transit/spawn controls, elevators, and Story multiboard scope.")

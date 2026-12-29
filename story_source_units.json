@@ -1704,5 +1704,393 @@
       "Yes branch moves all heroes to Region_055, not an explicitly named city location; the 'back to city' label is the source's own narrative wording.",
       "No branch destroys the selection trigger and performs no additional action."
     ]
+  },
+  "campaign_support": {
+    "story_mode_entry": {
+      "selection_trigger": "gg_trg_Mode_Selection",
+      "initializer": "InitTrig_Mode_Selection",
+      "source_action_lines": [
+        5766,
+        5790
+      ],
+      "selected_button_variable": "udg_Story",
+      "actions": [
+        "Announce that Player(0) selected Story mode.",
+        "Enable gg_trg_Revive and gg_trg_Create.",
+        "Execute gg_trg_EMHE.",
+        "Wait 5 seconds; display the -ping mission hint.",
+        "Wait 10 seconds; execute the action-only gg_trg_Mission_1.",
+        "Destroy the mode-selection trigger."
+      ],
+      "mission_intro_trigger": {
+        "trigger": "gg_trg_Mission_1",
+        "initializer": "InitTrig_Mission_1",
+        "source_lines": [
+          9228,
+          9243
+        ],
+        "event_registration": "None; invoked by ConditionalTriggerExecute from the Story branch of Mode_Selection.",
+        "actions": [
+          "Display TRIGSTR_605.",
+          "Set quest description TRIGSTR_1202.",
+          "Play ALICEBeep for 0.30 seconds.",
+          "Ping Drop_Zone for 20 seconds.",
+          "Set udg_Ping to the center of Drop_Zone.",
+          "Destroy this trigger."
+        ],
+        "next_event": "Player enters Drop_Zone; gg_trg_Mission__1 activates the Robert objective."
+      },
+      "source_status": "The previously action-only Mission 1 introduction now has a verified caller: the Story button branch of Mode_Selection, after its 5-second intro and 10-second hint delay."
+    },
+    "campaign_wave_triggers": [
+      {
+        "trigger": "gg_trg_Lvl_2",
+        "initializer": "InitTrig_Lvl_2",
+        "source_action_lines": [
+          8231,
+          8298
+        ],
+        "initial_state": "disabled",
+        "event": "Periodic timer every 60 seconds",
+        "enabled_by": "Mission 3 success (Trig_Mission_3_Actions)",
+        "time_condition": "GetTimeOfDay() >= 18.00 or <= 6.00",
+        "actions": [
+          "Disable gg_trg_Night.",
+          "Remove all neutral-passive guard positions.",
+          "Enable gg_trg_Sounds and play Undead3.",
+          "Create each group below, then order that group to attack a randomly selected hero from the playable map; groups are separated by 1-second waits."
+        ],
+        "spawn_groups": [
+          {
+            "count": "5 * udg_ModeX",
+            "rawcode": "nzom",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Zombies_Spawn1"
+          },
+          {
+            "count": "5 * udg_ModeX",
+            "rawcode": "uabo",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Church"
+          },
+          {
+            "count": "5 * udg_ModeX",
+            "rawcode": "ugho",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Street_Corner"
+          },
+          {
+            "count": "5 * udg_ModeX",
+            "rawcode": "nzom",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Zombie_Spawn_2"
+          },
+          {
+            "count": "5 * udg_ModeX",
+            "rawcode": "ugho",
+            "owner_player_slot": 11,
+            "region": "gg_rct_In_Building"
+          },
+          {
+            "count": "5 * udg_ModeX",
+            "rawcode": "ugho",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Zombie_Spawn3"
+          }
+        ],
+        "source_status": "Source-confirmed campaign night-wave tier; udg_ModeX multiplier and inherited unit stats are not resolved here."
+      },
+      {
+        "trigger": "gg_trg_Lvl_3",
+        "initializer": "InitTrig_Lvl_3",
+        "source_action_lines": [
+          8332,
+          8399
+        ],
+        "initial_state": "disabled",
+        "event": "Periodic timer every 60 seconds",
+        "enabled_by": "Mission 7 success (Trig_Mission_7_Actions)",
+        "time_condition": "GetTimeOfDay() >= 18.00 or <= 6.00",
+        "transition": "Disables gg_trg_Lvl_2.",
+        "actions": [
+          "Remove all neutral-passive guard positions.",
+          "Enable gg_trg_Sounds and play Undead3.",
+          "Create each group below, then order that group to attack a randomly selected hero from the playable map; groups are separated by 1-second waits."
+        ],
+        "spawn_groups": [
+          {
+            "count": 12,
+            "rawcode": "uabo",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Zombies_Spawn1"
+          },
+          {
+            "count": 12,
+            "rawcode": "u004",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Church"
+          },
+          {
+            "count": 12,
+            "rawcode": "e001",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Street_Corner"
+          },
+          {
+            "count": 12,
+            "rawcode": "u004",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Zombie_Spawn_2"
+          },
+          {
+            "count": 6,
+            "rawcode": "uabo",
+            "owner_player_slot": 11,
+            "region": "gg_rct_In_Building"
+          },
+          {
+            "count": 12,
+            "rawcode": "ugho",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Zombie_Spawn3"
+          }
+        ],
+        "source_status": "Source-confirmed campaign night-wave tier; inherited unit stats and browser combat/AI remain unresolved."
+      },
+      {
+        "trigger": "gg_trg_Lvl_4",
+        "initializer": "InitTrig_Lvl_4",
+        "source_action_lines": [
+          8433,
+          8501
+        ],
+        "initial_state": "disabled",
+        "event": "Periodic timer every 60 seconds",
+        "enabled_by": "Mission 9 Parasite Sludge (I00A) return trigger, Trig_Mission__9_Actions",
+        "time_condition": "GetTimeOfDay() >= 18.00 or <= 6.00",
+        "transition": "Disables gg_trg_Lvl_3.",
+        "actions": [
+          "Remove all neutral-passive guard positions.",
+          "Enable gg_trg_Sounds and play Undead3.",
+          "Create each group below, then order that group to attack a randomly selected hero from the playable map; groups are separated by 1-second waits."
+        ],
+        "spawn_groups": [
+          {
+            "count": "5 * udg_ModeX",
+            "rawcode": "u000",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Zombies_Spawn1"
+          },
+          {
+            "count": "5 * udg_ModeX",
+            "rawcode": "u000",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Church"
+          },
+          {
+            "count": 6,
+            "rawcode": "e001",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Street_Corner"
+          },
+          {
+            "count": 6,
+            "rawcode": "e001",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Zombie_Spawn_2"
+          },
+          {
+            "count": 6,
+            "rawcode": "u004",
+            "owner_player_slot": 11,
+            "region": "gg_rct_In_Building"
+          },
+          {
+            "count": 12,
+            "rawcode": "uabo",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Zombie_Spawn3"
+          }
+        ],
+        "source_status": "Source-confirmed campaign night-wave tier; udg_ModeX multiplier and inherited unit stats are unresolved."
+      }
+    ],
+    "progression_barriers": [
+      {
+        "trigger": "gg_trg_Prevent",
+        "initializer": "InitTrig_Prevent",
+        "initial_state": "enabled",
+        "event_regions": [
+          "gg_rct_Region_085",
+          "gg_rct_Region_086",
+          "gg_rct_Region_087"
+        ],
+        "condition": "Entering unit is a hero.",
+        "action": "Move entering hero to the center of gg_rct_Region_088.",
+        "disabled_by": "Mission 3 success (Trig_Mission_3_Actions).",
+        "source_lines": [
+          9176,
+          9193
+        ]
+      },
+      {
+        "trigger": "gg_trg_Prevent_Copy",
+        "initializer": "InitTrig_Prevent_Copy",
+        "initial_state": "enabled",
+        "event_regions": [
+          "gg_rct_Region_095",
+          "gg_rct_Region_096"
+        ],
+        "condition": "Entering unit is a hero.",
+        "action": "Move entering hero to the center of gg_rct_Region_097.",
+        "disabled_by": "Mission 7 success (Trig_Mission_7_Actions).",
+        "source_lines": [
+          9194,
+          9211
+        ]
+      },
+      {
+        "trigger": "gg_trg_Prevent_Copy_2",
+        "initializer": "InitTrig_Prevent_Copy_2",
+        "initial_state": "enabled",
+        "event_regions": [
+          "gg_rct_Region_083"
+        ],
+        "condition": "Entering unit is a hero.",
+        "action": "Move entering hero to the center of gg_rct_Region_094.",
+        "disabled_by": "Mission 8 UV-light success (Trig_Mission_8New_Actions).",
+        "source_lines": [
+          9212,
+          9227
+        ]
+      }
+    ],
+    "sewer_system": {
+      "transit_trigger": {
+        "trigger": "gg_trg_Sewer",
+        "initializer": "InitTrig_Sewer",
+        "initial_state": "enabled",
+        "event_regions": [
+          "gg_rct_Rect_037",
+          "gg_rct_Rect_038"
+        ],
+        "condition": "No ownership or unit-type condition.",
+        "action": "Move the entering unit to the center of gg_rct_Sewage_Enter.",
+        "source_lines": [
+          10842,
+          10852
+        ]
+      },
+      "spawn_start": {
+        "trigger": "gg_trg_Sewer_Spawn_Start",
+        "initializer": "InitTrig_Sewer_Spawn_Start",
+        "event_region": "gg_rct_Sewage_Start",
+        "condition": "Entering unit owner is not Player(11).",
+        "action": "Enable gg_trg_Sewer_Spawns.",
+        "source_lines": [
+          10853,
+          10869
+        ]
+      },
+      "spawn_stop": {
+        "trigger": "gg_trg_Sewer_Spawn_Stop",
+        "initializer": "InitTrig_Sewer_Spawn_Stop",
+        "event_region": "gg_rct_Rect_042",
+        "condition": "Entering unit owner is not Player(11).",
+        "actions": [
+          "Disable gg_trg_Sewer_Spawns.",
+          "Move entering unit to the center of gg_rct_Region_043."
+        ],
+        "source_lines": [
+          10870,
+          10886
+        ]
+      },
+      "periodic_spawns": {
+        "trigger": "gg_trg_Sewer_Spawns",
+        "initializer": "InitTrig_Sewer_Spawns",
+        "initial_state": "disabled",
+        "interval_seconds": 60,
+        "spawn_groups": [
+          {
+            "count": 5,
+            "rawcode": "ugho",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Rect_041",
+            "target": "random hero in playable map",
+            "order": "attack"
+          },
+          {
+            "count": 5,
+            "rawcode": "nzom",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Rect_039",
+            "target": "random hero in playable map",
+            "order": "attack"
+          },
+          {
+            "count": 5,
+            "rawcode": "uabo",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Rect_040",
+            "target": "random hero in playable map",
+            "order": "attack"
+          }
+        ],
+        "source_lines": [
+          10887,
+          10922
+        ],
+        "source_status": "Disabled at initialization; enabled only by a non-Player(11) entrant at Sewage_Start. Each 60-second pulse creates 15 units total. Browser trigger behavior is not implemented."
+      },
+      "relationship_to_mission_8": "Mission 8 uses Region_067 and Region_068 for the two UV-light build-site presence checks. The source does not explicitly enable or disable these sewer transit/spawn triggers from Mission 8; keep them as independent world-level sewer support until runtime evidence establishes a tighter dependency."
+    },
+    "elevators": [
+      {
+        "trigger": "gg_trg_Elevator_1",
+        "initializer": "InitTrig_Elevator_1",
+        "event_region": "gg_rct_Evli_1",
+        "destructable": "gg_dest_DTrx_1771",
+        "action": "ChangeElevatorHeight(...,3); destroy this trigger.",
+        "source_lines": [
+          10815,
+          10823
+        ]
+      },
+      {
+        "trigger": "gg_trg_Elevator_2",
+        "initializer": "InitTrig_Elevator_2",
+        "event_region": "gg_rct_Evli_2",
+        "destructable": "gg_dest_DTrx_1773",
+        "action": "ChangeElevatorHeight(...,3); destroy this trigger.",
+        "source_lines": [
+          10824,
+          10832
+        ]
+      },
+      {
+        "trigger": "gg_trg_Elevator_3",
+        "initializer": "InitTrig_Elevator_3",
+        "event_region": "gg_rct_Evli_3",
+        "destructable": "gg_dest_DTrx_1772",
+        "action": "ChangeElevatorHeight(...,3); destroy this trigger.",
+        "source_lines": [
+          10833,
+          10841
+        ]
+      }
+    ],
+    "global_ui_trigger": {
+      "trigger": "gg_trg_Story_multi",
+      "initializer": "InitTrig_Story_multi",
+      "event": "Single timer event at 0.10 seconds after initialization.",
+      "action": "Creates a 3x9 multiboard showing Player(0)–Player(7) names, gold, and lumber; then destroys the trigger.",
+      "source_lines": [
+        11883,
+        11976
+      ],
+      "classification": "Global UI initialization, not a campaign objective or mission progression event."
+    },
+    "audit_scope": "The source Story chain includes more than the 16 core mission/ending trigger records: Story-mode entry, three mission-enabled night-wave tiers, three mission-disabled progression barriers, and world-level sewer/elevator support are separately catalogued. Mode-independent UI is classified separately."
   }
 }

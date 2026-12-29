@@ -519,8 +519,483 @@
       "jass_line": 3299,
       "trigger": "Mission 9 cure / Mission 10 / post-Mission 10",
       "role": "Mission 10 relocation destination for Player(0) through Player(7) units"
+    },
+    {
+      "key": "elevator1",
+      "jass_id": "gg_rct_Evli_1",
+      "source_bounds": [
+        4032,
+        -64,
+        4416,
+        256
+      ],
+      "browser_bounds": [
+        20416,
+        16320,
+        20800,
+        16640
+      ],
+      "jass_line": 3205,
+      "trigger": "InitTrig_Elevator_1",
+      "role": "One-shot elevator activation; entering unit changes gg_dest_DTrx_1771 height to 3."
+    },
+    {
+      "key": "elevator2",
+      "jass_id": "gg_rct_Evli_2",
+      "source_bounds": [
+        4416,
+        -64,
+        4800,
+        256
+      ],
+      "browser_bounds": [
+        20800,
+        16320,
+        21184,
+        16640
+      ],
+      "jass_line": 3205,
+      "trigger": "InitTrig_Elevator_2",
+      "role": "One-shot elevator activation; entering unit changes gg_dest_DTrx_1773 height to 3."
+    },
+    {
+      "key": "elevator3",
+      "jass_id": "gg_rct_Evli_3",
+      "source_bounds": [
+        4800,
+        -64,
+        5152,
+        256
+      ],
+      "browser_bounds": [
+        21184,
+        16320,
+        21536,
+        16640
+      ],
+      "jass_line": 3205,
+      "trigger": "InitTrig_Elevator_3",
+      "role": "One-shot elevator activation; entering unit changes gg_dest_DTrx_1772 height to 3."
+    },
+    {
+      "key": "sewageStart",
+      "jass_id": "gg_rct_Sewage_Start",
+      "source_bounds": [
+        13376,
+        5856,
+        13728,
+        6112
+      ],
+      "browser_bounds": [
+        29760,
+        22240,
+        30112,
+        22496
+      ],
+      "jass_line": 3232,
+      "trigger": "InitTrig_Sewer_Spawn_Start",
+      "role": "A non-Player(11) entrant enables the periodic sewer-spawn trigger."
+    },
+    {
+      "key": "sewageEnter",
+      "jass_id": "gg_rct_Sewage_Enter",
+      "source_bounds": [
+        13280,
+        6208,
+        13568,
+        6464
+      ],
+      "browser_bounds": [
+        29664,
+        22592,
+        29952,
+        22848
+      ],
+      "jass_line": 3232,
+      "trigger": "InitTrig_Sewer",
+      "role": "Destination center for units entering Rect_037 or Rect_038."
+    },
+    {
+      "key": "sewerEntryA",
+      "jass_id": "gg_rct_Rect_037",
+      "source_bounds": [
+        10272,
+        2752,
+        10336,
+        2848
+      ],
+      "browser_bounds": [
+        26656,
+        19136,
+        26720,
+        19232
+      ],
+      "jass_line": 3232,
+      "trigger": "InitTrig_Sewer",
+      "role": "Any entering unit is moved to the center of Sewage_Enter."
+    },
+    {
+      "key": "sewerEntryB",
+      "jass_id": "gg_rct_Rect_038",
+      "source_bounds": [
+        10272,
+        2336,
+        10336,
+        2400
+      ],
+      "browser_bounds": [
+        26656,
+        18720,
+        26720,
+        18784
+      ],
+      "jass_line": 3232,
+      "trigger": "InitTrig_Sewer",
+      "role": "Any entering unit is moved to the center of Sewage_Enter."
+    },
+    {
+      "key": "sewerSpawnA",
+      "jass_id": "gg_rct_Rect_039",
+      "source_bounds": [
+        15072,
+        1216,
+        15456,
+        1632
+      ],
+      "browser_bounds": [
+        31456,
+        17600,
+        31840,
+        18016
+      ],
+      "jass_line": 3232,
+      "trigger": "InitTrig_Sewer_Spawns",
+      "role": "Periodic spawn center for five Player(11) nzom units."
+    },
+    {
+      "key": "sewerSpawnB",
+      "jass_id": "gg_rct_Rect_040",
+      "source_bounds": [
+        15232,
+        -512,
+        15520,
+        -128
+      ],
+      "browser_bounds": [
+        31616,
+        15872,
+        31904,
+        16256
+      ],
+      "jass_line": 3232,
+      "trigger": "InitTrig_Sewer_Spawns",
+      "role": "Periodic spawn center for five Player(11) uabo units."
+    },
+    {
+      "key": "sewerSpawnC",
+      "jass_id": "gg_rct_Rect_041",
+      "source_bounds": [
+        15168,
+        6784,
+        15488,
+        7200
+      ],
+      "browser_bounds": [
+        31552,
+        23168,
+        31872,
+        23584
+      ],
+      "jass_line": 3232,
+      "trigger": "InitTrig_Sewer_Spawns",
+      "role": "Periodic spawn center for five Player(11) ugho units."
+    },
+    {
+      "key": "sewerExit",
+      "jass_id": "gg_rct_Rect_042",
+      "source_bounds": [
+        13408,
+        6656,
+        13632,
+        6848
+      ],
+      "browser_bounds": [
+        29792,
+        23040,
+        30016,
+        23232
+      ],
+      "jass_line": 3232,
+      "trigger": "InitTrig_Sewer_Spawn_Stop",
+      "role": "A non-Player(11) entrant disables sewer spawns and is moved to Region_043."
+    },
+    {
+      "key": "region085",
+      "jass_id": "gg_rct_Region_085",
+      "source_bounds": [
+        1344,
+        -8544,
+        1696,
+        -8096
+      ],
+      "browser_bounds": [
+        17728,
+        7840,
+        18080,
+        8288
+      ],
+      "jass_line": 3290,
+      "trigger": "InitTrig_Prevent",
+      "role": "Hero-only progression barrier; sends entrant to Region_088 until disabled."
+    },
+    {
+      "key": "region086",
+      "jass_id": "gg_rct_Region_086",
+      "source_bounds": [
+        3520,
+        -8448,
+        3648,
+        -7808
+      ],
+      "browser_bounds": [
+        19904,
+        7936,
+        20032,
+        8576
+      ],
+      "jass_line": 3290,
+      "trigger": "InitTrig_Prevent",
+      "role": "Hero-only progression barrier; sends entrant to Region_088 until disabled."
+    },
+    {
+      "key": "region087",
+      "jass_id": "gg_rct_Region_087",
+      "source_bounds": [
+        1728,
+        -6496,
+        2400,
+        -6080
+      ],
+      "browser_bounds": [
+        18112,
+        9888,
+        18784,
+        10304
+      ],
+      "jass_line": 3290,
+      "trigger": "InitTrig_Prevent",
+      "role": "Hero-only progression barrier; sends entrant to Region_088 until disabled."
+    },
+    {
+      "key": "region088",
+      "jass_id": "gg_rct_Region_088",
+      "source_bounds": [
+        1056,
+        -5504,
+        1184,
+        -5248
+      ],
+      "browser_bounds": [
+        17440,
+        10880,
+        17568,
+        11136
+      ],
+      "jass_line": 3290,
+      "trigger": "InitTrig_Prevent",
+      "role": "Teleport destination for the three Region_085–087 barriers."
+    },
+    {
+      "key": "region094",
+      "jass_id": "gg_rct_Region_094",
+      "source_bounds": [
+        -3616,
+        9376,
+        -3424,
+        9856
+      ],
+      "browser_bounds": [
+        12768,
+        25760,
+        12960,
+        26240
+      ],
+      "jass_line": 3290,
+      "trigger": "InitTrig_Prevent_Copy_2",
+      "role": "Teleport destination for the Region_083 hero barrier."
+    },
+    {
+      "key": "region095",
+      "jass_id": "gg_rct_Region_095",
+      "source_bounds": [
+        10016,
+        3488,
+        10432,
+        3744
+      ],
+      "browser_bounds": [
+        26400,
+        19872,
+        26816,
+        20128
+      ],
+      "jass_line": 3290,
+      "trigger": "InitTrig_Prevent_Copy",
+      "role": "Hero-only progression barrier; sends entrant to Region_097 until disabled."
+    },
+    {
+      "key": "region096",
+      "jass_id": "gg_rct_Region_096",
+      "source_bounds": [
+        10272,
+        4448,
+        10432,
+        5024
+      ],
+      "browser_bounds": [
+        26656,
+        20832,
+        26816,
+        21408
+      ],
+      "jass_line": 3290,
+      "trigger": "InitTrig_Prevent_Copy",
+      "role": "Hero-only progression barrier; sends entrant to Region_097 until disabled."
+    },
+    {
+      "key": "region097",
+      "jass_id": "gg_rct_Region_097",
+      "source_bounds": [
+        9728,
+        3008,
+        9920,
+        3200
+      ],
+      "browser_bounds": [
+        26112,
+        19392,
+        26304,
+        19584
+      ],
+      "jass_line": 3290,
+      "trigger": "InitTrig_Prevent_Copy",
+      "role": "Teleport destination for Region_095 and Region_096 barriers."
+    },
+    {
+      "key": "zombiesSpawn1",
+      "jass_id": "gg_rct_Zombies_Spawn1",
+      "source_bounds": [
+        -8992,
+        11008,
+        -8416,
+        11744
+      ],
+      "browser_bounds": [
+        7392,
+        27392,
+        7968,
+        28128
+      ],
+      "jass_line": 3200,
+      "trigger": "InitTrig_Lvl_2; InitTrig_Lvl_3; InitTrig_Lvl_4",
+      "role": "Source location for campaign night-wave groups."
+    },
+    {
+      "key": "church",
+      "jass_id": "gg_rct_Church",
+      "source_bounds": [
+        -14560,
+        -6208,
+        -13984,
+        -5472
+      ],
+      "browser_bounds": [
+        1824,
+        10176,
+        2400,
+        10912
+      ],
+      "jass_line": 3200,
+      "trigger": "InitTrig_Lvl_2; InitTrig_Lvl_3; InitTrig_Lvl_4",
+      "role": "Source location for campaign night-wave groups."
+    },
+    {
+      "key": "streetCorner",
+      "jass_id": "gg_rct_Street_Corner",
+      "source_bounds": [
+        256,
+        8864,
+        736,
+        9536
+      ],
+      "browser_bounds": [
+        16640,
+        25248,
+        17120,
+        25920
+      ],
+      "jass_line": 3200,
+      "trigger": "InitTrig_Lvl_2; InitTrig_Lvl_3; InitTrig_Lvl_4",
+      "role": "Source location for campaign night-wave groups."
+    },
+    {
+      "key": "zombieSpawn2",
+      "jass_id": "gg_rct_Zombie_Spawn_2",
+      "source_bounds": [
+        4320,
+        -15488,
+        5024,
+        -14976
+      ],
+      "browser_bounds": [
+        20704,
+        896,
+        21408,
+        1408
+      ],
+      "jass_line": 3200,
+      "trigger": "InitTrig_Lvl_2; InitTrig_Lvl_3; InitTrig_Lvl_4",
+      "role": "Source location for campaign night-wave groups."
+    },
+    {
+      "key": "inBuilding",
+      "jass_id": "gg_rct_In_Building",
+      "source_bounds": [
+        5440,
+        -3488,
+        6048,
+        -2752
+      ],
+      "browser_bounds": [
+        21824,
+        12896,
+        22432,
+        13632
+      ],
+      "jass_line": 3200,
+      "trigger": "InitTrig_Lvl_2; InitTrig_Lvl_3; InitTrig_Lvl_4",
+      "role": "Source location for campaign night-wave groups."
+    },
+    {
+      "key": "zombieSpawn3",
+      "jass_id": "gg_rct_Zombie_Spawn3",
+      "source_bounds": [
+        -11552,
+        -8480,
+        -11040,
+        -7840
+      ],
+      "browser_bounds": [
+        4832,
+        7904,
+        5344,
+        8544
+      ],
+      "jass_line": 3200,
+      "trigger": "InitTrig_Lvl_2; InitTrig_Lvl_3; InitTrig_Lvl_4",
+      "role": "Source location for campaign night-wave groups."
     }
   ],
-  "source_status": "Coordinates transcribed from original war3map.j; mission event and entity references cross-checked against mission_trigger_catalog.json. Mission 7 objective and minimap-ping rectangles recovered from JASS. Mission 8 Region_104, Region_067, and Region_068 source bounds recovered from JASS. Mission 9 Rect_047 return region and Region_083 parasite objective location recovered from JASS. Mission 9 cure and Mission 10/post-Mission 10 regions 050–053, 055–057, and 103 recovered from original JASS. Final ending triggers use previously catalogued Regions 055, 056, and 057; no additional region bounds were required.",
-  "runtime_status": "Drop Zone, Robert, School_2, School_1, School_3, Radio_Tower, In_Radio, Extraction, Radio_2, Rect_030, Region_032, Region_033, and Region_034 source rectangles are integrated. Mission 4–5 event logic and Mission 6 radio-entry timing/source spawn event are represented. Mission 6 spawned hmtt/zmar units are catalogued but not instantiated or moved; the follow-on hmtt arrival trigger is source-catalogued only. Survivor locomotion, combat/death, and extraction vehicle locomotion remain pending. Mission 7 Region_043 and Rect_046 are integrated into the runtime region catalog; the all-22-infected-dead condition remains source-catalogued, not playable. Mission 8 objective, UV light build-site, and light pickup regions are integrated into the runtime region catalog; six Parasite death conditions and UV light build logic remain source-catalogued, not playable. Mission 9 parasite target and sample-return geometry are integrated into source/runtime catalogs; h006 combat/death and I00A inventory-return gameplay remain pending. Mission 9 I00D cure handoff and Mission 10 timer-expiry event are source-catalogued. Cure timer, Robert relocation/survival, Mission 10 zombie/vehicle actions, and post-cinematic hero movement are not playable. End-of-story transition and choice are source-catalogued but not yet playable."
+  "source_status": "Coordinates transcribed from original war3map.j; mission event and entity references cross-checked against mission_trigger_catalog.json. Mission 7 objective and minimap-ping rectangles recovered from JASS. Mission 8 Region_104, Region_067, and Region_068 source bounds recovered from JASS. Mission 9 Rect_047 return region and Region_083 parasite objective location recovered from JASS. Mission 9 cure and Mission 10/post-Mission 10 regions 050–053, 055–057, and 103 recovered from original JASS. Final ending triggers use previously catalogued Regions 055, 056, and 057; no additional region bounds were required. Additional Story-mode support geometry was recovered for the three elevator activators, sewer transit/spawn controls, campaign progression barriers, and six campaign night-wave spawn regions.",
+  "runtime_status": "Drop Zone, Robert, School_2, School_1, School_3, Radio_Tower, In_Radio, Extraction, Radio_2, Rect_030, Region_032, Region_033, and Region_034 source rectangles are integrated. Mission 4–5 event logic and Mission 6 radio-entry timing/source spawn event are represented. Mission 6 spawned hmtt/zmar units are catalogued but not instantiated or moved; the follow-on hmtt arrival trigger is source-catalogued only. Survivor locomotion, combat/death, and extraction vehicle locomotion remain pending. Mission 7 Region_043 and Rect_046 are integrated into the runtime region catalog; the all-22-infected-dead condition remains source-catalogued, not playable. Mission 8 objective, UV light build-site, and light pickup regions are integrated into the runtime region catalog; six Parasite death conditions and UV light build logic remain source-catalogued, not playable. Mission 9 parasite target and sample-return geometry are integrated into source/runtime catalogs; h006 combat/death and I00A inventory-return gameplay remain pending. Mission 9 I00D cure handoff and Mission 10 timer-expiry event are source-catalogued. Cure timer, Robert relocation/survival, Mission 10 zombie/vehicle actions, and post-cinematic hero movement are not playable. End-of-story transition and choice are source-catalogued but not yet playable. The additional 25 source support regions are now represented in the runtime region catalog and validator; this is geometry/catalog integration only. Sewer teleport/spawn logic, elevator height changes, progression-barrier teleports, and campaign night-wave unit creation/AI remain unimplemented."
 }
