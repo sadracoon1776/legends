@@ -47,3 +47,5 @@ WASD move/drive · Mouse aim · Click fire · R reload · Shift sprint · E inte
 
 
 The infected jumper behavior is also source-derived: `u003` infected within 1,000 world units blink toward the player on a 25-second trigger cadence, using collision-safe landing positions in the single-player browser port.
+
+The non-wave modes now use the source Day/Night infected cycle: six map-authentic spawn regions, `6 × ModeX` `nzom` per region every 60 seconds at night, and the original Day trigger's eight-type cleanup at daybreak.
