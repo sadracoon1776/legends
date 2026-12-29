@@ -56,8 +56,8 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | File | Role | Game integration | Decision |
 |---|---|---|---|
 | `terrain.json` | Original W3E terrain grid | 257×257 terrain embedded in the game | Keep as editable source |
-| `doodads.json` | Original W3D placement records | 6,063 placements embedded in the game | Keep as editable source |
-| `resolved_doodad_placements.json` | Resolved placement data | Placement set embedded; unresolved models remain | Keep |
+| `doodads.json` | Original W3D placement records | 6,063 placements embedded in the game; 521 custom-matched placements now use type-specific browser silhouettes | Keep as editable source |
+| `resolved_doodad_placements.json` | Resolved placement data | 521 custom-matched placements (516 doodads, 5 destructibles) drive procedural browser silhouettes; 5,542 remain unmatched to custom definitions | Keep |
 
 | `source_object_manifest.json` | Custom object definitions | Runtime embeds a compact item catalog (rawcode, base-item ID, and recovered descriptions) for in-game inspection; unresolved object definitions remain | Keep; canonical source for item metadata |
 | `map_info.json` | Original map metadata | Used for source map identity and configuration | Keep |
@@ -127,7 +127,7 @@ No other current file is safe to delete merely because some of its contents have
 
 1. Verify WPM row/axis orientation and raw flag meanings against map landmarks and actual walkability.
 2. Convert pathing to browser collision and movement, with tests for source-coordinate samples and known walkable/blocked landmarks.
-3. Resolve object definitions and imported models; map known object FourCCs to browser entities.
+3. Extend the custom-object renderer, resolve the 5,542 unmatched standard/custom FourCC placements, recover original model assets, and implement source destructible behavior. The 521 matched placements currently use procedural silhouettes only.
 4. Finish remaining infected lifecycle/abilities and weapon/vehicle interactions.
 5. Implement Story mission events and Death Match from recovered trigger dependencies.
 6. Convert buffs, upgrades, and progression only after source behavior is corroborated.
