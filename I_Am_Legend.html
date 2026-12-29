@@ -455,7 +455,7 @@ function sourceStoryMission9Update(dt){
  }else if(storyMission9CurePhase===2){
   storyMission9CureRemaining=Math.max(0,storyMission9CureRemaining-dt);
   if(storyMission9CureRemaining<=0){
-   storyMission9CurePhase=3;storyMission10Unlocked=true;storyMission10Phase=1;storyMission10Timer=.3;storyStage=15;
+   storyMission9CurePhase=3;storyMission10Unlocked=true;storyMission10Phase=1;storyMission10Timer=0;storyStage=15;
    toast('CURE COMPLETE · MISSION 10 OBJECTIVE UNLOCKED');
    updateQuestUI();
   }
