@@ -40,6 +40,10 @@ The recovered JASS source is war3map.j (589,956 bytes; 13,789 lines; 1,128 funct
 - Easy/Medium map to ModeX 1; Hard/Legendary map to ModeX 2.
 - Inherited uabo/ugho stats and browser collision/movement/targeting remain provisional.
 
+### Death Match
+
+The source dm2 trigger waits 10 seconds after a hero death, then revives that hero at a random location in the playable map rectangle. The browser now exposes a single-player Death Match mode with that 10-second respawn and a random walkable browser-map location. The source Dm kill trigger is initialized disabled and contains hero-vs-hero XP/message handling plus an infected-kill message branch; those multiplayer scoring semantics and the original multiboard are not fully reproduced. The browser mode is therefore a bounded single-player adaptation, not full multiplayer Death Match parity.
+
 ### Weapons, ammunition, and infected score
 
 - Seven browser weapon slots and ammunition/reload behavior are implemented using recovered source ammo costs and magazine values.
