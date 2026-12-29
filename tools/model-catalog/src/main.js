@@ -80,7 +80,8 @@ function textureLookup(imagePath) {
 }
 async function loadModel(item) {
     status("Loading " + item.path + "…");
-    if (state.renderer && typeof state.renderer.destroy === "function") state.renderer.destroy();
+    // The upstream renderer cleanup assumes every optional shader program was created.
+    // Drop the old instance; the page owns one WebGL context and closes it on exit.
     state.renderer = null;
     const entry = state.modelEntries.get(normalize(item.path));
     if (!entry) throw new Error("Model file not found in ZIP: " + item.path);
