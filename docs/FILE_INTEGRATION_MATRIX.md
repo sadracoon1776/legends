@@ -1,6 +1,6 @@
 # Complete repository file integration matrix
 
-Audited against the complete `main` tree: 63 tracked files across 10 directories (73 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
+Audited against the complete `main` tree: 71 tracked files across 11 directories (82 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
 
 ## Runtime and canonical launch files
 
@@ -20,7 +20,7 @@ The two HTML files intentionally have identical content but distinct deployment 
 | `I_Am_Legend_Anonymous_Asset_Recovery.zip` | All 89 decoded anonymous MPQ blocks, 22 hash-confirmed MDX model paths, 20 hash-confirmed BLP texture paths, 30 PNG previews, 20 WAVE files, codec source, and recovery tools | Recovered source assets are preserved but not yet integrated into browser rendering or sound events | Keep as canonical recovered-asset bundle |
 | `anonymous_asset_recovery.json` | Block-level recovery report and source-map SHA-256 | All 89 anonymous blocks decoded; exact model/texture path evidence and 20 WAVE metadata records retained | Keep as machine-readable recovery ledger |
 
-The workbench contains the original `war3map.wpm`, the parsed `source_data/pathing.json`, object-table extracts, parsers and tests. The separate anonymous asset bundle preserves all 89 anonymous blocks, 20 WAVE files, converted BLP previews, and their provenance. `tools/inspect_wpm.py` now validates the WPM header, opaque extension, grid size, and raw flag histogram in CI. The row/axis coordinate model is not yet verified against live map behavior, so its data must not be treated as collision truth yet.
+The workbench contains the original `war3map.wpm`, the parsed `source_data/pathing.json`, object-table extracts, parsers and tests. The separate anonymous asset bundle preserves all 89 anonymous blocks, 20 WAVE files, converted BLP previews, parsed model catalog, candidate crosswalk, and their provenance. `tools/inspect_wpm.py` now validates the WPM header, opaque extension, grid size, and raw flag histogram in CI. The row/axis coordinate model is not yet verified against live map behavior, so its data must not be treated as collision truth yet.
 
 ## Source code and build tooling
 
@@ -33,6 +33,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `tools/build_pathing_payload.py` | WPM-to-browser collision payload builder | Extracts the validated 0x02 no-walk bit, run-length encodes the 1024 × 1024 grid, embeds it into both standalone HTML entry points, and verifies round-trip integrity | Keep; deterministic runtime data builder |
 | `tools/recover_anonymous_mpq_assets.py` | Reproducible anonymous MPQ recovery and asset conversion | Reopens the original W3X, decodes all anonymous blocks including Huffman+ADPCM sectors, resolves only hash-confirmed names, converts BLP1 textures, indexes WAVE audio, and emits a provenance bundle | Keep; source extraction and asset conversion tool |
 | `tools/mpqcodec/` | Bundled MPQ adaptive Huffman and mono IMA ADPCM codec | Decodes the former `0x41` sectors; Go unit tests and vet run in CI; upstream Apache-2.0 license and notice are retained | Keep; required source decompression dependency |
+| `tools/model-catalog/` | Pinned MDX parser and geometry catalog generator | Uses war3-model 4.0.1; all 22 recovered named MDX files parse; MIT license and package lock retained | Keep; required source-model inspection tool |
 
 ## Gameplay and trigger evidence
 

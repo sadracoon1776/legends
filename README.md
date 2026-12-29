@@ -14,6 +14,8 @@ The two active HTML files are byte-identical and self-contained. The active buil
 - [Full offline source archive](./I_Am_Legend_Source_Archive.html) — the preserved 162-record archive, including the original W3X map, recovered source payloads, audits, assets, tools, and tests.
 - [Source workbench ZIP](./I_Am_Legend_Source_Workbench.zip) — canonical extracted-data/tool/test bundle, including pathing and object-definition data not yet fully merged into the active runtime.
 - [Anonymous MPQ asset recovery bundle](./I_Am_Legend_Anonymous_Asset_Recovery.zip) — all 89 anonymous blocks decoded, including 35 MDX models, 30 BLP1 textures, and 20 RIFF/WAVE files; 22 model paths and 20 texture paths are hash-confirmed, with 30 BLP-to-PNG conversions.
+- [MDX model catalog](./model_catalog.csv) — 22 parsed models, 5,660 vertices, 3,659 triangles, and animation/texture metadata.
+- [Candidate model/object crosswalk](./candidate_model_basename_matches.csv) — 11 same-basename-only candidates, explicitly unverified.
 - [Anonymous asset recovery report](./anonymous_asset_recovery.json) — source-map hash, block-level provenance, model/texture path evidence, and unresolved compression records.
 - [Source integration index](./docs/SOURCE_INTEGRATION_INDEX.md) — integrated systems, remaining evidence, and conversion priorities.
 - [Consolidated source audit summary](./source_audit_summary.json) — combined pathing, object-resolution, shadow-payload, and auxiliary object-table summaries.
