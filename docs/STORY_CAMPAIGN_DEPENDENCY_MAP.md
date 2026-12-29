@@ -217,3 +217,38 @@ Three one-shot elevator triggers raise `gg_dest_DTrx_1771`, `gg_dest_DTrx_1773`,
 The deceptively named `gg_trg_Story_multi` is a one-time 0.10-second initialization of a 3x9 multiboard showing player names, gold, and lumber; it is UI initialization, not a Story mission trigger. Vehicle acquisition, rank promotion, and the separate Last Stand/Survival wave tiers remain global/game-mode systems and are not folded into the campaign chain unless a direct Story dependency is source-confirmed.
 
 The additional 25 source rectangles (six night-wave spawn areas, eight progression barrier areas, eight sewer areas, and three elevator activators) are now catalogued and validated against the browser coordinate transform. Trigger behavior remains metadata-only: no source sewer teleport/spawn loop, elevator height change, progression barrier teleport, or campaign night-wave AI is claimed as playable.
+
+
+## Campaign wave object data and difficulty multiplier — 2026-12-29
+
+The source difficulty selector (`gg_trg_Difficulty_Select`) sets `udg_ModeX` and `udg_ExpBoost` independently:
+
+| Difficulty | `udg_ModeX` wave multiplier | `udg_ExpBoost` |
+|---|---:|---:|
+| Easy | 1 | 0 |
+| Medium | 1 | 500 |
+| Hard | 2 | 2,000 |
+| Legendary | 2 | 4,000 |
+
+The campaign wave triggers multiply only the groups explicitly expressed as `5 * udg_ModeX`; fixed-count groups do not scale. Per activation, the source counts are:
+
+| Tier | Easy | Medium | Hard | Legendary |
+|---|---:|---:|---:|---:|
+| `Lvl_2` | 30 | 30 | 60 | 60 |
+| `Lvl_3` | 66 | 66 | 66 | 66 |
+| `Lvl_4` | 40 | 40 | 50 | 50 |
+
+The six rawcodes used across the campaign tiers resolve as follows from the existing `war3map.w3u` object audit:
+
+| Rawcode | Definition | Explicit source fields relevant to simulation |
+|---|---|---|
+| `nzom` | Original object record | Infected Human; 350 HP; 350 movement speed; attack base 25; abilities ACad/Apts. The campaign trigger creates `nzom`, not the separate custom replacement `n004`. |
+| `uabo` | Base-game object | No map-local override found in this audit; inherited base fields remain unresolved. |
+| `ugho` | Base-game object | No map-local override found in this audit; inherited base fields remain unresolved. |
+| `u000` | Custom object based on `uabo` | Infected Marine; 750 HP; 300 movement speed; attack base 100; abilities ACad/Acn2/Apts; source model path ZombieMarine2.mdl. |
+| `u004` | Custom object based on `ugho` | Infected Human; 900 HP; 400 movement speed; attack base 70; model scale 2.0; abilities Apts/AEbl; source special name “(jump)”. |
+| `e001` | Custom object based on `emtg` | Infected Human; 2,000 HP; 300 movement speed; attack base 150; no listed abilities. |
+
+**Important limits:** these are explicit map object modifications, not a complete Warcraft combat simulation. Attack base is only the `ua1b` component; dice/sides, bonuses, armor, abilities, and trigger damage can affect final damage. `uabo` and `ugho` inherit Warcraft base data not resolved by this audit. Model paths are references, not confirmation that assets are present or browser-renderable. The custom `u004` ability list includes `AEbl`; browser blink/jump behavior has not been implemented as part of this catalog update.
+
+The six profiles, source difficulty selector, per-tier count calculations, and explicit unresolved-inheritance markers are now included in `story_source_units.json`, mirrored in the embedded browser source catalog, and checked by `tools/validate_story_conversion.py`. This is source-data integration only: the three campaign wave systems are still not playable in browser Story mode.

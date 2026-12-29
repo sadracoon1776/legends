@@ -306,3 +306,28 @@ expected_source_lines = {
 }
 for record in regions["regions"][-25:]:
     assert record["jass_line"] == expected_source_lines[record["key"]], f"Source line mismatch for {record['key']}"
+
+
+# Campaign night-wave object data and difficulty multiplier audit.
+support = source_units["campaign_support"]
+difficulty = support["difficulty_selector"]
+assert [(m["name"],m["mode_x"],m["exp_boost"]) for m in difficulty["modes"]] == [
+    ("Easy",1,0),("Medium",1,500),("Hard",2,2000),("Legendary",2,4000)
+]
+profiles = {p["rawcode"]:p for p in support["campaign_wave_unit_profiles"]}
+assert set(profiles) == {"nzom","uabo","ugho","u000","u004","e001"}
+assert profiles["nzom"]["fields"]["hit_points"] == 350
+assert profiles["nzom"]["fields"]["movement_speed"] == 350
+assert profiles["nzom"]["fields"]["attack_1_damage_base"] == 25
+assert profiles["u000"]["base_rawcode"] == "uabo"
+assert (profiles["u000"]["fields"]["hit_points"],profiles["u000"]["fields"]["movement_speed"],profiles["u000"]["fields"]["attack_1_damage_base"]) == (750,300,100)
+assert profiles["u004"]["base_rawcode"] == "ugho"
+assert (profiles["u004"]["fields"]["hit_points"],profiles["u004"]["fields"]["movement_speed"],profiles["u004"]["fields"]["attack_1_damage_base"],profiles["u004"]["fields"]["model_scale"]) == (900,400,70,2.0)
+assert profiles["e001"]["base_rawcode"] == "emtg"
+assert (profiles["e001"]["fields"]["hit_points"],profiles["e001"]["fields"]["movement_speed"],profiles["e001"]["fields"]["attack_1_damage_base"]) == (2000,300,150)
+assert profiles["uabo"]["resolution_status"] == "inherited-base-fields-unresolved"
+assert profiles["ugho"]["resolution_status"] == "inherited-base-fields-unresolved"
+counts = {x["trigger"]:x["counts_by_difficulty"] for x in support["wave_count_calculations"]["tiers"]}
+assert counts["gg_trg_Lvl_2"] == {"Easy":30,"Medium":30,"Hard":60,"Legendary":60}
+assert counts["gg_trg_Lvl_3"] == {"Easy":66,"Medium":66,"Hard":66,"Legendary":66}
+assert counts["gg_trg_Lvl_4"] == {"Easy":40,"Medium":40,"Hard":50,"Legendary":50}

@@ -2091,6 +2091,181 @@
       ],
       "classification": "Global UI initialization, not a campaign objective or mission progression event."
     },
-    "audit_scope": "The source Story chain includes more than the 16 core mission/ending trigger records: Story-mode entry, three mission-enabled night-wave tiers, three mission-disabled progression barriers, and world-level sewer/elevator support are separately catalogued. Mode-independent UI is classified separately."
+    "audit_scope": "The source Story chain includes more than the 16 core mission/ending trigger records: Story-mode entry, three mission-enabled night-wave tiers, three mission-disabled progression barriers, and world-level sewer/elevator support are separately catalogued. Mode-independent UI is classified separately.",
+    "difficulty_selector": {
+      "trigger": "gg_trg_Difficulty_Select",
+      "initializer": "InitTrig_Difficulty_Select",
+      "source_lines": [
+        6287,
+        6337
+      ],
+      "selected_by": "Player(0) dialog button",
+      "modes": [
+        {
+          "name": "Easy",
+          "mode_x": 1,
+          "exp_boost": 0
+        },
+        {
+          "name": "Medium",
+          "mode_x": 1,
+          "exp_boost": 500,
+          "additional_unit": {
+            "rawcode": "H00H",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Region_088"
+          }
+        },
+        {
+          "name": "Hard",
+          "mode_x": 2,
+          "exp_boost": 2000,
+          "additional_unit": {
+            "rawcode": "H00G",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Region_088"
+          }
+        },
+        {
+          "name": "Legendary",
+          "mode_x": 2,
+          "exp_boost": 4000,
+          "additional_unit": {
+            "rawcode": "H00I",
+            "owner_player_slot": 11,
+            "region": "gg_rct_Region_088"
+          }
+        }
+      ],
+      "source_status": "ModeX is the exact spawn-count multiplier used by campaign wave triggers. Easy and Medium set it to 1; Hard and Legendary set it to 2. ExpBoost is a separate XP bonus, not a wave multiplier."
+    },
+    "campaign_wave_unit_profiles": [
+      {
+        "rawcode": "nzom",
+        "table": "original",
+        "base_rawcode": "nzom",
+        "resolution_status": "object-table-match",
+        "fields": {
+          "name": "Infected Human",
+          "hit_points": 350,
+          "movement_speed": 350,
+          "attack_1_damage_base": 25,
+          "abilities": [
+            "ACad",
+            "Apts"
+          ],
+          "model_path": "units\\critters\\VillagerMan\\VillagerMan.mdl"
+        },
+        "source_note": "Original object modification. A separate custom replacement record uses new rawcode n004; the campaign wave trigger explicitly creates nzom, not n004."
+      },
+      {
+        "rawcode": "uabo",
+        "table": "base-game-inherited",
+        "base_rawcode": "uabo",
+        "resolution_status": "inherited-base-fields-unresolved",
+        "fields": {},
+        "source_note": "The wave trigger uses the unmodified base rawcode uabo. The custom u000/u002 records are separate objects based on uabo and must not be substituted."
+      },
+      {
+        "rawcode": "ugho",
+        "table": "base-game-inherited",
+        "base_rawcode": "ugho",
+        "resolution_status": "inherited-base-fields-unresolved",
+        "fields": {},
+        "source_note": "The wave trigger uses the unmodified base rawcode ugho. Custom u001/u003/u004/u006 records are separate objects based on ugho and must not be substituted."
+      },
+      {
+        "rawcode": "u000",
+        "table": "custom",
+        "base_rawcode": "uabo",
+        "resolution_status": "object-table-match",
+        "fields": {
+          "name": "Infected Marine",
+          "hit_points": 750,
+          "movement_speed": 300,
+          "attack_1_damage_base": 100,
+          "model_path": "war3mapImported\\ZombieMarine2.mdl",
+          "default_active_ability": "AUan",
+          "abilities": [
+            "ACad",
+            "Acn2",
+            "Apts"
+          ]
+        },
+        "source_note": "Custom wave-tier unit; model path is a source reference only, not proof the model asset is available."
+      },
+      {
+        "rawcode": "u004",
+        "table": "custom",
+        "base_rawcode": "ugho",
+        "resolution_status": "object-table-match",
+        "fields": {
+          "name": "Infected Human",
+          "hit_points": 900,
+          "movement_speed": 400,
+          "attack_1_damage_base": 70,
+          "model_scale": 2,
+          "default_active_ability": "",
+          "abilities": [
+            "Apts",
+            "AEbl"
+          ],
+          "special_name": "(jump)"
+        },
+        "source_note": "Custom wave-tier unit; AEbl is present in its ability list. Ability behavior is not yet reproduced in browser."
+      },
+      {
+        "rawcode": "e001",
+        "table": "custom",
+        "base_rawcode": "emtg",
+        "resolution_status": "object-table-match",
+        "fields": {
+          "name": "Infected Human",
+          "hit_points": 2000,
+          "movement_speed": 300,
+          "attack_1_damage_base": 150,
+          "abilities": []
+        },
+        "source_note": "Custom wave-tier unit based on emtg."
+      }
+    ],
+    "wave_count_calculations": {
+      "formula_note": "Counts are calculated from the source CreateNUnitsAtLoc calls; they are per trigger activation, before any unit death or spawn failure.",
+      "tiers": [
+        {
+          "trigger": "gg_trg_Lvl_2",
+          "groups": 6,
+          "counts_by_difficulty": {
+            "Easy": 30,
+            "Medium": 30,
+            "Hard": 60,
+            "Legendary": 60
+          },
+          "rawcode_totals": "10*nzom + 5*uabo + 15*ugho, each multiplied by ModeX"
+        },
+        {
+          "trigger": "gg_trg_Lvl_3",
+          "groups": 6,
+          "counts_by_difficulty": {
+            "Easy": 66,
+            "Medium": 66,
+            "Hard": 66,
+            "Legendary": 66
+          },
+          "rawcode_totals": "18*uabo + 24*u004 + 12*e001 + 12*ugho"
+        },
+        {
+          "trigger": "gg_trg_Lvl_4",
+          "groups": 6,
+          "counts_by_difficulty": {
+            "Easy": 40,
+            "Medium": 40,
+            "Hard": 50,
+            "Legendary": 50
+          },
+          "rawcode_totals": "(10*ModeX)*u000 + 12*e001 + 6*u004 + 12*uabo"
+        }
+      ]
+    }
   }
 }
