@@ -1,0 +1,321 @@
+{
+  "source_file": "war3mapSkin.txt",
+  "sections": {
+    "CustomSkin": {
+      "GoldIcon": "ReplaceableTextures\\CommandButtons\\BTNAbomination.blp",
+      "AllianceGoldDisabled": "ReplaceableTextures\\CommandButtons\\BTNAbomination.blp",
+      "AllianceGold": "ReplaceableTextures\\CommandButtons\\BTNAbomination.blp",
+      "InfoPanelIconGold": "ReplaceableTextures\\CommandButtons\\BTNAbomination.blp",
+      "LumberIcon": "war3mapImported\\BTNRifle Ammo.blp",
+      "AllianceLumberDisabled": "war3mapImported\\BTNRifle Ammo.blp",
+      "AllianceLumber": "war3mapImported\\BTNRifle Ammo.blp",
+      "CinematicBorder": "Cinama.tga",
+      "CargoBackdrop": "UI\\Widgets\\Console\\Human\\human-transport-slot.blp",
+      "BuildQueueBackdrop": "UI\\Widgets\\Console\\Human\\human-unitqueue-border.blp",
+      "ConsoleBackground": "Cinama.tga",
+      "EscMenuBackground": "Cinama.tga"
+    },
+    "FrameDef": {
+      "COLON_LUMBER": "TRIGSTR_637",
+      "LUMBER": "TRIGSTR_638",
+      "RESOURCE_UBERTIP_LUMBER": "TRIGSTR_639",
+      "RESOURCES_COLUMN1": "TRIGSTR_640",
+      "PLAYER_LEFT_GAME": "TRIGSTR_664",
+      "RESUME_GAME_NOTIFY": "TRIGSTR_666",
+      "PAUSE_GAME_NOTIFY": "TRIGSTR_662",
+      "PAUSE_GAME_NOTIFY_NO_TIMEOUT": "TRIGSTR_663",
+      "GAMEOVER_NEUTRAL": "TRIGSTR_661",
+      "GAMEOVER_GAME_OVER": "TRIGSTR_660",
+      "SCORESCREEN_TAB2": "TRIGSTR_667",
+      "PLAYER": "TRIGSTR_665",
+      "GOLD": "TRIGSTR_692",
+      "COLON_GOLD": "TRIGSTR_691",
+      "RESOURCES_COLUMN0": "TRIGSTR_694",
+      "RESOURCE_UBERTIP_GOLD": "TRIGSTR_693",
+      "RESOURCE_UBERTIP_UPKEEP": "TRIGSTR_1449",
+      "COLON_UPKEEP": "TRIGSTR_928"
+    }
+  },
+  "record_count": 30,
+  "records": [
+    {
+      "section": "CustomSkin",
+      "key": "GoldIcon",
+      "source_value": "ReplaceableTextures\\CommandButtons\\BTNAbomination.blp",
+      "resolved_text": null,
+      "is_trigger_string": false,
+      "asset_kind": "asset_path",
+      "asset_extracted_by_basename": false
+    },
+    {
+      "section": "CustomSkin",
+      "key": "AllianceGoldDisabled",
+      "source_value": "ReplaceableTextures\\CommandButtons\\BTNAbomination.blp",
+      "resolved_text": null,
+      "is_trigger_string": false,
+      "asset_kind": "asset_path",
+      "asset_extracted_by_basename": false
+    },
+    {
+      "section": "CustomSkin",
+      "key": "AllianceGold",
+      "source_value": "ReplaceableTextures\\CommandButtons\\BTNAbomination.blp",
+      "resolved_text": null,
+      "is_trigger_string": false,
+      "asset_kind": "asset_path",
+      "asset_extracted_by_basename": false
+    },
+    {
+      "section": "CustomSkin",
+      "key": "InfoPanelIconGold",
+      "source_value": "ReplaceableTextures\\CommandButtons\\BTNAbomination.blp",
+      "resolved_text": null,
+      "is_trigger_string": false,
+      "asset_kind": "asset_path",
+      "asset_extracted_by_basename": false
+    },
+    {
+      "section": "CustomSkin",
+      "key": "LumberIcon",
+      "source_value": "war3mapImported\\BTNRifle Ammo.blp",
+      "resolved_text": null,
+      "is_trigger_string": false,
+      "asset_kind": "asset_path",
+      "asset_extracted_by_basename": true
+    },
+    {
+      "section": "CustomSkin",
+      "key": "AllianceLumberDisabled",
+      "source_value": "war3mapImported\\BTNRifle Ammo.blp",
+      "resolved_text": null,
+      "is_trigger_string": false,
+      "asset_kind": "asset_path",
+      "asset_extracted_by_basename": true
+    },
+    {
+      "section": "CustomSkin",
+      "key": "AllianceLumber",
+      "source_value": "war3mapImported\\BTNRifle Ammo.blp",
+      "resolved_text": null,
+      "is_trigger_string": false,
+      "asset_kind": "asset_path",
+      "asset_extracted_by_basename": true
+    },
+    {
+      "section": "CustomSkin",
+      "key": "CinematicBorder",
+      "source_value": "Cinama.tga",
+      "resolved_text": null,
+      "is_trigger_string": false,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "CustomSkin",
+      "key": "CargoBackdrop",
+      "source_value": "UI\\Widgets\\Console\\Human\\human-transport-slot.blp",
+      "resolved_text": null,
+      "is_trigger_string": false,
+      "asset_kind": "asset_path",
+      "asset_extracted_by_basename": false
+    },
+    {
+      "section": "CustomSkin",
+      "key": "BuildQueueBackdrop",
+      "source_value": "UI\\Widgets\\Console\\Human\\human-unitqueue-border.blp",
+      "resolved_text": null,
+      "is_trigger_string": false,
+      "asset_kind": "asset_path",
+      "asset_extracted_by_basename": false
+    },
+    {
+      "section": "CustomSkin",
+      "key": "ConsoleBackground",
+      "source_value": "Cinama.tga",
+      "resolved_text": null,
+      "is_trigger_string": false,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "CustomSkin",
+      "key": "EscMenuBackground",
+      "source_value": "Cinama.tga",
+      "resolved_text": null,
+      "is_trigger_string": false,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "COLON_LUMBER",
+      "source_value": "TRIGSTR_637",
+      "resolved_text": "Ammo:",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "LUMBER",
+      "source_value": "TRIGSTR_638",
+      "resolved_text": "Ammo:",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "RESOURCE_UBERTIP_LUMBER",
+      "source_value": "TRIGSTR_639",
+      "resolved_text": "Ammo Can Be Replenished From Ammo Boxes.",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "RESOURCES_COLUMN1",
+      "source_value": "TRIGSTR_640",
+      "resolved_text": "Ammo Gained",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "PLAYER_LEFT_GAME",
+      "source_value": "TRIGSTR_664",
+      "resolved_text": "%s has Aborted The Mission",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "RESUME_GAME_NOTIFY",
+      "source_value": "TRIGSTR_666",
+      "resolved_text": "%s has resumed the Mission",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "PAUSE_GAME_NOTIFY",
+      "source_value": "TRIGSTR_662",
+      "resolved_text": "%s paused the Mission. <%u timeouts remaining>",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "PAUSE_GAME_NOTIFY_NO_TIMEOUT",
+      "source_value": "TRIGSTR_663",
+      "resolved_text": "%s paused the Mission",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "GAMEOVER_NEUTRAL",
+      "source_value": "TRIGSTR_661",
+      "resolved_text": "Mission Failed",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "GAMEOVER_GAME_OVER",
+      "source_value": "TRIGSTR_660",
+      "resolved_text": "Mission Failed",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "SCORESCREEN_TAB2",
+      "source_value": "TRIGSTR_667",
+      "resolved_text": "Marines",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "PLAYER",
+      "source_value": "TRIGSTR_665",
+      "resolved_text": "Player",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "GOLD",
+      "source_value": "TRIGSTR_692",
+      "resolved_text": "Zombies Killed",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "COLON_GOLD",
+      "source_value": "TRIGSTR_691",
+      "resolved_text": "Zombies Killed:",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "RESOURCES_COLUMN0",
+      "source_value": "TRIGSTR_694",
+      "resolved_text": "Zombies Killed",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "RESOURCE_UBERTIP_GOLD",
+      "source_value": "TRIGSTR_693",
+      "resolved_text": "The More Kills you Have the better ranks you get.",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "RESOURCE_UBERTIP_UPKEEP",
+      "source_value": "TRIGSTR_1449",
+      "resolved_text": "This Map is By Secret_Bryan of Clan MMU         http://mapmakersunited.info",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    },
+    {
+      "section": "FrameDef",
+      "key": "COLON_UPKEEP",
+      "source_value": "TRIGSTR_928",
+      "resolved_text": "I Am Legend",
+      "is_trigger_string": true,
+      "asset_kind": "text_or_identifier",
+      "asset_extracted_by_basename": null
+    }
+  ],
+  "summary": {
+    "section_count": 2,
+    "custom_skin_overrides": 12,
+    "frame_definitions": 18,
+    "trigger_string_references": 18,
+    "resolved_trigger_string_references": 18,
+    "asset_path_references": 9,
+    "extracted_custom_skin_assets": 3
+  }
+}

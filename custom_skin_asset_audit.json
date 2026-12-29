@@ -1,0 +1,70 @@
+{
+  "source": "war3mapSkin.txt and exact MPQ hash lookups in I am Legend..w3x",
+  "assets": [
+    {
+      "path": "war3mapImported\\BTNRifle Ammo.blp",
+      "status": "extracted_from_map_archive",
+      "source_format": "BLP1",
+      "browser_conversion": "assets/source_skin/BTNRifle Ammo.png",
+      "uses": [
+        "LumberIcon",
+        "AllianceLumberDisabled",
+        "AllianceLumber"
+      ]
+    },
+    {
+      "path": "Cinama.tga",
+      "status": "extracted_from_map_archive",
+      "source_format": "TGA",
+      "dimensions": [
+        100,
+        100
+      ],
+      "browser_conversion": "assets/source_skin/Cinama.png",
+      "uses": [
+        "CinematicBorder",
+        "ConsoleBackground",
+        "EscMenuBackground"
+      ],
+      "note": "Source file is a 100x100 RGB image; appearance inspected and retained without reinterpretation."
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNAbomination.blp",
+      "status": "not_found_in_map_archive",
+      "likely_origin": "Warcraft III base-game asset",
+      "uses": [
+        "GoldIcon",
+        "AllianceGoldDisabled",
+        "AllianceGold",
+        "InfoPanelIconGold"
+      ]
+    },
+    {
+      "path": "UI\\Widgets\\Console\\Human\\human-transport-slot.blp",
+      "status": "not_found_in_map_archive",
+      "likely_origin": "Warcraft III base-game UI asset",
+      "uses": [
+        "CargoBackdrop"
+      ]
+    },
+    {
+      "path": "UI\\Widgets\\Console\\Human\\human-unitqueue-border.blp",
+      "status": "not_found_in_map_archive",
+      "likely_origin": "Warcraft III base-game UI asset",
+      "uses": [
+        "BuildQueueBackdrop"
+      ]
+    }
+  ],
+  "browser_ui_conversion": {
+    "status": "implemented",
+    "source_labels": [
+      "Ammo:",
+      "Ammo Can Be Replenished From Ammo Boxes.",
+      "Zombies Killed:",
+      "The More Kills you Have the better ranks you get."
+    ],
+    "source_icon": "BTNRifle Ammo.blp converted to PNG for browser use",
+    "notes": "The existing field build mechanics remain provisional; this HUD conversion reproduces source-defined labels/icon semantics only."
+  }
+}
