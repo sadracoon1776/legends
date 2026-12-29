@@ -107,3 +107,11 @@ Coordinates are the original JASS rectangle bounds in Warcraft world coordinates
 **Browser conversion:** Story mode renders both source entities at the exact translated placements, records a shared random move-order target in the translated `Rect_048` bounds, and adds 200 points to a Story XP ledger after 7.3 seconds, preserving the source action's post-order dialogue delays. This is an explicit single-player adaptation, not the original multiplayer group award.
 
 **Still pending:** actual NPC locomotion (base movement speeds are inherited and were not recovered), source hero/squad XP and level semantics, Robert's death/health rules, and the night-protection/dawn phase.
+
+## Mission 3 — dawn event and School_2 objective
+
+**Source-confirmed:** startup JASS enables time-of-day and sets it to 08:00 at line 5560. `InitTrig_Mission_3` registers `TriggerRegisterGameStateEventTimeOfDay` at 06:00. Its condition is Robert life >= 1.0. Success awards 500 + `udg_ExpBoost` XP; source difficulty selection sets the bonus to Easy 0, Medium 500, Hard 2,000, Legendary 4,000. After dialogue intervals, it pings `gg_rct_School_2`, sets the objective to “Locate The Survivors That Are Sending Out The Distress Call”, makes Robert invulnerable, disables `gg_trg_Prevent`, enables `gg_trg_Lvl_2`, and opens `DTg5_0576`, `DTg7_0810`, and `DTg7_0577`.
+
+**Browser conversion:** the 08:00-to-06:00 interval is mapped to 275 seconds on the existing 300-second browser day. The source XP difficulty values are used; the success dialogue delays are represented; the School_2 region is included in the runtime region catalog; the three named gates open; and Robert receives an invulnerable flag. This is a single-player Story XP ledger rather than the original group-wide hero XP distribution.
+
+**Still pending:** Robert's real alive/dead state and the failure branch (the recovered unit stats and a browser damage/death loop are not yet available), `gg_trg_Lvl_2` effects, and `gg_trg_Prevent` effects. The source event condition is retained as an explicit limitation rather than claimed as full survival parity.

@@ -67,5 +67,61 @@
     "source_xp_award": 200,
     "xp_semantics": "AddHeroXPSwapped(200, GetEnumUnit(), false) for every unit in the playable map rect whose owner is not Player(11).",
     "single_player_adaptation": "The browser records a 200-point Story XP ledger award to the player; it does not yet map Warcraft hero levels, squad members, or all eligible source units."
+  },
+  "mission_3": {
+    "source_function": "Trig_Mission_3_Actions",
+    "source_line": 9401,
+    "initializer_line": 9453,
+    "event_api": "TriggerRegisterGameStateEventTimeOfDay",
+    "event_time_of_day": 6,
+    "map_start_time_of_day": 8,
+    "map_time_scale_percent": 100,
+    "browser_day_cycle_seconds": 300,
+    "browser_event_elapsed_seconds": 275,
+    "success_condition": "GetUnitStateSwap(UNIT_STATE_LIFE, gg_unit_nenf_0009) >= 1.00",
+    "xp_base": 500,
+    "difficulty_xp_boost": {
+      "easy": 0,
+      "medium": 500,
+      "hard": 2000,
+      "legendary": 4000
+    },
+    "source_xp_formula": "500 + udg_ExpBoost",
+    "source_difficulty_values_jass_lines": [
+      6292,
+      6303,
+      6314,
+      6325
+    ],
+    "post_xp_delays_seconds": [
+      10,
+      170,
+      5
+    ],
+    "success_dialogue": {
+      "mission_success": "Mission Success.",
+      "next_mission_delay": "You will be reciving your next mission is 180 seconds. Go search for supplies.",
+      "school_distress": "The High School Was Over Run With The Infection but We have been getting a Distress Call From inside the School.",
+      "next_objective": "Locate The Survivors That Are Sending Out The Distress Call."
+    },
+    "source_gate_refs": [
+      "DTg5_0576",
+      "DTg7_0810",
+      "DTg7_0577"
+    ],
+    "source_gate_action": "ModifyGateBJ(bj_GATEOPERATION_OPEN, gate)",
+    "source_robert_action": "SetUnitInvulnerable(gg_unit_nenf_0009,true)",
+    "school_region": "gg_rct_School_2",
+    "school_browser_bounds": [
+      17792,
+      8992,
+      18400,
+      9536
+    ],
+    "single_player_adaptation": "500 + source difficulty bonus is added to the single-player Story XP ledger. The original source awards XP to eligible units in the playable map rectangle; squad/hero XP semantics are not implemented.",
+    "limitations": [
+      "Robert has no recovered base life/armor/attack stats and no browser damage/death loop; the alive/failure branch is not yet playable.",
+      "The source gg_trg_Lvl_2 enable and gg_trg_Prevent disable are recorded but their dependent gameplay is not ported."
+    ]
   }
 }

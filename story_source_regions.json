@@ -43,8 +43,26 @@
       ],
       "jass_line": 3218,
       "trigger": "InitTrig_Mission_2"
+    },
+    {
+      "key": "school2",
+      "jass_id": "gg_rct_School_2",
+      "source_bounds": [
+        1408,
+        -7392,
+        2016,
+        -6848
+      ],
+      "browser_bounds": [
+        17792,
+        8992,
+        18400,
+        9536
+      ],
+      "jass_line": 3221,
+      "trigger": "InitTrig_Mission_3"
     }
   ],
   "source_status": "Coordinates transcribed from original war3map.j; mission event and entity references cross-checked against mission_trigger_catalog.json.",
-  "runtime_status": "First two mission region events are active in Story mode. Robert and dog unit actions, XP, protection, and later campaign logic are not yet implemented."
+  "runtime_status": "Drop Zone and Robert mission region events, Robert/Sam source placements and order, and the School_2 dawn objective/ping region are integrated. Mission 3 success actions are partially converted; Robert death/failure, actual NPC combat/locomotion, multiplayer XP, and the level-2 trigger remain pending."
 }

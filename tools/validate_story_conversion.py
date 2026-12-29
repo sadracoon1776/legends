@@ -57,5 +57,24 @@ assert "for(const a of storyActors)a.orderTarget={...storyOrderTarget}" in game
 assert "storyXp+=SOURCE_STORY_UNITS.mission_2_order.source_xp_award" in game
 assert "kind:'story-actor'" in game
 assert "The source trigger also orders Robert and the dog and awards 200 XP." not in game
+assert runtime["school2"]["source"] == "gg_rct_School_2"
+assert runtime["school2"]["sourceBounds"] == [1408, -7392, 2016, -6848]
+assert runtime["school2"]["x1"] == 17792 and runtime["school2"]["y1"] == 8992
+assert runtime["school2"]["x2"] == 18400 and runtime["school2"]["y2"] == 9536
+assert runtime_units["mission_3"]["event_time_of_day"] == 6.0
+assert runtime_units["mission_3"]["map_start_time_of_day"] == 8.0
+assert runtime_units["mission_3"]["browser_event_elapsed_seconds"] == 275
+assert runtime_units["mission_3"]["xp_base"] == 500
+assert runtime_units["mission_3"]["difficulty_xp_boost"] == {"easy": 0, "medium": 500, "hard": 2000, "legendary": 4000}
+assert runtime_units["mission_3"]["source_gate_refs"] == ["DTg5_0576", "DTg7_0810", "DTg7_0577"]
+for gate_id in runtime_units["mission_3"]["source_gate_refs"]:
+    assert "id:\'" + gate_id + "\'" in game, f"Mission 3 gate placement missing: {gate_id}"
+assert "storyExpBoost=({easy:0,medium:500,hard:2000,legendary:4000})" in game
+assert "elapsed>=mission.browser_event_elapsed_seconds" in game
+assert "storyXp+=mission.xp_base+storyExpBoost" in game
+assert "storySchoolPinged=true" in game
+assert "if(gate)gate.open=true" in game
+assert "robert.invulnerable=true" in game
+assert "storyStage=5" in game
 assert "if(gameMode==='story'){toast('Story objectives advance when you enter the original mission regions.');return}" in game
-print("Validated Story mode against 16 source triggers, 2 mission rectangles, Robert/Sam placements, move-order target, and 200 XP ledger.")
+print("Validated Story mode against 16 source triggers, 3 mission rectangles, Robert/Sam placements, shared move order, 200 XP, Mission 3 dawn timing, difficulty XP, gates, and School_2 objective.")
