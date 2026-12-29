@@ -540,7 +540,7 @@ jass_start = next(i for i, line in enumerate(jass_lines) if "function CreateUnit
 jass_end = next(i for i in range(jass_start + 1, len(jass_lines)) if jass_lines[i].strip() == "endfunction")
 jass_function = jass_lines[jass_start:jass_end + 1]
 assert "local player p=Player(11)" in jass_function
-pattern7 = re.compile(r"set (gg_unit_emtg_\\d+|u)=CreateUnit\\(p,'emtg',(-?\\d+(?:\\.\\d+)?),(-?\\d+(?:\\.\\d+)?),(-?\\d+(?:\\.\\d+)?)\\)")
+pattern7 = re.compile(r"set (gg_unit_emtg_\d+|u)=CreateUnit\(p,'emtg',(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)\)")
 parsed7 = []
 for offset, line in enumerate(jass_function, start=jass_start + 1):
     match = pattern7.search(line)
