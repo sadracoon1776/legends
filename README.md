@@ -36,7 +36,7 @@ The root retains recovered audit reports, structured source catalogs, and ZIP sn
 
 ## Controls
 
-WASD move/drive · Mouse aim · Click fire · R reload · Shift sprint · E interact/search · F enter/exit vehicle · J quest journal · Esc pause · C source archive (in the preserved archive-bearing build).
+WASD move/drive · Mouse aim · Click fire · R reload · Shift sprint · E interact/search · F enter/exit vehicle · J quest journal · Esc pause · C compact archive notice; use OPEN FULL SOURCE ARCHIVE for the complete 162-record archive.
 
 ## Development notes
 
