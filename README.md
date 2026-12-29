@@ -18,7 +18,7 @@ Use **OPEN FULL SOURCE ARCHIVE** on the active game's title screen to open the p
 The active build includes:
 - A 2.5D angled/diamond-overhead presentation.
 - Original source terrain and 6,063 recovered doodad placements.
-- A partially ported Last Stand mode and source-grounded Survival Level 3/4 waves (six original regions, night-only 60-second checks, and the 860-second Level 4 transition).
+- A partially ported Last Stand mode and source-grounded Survival Level 3/4 waves (six original regions, night-only 60-second checks, one-second group sequencing, and the 860-second Level 4 transition).
 - Five source weapon slots and ammunition/reload handling.
 - Source-derived gate destructibles and infected data.
 - The source-confirmed infected kill bounty: +1 gold for each infected killed, displayed in the HUD.

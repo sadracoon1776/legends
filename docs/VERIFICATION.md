@@ -31,15 +31,9 @@ The suite also contains environment-specific absolute paths for the original map
 - Full browser play-through remains unverified.
 
 
-## Gameplay conversion — Night survival source alignment
+## Superseded Survival interpretation
 
-- Replaced the incorrectly reused Story campaign Level 3/4 wave composition with the source `Night` trigger behavior (`war3map.j` lines 8702–8767): 60-second periodic check, night-only, six groups of `6 * udg_ModeX` `nzom` units.
-- Ported all six spawn-region centers from `CreateRegions()`: Zombies_Spawn1, Church, Street_Corner, Zombie_Spawn_2, In_Building, and Zombie_Spawn3. Applied the documented map-center offset (+16,384 on each axis).
-- Added the source difficulty mapping: Easy/Medium = ModeX 1; Hard/Legendary = ModeX 2.
-- Added deterministic local collision spacing around each source center; this is a browser adaptation, not a recovered Warcraft placement algorithm.
-- Corrected Last Stand spawn dispersion and gate target selection.
-- Automated JavaScript syntax and browser execution checks are pending for this revision.
-
+- An initial implementation mapped the standalone `Night` trigger to Survival. This was corrected after tracing the mode-selection actions: Survival disables `Night` and enables `Lvl_3`, then `Lvl_4` after 860 seconds. The corrected behavior is described below.
 
 ## Survival mode-selection correction
 
