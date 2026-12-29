@@ -47,6 +47,8 @@ jobs:
           assert "infectedBlinkClock=25" in game
           assert "Math.hypot(z.x-player.x,z.y-player.y)<=1000" in game
           assert "const NIGHT_SPAWN_POINTS=[" in game
+          assert "{name:'Zombies Spawn 1',x:7680,y:27760}" in game
+          assert "[7680,27760]" in game
           assert "nightSpawnClock=60" in game
           assert "const count=6*survivalModeX" in game
           assert "return t>=.75||t<=.25" in game
