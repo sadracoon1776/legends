@@ -84,6 +84,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `docs/PROJECT_LAYOUT.md` | Repository architecture | Keep |
 | `docs/SOURCE_INTEGRATION_INDEX.md` | Source-to-game integration record | Keep |
 | `docs/VERIFICATION.md` | Static and runtime verification record | Keep |
+| `docs/FILE_INTEGRATION_MATRIX.md` | Complete tracked-file inventory and integration/deletion decisions | Keep; this audit is the consolidation ledger |
 | `.github/workflows/validate-game.yml` | CI validation of entry points, scripts, and source integrations | Keep |
 
 ## Consolidation and deletion results
