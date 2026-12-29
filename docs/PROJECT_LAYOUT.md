@@ -1,18 +1,19 @@
 # Repository layout and consolidation
 
-## Canonical game
+## Active game
 
 | Path | Role |
 |---|---|
-| `index.html` | Browser-hosting entry point; identical to the standalone game file |
-| `I_Am_Legend.html` | Canonical named, self-contained game build |
+| `index.html` | Browser-hosting entry point; identical to the active standalone game file |
+| `I_Am_Legend.html` | Active, self-contained HTML5 game build |
+| `I_Am_Legend_Source_Archive.html` | Preserved previous archive-bearing build with the full 162-record offline source archive |
 | `SOURCE_STATUS.md` | Detailed source extraction and conversion status |
 
-Both HTML paths point to the same Git blob in this revision, so the hosting alias does not create a second stored copy of the game.
+The active `index.html` and `I_Am_Legend.html` files point to the same Git blob. The full archive-bearing artifact is kept separately so the playable build does not carry a second multi-megabyte copy of source records in its runtime payload. The active title screen links directly to the preserved archive-bearing build.
 
 ## Source evidence and conversion records
 
-The repository root retains the previously recovered structured catalogs, JSON/CSV source exports, audit reports, and preview images. These are retained in place for backwards compatibility with existing links and build scripts. The in-game offline Source Archive also embeds the consolidated source record set.
+The repository root retains the previously recovered structured catalogs, JSON/CSV source exports, audit reports, and preview images. These are retained in place for backwards compatibility with existing links and build scripts. The full archive-bearing HTML contains the original map archive and consolidated 162-record source collection.
 
 The `I_Am_Legend_*_Build.zip` files are historical snapshots and audit bundles. They are not separate game launchers and should not be treated as the current canonical build.
 
@@ -22,4 +23,4 @@ The `I_Am_Legend_*_Build.zip` files are historical snapshots and audit bundles. 
 2. Source-derived behavior must be labelled separately from provisional browser behavior.
 3. Missing models, unresolved rawcodes, and unverified trigger behavior must remain explicitly unresolved until validated.
 4. The target is a standalone HTML5 game that reproduces the I Am Legend experience—not a Warcraft III runtime or platform clone.
-5. Keep the game self-contained as one HTML file unless a browser capability makes a single-file build impractical.
+5. Keep the active game self-contained as one HTML file; keep the historical source archive as a separate preserved artifact.
