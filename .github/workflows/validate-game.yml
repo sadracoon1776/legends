@@ -39,6 +39,15 @@ jobs:
           assert "const SOURCE_PLAYER_START={x:13632,y:17024,sourceRaw:{x:-2752,y:640},translation:16384}" in game
           assert "player={x:SOURCE_PLAYER_START.x,y:SOURCE_PLAYER_START.y" in game
           assert "const SOURCE_AMMO_BOXES_RAW=" in game
+          match_items = re.search(r"const SOURCE_STATIC_ITEMS_RAW=(\[.*?\]);", game)
+          assert match_items, "Source static item placements missing"
+          source_items = json.loads(match_items.group(1))
+          assert len(source_items) == 164, len(source_items)
+          assert all(item[0] != "I00C" for item in source_items)
+          assert "const SOURCE_ITEM_NAMES=" in game
+          assert "type:'source-item',sourceRawcode:rawcode" in game
+          assert "E — INSPECT '+nearLoot().sourceName.toUpperCase()" in game
+          assert "SOURCE ITEM · '+l.sourceName+' · EFFECT NOT YET PORTED" in game
           assert game.count("sourceRawcode:'I00C'") == 1
           assert "sourceName:'Ammo Box',sourceBaseRawcode:'pghe',sourceIcon:'BTNRifle Ammo.png'" in game
           assert "E — PICK UP AMMO BOX" in game
