@@ -92,7 +92,7 @@ The tracked tree has one exact duplicate-content group: `index.html` and `I_Am_L
 
 Earlier committed cleanup already removed superseded generated HTML reports, old packaged snapshots, redundant placement exports, the flattened object catalog, duplicate images, obsolete random-spawn code, unrelated artifacts, and the now-consolidated `docs/PROJECT_LAYOUT.md` summary. Those deletions are recorded in the commit history and integration documentation.
 
-No other current file is safe to delete merely because some of its contents have been used. The remaining machine-readable source records, audits, images, and extraction diagnostics support unfinished Story, Death Match, pathing/collision, object/model, infected lifecycle, vehicle/weapon, buff, upgrade, and progression work. The 164 additional static item placements are represented in the runtime, but their item effects remain unported. The canonical archive/workbench preserve recovery options, while the top-level structured files keep active conversion and review practical.
+No other current file is safe to delete merely because some of its contents have been used. The remaining machine-readable source records, audits, images, and extraction diagnostics support unfinished Story, Death Match, pathing/collision, object/model, infected lifecycle, vehicle/weapon, buff, upgrade, and progression work. The 164 additional static item placements are represented in the runtime: 43 source weapon pickups now equip browser weapons through source-trigger mappings, while 121 remain inspectable pending effects. The canonical archive/workbench preserve recovery options, while the top-level structured files keep active conversion and review practical.
 
 
 ### Consolidated repository architecture and preservation rules
