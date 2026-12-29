@@ -182,7 +182,7 @@ assert "arrival.no_survivors_branch.delay_seconds" in game
 assert "storyMission7Enabled=true" in game
 assert "storyMission6ArrivalState=null;storyMission7Enabled=false" in game
 assert "pendingUntilUnitsAreSimulated:true" in game
-assert "Mission 7 is enabled by the resolved Mission 6 survivor branch" in game
+assert "Mission 7 is enabled by the resolved Mission 6 survivor branch" not in game
 assert "Mission 7 awaits the verified extraction outcome" in game
 
 # The branch evaluator must preserve the source gate: only a non-enemy hmtt
