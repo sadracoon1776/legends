@@ -70,6 +70,9 @@ jobs:
           PY
       - name: Render MDX models with explicit missing-texture fallbacks
         run: npm run --prefix tools/model-catalog test:viewer
+
+      - name: Smoke-test standalone game modes in Chromium
+        run: npm run --prefix tools/model-catalog test:game
       - name: Verify clean MDX geometry names and structural classification
         run: python3 tests/test_anonymous_asset_recovery.py
       - name: Generate verified source pathing payload
