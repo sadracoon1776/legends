@@ -48,6 +48,9 @@ jobs:
           assert "type:'source-item',sourceRawcode:rawcode" in game
           assert "E — INSPECT '+nearLoot().sourceName.toUpperCase()" in game
           assert "SOURCE ITEM · '+l.sourceName+' · EFFECT NOT YET PORTED" in game
+          assert "const SOURCE_WEAPON_PICKUPS={I002:'shotgun',I003:'m16',I00B:'minigun',I00F:'laser',I00J:'smg'}" in game
+          assert "l.taken=true;selectWeapon(weapon)" in game
+          assert "E — EQUIP " in game
           assert game.count("sourceRawcode:'I00C'") == 1
           assert "sourceName:'Ammo Box',sourceBaseRawcode:'pghe',sourceIcon:'BTNRifle Ammo.png'" in game
           assert "E — PICK UP AMMO BOX" in game
