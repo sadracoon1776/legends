@@ -388,3 +388,42 @@ assert all(p["status"] == "external-reference-baseline; not verified against the
 assert "not treated as map-extracted" in base_context["use_policy"]
 assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
 print("Validated TFT-format metadata and externally sourced, explicitly unverified Abomination/Ghoul base-reference profiles.")
+
+
+# Source Story night-wave scheduler and time-of-day parity.
+night_base = support["night_base_trigger"]
+assert night_base["trigger"] == "gg_trg_Night" and night_base["initial_state"] == "enabled"
+assert night_base["timer_interval_seconds"] == 60
+assert night_base["time_condition"] == "GetTimeOfDay() >= 18.00 or GetTimeOfDay() <= 6.00"
+assert [g["rawcode"] for g in night_base["spawn_groups"]] == ["nzom"] * 6
+assert all(g["count"] == "6 * udg_ModeX" for g in night_base["spawn_groups"])
+assert night_base["group_delays_after_spawn_seconds"] == [1,1,0,1,1,5]
+assert support["campaign_wave_scheduler"]["timer_interval_seconds"] == 60
+assert [x["tier"] for x in support["campaign_wave_scheduler"]["progression"]] == [0,2,3,4]
+assert all(w["timer_interval_seconds"] == 60 and w["group_delays_after_spawn_seconds"] == [1,1,1,1,1,0] for w in support["campaign_wave_triggers"])
+assert "function sourceTimeOfDayMinutes()" in game
+assert "return minutes>=1080||minutes<=360" in game
+assert "function sourceStorySetCampaignWaveTier(tier)" in game
+assert "function queueStoryCampaignWave(tier)" in game
+assert "function spawnNextStoryCampaignWaveGroup()" in game
+assert "sourceStorySetCampaignWaveTier(2)" in game
+assert "storyCampaignWaveTier>=2" in game
+assert "sourceSurvivalSpawnGroup(group.rawcode,group.count,group.x,group.y,34)" in game
+assert "const SURVIVAL_FALLBACK={uabo:{hp:1175,speed:270,attack:36},ugho:{hp:340,speed:270,attack:13}}" in game
+assert "sourceAttackReferenceAverage:exact?null:st.attack" in game
+assert "provisionalStats:!exact" in game
+
+def _game_minutes(start_hour, elapsed_seconds):
+    return int(start_hour * 60 + elapsed_seconds * 4.8) % 1440
+
+def _night_at(minutes):
+    return minutes >= 18 * 60 or minutes <= 6 * 60
+
+assert not _night_at(_game_minutes(8, 0))       # Story starts at 08:00.
+assert _night_at(_game_minutes(8, 125))         # Story reaches 18:00.
+assert _night_at(_game_minutes(8, 275))         # 06:00 boundary is inclusive in source condition.
+assert not _night_at(_game_minutes(8, 276))     # Daylight resumes after 06:00.
+assert _night_at(_game_minutes(6, 0))           # Non-Story start is 06:00.
+assert _night_at(_game_minutes(6, 150))         # Non-Story reaches 18:00.
+assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
+print("Validated Story 08:00 clock, source 18:00–06:00 night window, initial Night trigger, Mission 3 transition to Lvl_2, 60-second tier timer, and six-group campaign wave queue.")

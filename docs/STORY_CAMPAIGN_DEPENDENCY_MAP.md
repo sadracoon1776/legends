@@ -294,3 +294,20 @@ For planning only, the archived Blizzard Classic unit pages provide these standa
 References: Blizzard Classic [Abomination](https://classic.battle.net/war3/undead/units/abomination.shtml) and [Ghoul](https://classic.battle.net/war3/undead/units/ghoul.shtml).
 
 These are **external reference baselines**, not values extracted from this map's object files or verified against its exact client MPQ. The Ghoul's faster movement and attack cooldown are upgrade-dependent; the unupgraded values above are retained. Average attack values are not a substitute for the underlying object-editor damage base/dice/sides fields. The browser runtime must not mark these as source-verified combat values until the original client/base-data version and relevant game constants are confirmed.
+
+
+## Story night-wave scheduler integration — 2026-12-29
+
+The Story mode source starts with gg_trg_Night enabled. Its 60-second periodic trigger creates six groups of 6 × udg_ModeX nzom at the six source spawn-region centers. Group delays after each spawn are 1, 1, 0, 1, 1, and 5 seconds. Story mode selection does not disable this trigger.
+
+Mission 3 success enables gg_trg_Lvl_2. On its next 60-second event, Lvl_2 disables gg_trg_Night and, during the source night window (18:00–06:00 inclusive), creates the six tier-2 groups from the source catalog. Each of those six groups is separated by a 1-second wait except the final group. Lvl_3 and Lvl_4 use the same 60-second timer cadence and replace the preceding tier when their respective Mission 7 and Mission 9 progression events enable them.
+
+The browser now models that progression:
+- Before Mission 3 completes, Story uses the source generic Night composition (six nzom groups).
+- At the Mission 3 completion sequence, the browser switches to tier 2; the shared 60-second clock preserves its session-start phase.
+- At night ticks after that transition, the browser builds each tier's groups directly from campaign_wave_triggers and resolves spawn centers from the source region catalog.
+- The single-player target adaptation is the controlled player in place of a random hero selected from all playable-map heroes.
+- Browser group placement is spread around the source region center to avoid exact coordinate overlap. Inherited uabo/ugho health and movement use the external TFT baseline and remain flagged provisional; attack-average references are not represented as extracted object-editor base/dice values.
+- Tier 3 and Tier 4 remain data-ready but are not activated until Mission 7 and Mission 9 source completion events are playable.
+
+The source clock is now used consistently for the HUD and night condition: Story starts at 08:00; other current modes start at 06:00; the day cycle is 300 real seconds at 4.8 in-game minutes per second. This corrects the previous elapsed-phase approximation, which shifted the night window relative to the source 18:00–06:00 condition.

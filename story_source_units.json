@@ -1798,7 +1798,16 @@
             "region": "gg_rct_Zombie_Spawn3"
           }
         ],
-        "source_status": "Source-confirmed campaign night-wave tier; udg_ModeX multiplier and inherited unit stats are not resolved here."
+        "source_status": "Source-confirmed campaign night-wave tier; udg_ModeX multiplier and inherited unit stats are not resolved here.",
+        "timer_interval_seconds": 60,
+        "group_delays_after_spawn_seconds": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
       },
       {
         "trigger": "gg_trg_Lvl_3",
@@ -1855,7 +1864,16 @@
             "region": "gg_rct_Zombie_Spawn3"
           }
         ],
-        "source_status": "Source-confirmed campaign night-wave tier; inherited unit stats and browser combat/AI remain unresolved."
+        "source_status": "Source-confirmed campaign night-wave tier; inherited unit stats and browser combat/AI remain unresolved.",
+        "timer_interval_seconds": 60,
+        "group_delays_after_spawn_seconds": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
       },
       {
         "trigger": "gg_trg_Lvl_4",
@@ -1912,7 +1930,16 @@
             "region": "gg_rct_Zombie_Spawn3"
           }
         ],
-        "source_status": "Source-confirmed campaign night-wave tier; udg_ModeX multiplier and inherited unit stats are unresolved."
+        "source_status": "Source-confirmed campaign night-wave tier; udg_ModeX multiplier and inherited unit stats are unresolved.",
+        "timer_interval_seconds": 60,
+        "group_delays_after_spawn_seconds": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
       }
     ],
     "progression_barriers": [
@@ -2420,6 +2447,103 @@
         }
       ],
       "use_policy": "These published values help identify standard TFT base-unit baselines, but they are not treated as map-extracted object fields or exact runtime verification. Do not replace unresolved object data or mark browser combat as source-verified until the original client/base MPQ version and any relevant game constants are confirmed."
+    },
+    "night_base_trigger": {
+      "trigger": "gg_trg_Night",
+      "initializer": "InitTrig_Night",
+      "source_lines": [
+        8702,
+        8767
+      ],
+      "initial_state": "enabled",
+      "timer_interval_seconds": 60,
+      "time_condition": "GetTimeOfDay() >= 18.00 or GetTimeOfDay() <= 6.00",
+      "actions": [
+        "Remove all neutral-passive guard positions.",
+        "Enable gg_trg_Sounds and play UndeadDefeat.",
+        "Create six separate nzom groups owned by Player(11), each with 6 * udg_ModeX units at the center of its source region.",
+        "Order each created group to attack a randomly selected hero in the playable map."
+      ],
+      "spawn_groups": [
+        {
+          "count": "6 * udg_ModeX",
+          "rawcode": "nzom",
+          "owner_player_slot": 11,
+          "region": "gg_rct_Zombies_Spawn1"
+        },
+        {
+          "count": "6 * udg_ModeX",
+          "rawcode": "nzom",
+          "owner_player_slot": 11,
+          "region": "gg_rct_Church"
+        },
+        {
+          "count": "6 * udg_ModeX",
+          "rawcode": "nzom",
+          "owner_player_slot": 11,
+          "region": "gg_rct_Street_Corner"
+        },
+        {
+          "count": "6 * udg_ModeX",
+          "rawcode": "nzom",
+          "owner_player_slot": 11,
+          "region": "gg_rct_Zombie_Spawn_2"
+        },
+        {
+          "count": "6 * udg_ModeX",
+          "rawcode": "nzom",
+          "owner_player_slot": 11,
+          "region": "gg_rct_In_Building"
+        },
+        {
+          "count": "6 * udg_ModeX",
+          "rawcode": "nzom",
+          "owner_player_slot": 11,
+          "region": "gg_rct_Zombie_Spawn3"
+        }
+      ],
+      "group_delays_after_spawn_seconds": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        5
+      ],
+      "disabled_by": "gg_trg_Lvl_2 action (campaign Mission 3 wave-tier transition)",
+      "source_status": "Story mode selection does not disable this trigger. It remains the initial Story night wave until the enabled Lvl_2 trigger runs and disables it."
+    },
+    "campaign_wave_scheduler": {
+      "timer_interval_seconds": 60,
+      "timer_phase": "All source night-wave tier triggers register their periodic timer events in their initializers at map startup; browser models a shared 60-second session clock. Exact Warcraft runtime timer phase was not executed.",
+      "night_window": "GetTimeOfDay() >= 18.00 or GetTimeOfDay() <= 6.00",
+      "progression": [
+        {
+          "tier": 0,
+          "trigger": "gg_trg_Night",
+          "enabled_at": "Story mode entry",
+          "disabled_by": "gg_trg_Lvl_2"
+        },
+        {
+          "tier": 2,
+          "trigger": "gg_trg_Lvl_2",
+          "enabled_by": "Mission 3 success",
+          "disabled_by": "gg_trg_Lvl_3"
+        },
+        {
+          "tier": 3,
+          "trigger": "gg_trg_Lvl_3",
+          "enabled_by": "Mission 7 success",
+          "disabled_by": "gg_trg_Lvl_4"
+        },
+        {
+          "tier": 4,
+          "trigger": "gg_trg_Lvl_4",
+          "enabled_by": "Mission 9 Parasite Sludge return",
+          "disabled_by": null
+        }
+      ],
+      "browser_status": "Tier 0 generic night waves and Tier 2 campaign waves are implemented. Tier 3 and Tier 4 are data-ready but await their source mission completion events becoming playable."
     }
   }
 }
