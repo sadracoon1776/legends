@@ -54,15 +54,18 @@ def main() -> None:
     if len(raw) < 12 or raw[:4] != b"MP3W":
         raise SystemExit("Invalid WPM payload: expected MP3W header")
     version, width, height = struct.unpack_from("<III", raw, 4)
-    flags = raw[12:]
     expected_size = width * height
+    flags = raw[12:12 + expected_size]
+    trailer = raw[12 + expected_size:]
     if version != 0:
         raise SystemExit(f"Unexpected WPM version: {version}")
     if (width, height) != (1024, 1024):
         raise SystemExit(f"Unexpected WPM dimensions: {width}x{height}")
     if len(flags) != expected_size:
+        raise SystemExit("WPM cell payload length mismatch")
+    if len(trailer) not in (0, 4):
         raise SystemExit(
-            f"WPM payload length mismatch: expected {expected_size}, found {len(flags)}"
+            f"Unexpected trailing WPM bytes: expected 0 or 4, found {len(trailer)}"
         )
 
     counts = Counter(flags)
@@ -79,6 +82,7 @@ def main() -> None:
         "width": width,
         "height": height,
         "cell_count": len(flags),
+        "opaque_trailing_bytes_hex": trailer.hex(),
         "raw_flag_counts": {
             str(value): counts[value] for value in sorted(counts)
         },
