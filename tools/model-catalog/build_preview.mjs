@@ -16,13 +16,13 @@ const result = await build({
 });
 const css = await readFile(path.join(root, "src/style.css"), "utf8");
 let html = await readFile(path.join(root, "preview.html"), "utf8");
-const cssTag = /<link\\s+rel="stylesheet"\\s+href="\\.\\/src\\/style\\.css"\\s*>/i;
-const scriptTag = /<script\\s+type="module"\\s+src="\\.\\/src\\/main\\.js"><\\/script>/i;
+const cssTag = /<link\s+rel="stylesheet"\s+href="\.\/src\/style\.css"\s*>/i;
+const scriptTag = /<script\s+type="module"\s+src="\.\/src\/main\.js"><\/script>/i;
 if (!cssTag.test(html) || !scriptTag.test(html)) {
     throw new Error("Expected source CSS/script tags were not found before inlining.");
 }
-html = html.replace(cssTag, "<style>\\n" + css + "\\n</style>");
-html = html.replace(scriptTag, "<script>\\n" + result.outputFiles[0].text + "\\n</script>");
+html = html.replace(cssTag, "<style>\n" + css + "\n</style>");
+html = html.replace(scriptTag, "<script>\n" + result.outputFiles[0].text + "\n</script>");
 if (cssTag.test(html) || scriptTag.test(html)) {
     throw new Error("Could not inline all viewer asset tags into the standalone HTML.");
 }
