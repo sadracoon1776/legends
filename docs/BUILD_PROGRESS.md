@@ -15,7 +15,7 @@ There are **8 major conversion workstreams remaining**. Several have partial imp
 
 | Area | Current integration |
 |---|---|
-| World data | Original 257 × 257 W3E terrain (66,049 vertices) and 6,063 regular W3D placements embedded in the runtime |
+| World data | Original 257 × 257 W3E terrain (66,049 vertices) and 6,063 regular W3D placements embedded; 521 source-matched custom placements now have type-specific browser silhouettes |
 | Player start | Original Player 0 start translated into browser world coordinates |
 | Modes and infected | Partial Last Stand and Survival, six night spawn regions, Day/Night cleanup, jumper behavior, House infected and stair portals |
 | Weapons | Seven browser weapon slots |
@@ -32,13 +32,19 @@ The remaining 97 of the 164 non-ammo fixed placements are inspect-only. Their so
 ## Remaining workstreams — 8
 
 1. **WPM pathing and collision — integrated; needs play-testing and navigation.** The 1024 × 1024 no-walk grid is embedded in both HTML entry points and is now consulted by player, infected, and vehicle movement through the shared collision check. The source grid's top-down Y orientation is corroborated by all 11 W3I player starts against all 11 type-2 MMP markers (maximum mismatch 6.464 on the 255-unit minimap scale). CI also checks seven source-derived walkable landmarks and four blocked map-edge cells. Interactive browser tests are still needed for doors, stairs, tight passages, infected navigation, and false-positive blocking.
-2. **World/object fidelity.** Resolve standard and custom object IDs, imported models, destructible behavior, water, shadows, and remaining terrain semantics. The current runtime embeds placements, but many model definitions are unresolved.
+2. **World/object fidelity.** The runtime now renders browser silhouettes for all 516 placements across 10 recovered custom doodad IDs and all 5 placements across 3 recovered custom destructible IDs. These are procedural 2.5D stand-ins, not recovered models; the referenced imported model files were not found in the map archive. The other 5,542 placements remain unmatched to custom definitions and may be standard Warcraft objects or unrecovered definitions. Standard-object resolution, true model assets, destructible health/state behavior, water, shadows, and remaining terrain semantics are still outstanding.
 3. **Remaining items, Tank, and vehicles.** Port verified effects for the 97 inspect-only placements; implement the two original Tank units and their ownership/acquisition rules; finish vehicle interactions. Source Tank evidence includes a 400-unit attack area and 400–500 damage, but no Tank behavior is yet integrated.
 4. **Infected AI and lifecycle.** Complete remaining infected abilities, spawn/lifecycle transitions, target behavior, and source-derived stats. Some inherited unit values and current browser AI remain provisional.
 5. **Story campaign.** Convert the 16 indexed Story triggers into playable mission progression, regions, objectives, dialogue, escorts, and win/fail conditions.
 6. **Death Match.** Port the source mode selection, respawn, scoring, and related rules. The source includes a 10-second hero respawn at a random playable-map location and a separate kill/XP trigger; these are not yet a playable browser mode.
 7. **Buffs, upgrades, ranks, and persistence.** Recover and implement source-confirmed buffs/upgrades, rank/progression, save/load, and session state. Do not infer rules from names alone.
 8. **Full verification and polish.** Browser play-throughs, movement/collision checks, balancing of provisional values, performance checks, mobile controls, and regression tests across the completed systems.
+
+## Object-definition conversion checkpoint
+
+The recovered `war3map.w3d.json` and `war3map.w3b.json` tables match 521 of the 6,063 regular placements: 516 custom doodads and 5 custom destructibles. The browser now gives the ten placed custom doodad IDs distinct silhouettes (Blood, Iron Fence, Iron Fence Corner, Torture, vette, Ford Falcon, PoliceCar, Jeep, Wall, and Farm) and renders the three custom destructible rawcodes as bridge/gate silhouettes. The source manifest preserves each custom doodad's original model path; those imported model files were not recovered from the MPQ, so the renderer is explicitly a visual approximation. The five destructible placements are B000 (base YT22; unresolved trigger-string name), B002 (Gate; 2,000 HP in the object definition), and B005 (Gate; 350 HP in the object definition). These HP fields are recorded as source metadata only; destructible damage/state transitions are not implemented. The remaining 5,542 placements are not silently classified as missing custom definitions because many may be standard Warcraft objects.
+
+CI now verifies the 6,063/521/5,542 counts, the known custom FourCC groups, and the runtime renderer hooks.
 
 ## Pathing conversion checkpoint
 
