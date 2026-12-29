@@ -1,5 +1,8 @@
 name: Validate standalone game
 
+permissions:
+  contents: write
+
 on:
   push:
     branches: [main]
@@ -11,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Generate verified source pathing payload
+        run: python3 tools/build_pathing_payload.py
       - name: Verify active entry points are identical
         run: cmp --silent index.html I_Am_Legend.html
       - name: Check executable inline JavaScript
@@ -143,6 +148,11 @@ jobs:
               assert not pathlib.Path(obsolete).exists(), f"Superseded summary remains: {obsolete}"
           print(f"Validated {len(missions)} source Story trigger records and consolidated source audit summary.")
           PY
+          assert "const SOURCE_PATHING_RLE_B64='" in game and "__SOURCE_PATHING_RLE_B64__" not in game
+          assert "function decodeSourcePathingNoWalk()" in game
+          assert "function sourcePathingCellBlocked(x,y)" in game
+          assert "function sourcePathingBlocked(x,y,r)" in game
+          assert "return sourcePathingBlocked(x,y,r)||buildings.some" in game
 
       - name: Verify original WPM pathing payload
         run: python3 tools/inspect_wpm.py
@@ -156,3 +166,16 @@ jobs:
           name: war3map-wpm-grid
           path: /tmp/war3map-pathing.bin
           retention-days: 1
+
+      - name: Commit generated pathing payload directly to main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if git diff --quiet -- I_Am_Legend.html index.html; then
+            echo "Pathing payload is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add I_Am_Legend.html index.html
+          git commit -m "game: embed validated source WPM walkability grid"
+          git push origin HEAD:main
