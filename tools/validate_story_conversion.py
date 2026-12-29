@@ -60,7 +60,7 @@ assert "storyStage===5&&!storyMission4Triggered&&sourceStoryInside('school1')" i
 assert "storyMission4HostileSpawn={...s,sourceEventRecorded:true}" in game
 assert "storyRadioPinged=true" in game
 assert "storyMission4Complete=true" in game
-assert "storyActors=Object.values(SOURCE_STORY_UNITS.actors).flatMap" in game
+assert "storyActors=Object.values(SOURCE_STORY_UNITS.actors).flatMap(v=>Array.isArray(v)?v:[v])" in game
 assert "sourceRef:a.source_ref" in game
 assert runtime_units == source_units, "Runtime Robert/Sam source data differs from source catalog"
 assert runtime_units["actors"]["robert"]["source_position"] == [-4988.8, -6029.7]
