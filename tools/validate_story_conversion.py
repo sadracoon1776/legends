@@ -56,6 +56,9 @@ assert source_units["mission_4"]["hostile_spawn"]["count"] == 12
 assert source_units["mission_4"]["hostile_spawn"]["rawcode"] == "nvil"
 assert source_units["mission_4"]["hostile_spawn"]["browser_spawn_center"] == [19536, 8272]
 assert source_units["mission_4"]["hostile_spawn"]["browser_target_center"] == [18096, 9264]
+assert source_units["mission_4"]["enabled_survivor_failure_guard"]["period_seconds"] == 10
+assert source_units["mission_4"]["enabled_survivor_failure_guard"]["condition"] == "All nine nvl2 survivor units have UNIT_STATE_LIFE == 0.00."
+assert "storyMission4FailureGuardEnabled=true" in game
 assert "storyStage===5&&!storyMission4Triggered&&sourceStoryInside('school1')" in game
 assert "storyMission4HostileSpawn={...s,sourceEventRecorded:true}" in game
 assert "storyRadioPinged=true" in game

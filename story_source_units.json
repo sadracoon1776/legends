@@ -337,11 +337,24 @@
     "radio_ping_region": "gg_rct_Radio_Tower",
     "radio_ping_duration_seconds": 100,
     "final_gate_destroy": "DTg7_0810",
-    "enabled_followup_trigger": "gg_trg_Untitled_Trigger_006",
     "limitations": [
       "Nine survivor placements/rawcodes/facings are source-confirmed; inherited stats and original models are unresolved.",
       "The 12 nvil units are source-created at the exact School_3 center and ordered to attack the School_2 center; browser actor combat, pathing, and AI are not yet implemented.",
-      "The enabled gg_trg_Untitled_Trigger_006 follow-on trigger is not yet converted."
-    ]
+      "The enabled 10-second survivor failure guard is recorded, but the all-nine-dead check and defeat action are not yet implemented because survivor health/death mechanics are pending."
+    ],
+    "enabled_survivor_failure_guard": {
+      "trigger": "gg_trg_Untitled_Trigger_006",
+      "condition_function": "Trig_Untitled_Trigger_006_Func002C",
+      "condition": "All nine nvl2 survivor units have UNIT_STATE_LIFE == 0.00.",
+      "period_seconds": 10,
+      "action_function": "Trig_Untitled_Trigger_006_Actions",
+      "action": "CustomDefeatBJ(ConvertedPlayer(GetForLoopIndexA()), TRIGSTR_1284) for loop indices 1 through 10.",
+      "source_lines": {
+        "condition": 9274,
+        "action": 9284,
+        "initializer": 9294
+      },
+      "status": "Source-confirmed enable action; browser failure check pending until survivor damage/death is implemented."
+    }
   }
 }
