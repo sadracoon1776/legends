@@ -63,7 +63,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `map_info.json` | Original map metadata | Used for source map identity and configuration | Keep |
 
 | `pathing_source_index.png` | Pathing visualization | Reference only; pathing/collision not yet ported | Keep |
-| `world_grid_alignment.json` | Terrain/pathing/placement coordinate alignment | Geometric candidate; standard MP3W flag bits documented and raw histogram CI-verified, but row/axis orientation remains unverified | Keep |
+| `world_grid_alignment.json` | Terrain/pathing/placement coordinate alignment | Standard MP3W flag bits documented and raw histogram CI-verified; top-down Y orientation corroborated by 11 player-start/minimap-marker pairs; 0x02 no-walk mask embedded in game, pending interactive play-test | Keep |
 | `world_grid_alignment_preview.png` | Alignment diagnostic image | Reference only | Keep |
 | `doodad_placement_index.png` | Placement diagnostic image | Reference only | Keep |
 | `terrain_source_index.png` | Terrain diagnostic image | Reference only | Keep |
