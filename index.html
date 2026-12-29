@@ -77,7 +77,6 @@ const SURVIVAL_LVL4=[['u000',5],['u000',5],['e001',6],['e001',6],['u004',6],['ua
 // uabo and ugho inherit base Warcraft object stats not resolved by the recovered custom-object audit.
 // Their browser stat profiles remain provisional until the inherited base data is joined.
 const SURVIVAL_FALLBACK={uabo:{hp:1100,speed:260,attack:100},ugho:{hp:400,speed:350,attack:35}};
-let survivalModeX=1;
 function sourceSurvivalSpawn(rawcode,x,y){const st=INFECTED_STATS[rawcode]||SURVIVAL_FALLBACK[rawcode];if(!st)return;infected.push({x,y,r:rawcode==='e001'?16:rawcode==='uabo'?17:13,hp:st.hp,maxHp:st.hp,speed:st.speed*.22,sourceSpeed:st.speed,sourceAttackBase:st.attack,rawcode,attack:rand(.1,.8),flash:0,provisionalStats:!INFECTED_STATS[rawcode]})}
 function sourceSurvivalSpawnGroup(rawcode,count,cx,cy,spread=34){for(let n=0;n<count;n++){const a=n*2.399963229728653,r=spread*Math.sqrt((n+.5)/count);sourceSurvivalSpawn(rawcode,cx+Math.cos(a)*r,cy+Math.sin(a)*r)}}
 function spawnSurvivalWave(){const groups=survivalPhase===3?SURVIVAL_LVL3:SURVIVAL_LVL4;let total=0;for(let g=0;g<groups.length;g++){const [rawcode,baseCount]=groups[g],count=rawcode==='u000'?5*survivalModeX:baseCount,[cx,cy]=SURVIVAL_SPAWN_POINTS[g];sourceSurvivalSpawnGroup(rawcode,count,cx,cy);total+=count}toast('SURVIVAL · LEVEL '+survivalPhase+' WAVE · '+total+' INFECTED')}
