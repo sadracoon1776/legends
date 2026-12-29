@@ -67,3 +67,11 @@ The game loads `BTNRifle Ammo.png` as the recovered original I00C Ammo Box icon 
 ## Static item placement integration
 
 CI verifies that the browser runtime embeds 164 additional fixed item placements parsed from `CreateAllItems` (excluding the 53 separately represented I00C Ammo Boxes), adds them to the world with the +16,384 coordinate translation, and labels unported items as inspectable rather than granting invented effects.
+
+
+## Source weapon pickup integration
+
+- JASS item-use handlers identify `I003` as M16, `I00J` as SMG, `I002` as Shotgun, `I00B` as Minigun, and `I00F` as Laser Gun.
+- The 43 fixed placements across those five rawcodes now equip the corresponding browser weapon and are consumed on interaction. This is an explicit browser adaptation of source item-use behavior, not a claim of Warcraft inventory or unit-morph equivalence.
+- CI checks the rawcode-to-weapon mapping, consumption/equip path, prompt, and identical HTML launch files.
+- Flamethrower (`I000`) and Sniper Rifle (`I001`) remain inspect-only until their browser weapon systems are implemented. Other item effects also remain pending.
