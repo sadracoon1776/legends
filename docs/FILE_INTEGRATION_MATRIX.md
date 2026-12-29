@@ -1,6 +1,6 @@
 # Complete repository file integration matrix
 
-Audited against the complete `main` tree (45 files before this matrix was added; 46 files after it was added, across 3 directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
+Audited against the complete `main` tree: 46 tracked files across 3 directories (49 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
 
 ## Runtime and canonical launch files
 
@@ -81,7 +81,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 |---|---|---|
 | `README.md` | Project entry point and play instructions | Keep |
 | `SOURCE_STATUS.md` | Conversion status and uncertainty ledger | Keep |
-| `docs/PROJECT_LAYOUT.md` | Repository architecture | Keep |
+| `docs/PROJECT_LAYOUT.md` | Superseded repository architecture summary | Its unique layout, preservation, and historical cleanup notes are consolidated below | Remove after this merge |
 | `docs/SOURCE_INTEGRATION_INDEX.md` | Source-to-game integration record | Keep |
 | `docs/VERIFICATION.md` | Static and runtime verification record | Keep |
 | `docs/FILE_INTEGRATION_MATRIX.md` | Complete tracked-file inventory and integration/deletion decisions | Keep; this audit is the consolidation ledger |
@@ -94,6 +94,24 @@ The tracked tree has one exact duplicate-content group: `index.html` and `I_Am_L
 Earlier committed cleanup already removed superseded generated HTML reports, old packaged snapshots, redundant placement exports, the flattened object catalog, duplicate images, obsolete random-spawn code, and unrelated artifacts. Those deletions are recorded in the commit history and integration documentation.
 
 No other current file is safe to delete merely because some of its contents have been used. The remaining machine-readable source records, audits, images, and extraction diagnostics support unfinished Story, Death Match, pathing/collision, object/model, infected lifecycle, vehicle/weapon, buff, upgrade, and progression work. The canonical archive/workbench preserve recovery options, while the top-level structured files keep active conversion and review practical.
+
+
+### Consolidated repository architecture and preservation rules
+
+- The active build is a self-contained single-file HTML5 game. `index.html` and `I_Am_Legend.html` are intentionally identical but serve different launch routes: GitHub Pages and direct standalone play.
+- The game embeds the original 257 × 257 W3E terrain grid and all 6,063 W3D placement records. The 16 recovered Story trigger records in the Quest Journal remain a source index, not an implemented Story campaign.
+- Structured JSON/CSV evidence is retained for unfinished conversion: JASS and trigger catalogs, mission/dependency records, infected and weapon audits, object definitions, map metadata, minimap markers, custom-skin records, terrain/placement exports, and diagnostic previews.
+- The flattened `source_object_catalog.csv` was removed because its 433 records are represented in the richer `source_object_manifest.json`; the auxiliary-object catalog remains because it covers separate W3H/W3Q records.
+- The canonical workbench ZIP preserves the full WPM pathing grid, object-table payloads, parser/build tools, and tests. The offline HTML archive preserves the 162-record historical collection.
+- Earlier cleanup removed generated HTML report views after their structured counterparts were retained, superseded ZIP snapshots, redundant placement exports, a stale duplicate status file, a byte-identical duplicate PNG, and an unrelated arcade build ZIP.
+
+### Source-preservation and deletion criteria
+
+1. Original map data and extracted payloads are evidence, not automatically implemented gameplay.
+2. Keep source-confirmed behavior distinct from browser adaptations, provisional values, and unresolved semantics.
+3. Do not discard structured source data while its fields or meanings remain unimplemented.
+4. The target is an independent HTML5 recreation of the I Am Legend experience; Warcraft III is only the original source container/runtime.
+5. Retain original evidence until its relevant information is integrated into the runtime or independently preserved in a canonical machine-readable archive, all consumers/tests are updated, and validation confirms that removal does not break an active dependency.
 
 ## Next merge order
 
