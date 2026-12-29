@@ -51,3 +51,14 @@ The playable scene, object placements, building functions, vehicles, infected be
 
 - The complete prior 162-record archive-bearing HTML build is preserved at `I_Am_Legend_Source_Archive.html`.
 - The active `I_Am_Legend.html` and `index.html` remain self-contained browser game files, but carry a compact archive notice instead of duplicating the multi-megabyte source archive payload. The title-screen link opens the preserved archive-bearing build.
+
+
+## Gameplay conversion — Night survival trigger and source spawn regions
+
+- Corrected the Survival port to use the recovered `Night` trigger rather than the campaign `Lvl_3`/`Lvl_4` mission triggers.
+- Source behavior: a periodic 60-second timer checks whether game time is at/after 18:00 or at/before 06:00. When night, it creates six groups of `6 * udg_ModeX` `nzom` units, one group at each named region: `Zombies_Spawn1`, `Church`, `Street_Corner`, `Zombie_Spawn_2`, `In_Building`, and `Zombie_Spawn3`.
+- Region centers were read from `CreateRegions()` in `war3map.j` and converted from map-centered JASS coordinates to the browser world by adding 16,384 to each axis.
+- Difficulty mapping from `Trig_Difficulty_Select_Actions`: Easy and Medium set `udg_ModeX=1`; Hard and Legendary set `udg_ModeX=2`. The browser menu now exposes these source difficulty labels and uses the same multiplier for Night survival.
+- Browser units are distributed in a small deterministic spiral around each exact source region center to prevent identical-position stacking. Browser movement, collision, and target selection remain adaptations.
+- Removed the prior provisional `uabo`/`ugho` Survival fallback stats and campaign Level 3/4 wave composition from the Survival mode implementation.
+- Last Stand group spawns now use source region centers with small collision spacing instead of broad random offsets. Infected targeting now switches to a surviving gate rather than continuing to attack a destroyed first gate.

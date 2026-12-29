@@ -18,7 +18,7 @@ Use **OPEN FULL SOURCE ARCHIVE** on the active game's title screen to open the p
 The active build includes:
 - A 2.5D angled/diamond-overhead presentation.
 - Original source terrain and 6,063 recovered doodad placements.
-- A partially ported Last Stand mode and Survival wave timing.
+- A partially ported Last Stand mode and source-grounded Night survival spawns (six original regions, 60-second checks, and difficulty-scaled group counts).
 - Five source weapon slots and ammunition/reload handling.
 - Source-derived gate destructibles and infected data.
 - The source-confirmed infected kill bounty: +1 gold for each infected killed, displayed in the HUD.
@@ -26,7 +26,7 @@ The active build includes:
 
 ## Important conversion boundaries
 
-This is an active conversion, not a claim of feature parity with Beta 4.3c. Some gameplay values and behaviors remain provisional. Survival spawn placement and fallback unit profiles are provisional; firing damage/timing are provisional; rawcode glyphs stand in for unavailable models. Story and Death Match are not yet fully converted. The source archive and audit records distinguish recovered facts from implemented, provisional, unresolved, and unverified behavior. Gold is currently a per-run counter; persistent economy and save/load behavior are not ported.
+This is an active conversion, not a claim of feature parity with Beta 4.3c. Some gameplay values and behaviors remain provisional. Survival spawn centers and count/timer behavior are source-derived; browser collision spacing, movement, and targeting are adaptations. Firing damage/timing are provisional; rawcode glyphs stand in for unavailable models. Story and Death Match are not yet fully converted. The source archive and audit records distinguish recovered facts from implemented, provisional, unresolved, and unverified behavior. Gold is currently a per-run counter; persistent economy and save/load behavior are not ported.
 
 See [SOURCE_STATUS.md](./SOURCE_STATUS.md) for the detailed extraction and conversion record, [docs/PROJECT_LAYOUT.md](./docs/PROJECT_LAYOUT.md) for repository organization, and [docs/VERIFICATION.md](./docs/VERIFICATION.md) for checks and known test limitations.
 
