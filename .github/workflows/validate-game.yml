@@ -65,6 +65,7 @@ jobs:
               ("recovered_model_usage_crosswalk.csv", "recovered/recovered_model_usage_crosswalk.csv"),
               ("tools/export_model_crosswalks.py", "tools/export_model_crosswalks.py"),
               ("tests/test_model_crosswalks.py", "tests/test_model_crosswalks.py"),
+              ("tests/test_reproducible_asset_bundle.py", "tests/test_reproducible_asset_bundle.py"),
           ]
           with ZipFile(bundle, "a", compression=ZIP_DEFLATED) as archive:
               existing = set(archive.namelist())
@@ -79,6 +80,9 @@ jobs:
         run: npm run --prefix tools/model-catalog test:game
       - name: Verify clean MDX geometry names and structural classification
         run: python3 tests/test_anonymous_asset_recovery.py
+
+      - name: Verify recovered asset bundle reproducibility
+        run: python3 tests/test_reproducible_asset_bundle.py
       - name: Generate verified source pathing payload
         run: python3 tools/build_pathing_payload.py
       - name: Verify active entry points are identical
