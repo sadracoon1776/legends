@@ -43,6 +43,9 @@ jobs:
           assert len(missions) == 16, len(missions)
           assert 'id="gold"' not in game and "GOLD EARNED" not in game
           assert 'id="kills"' in game and "ZOMBIES KILLED:" in game
+          assert "function sourceInfectedBlink()" in game
+          assert "infectedBlinkClock=25" in game
+          assert "Math.hypot(z.x-player.x,z.y-player.y)<=1000" in game
           assert archive.exists() and archive.stat().st_size > 6_000_000
           assert workbench.exists() and workbench.stat().st_size > 1_000_000
           print(f"Validated {len(missions)} source Story trigger records.")
