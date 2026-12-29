@@ -1,6 +1,6 @@
 # Complete repository file integration matrix
 
-Audited against the complete `main` tree: 46 tracked files across 3 directories (49 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
+Audited against the complete `main` tree: 45 tracked files across 3 directories (48 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
 
 ## Runtime and canonical launch files
 
@@ -81,7 +81,6 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 |---|---|---|
 | `README.md` | Project entry point and play instructions | Keep |
 | `SOURCE_STATUS.md` | Conversion status and uncertainty ledger | Keep |
-| `docs/PROJECT_LAYOUT.md` | Superseded repository architecture summary | Its unique layout, preservation, and historical cleanup notes are consolidated below | Remove after this merge |
 | `docs/SOURCE_INTEGRATION_INDEX.md` | Source-to-game integration record | Keep |
 | `docs/VERIFICATION.md` | Static and runtime verification record | Keep |
 | `docs/FILE_INTEGRATION_MATRIX.md` | Complete tracked-file inventory and integration/deletion decisions | Keep; this audit is the consolidation ledger |
@@ -91,7 +90,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 
 The tracked tree has one exact duplicate-content group: `index.html` and `I_Am_Legend.html`. They are deliberately retained because they are the Pages entry point and standalone game entry point, respectively.
 
-Earlier committed cleanup already removed superseded generated HTML reports, old packaged snapshots, redundant placement exports, the flattened object catalog, duplicate images, obsolete random-spawn code, and unrelated artifacts. Those deletions are recorded in the commit history and integration documentation.
+Earlier committed cleanup already removed superseded generated HTML reports, old packaged snapshots, redundant placement exports, the flattened object catalog, duplicate images, obsolete random-spawn code, unrelated artifacts, and the now-consolidated `docs/PROJECT_LAYOUT.md` summary. Those deletions are recorded in the commit history and integration documentation.
 
 No other current file is safe to delete merely because some of its contents have been used. The remaining machine-readable source records, audits, images, and extraction diagnostics support unfinished Story, Death Match, pathing/collision, object/model, infected lifecycle, vehicle/weapon, buff, upgrade, and progression work. The 164 additional static item placements are represented in the runtime, but their item effects remain unported. The canonical archive/workbench preserve recovery options, while the top-level structured files keep active conversion and review practical.
 
