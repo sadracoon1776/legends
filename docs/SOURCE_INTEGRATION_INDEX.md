@@ -15,6 +15,8 @@ This file records what has been merged into the standalone game, what remains as
 | infected_systems_audit.json / trigger catalogs | Last Stand and Survival source behavior partially implemented | AI targeting and inherited unit stats remain adaptations/provisional |
 | `gg_trg_House` and stair portal triggers | Four source portal regions now teleport between the recovered House/Lab/Rooms centers and maintain the exact up/down stair counters; at night, each occupied stair branch spawns one `u006`, blinks it into its source region, then sends it toward the source attack region after 10 seconds | Browser point-order AI is an adaptation; original Warcraft blink/order timing and multiplayer unit triggers are not runtime-equivalent |
 
+- **Night spawn coordinate correction:** `Zombies_Spawn1` is centered at source coordinates (-8,704, 11,376), translated by +16,384 to browser coordinates (7,680, 27,760). The non-wave Night spawn now matches the already-correct Survival spawn center; CI asserts both values.
+
 ## Retained as active source evidence
 
 These files are not safe to delete because their information is not fully represented in the browser runtime:
