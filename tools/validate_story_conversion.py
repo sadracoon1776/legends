@@ -78,3 +78,8 @@ assert "robert.invulnerable=true" in game
 assert "storyStage=5" in game
 assert "if(gameMode==='story'){toast('Story objectives advance when you enter the original mission regions.');return}" in game
 print("Validated Story mode against 16 source triggers, 3 mission rectangles, Robert/Sam placements, shared move order, 200 XP, Mission 3 dawn timing, difficulty XP, gates, and School_2 objective.")
+
+assert "if(gameMode==='story'){gates=sourceCreateGateInstances()}" in game
+assert "const robert=storyActors.find(a=>a.sourceRef==='gg_unit_nenf_0009')" in game
+assert "kind:'story-objective'" in game
+assert "SCHOOL DISTRESS CALL" in game
