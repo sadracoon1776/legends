@@ -8,7 +8,7 @@ The GitHub Actions workflow .github/workflows/validate-game.yml checks:
 - The active game contains the embedded source map payload and 16-record Story trigger index.
 - The duplicate GOLD HUD counter is absent; the original custom-skin “Zombies Killed” score is retained.
 - The preserved 162-record source archive and canonical source workbench remain present.
-- CI extracts the original W3X from the offline archive, decodes 77 of 89 anonymous MPQ blocks, verifies 22 model paths and 20 texture paths against exact hash/object-manifest evidence, checks 30 BLP-to-PNG conversions, and preserves 12 unresolved `0x41` blocks without guessing.
+- CI extracts the original W3X from the offline archive and decodes all 89 anonymous MPQ blocks, including the 12 former Huffman+ADPCM (`0x41`) blocks; it verifies 22 model paths, 20 texture paths, 30 BLP-to-PNG conversions, and 20 valid RIFF/WAVE files with metadata.
 
 The workflow result for the latest consolidation commit is the authoritative automated syntax result. A successful syntax check is not a full gameplay/browser play-through.
 

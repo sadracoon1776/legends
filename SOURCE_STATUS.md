@@ -4,15 +4,16 @@
 
 The original map is **I Am Legend Beta 4.3c**, stored as an MPQ v0 W3X archive. The original 2,394,841-byte map payload is preserved in the full offline archive at I_Am_Legend_Source_Archive.html. The canonical source workbench is I_Am_Legend_Source_Workbench.zip.
 
-The recovered JASS source is war3map.j (589,956 bytes; 13,789 lines; 1,128 functions and 182 trigger initializer functions). Static catalogs and audits are retained as structured JSON/CSV. The MPQ listfile is decoded and contains two paths (`scripts\\war3map.j` and `war3map.wts`). A follow-on anonymous-block recovery decoded 77 of 89 anonymous blocks, including 35 MDX models and 30 BLP1 textures; exact hash/object-manifest evidence resolves 22 model paths and 20 texture paths. All 30 BLP textures convert to PNG. Twelve blocks remain undecoded under compression mask `0x41`; the archive is not fully decoded. See `anonymous_asset_recovery.json` and `I_Am_Legend_Anonymous_Asset_Recovery.zip`.
+The recovered JASS source is war3map.j (589,956 bytes; 13,789 lines; 1,128 functions and 182 trigger initializer functions). Static catalogs and audits are retained as structured JSON/CSV. The MPQ listfile is decoded and contains two paths (`scripts\\war3map.j` and `war3map.wts`). The anonymous-block recovery now decodes all 89 of 89 anonymous blocks: 35 MDX models, 30 BLP1 textures, 20 RIFF/WAVE files, one `[Misc]` text payload, and three opaque payloads. Exact hash/object-manifest evidence resolves 22 model paths and 20 texture paths. All 30 BLP textures convert to PNG; all 20 WAVE files are preserved with numeric block IDs and parsed audio metadata. The 12 formerly failing `0x41` blocks now decode through adaptive Huffman followed by mono IMA ADPCM. No anonymous blocks remain undecoded, although many original filenames and asset-to-object mappings remain unknown. See `anonymous_asset_recovery.json` and `I_Am_Legend_Anonymous_Asset_Recovery.zip`.
 
 ## Anonymous MPQ asset recovery — 2026-12-29
 
-- Occupied MPQ blocks: 108. Nineteen are named through the listfile/standard map paths; 89 remain anonymous.
-- Seventy-seven anonymous blocks decode successfully: 35 MDX models, 30 BLP1 textures, eight RIFF payloads, one `[Misc]` text payload, and three other opaque payloads.
+- Occupied MPQ blocks: 108. Nineteen are named through the listfile/standard map paths; all 89 remaining anonymous blocks now decode.
+- Recovered payloads: 35 MDX models, 30 BLP1 textures, 20 RIFF/WAVE files, one `[Misc]` text payload, and three opaque payloads.
 - Twenty-two MDX model filenames are corroborated by exact MPQ hash-table or original object-manifest lookups. Twenty BLP texture paths are similarly corroborated through model texture records or the object manifest.
-- All 30 recovered BLP1 textures are converted to PNG previews. Raw blocks and exact-path aliases are retained in `I_Am_Legend_Anonymous_Asset_Recovery.zip`.
-- Twelve blocks still fail on compression mask `0x41`. Their names and content types are not guessed. Recovered models/textures are source assets only; they have not yet been wired to specific world placements or browser rendering.
+- All 30 recovered BLP1 textures are converted to PNG previews. All 20 WAVE files are preserved under numeric block IDs with parsed format/rate/duration metadata.
+- The 12 blocks that previously failed on compression mask `0x41` now decode using adaptive Huffman followed by mono IMA ADPCM. The Go codec is bundled under Apache-2.0 with its license and tests.
+- All anonymous payloads are decoded, but some original filenames and object-to-asset mappings remain unknown. Recovered models/textures/audio are source assets only; they have not yet been wired to world placements, sound events, or browser rendering.
 
 ## Terrain and placements
 

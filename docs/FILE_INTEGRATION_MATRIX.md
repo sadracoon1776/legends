@@ -1,6 +1,6 @@
 # Complete repository file integration matrix
 
-Audited against the complete `main` tree: 50 tracked files across 5 directories (55 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
+Audited against the complete `main` tree: 63 tracked files across 10 directories (73 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
 
 ## Runtime and canonical launch files
 
@@ -17,10 +17,10 @@ The two HTML files intentionally have identical content but distinct deployment 
 |---|---|---|---|
 | `I_Am_Legend_Source_Archive.html` | 162-record offline historical archive | Accessible from the game; source evidence is not executed | Keep as immutable historical reference |
 | `I_Am_Legend_Source_Workbench.zip` | Extracted source, parser/build tools, tests, original WPM and object data | Development source for pending conversion; includes the 1024×1024 pathing grid | Keep as canonical rebuild workbench |
-| `I_Am_Legend_Anonymous_Asset_Recovery.zip` | 77 decoded anonymous MPQ blocks, 22 hash-confirmed MDX model paths, 20 hash-confirmed BLP texture paths, PNG conversions, and recovery tools | Recovered source assets are preserved but not yet integrated into browser rendering | Keep as canonical recovered-asset bundle |
-| `anonymous_asset_recovery.json` | Block-level recovery report and source-map SHA-256 | Exact path provenance, decoded/failed block counts, and unresolved compression evidence | Keep as machine-readable recovery ledger |
+| `I_Am_Legend_Anonymous_Asset_Recovery.zip` | All 89 decoded anonymous MPQ blocks, 22 hash-confirmed MDX model paths, 20 hash-confirmed BLP texture paths, 30 PNG previews, 20 WAVE files, codec source, and recovery tools | Recovered source assets are preserved but not yet integrated into browser rendering or sound events | Keep as canonical recovered-asset bundle |
+| `anonymous_asset_recovery.json` | Block-level recovery report and source-map SHA-256 | All 89 anonymous blocks decoded; exact model/texture path evidence and 20 WAVE metadata records retained | Keep as machine-readable recovery ledger |
 
-The workbench contains the original `war3map.wpm`, the parsed `source_data/pathing.json`, object-table extracts, parsers and tests. The separate anonymous asset bundle preserves 77 additional decoded blocks and their provenance. `tools/inspect_wpm.py` now validates the WPM header, opaque extension, grid size, and raw flag histogram in CI. The row/axis coordinate model is not yet verified against live map behavior, so its data must not be treated as collision truth yet.
+The workbench contains the original `war3map.wpm`, the parsed `source_data/pathing.json`, object-table extracts, parsers and tests. The separate anonymous asset bundle preserves all 89 anonymous blocks, 20 WAVE files, converted BLP previews, and their provenance. `tools/inspect_wpm.py` now validates the WPM header, opaque extension, grid size, and raw flag histogram in CI. The row/axis coordinate model is not yet verified against live map behavior, so its data must not be treated as collision truth yet.
 
 ## Source code and build tooling
 
@@ -31,7 +31,8 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `tools/inspect_wpm.py` | Reproducible WPM payload inspector | Reads the canonical workbench ZIP and validates MP3W header, 1024 × 1024 dimensions, payload size, and raw flag histogram; does not infer axis orientation or flag semantics | Keep; CI pathing-source integrity check |
 | `tools/validate_pathing_alignment.py` | WPM row-orientation landmark validator | Cross-checks all 11 W3I player starts against all 11 type-2 minimap markers and verifies top-down Y inversion; does not claim full cell collision validation | Keep; CI geometry check |
 | `tools/build_pathing_payload.py` | WPM-to-browser collision payload builder | Extracts the validated 0x02 no-walk bit, run-length encodes the 1024 × 1024 grid, embeds it into both standalone HTML entry points, and verifies round-trip integrity | Keep; deterministic runtime data builder |
-| `tools/recover_anonymous_mpq_assets.py` | Reproducible anonymous MPQ recovery and BLP conversion | Reopens the original W3X from the offline archive, extracts anonymous blocks, resolves only hash-confirmed names, converts BLP1 textures, and emits a provenance report/bundle | Keep; source extraction and asset conversion tool |
+| `tools/recover_anonymous_mpq_assets.py` | Reproducible anonymous MPQ recovery and asset conversion | Reopens the original W3X, decodes all anonymous blocks including Huffman+ADPCM sectors, resolves only hash-confirmed names, converts BLP1 textures, indexes WAVE audio, and emits a provenance bundle | Keep; source extraction and asset conversion tool |
+| `tools/mpqcodec/` | Bundled MPQ adaptive Huffman and mono IMA ADPCM codec | Decodes the former `0x41` sectors; Go unit tests and vet run in CI; upstream Apache-2.0 license and notice are retained | Keep; required source decompression dependency |
 
 ## Gameplay and trigger evidence
 
@@ -100,7 +101,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `docs/VERIFICATION.md` | Static and runtime verification record | Keep |
 | `docs/BUILD_PROGRESS.md` | Current conversion estimate and remaining workstreams | Keep; single progress ledger |
 | `docs/FILE_INTEGRATION_MATRIX.md` | Complete tracked-file inventory and integration/deletion decisions | Keep; this audit is the consolidation ledger |
-| `tests/test_anonymous_asset_recovery.py` | Deterministic checks for the anonymous MPQ report and bundle | Verifies source hash, 77/89 decode count, 22/20 exact paths, 30 BLP conversions, and the 12 unresolved 0x41 blocks | Keep; CI regression test |
+| `tests/test_anonymous_asset_recovery.py` | Deterministic checks for the anonymous MPQ report and bundle | Verifies source hash, 89/89 decode count, 22/20 exact paths, 30 BLP conversions, and 20 valid WAVE files | Keep; CI regression test |
 | `.github/workflows/validate-game.yml` | CI validation of entry points, scripts, source integrations, and anonymous asset recovery | Keep |
 
 ## Consolidation and deletion results
