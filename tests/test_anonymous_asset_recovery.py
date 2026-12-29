@@ -79,3 +79,5 @@ assert preview_path.exists(), "standalone model previewer was not built"
 preview_html = preview_path.read_text(encoding="utf-8")
 assert '<script type="module" src="./src/main.js"></script>' not in preview_html
 assert '<link rel="stylesheet" href="./src/style.css">' not in preview_html
+assert "/*__INLINE_CSS__*/" not in preview_html
+assert "/*__INLINE_JS__*/" not in preview_html
