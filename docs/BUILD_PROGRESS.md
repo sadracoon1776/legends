@@ -111,11 +111,11 @@ Mission 4 now starts on the original hero-entry `School_1` rectangle. The nine `
 
 ## Mission 7 — infected-target source recovery
 
-The original Mission 7 trigger is a five-second periodic poll, not a player region-entry event. Its condition requires all 22 named emtg units owned by Player(11) to have zero life. Their exact source handles, rawcodes, owner, coordinates, and facings are recorded in story_source_units.json; source coordinates are translated into the browser coordinate system. The original object-table entry only renames base emtg to “Infected Human”; inherited life, armor, attack, and movement values are not recovered.
+The original Mission 7 trigger is a five-second periodic poll, not a player region-entry event. Its condition requires all 22 named emtg units owned by Player(11) to have zero life. Their exact source handles, rawcodes, owner, coordinates, and facings are recorded in story_source_units.json; source coordinates are translated into the browser coordinate system. The original object-table entry only renames base emtg to “Infected Human”; inherited life, armor, attack, and movement values are not recovered. A full parse of CreateUnitsForPlayer11 confirms 38 emtg placements total: the 22 named condition targets plus 16 additional local-handle placements that are not included in the all-dead condition.
 
 On success, the source disables the polling trigger and gg_trg_Prevent_Copy, enables gg_trg_Lvl_3, awards 9000 + udg_ExpBoost XP to eligible units, runs the source announcement/objective delays, makes DTg5_1404 and DTg5_1405 vulnerable, pings Rect_046, and enables gg_trg_Mission_8. The objective marker region Region_043 and minimap ping region Rect_046 are now in the source/runtime region catalog.
 
-**Not yet playable:** the browser does not instantiate these 22 units with recovered life/combat mechanics, so the all-dead gate is source metadata only. Six additional unnamed emtg units created in the same JASS function are not included in the 22-unit condition. The original group-wide XP semantics and dependent Level 3 / Prevent Copy triggers also remain pending.
+**Not yet playable:** the browser does not instantiate these 22 units with recovered life/combat mechanics, so the all-dead gate is source metadata only. Sixteen additional unnamed emtg units created in the same JASS function are not included in the 22-unit condition; their exact placements are now preserved separately. The original group-wide XP semantics and dependent Level 3 / Prevent Copy triggers also remain pending.
 
 ## Mission 8 — Parasite deaths and UV-light objective
 
