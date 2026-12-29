@@ -3249,5 +3249,29 @@
       ],
       "browser_status": "Tier 0 generic night waves and Tier 2 campaign waves are implemented. Tier 3 and Tier 4 are data-ready but await their source mission completion events becoming playable."
     }
+  },
+  "post_mission_10_hero_entry": {
+    "trigger": "gg_trg_Untitled_Trigger_003",
+    "source_function": "Trig_Untitled_Trigger_003_Actions",
+    "source_lines": [
+      10527,
+      10538
+    ],
+    "initializer": "InitTrig_Untitled_Trigger_003",
+    "initial_state": "disabled",
+    "event": "Any unit enters Region_055",
+    "condition": "Entering unit is a hero",
+    "teleport_region": "gg_rct_Region_056",
+    "camera": "gg_cam_Camera_009",
+    "gate_opened": "gg_dest_LTe1_2280",
+    "gate_rawcode": "LTe1",
+    "gate_source_position": [
+      14592,
+      11520
+    ],
+    "gate_facing_degrees": 90,
+    "wait_seconds": 2,
+    "move_order_region": "gg_rct_Region_057",
+    "source_status": "Trigger conditions and actions confirmed from war3map.j; camera transition is recorded but not rendered by the browser."
   }
 }
