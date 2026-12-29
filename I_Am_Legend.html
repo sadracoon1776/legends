@@ -282,9 +282,10 @@ function sourceStorySpawnMission7(){
  if(targets.length!==22||extras.length!==16){toast('MISSION 7 SPAWN BLOCKED · SOURCE ROSTER INCOMPLETE');return false}
  const spawned=[];
  for(const placement of [...targets,...extras]){
+  const before=infected.length;
   sourceSpawn('e001',placement.browser_position[0],placement.browser_position[1]);
+  if(infected.length!==before+1){infected=infected.filter(z=>!spawned.includes(z));storyMission7Targets=[];toast('MISSION 7 SPAWN BLOCKED · INFECTED PROFILE UNAVAILABLE');return false}
   const unit=infected[infected.length-1];
-  if(!unit){toast('MISSION 7 SPAWN BLOCKED · INFECTED PROFILE UNAVAILABLE');return false}
   unit.sourceRef=placement.source_ref||null;
   unit.storyMission7Target=!!placement.source_ref;
   unit.sourceFacingDegrees=placement.facing_degrees;
