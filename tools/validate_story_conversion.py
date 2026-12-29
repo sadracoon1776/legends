@@ -752,6 +752,7 @@ assert "sourceStoryMission10FollowupUpdate(dt)" in game
 assert "heroEntryRegion:'gg_rct_Region_055'" in game
 assert "teleportRegion:'gg_rct_Region_056'" in game
 assert "moveOrderRegion:'gg_rct_Region_057'" in game
+assert "enableTimer:58.3" in game
 assert "f.timer=2;f.heroEntered=true;f.teleported=true" in game
 assert "f.phase=2;f.moveOrderIssued=true;f.completed=true" in game
 print("Validated the disabled hero-entry trigger, Region_055 entry, Region_056 teleport, Camera_009/gate-open references, 2-second wait, and Region_057 move order.")
