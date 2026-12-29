@@ -91,3 +91,6 @@ Important unresolved areas:
 - Browser world positions use the established +16,384 translation. The prior random ammunition loot stream was removed; medical supply loot remains a browser-side provisional system.
 - Each source box currently awards +18 reserve as a provisional browser pickup amount. The JASS pickup trigger transfers the item's charge count, but the exact source charge value has not yet been recovered from the item table. Runtime records `sourceCharges:null` rather than claiming the amount is source-authentic.
 - CI now asserts the source placement payload and single I00C runtime integration point. Both HTML launch files must remain byte-identical.
+
+
+- **Ammo Box presentation merge:** source manifest record `war3map.w3t.json` identifies `I00C` as custom item `Ammo Box`, based on `pghe`, with original icon asset `war3mapImported\\BTNRifle Ammo.blp`. The runtime now tags source boxes with that identity, renders them distinctly, and uses a dedicated pickup prompt. Their +18 reserve value remains provisional pending item charge verification.
