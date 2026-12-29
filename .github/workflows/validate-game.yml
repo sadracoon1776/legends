@@ -48,9 +48,12 @@ jobs:
           source_weapon_counts = Counter(item[0] for item in source_items)
           assert {k: source_weapon_counts[k] for k in ("I002","I003","I00B","I00F","I00J")} == {"I002":8,"I003":7,"I00B":7,"I00F":10,"I00J":11}
           assert "const SOURCE_ITEM_NAMES=" in game
+          assert "const SOURCE_ITEM_CATALOG=" in game
+          assert all(code in game for code in ("I004","I005","I007","I008","I009","I00A","I00D","I00G","I00H","I00I","I00K"))
           assert "type:'source-item',sourceRawcode:rawcode" in game
+          assert "const meta=SOURCE_ITEM_CATALOG[l.sourceRawcode]" in game
+          assert "meta?.description" in game and "meta?.base" in game
           assert "E — INSPECT '+nearLoot().sourceName.toUpperCase()" in game
-          assert "SOURCE ITEM · '+l.sourceName+' · EFFECT NOT YET PORTED" in game
           assert "l.taken=true;selectWeapon(weapon)" in game
           assert "function sourceSpawnAmmoBox(x,y)" in game
           assert "if(l.sourceRawcode==='I00E')" in game
