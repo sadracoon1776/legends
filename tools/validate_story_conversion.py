@@ -293,3 +293,16 @@ assert len(support["elevators"]) == 3
 assert support["global_ui_trigger"]["classification"].startswith("Global UI")
 assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
 print("Validated Story-mode entry caller, three campaign night-wave tiers, three progression barriers, 25 support regions, sewer transit/spawn controls, elevators, and Story multiboard scope.")
+
+
+expected_source_lines = {
+    "elevator1":3205,"elevator2":3206,"elevator3":3207,
+    "sewageStart":3232,"sewageEnter":3233,"sewerEntryA":3234,"sewerEntryB":3235,
+    "sewerSpawnA":3236,"sewerSpawnB":3237,"sewerSpawnC":3238,"sewerExit":3239,
+    "region085":3281,"region086":3282,"region087":3283,"region088":3284,
+    "region094":3290,"region095":3291,"region096":3292,"region097":3293,
+    "zombiesSpawn1":3200,"church":3203,"streetCorner":3202,"zombieSpawn2":3201,
+    "inBuilding":3215,"zombieSpawn3":3216
+}
+for record in regions["regions"][-25:]:
+    assert record["jass_line"] == expected_source_lines[record["key"]], f"Source line mismatch for {record['key']}"

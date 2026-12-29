@@ -554,7 +554,7 @@
         21184,
         16640
       ],
-      "jass_line": 3205,
+      "jass_line": 3206,
       "trigger": "InitTrig_Elevator_2",
       "role": "One-shot elevator activation; entering unit changes gg_dest_DTrx_1773 height to 3."
     },
@@ -573,7 +573,7 @@
         21536,
         16640
       ],
-      "jass_line": 3205,
+      "jass_line": 3207,
       "trigger": "InitTrig_Elevator_3",
       "role": "One-shot elevator activation; entering unit changes gg_dest_DTrx_1772 height to 3."
     },
@@ -611,7 +611,7 @@
         29952,
         22848
       ],
-      "jass_line": 3232,
+      "jass_line": 3233,
       "trigger": "InitTrig_Sewer",
       "role": "Destination center for units entering Rect_037 or Rect_038."
     },
@@ -630,7 +630,7 @@
         26720,
         19232
       ],
-      "jass_line": 3232,
+      "jass_line": 3234,
       "trigger": "InitTrig_Sewer",
       "role": "Any entering unit is moved to the center of Sewage_Enter."
     },
@@ -649,7 +649,7 @@
         26720,
         18784
       ],
-      "jass_line": 3232,
+      "jass_line": 3235,
       "trigger": "InitTrig_Sewer",
       "role": "Any entering unit is moved to the center of Sewage_Enter."
     },
@@ -668,7 +668,7 @@
         31840,
         18016
       ],
-      "jass_line": 3232,
+      "jass_line": 3236,
       "trigger": "InitTrig_Sewer_Spawns",
       "role": "Periodic spawn center for five Player(11) nzom units."
     },
@@ -687,7 +687,7 @@
         31904,
         16256
       ],
-      "jass_line": 3232,
+      "jass_line": 3237,
       "trigger": "InitTrig_Sewer_Spawns",
       "role": "Periodic spawn center for five Player(11) uabo units."
     },
@@ -706,7 +706,7 @@
         31872,
         23584
       ],
-      "jass_line": 3232,
+      "jass_line": 3238,
       "trigger": "InitTrig_Sewer_Spawns",
       "role": "Periodic spawn center for five Player(11) ugho units."
     },
@@ -725,7 +725,7 @@
         30016,
         23232
       ],
-      "jass_line": 3232,
+      "jass_line": 3239,
       "trigger": "InitTrig_Sewer_Spawn_Stop",
       "role": "A non-Player(11) entrant disables sewer spawns and is moved to Region_043."
     },
@@ -744,7 +744,7 @@
         18080,
         8288
       ],
-      "jass_line": 3290,
+      "jass_line": 3281,
       "trigger": "InitTrig_Prevent",
       "role": "Hero-only progression barrier; sends entrant to Region_088 until disabled."
     },
@@ -763,7 +763,7 @@
         20032,
         8576
       ],
-      "jass_line": 3290,
+      "jass_line": 3282,
       "trigger": "InitTrig_Prevent",
       "role": "Hero-only progression barrier; sends entrant to Region_088 until disabled."
     },
@@ -782,7 +782,7 @@
         18784,
         10304
       ],
-      "jass_line": 3290,
+      "jass_line": 3283,
       "trigger": "InitTrig_Prevent",
       "role": "Hero-only progression barrier; sends entrant to Region_088 until disabled."
     },
@@ -801,7 +801,7 @@
         17568,
         11136
       ],
-      "jass_line": 3290,
+      "jass_line": 3284,
       "trigger": "InitTrig_Prevent",
       "role": "Teleport destination for the three Region_085–087 barriers."
     },
@@ -839,7 +839,7 @@
         26816,
         20128
       ],
-      "jass_line": 3290,
+      "jass_line": 3291,
       "trigger": "InitTrig_Prevent_Copy",
       "role": "Hero-only progression barrier; sends entrant to Region_097 until disabled."
     },
@@ -858,7 +858,7 @@
         26816,
         21408
       ],
-      "jass_line": 3290,
+      "jass_line": 3292,
       "trigger": "InitTrig_Prevent_Copy",
       "role": "Hero-only progression barrier; sends entrant to Region_097 until disabled."
     },
@@ -877,7 +877,7 @@
         26304,
         19584
       ],
-      "jass_line": 3290,
+      "jass_line": 3293,
       "trigger": "InitTrig_Prevent_Copy",
       "role": "Teleport destination for Region_095 and Region_096 barriers."
     },
@@ -915,7 +915,7 @@
         2400,
         10912
       ],
-      "jass_line": 3200,
+      "jass_line": 3203,
       "trigger": "InitTrig_Lvl_2; InitTrig_Lvl_3; InitTrig_Lvl_4",
       "role": "Source location for campaign night-wave groups."
     },
@@ -934,7 +934,7 @@
         17120,
         25920
       ],
-      "jass_line": 3200,
+      "jass_line": 3202,
       "trigger": "InitTrig_Lvl_2; InitTrig_Lvl_3; InitTrig_Lvl_4",
       "role": "Source location for campaign night-wave groups."
     },
@@ -953,7 +953,7 @@
         21408,
         1408
       ],
-      "jass_line": 3200,
+      "jass_line": 3201,
       "trigger": "InitTrig_Lvl_2; InitTrig_Lvl_3; InitTrig_Lvl_4",
       "role": "Source location for campaign night-wave groups."
     },
@@ -972,7 +972,7 @@
         22432,
         13632
       ],
-      "jass_line": 3200,
+      "jass_line": 3215,
       "trigger": "InitTrig_Lvl_2; InitTrig_Lvl_3; InitTrig_Lvl_4",
       "role": "Source location for campaign night-wave groups."
     },
@@ -991,7 +991,7 @@
         5344,
         8544
       ],
-      "jass_line": 3200,
+      "jass_line": 3216,
       "trigger": "InitTrig_Lvl_2; InitTrig_Lvl_3; InitTrig_Lvl_4",
       "role": "Source location for campaign night-wave groups."
     }
