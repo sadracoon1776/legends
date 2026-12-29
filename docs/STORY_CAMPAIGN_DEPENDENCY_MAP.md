@@ -144,3 +144,13 @@ The browser now uses the exact `School_1`, `School_3`, `School_2`, and `Radio_To
 On success, the source disables the polling trigger and gg_trg_Prevent_Copy, enables gg_trg_Lvl_3, awards 9000 + udg_ExpBoost XP to each eligible unit in the playable map rectangle, follows the source announcement delays, makes DTg5_1404 and DTg5_1405 vulnerable, pings gg_rct_Rect_046, and enables gg_trg_Mission_8. The objective marker rectangle gg_rct_Region_043 and minimap ping rectangle gg_rct_Rect_046 are now included in the source/runtime region catalog.
 
 **Browser status:** source metadata and validation are integrated. The browser does not yet instantiate the 22 infected units with source-accurate life, damage, or death behavior, so the all-dead condition is not represented as a playable trigger. The original group-wide XP semantics and dependent Level 3 / Prevent Copy trigger effects remain pending.
+
+## Mission 8 — Parasite and sewer UV lights
+
+**Source-confirmed:** Mission 7 enables `InitTrig_Mission_8`, which listens for death events from six exact Player(11) `h003` Parasite units. All six must have `UNIT_STATE_LIFE == 0.00`. Their rawcodes, handles, source placements/facings, translated browser positions, and custom object data are recorded in `story_source_units.json`. `h003` is a custom `hpea` variant named Parasite with the SludgeMonster model; inherited combat statistics remain unresolved.
+
+The success action awards `10000 + udg_ExpBoost` XP to eligible units, performs the source announcement delays, creates four `I00K` Ultra-Voilet Light items at the center of `Region_104`, pings that region, and enables `InitTrig_Mission___8`. A non-enemy unit entering `Region_104` changes the objective to carrying lights into the two sewer sites, enables the UV-light build trigger, and pings `Region_068` then `Region_067`.
+
+The build trigger listens for spell ability `A00Y` (“Build UV Light”) and requires at least one `h00J` (“Ultra-Violet Light”) unit in each of `Region_067` and `Region_068`. Success sets mission 9, awards `7000 + udg_ExpBoost` XP, disables `gg_trg_Prevent_Copy_2`, makes `DTg7_1403` vulnerable, and pings `Region_083`.
+
+**Browser status:** exact source unit/item/ability references, all six parasite placements, three region bounds, objective sequencing, XP formulas, and terminal actions are integrated as metadata and validator assertions. The browser does not yet implement Parasite health/death, I00K pickup/consumption, A00Y casting/build mechanics, or h00J light placement. The original multiplayer-wide XP distribution also remains pending.

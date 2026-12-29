@@ -157,3 +157,33 @@ assert mission7['destructibles_made_vulnerable'] == ['DTg5_1404', 'DTg5_1405']
 assert mission7['followup_trigger'] == 'gg_trg_Mission_8'
 assert runtime_units == source_units, 'Runtime Story unit catalog differs from source catalog'
 print('Validated Mission 7 five-second polling, all 22 emtg source references and placements, XP formula, gate actions, follow-up trigger, and objective/ping regions.')
+
+# Mission 8: six Parasite deaths, four UV-light pickups, and two build sites.
+mission8 = source_units["mission_8"]
+assert mission8["event_api"] == "TriggerRegisterUnitEvent(EVENT_UNIT_DEATH)"
+assert len(mission8["registered_unit_refs"]) == 6
+assert len(mission8["condition_unit_refs"]) == 6
+assert len(source_units["mission_8_parasites"]) == 6
+assert [u["source_ref"] for u in source_units["mission_8_parasites"]] == [
+    "gg_unit_h003_0132", "gg_unit_h003_0134", "gg_unit_h003_0135",
+    "gg_unit_h003_0136", "gg_unit_h003_0196", "gg_unit_h003_0197"
+]
+assert all(u["rawcode"] == "h003" and u["base_rawcode"] == "hpea" and u["owner_player_slot"] == 11 for u in source_units["mission_8_parasites"])
+assert mission8["xp_base"] == 10000 and mission8["light_item_count"] == 4
+assert mission8["light_item_rawcode"] == "I00K" and mission8["light_item_spawn_region"] == "gg_rct_Region_104"
+assert source_units["mission_8_region_entry"]["event_region"] == "gg_rct_Region_104"
+assert source_units["mission_8_region_entry"]["ping_regions"] == ["gg_rct_Region_068", "gg_rct_Region_067"]
+lights = source_units["mission_8_lights"]
+assert lights["spell_ability_rawcode"] == "A00Y"
+assert lights["required_regions"] == ["gg_rct_Region_067", "gg_rct_Region_068"]
+assert lights["light_unit_rawcode"] == "h00J"
+assert lights["xp_base"] == 7000 and lights["destructibles_made_vulnerable"] == ["DTg7_1403"]
+for key, source_bounds, browser_bounds in [
+    ("region104", [8672, -6240, 8992, -5600], [25056, 10144, 25376, 10784]),
+    ("region067", [13760, -928, 14656, 192], [30144, 15456, 31040, 16576]),
+    ("region068", [12864, 1664, 13504, 2336], [29248, 18048, 29888, 18720]),
+]:
+    assert runtime[key]["sourceBounds"] == source_bounds
+    assert [runtime[key]["x1"], runtime[key]["y1"], runtime[key]["x2"], runtime[key]["y2"]] == browser_bounds
+assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
+print("Validated Mission 8 six Parasite death events, all-dead predicate, four I00K pickups, Region_104 transition, A00Y/two-site h00J build condition, XP, gate, and three source regions.")

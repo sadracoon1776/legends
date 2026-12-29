@@ -1053,5 +1053,276 @@
       "facing_degrees": 139.761,
       "base_stats": "Not recovered; the original-table object modification only renames emtg to Infected Human. No inherited life, armor, attack, or movement values are resolved."
     }
-  ]
+  ],
+  "mission_8_parasites": [
+    {
+      "source_ref": "gg_unit_h003_0132",
+      "rawcode": "h003",
+      "base_rawcode": "hpea",
+      "name": "Parasite",
+      "owner_player_slot": 11,
+      "source_position": [
+        9498,
+        5344.3
+      ],
+      "browser_position": [
+        25882,
+        21728.3
+      ],
+      "facing_degrees": 90,
+      "source_object_modifications": {
+        "name": "Parasite",
+        "model": "units\\creeps\\SludgeMonster\\SludgeMonster.mdl",
+        "icon": "ReplaceableTextures\\CommandButtons\\BTNSludgeCreature.blp"
+      },
+      "inherited_stats": "Not resolved. The custom h003 record inherits hpea and only overrides its name, model, tooltip, and icon."
+    },
+    {
+      "source_ref": "gg_unit_h003_0134",
+      "rawcode": "h003",
+      "base_rawcode": "hpea",
+      "name": "Parasite",
+      "owner_player_slot": 11,
+      "source_position": [
+        9874.6,
+        5313.5
+      ],
+      "browser_position": [
+        26258.6,
+        21697.5
+      ],
+      "facing_degrees": 90,
+      "source_object_modifications": {
+        "name": "Parasite",
+        "model": "units\\creeps\\SludgeMonster\\SludgeMonster.mdl",
+        "icon": "ReplaceableTextures\\CommandButtons\\BTNSludgeCreature.blp"
+      },
+      "inherited_stats": "Not resolved. The custom h003 record inherits hpea and only overrides its name, model, tooltip, and icon."
+    },
+    {
+      "source_ref": "gg_unit_h003_0135",
+      "rawcode": "h003",
+      "base_rawcode": "hpea",
+      "name": "Parasite",
+      "owner_player_slot": 11,
+      "source_position": [
+        9455.4,
+        3921.1
+      ],
+      "browser_position": [
+        25839.4,
+        20305.1
+      ],
+      "facing_degrees": 180,
+      "source_object_modifications": {
+        "name": "Parasite",
+        "model": "units\\creeps\\SludgeMonster\\SludgeMonster.mdl",
+        "icon": "ReplaceableTextures\\CommandButtons\\BTNSludgeCreature.blp"
+      },
+      "inherited_stats": "Not resolved. The custom h003 record inherits hpea and only overrides its name, model, tooltip, and icon."
+    },
+    {
+      "source_ref": "gg_unit_h003_0136",
+      "rawcode": "h003",
+      "base_rawcode": "hpea",
+      "name": "Parasite",
+      "owner_player_slot": 11,
+      "source_position": [
+        10275.3,
+        5294.9
+      ],
+      "browser_position": [
+        26659.3,
+        21678.9
+      ],
+      "facing_degrees": 90,
+      "source_object_modifications": {
+        "name": "Parasite",
+        "model": "units\\creeps\\SludgeMonster\\SludgeMonster.mdl",
+        "icon": "ReplaceableTextures\\CommandButtons\\BTNSludgeCreature.blp"
+      },
+      "inherited_stats": "Not resolved. The custom h003 record inherits hpea and only overrides its name, model, tooltip, and icon."
+    },
+    {
+      "source_ref": "gg_unit_h003_0196",
+      "rawcode": "h003",
+      "base_rawcode": "hpea",
+      "name": "Parasite",
+      "owner_player_slot": 11,
+      "source_position": [
+        10207.3,
+        3842.6
+      ],
+      "browser_position": [
+        26591.3,
+        20226.6
+      ],
+      "facing_degrees": 180,
+      "source_object_modifications": {
+        "name": "Parasite",
+        "model": "units\\creeps\\SludgeMonster\\SludgeMonster.mdl",
+        "icon": "ReplaceableTextures\\CommandButtons\\BTNSludgeCreature.blp"
+      },
+      "inherited_stats": "Not resolved. The custom h003 record inherits hpea and only overrides its name, model, tooltip, and icon."
+    },
+    {
+      "source_ref": "gg_unit_h003_0197",
+      "rawcode": "h003",
+      "base_rawcode": "hpea",
+      "name": "Parasite",
+      "owner_player_slot": 11,
+      "source_position": [
+        9931.1,
+        4481.6
+      ],
+      "browser_position": [
+        26315.1,
+        20865.6
+      ],
+      "facing_degrees": 180,
+      "source_object_modifications": {
+        "name": "Parasite",
+        "model": "units\\creeps\\SludgeMonster\\SludgeMonster.mdl",
+        "icon": "ReplaceableTextures\\CommandButtons\\BTNSludgeCreature.blp"
+      },
+      "inherited_stats": "Not resolved. The custom h003 record inherits hpea and only overrides its name, model, tooltip, and icon."
+    }
+  ],
+  "mission_8": {
+    "source_function": "Trig_Mission_8_Actions",
+    "condition_function": "Trig_Mission_8_Conditions",
+    "initializer": "InitTrig_Mission_8",
+    "source_lines": [
+      9968,
+      10042
+    ],
+    "enabled_by": "gg_trg_Mission_7",
+    "event_api": "TriggerRegisterUnitEvent(EVENT_UNIT_DEATH)",
+    "registered_unit_refs": [
+      "gg_unit_h003_0196",
+      "gg_unit_h003_0197",
+      "gg_unit_h003_0135",
+      "gg_unit_h003_0132",
+      "gg_unit_h003_0134",
+      "gg_unit_h003_0136"
+    ],
+    "condition": "All six registered Parasite units have UNIT_STATE_LIFE == 0.00.",
+    "condition_unit_refs": [
+      "gg_unit_h003_0135",
+      "gg_unit_h003_0132",
+      "gg_unit_h003_0134",
+      "gg_unit_h003_0136",
+      "gg_unit_h003_0197",
+      "gg_unit_h003_0196"
+    ],
+    "owner_player_slot": 11,
+    "rawcode": "h003",
+    "xp_base": 10000,
+    "xp_formula": "10000 + udg_ExpBoost",
+    "xp_semantics": "AddHeroXPSwapped(10000 + udg_ExpBoost, each unit in playable map rect whose owner is not Player(11)).",
+    "post_event_sequence_seconds": [
+      0.3,
+      10,
+      0.3,
+      10,
+      0.3
+    ],
+    "source_text_ids": [
+      "TRIGSTR_713",
+      "TRIGSTR_1368"
+    ],
+    "objective_text_id": "TRIGSTR_1369",
+    "light_item_rawcode": "I00K",
+    "light_item_name": "Ultra-Voilet Light",
+    "light_item_description": "Creates a UV Light",
+    "light_item_base_rawcode": "tfar",
+    "light_item_count": 4,
+    "light_item_spawn_region": "gg_rct_Region_104",
+    "light_item_spawn_mode": "Four separate CreateItemLoc calls at the exact center of Region_104 (stacked at the same coordinates).",
+    "minimap_ping_region": "gg_rct_Region_104",
+    "minimap_ping_duration_seconds": 5,
+    "followup_trigger": "gg_trg_Mission___8",
+    "source_status": "Six death events and all-six-dead condition recovered. Browser catalogues exact unit refs/placements and actions; no source-accurate Parasite life/combat loop is claimed.",
+    "limitations": [
+      "All six h003 Parasites are created for Player(11), but inherited hpea statistics and browser life/death behavior are unresolved.",
+      "The original XP action distributes hero XP to eligible units across the playable map; the browser does not yet implement that group-wide award.",
+      "Dialogue text IDs are retained because their resolved WTS strings are not available in the current extracted source catalog."
+    ]
+  },
+  "mission_8_region_entry": {
+    "source_function": "Trig_Mission___8_Actions",
+    "initializer": "InitTrig_Mission___8",
+    "source_lines": [
+      10043,
+      10076
+    ],
+    "event_api": "TriggerRegisterEnterRectSimple",
+    "event_region": "gg_rct_Region_104",
+    "condition": "GetOwningPlayer(GetEnteringUnit()) != Player(11)",
+    "actions": [
+      "DisableTrigger(gg_trg_Mission___8)",
+      "EnableTrigger(gg_trg_Mission_8)",
+      "EnableTrigger(gg_trg_Mission_8New)",
+      "set udg_Mission=8",
+      "set quest description to TRIGSTR_1371",
+      "ping Region_068 then Region_067 for 5 seconds"
+    ],
+    "source_text_id": "TRIGSTR_1370",
+    "quest_text_id": "TRIGSTR_1371",
+    "ping_regions": [
+      "gg_rct_Region_068",
+      "gg_rct_Region_067"
+    ],
+    "ping_duration_seconds": 5,
+    "source_status": "Entry condition and objective transition recovered; depends on a unit entering Region_104 after four I00K light items are spawned."
+  },
+  "mission_8_lights": {
+    "source_function": "Trig_Mission_8New_Actions",
+    "initializer": "InitTrig_Mission_8New",
+    "source_lines": [
+      10077,
+      10147
+    ],
+    "event_api": "TriggerRegisterAnyUnitEventBJ(EVENT_PLAYER_UNIT_SPELL_EFFECT)",
+    "spell_ability_rawcode": "A00Y",
+    "spell_ability_name": "Build UV Light",
+    "spell_base_rawcode": "AIbf",
+    "condition": "Spell ability A00Y is cast and at least one unit of type h00J is present in each of Region_067 and Region_068.",
+    "light_unit_rawcode": "h00J",
+    "light_unit_base_rawcode": "hpea",
+    "light_unit_name": "Ultra-Violet Light",
+    "light_unit_model": "Doodads\\Cityscape\\Props\\City_Oblisk\\City_Oblisk.mdl",
+    "light_unit_tooltip": "Powerful Light that burns the flesh of the infected.",
+    "required_regions": [
+      "gg_rct_Region_067",
+      "gg_rct_Region_068"
+    ],
+    "success_actions": [
+      "DisableTrigger(gg_trg_Mission_8New)",
+      "DisableTrigger(gg_trg_Prevent_Copy_2)",
+      "set udg_Mission=9",
+      "award 7000 + udg_ExpBoost XP to eligible non-Player(11) units",
+      "make DTg7_1403 vulnerable",
+      "ping gg_rct_Region_083 for 60 seconds"
+    ],
+    "xp_base": 7000,
+    "xp_formula": "7000 + udg_ExpBoost",
+    "source_text_ids": [
+      "TRIGSTR_1364",
+      "TRIGSTR_1365",
+      "TRIGSTR_1366"
+    ],
+    "quest_text_id": "TRIGSTR_1367",
+    "destructibles_made_vulnerable": [
+      "DTg7_1403"
+    ],
+    "minimap_ping_region": "gg_rct_Region_083",
+    "minimap_ping_duration_seconds": 60,
+    "source_status": "Build ability, two-region h00J presence condition, XP, gate, and follow-up objective recovered. Browser does not simulate the Warcraft build ability or light-placement mechanics.",
+    "limitations": [
+      "The A00Y object record only changes the inherited AIbf ability name; complete ability fields and browser cast behavior are not implemented.",
+      "The browser does not yet instantiate/build h00J lights or check their presence in both regions.",
+      "The four I00K source items are catalogued; their Warcraft pickup/build-consumption flow is not reproduced."
+    ]
+  }
 }

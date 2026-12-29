@@ -116,3 +116,13 @@ The original Mission 7 trigger is a five-second periodic poll, not a player regi
 On success, the source disables the polling trigger and gg_trg_Prevent_Copy, enables gg_trg_Lvl_3, awards 9000 + udg_ExpBoost XP to eligible units, runs the source announcement/objective delays, makes DTg5_1404 and DTg5_1405 vulnerable, pings Rect_046, and enables gg_trg_Mission_8. The objective marker region Region_043 and minimap ping region Rect_046 are now in the source/runtime region catalog.
 
 **Not yet playable:** the browser does not instantiate these 22 units with recovered life/combat mechanics, so the all-dead gate is source metadata only. Six additional unnamed emtg units created in the same JASS function are not included in the 22-unit condition. The original group-wide XP semantics and dependent Level 3 / Prevent Copy triggers also remain pending.
+
+## Mission 8 — Parasite deaths and UV-light objective
+
+**Source-confirmed:** Mission 7 enables a disabled trigger listening for death events from six named `h003` units owned by Player(11): `gg_unit_h003_0132`, `0134`, `0135`, `0136`, `0196`, and `0197`. The condition requires all six to have zero life. The exact source handles, rawcode, owner, positions, facings, custom object name/model, and browser-translated positions are recorded in `story_source_units.json`. Custom `h003` inherits `hpea`; the map's object modification changes its name/model/tooltip/icon but does not provide inherited combat statistics.
+
+On success, the source awards `10000 + udg_ExpBoost` XP to eligible units, runs its announcement delays, creates four `I00K` Ultra-Voilet Light items at the same center point of `Region_104`, pings that region, and enables the Region_104 entry trigger. The four items are separate stacked source item creations.
+
+A non-Player(11) unit entering `Region_104` starts Mission 8's UV-light phase, sets `udg_Mission=8`, enables the light-build trigger, updates the objective, and pings `Region_068` and `Region_067`. The next trigger listens for the `A00Y` Build UV Light spell effect and requires at least one `h00J` Ultra-Violet Light unit in each of those two regions. Success sets mission 9, awards `7000 + udg_ExpBoost` XP, makes `DTg7_1403` vulnerable, and pings `Region_083`.
+
+**Browser status:** the six exact Parasite source placements and conditions, three region geometries, item/build rawcodes, source XP formulas, objective sequence, and follow-up actions are integrated as source metadata and validated. The browser does not yet implement Parasite health/death, the four-item pickup flow, the Warcraft `A00Y` build ability, or `h00J` placement. No working light-building gameplay is claimed.
