@@ -75,3 +75,11 @@ CI verifies that the browser runtime embeds 164 additional fixed item placements
 - The 43 fixed placements across those five rawcodes now equip the corresponding browser weapon and are consumed on interaction. This is an explicit browser adaptation of source item-use behavior, not a claim of Warcraft inventory or unit-morph equivalence.
 - CI checks the rawcode-to-weapon mapping, consumption/equip path, prompt, and identical HTML launch files.
 - Flamethrower (`I000`) and Sniper Rifle (`I001`) remain inspect-only until their browser weapon systems are implemented. Other item effects also remain pending.
+
+
+## Flamethrower and Sniper Rifle source weapon merge
+
+- Source item-use triggers map `I000` to `N003` (Flamethrower) and `I001` to `N005` (Sniper Rifle); their six fixed placements now equip the corresponding browser weapons.
+- Flamethrower magazine/reload values are 50/50 from the source attack trigger. Its 300-unit area callback applies randomized 3–7 damage to eligible infected; the browser uses that callback on projectile impact.
+- Sniper magazine/reload values are 10/10 from the source AWP trigger. The source item tooltip says high damage but does not provide a resolved numeric value in the inspected records; browser damage (120) and cadence are explicitly provisional.
+- CI checks both pickup mappings, the source Flamethrower area-damage range, the source ammo/reload values, the explicit Sniper provisional note, and the seven weapon controls.

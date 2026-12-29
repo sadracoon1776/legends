@@ -33,7 +33,7 @@ The recovered JASS source is war3map.j (589,956 bytes; 13,789 lines; 1,128 funct
 
 ### Weapons, ammunition, and infected score
 
-- Five browser weapon slots and ammunition/reload behavior are implemented using recovered source ammo costs and magazine values.
+- Seven browser weapon slots and ammunition/reload behavior are implemented using recovered source ammo costs and magazine values.
 - Source skin text maps LUMBER to “Ammo:” and its tooltip to “Ammo Can Be Replenished From Ammo Boxes.”
 - The infected-death trigger awards +1 to the player GOLD resource for each qualifying infected death. The custom skin remaps GOLD to “Zombies Killed”; the browser HUD therefore displays one kill counter, not separate gold and kill counters.
 - Firing damage/timing and several weapon effects remain provisional.
@@ -108,4 +108,4 @@ The runtime now embeds the 164 fixed item placements other than I00C Ammo Boxes 
 
 ## Source weapon pickup merge
 
-The source item-use triggers confirm these fixed pickup mappings: `I003` → M16/`N00A`, `I00J` → SMG/`N00C`, `I002` → Shotgun/`N009`, `I00B` → Minigun/`N002`, and `I00F` → Laser Gun/`N006`. The browser now equips the corresponding existing weapon when one of the 43 fixed placements is interacted with, then consumes that pickup. This is a browser adaptation of the source item-use event; Warcraft inventory, unit replacement, attachment effects, and multiplayer semantics are not recreated. Flamethrower (`I000`) and Sniper Rifle (`I001`) remain inspect-only because their browser weapon systems are not implemented. The other 121 non-ammo static placements remain inspect-only pending source effects.
+The source item-use triggers confirm these fixed pickup mappings: `I003` → M16/`N00A`, `I00J` → SMG/`N00C`, `I002` → Shotgun/`N009`, `I00B` → Minigun/`N002`, and `I00F` → Laser Gun/`N006`. The browser now equips the corresponding existing weapon when one of the 43 fixed placements is interacted with, then consumes that pickup. This is a browser adaptation of the source item-use event; Warcraft inventory, unit replacement, attachment effects, and multiplayer semantics are not recreated. Flamethrower (`I000`) and Sniper Rifle (`I001`) are now selectable browser weapons. The other 115 non-ammo static placements remain inspect-only pending source effects.

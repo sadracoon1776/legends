@@ -25,10 +25,10 @@ Generated HTML report duplicates and superseded ZIP snapshots were removed durin
 - 2.5D angled/diamond-overhead presentation; original terrain and 6,063 W3D placements embedded.
 - Partially ported Last Stand mode and source-grounded Survival Level 3/4 waves.
 - Six original night spawn regions, night-only 60-second spawn checks, source Day/Night behavior, and daybreak cleanup.
-- Five browser weapons: M16, SMG, Shotgun, Minigun, and Laser Gun; source magazine/reserve foundations and selected source splash effects.
-- 43 fixed weapon pickups now equip the matching browser weapon: 7 Rifles/M16s, 11 SMGs, 8 Shotguns, 7 Miniguns, and 10 Laser Guns. This adapts the source item-use triggers to browser interaction; it does not reproduce Warcraft inventory or unit morphing.
+- Seven browser weapons: M16, SMG, Shotgun, Minigun, Laser Gun, Flamethrower, and Sniper Rifle. The two added weapons use source-confirmed item mappings and magazine/reload values; Flamethrower area damage is source-derived. Sniper damage/cadence remain explicitly provisional.
+- 49 fixed weapon pickups now equip the matching browser weapon, including 1 Flamethrower and 5 Sniper Rifle placements, plus the existing M16, SMG, Shotgun, Minigun, and Laser pickups. This adapts source item-use triggers to browser interaction; it does not reproduce Warcraft inventory or unit morphing.
 - All 53 original I00C Ammo Box placements are restored with source-derived identity and icon. The +18 reserve pickup amount remains provisional.
-- All 217 fixed source item placements are restored. The other 121 non-ammo placements remain inspectable pending their effects; this includes Flamethrower, Sniper Rifle, mines, medical items, grenades, barricades, revive kits, turrets, and ammo drops.
+- All 217 fixed source item placements are restored. The other 115 non-ammo placements remain inspectable pending their effects; these include mines, medical items, grenades, barricades, revive kits, turrets, and ammo drops.
 - House/Lab/Rooms portals with source stair counters and night House infected behavior.
 - Source-derived gate destructibles, infected data, and +1 score for each qualifying infected death, displayed as Zombies Killed.
 - In-game Quest Journal containing 16 recovered Story trigger records. This is a source index, not a complete Story simulation.
