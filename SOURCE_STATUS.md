@@ -43,7 +43,8 @@ The recovered JASS source is war3map.j (589,956 bytes; 13,789 lines; 1,128 funct
 - The source Shotgun trigger is represented with a 250-world-unit splash around the attacked infected and randomized 100–175 damage to each eligible nearby infected.
 - Both source Minigun triggers are represented: a 300-unit splash for randomized 3–7 damage and a 500-unit splash for fixed 3 damage. Both source callbacks are retained as separate effects.
 - For multi-pellet browser shotgun fire, the source attack-event splash is applied once per shot, not once per pellet. Direct projectile damage and the rest of the browser weapon timing remain provisional adaptations.
-- Source Tank (`h00B`) behavior remains unported. Flamethrower (`N003`) is now represented in the browser loadout; its source-derived 300-unit area effect applies randomized 3–7 damage on projectile impact, a browser adaptation.
+- **Tank source recovery — behavior confirmed, browser integration pending.** Two preplaced `h00B` Tanks exist at source coordinates `(-13,899, 6,561.9)` and `(-13,855, 5,953.2)`. Two distinct region-entry triggers transfer ownership only when an entering hero is level 60+, the owning player has at least 7,200 gold, and that player's `udg_Car` slot is zero; the slot is then set to one. The attack trigger filters attackers to `h00B` and damages non-player-owned units within 400 world units of the attacked unit for randomized 400–500 damage (siege attack type, normal damage type). Browser integration remains blocked on the absent hero-level/gold economy, region geometry, ownership/faction model, and Tank stats/assets. The generic driveable cars are not being relabeled as Tanks.
+- Flamethrower (`N003`) is now represented in the browser loadout; its source-derived 300-unit area effect applies randomized 3–7 damage on projectile impact, a browser adaptation.
 
 ### House infected and stair portals
 
