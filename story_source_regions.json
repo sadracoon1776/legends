@@ -367,8 +367,160 @@
       ],
       "jass_line": 3279,
       "trigger": "Trig_Mission_8New_Actions"
+    },
+    {
+      "key": "region050",
+      "jass_id": "gg_rct_Region_050",
+      "source_bounds": [
+        -5152,
+        -5216,
+        -4992,
+        -5056
+      ],
+      "browser_bounds": [
+        11232,
+        11168,
+        11392,
+        11328
+      ],
+      "jass_line": 3247,
+      "trigger": "Mission 9 cure / Mission 10 / post-Mission 10",
+      "role": "Mission 9 cure Robert destination; Mission 10 dummy placement"
+    },
+    {
+      "key": "region051",
+      "jass_id": "gg_rct_Region_051",
+      "source_bounds": [
+        -5472,
+        -4928,
+        -5184,
+        -4672
+      ],
+      "browser_bounds": [
+        10912,
+        11456,
+        11200,
+        11712
+      ],
+      "jass_line": 3248,
+      "trigger": "Mission 9 cure / Mission 10 / post-Mission 10",
+      "role": "Mission 9 Robert look target; Mission 10 dummy placement"
+    },
+    {
+      "key": "region052",
+      "jass_id": "gg_rct_Region_052",
+      "source_bounds": [
+        -5312,
+        -5952,
+        -4896,
+        -5632
+      ],
+      "browser_bounds": [
+        11072,
+        10432,
+        11488,
+        10752
+      ],
+      "jass_line": 3249,
+      "trigger": "Mission 9 cure / Mission 10 / post-Mission 10",
+      "role": "Mission 10 zombie spawn and Robert destination"
+    },
+    {
+      "key": "region053",
+      "jass_id": "gg_rct_Region_053",
+      "source_bounds": [
+        -5408,
+        -4064,
+        -5184,
+        -3840
+      ],
+      "browser_bounds": [
+        10976,
+        12320,
+        11200,
+        12544
+      ],
+      "jass_line": 3250,
+      "trigger": "Mission 9 cure / Mission 10 / post-Mission 10",
+      "role": "Mission 10 N000 relocation"
+    },
+    {
+      "key": "region055",
+      "jass_id": "gg_rct_Region_055",
+      "source_bounds": [
+        64,
+        14976,
+        928,
+        15328
+      ],
+      "browser_bounds": [
+        16448,
+        31360,
+        17312,
+        31712
+      ],
+      "jass_line": 3252,
+      "trigger": "Mission 9 cure / Mission 10 / post-Mission 10",
+      "role": "Mission 10 final ping and hero entry trigger"
+    },
+    {
+      "key": "region056",
+      "jass_id": "gg_rct_Region_056",
+      "source_bounds": [
+        14400,
+        9792,
+        14784,
+        9984
+      ],
+      "browser_bounds": [
+        30784,
+        26176,
+        31168,
+        26368
+      ],
+      "jass_line": 3253,
+      "trigger": "Mission 9 cure / Mission 10 / post-Mission 10",
+      "role": "Post-Mission 10 hero teleport destination"
+    },
+    {
+      "key": "region057",
+      "jass_id": "gg_rct_Region_057",
+      "source_bounds": [
+        14336,
+        12160,
+        14816,
+        12576
+      ],
+      "browser_bounds": [
+        30720,
+        28544,
+        31200,
+        28960
+      ],
+      "jass_line": 3254,
+      "trigger": "Mission 9 cure / Mission 10 / post-Mission 10",
+      "role": "Post-Mission 10 hero move destination and next objective trigger"
+    },
+    {
+      "key": "region103",
+      "jass_id": "gg_rct_Region_103",
+      "source_bounds": [
+        -13792,
+        -14208,
+        -13440,
+        -13888
+      ],
+      "browser_bounds": [
+        2592,
+        2176,
+        2944,
+        2496
+      ],
+      "jass_line": 3299,
+      "trigger": "Mission 9 cure / Mission 10 / post-Mission 10",
+      "role": "Mission 10 relocation destination for Player(0) through Player(7) units"
     }
   ],
-  "source_status": "Coordinates transcribed from original war3map.j; mission event and entity references cross-checked against mission_trigger_catalog.json. Mission 7 objective and minimap-ping rectangles recovered from JASS. Mission 8 Region_104, Region_067, and Region_068 source bounds recovered from JASS. Mission 9 Rect_047 return region and Region_083 parasite objective location recovered from JASS.",
-  "runtime_status": "Drop Zone, Robert, School_2, School_1, School_3, Radio_Tower, In_Radio, Extraction, Radio_2, Rect_030, Region_032, Region_033, and Region_034 source rectangles are integrated. Mission 4–5 event logic and Mission 6 radio-entry timing/source spawn event are represented. Mission 6 spawned hmtt/zmar units are catalogued but not instantiated or moved; the follow-on hmtt arrival trigger is source-catalogued only. Survivor locomotion, combat/death, and extraction vehicle locomotion remain pending. Mission 7 Region_043 and Rect_046 are integrated into the runtime region catalog; the all-22-infected-dead condition remains source-catalogued, not playable. Mission 8 objective, UV light build-site, and light pickup regions are integrated into the runtime region catalog; six Parasite death conditions and UV light build logic remain source-catalogued, not playable. Mission 9 parasite target and sample-return geometry are integrated into source/runtime catalogs; h006 combat/death and I00A inventory-return gameplay remain pending."
+  "source_status": "Coordinates transcribed from original war3map.j; mission event and entity references cross-checked against mission_trigger_catalog.json. Mission 7 objective and minimap-ping rectangles recovered from JASS. Mission 8 Region_104, Region_067, and Region_068 source bounds recovered from JASS. Mission 9 Rect_047 return region and Region_083 parasite objective location recovered from JASS. Mission 9 cure and Mission 10/post-Mission 10 regions 050–053, 055–057, and 103 recovered from original JASS.",
+  "runtime_status": "Drop Zone, Robert, School_2, School_1, School_3, Radio_Tower, In_Radio, Extraction, Radio_2, Rect_030, Region_032, Region_033, and Region_034 source rectangles are integrated. Mission 4–5 event logic and Mission 6 radio-entry timing/source spawn event are represented. Mission 6 spawned hmtt/zmar units are catalogued but not instantiated or moved; the follow-on hmtt arrival trigger is source-catalogued only. Survivor locomotion, combat/death, and extraction vehicle locomotion remain pending. Mission 7 Region_043 and Rect_046 are integrated into the runtime region catalog; the all-22-infected-dead condition remains source-catalogued, not playable. Mission 8 objective, UV light build-site, and light pickup regions are integrated into the runtime region catalog; six Parasite death conditions and UV light build logic remain source-catalogued, not playable. Mission 9 parasite target and sample-return geometry are integrated into source/runtime catalogs; h006 combat/death and I00A inventory-return gameplay remain pending. Mission 9 I00D cure handoff and Mission 10 timer-expiry event are source-catalogued. Cure timer, Robert relocation/survival, Mission 10 zombie/vehicle actions, and post-cinematic hero movement are not playable."
 }

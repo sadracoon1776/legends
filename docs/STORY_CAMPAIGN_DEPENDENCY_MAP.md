@@ -162,3 +162,11 @@ The build trigger listens for spell ability `A00Y` (“Build UV Light”) and re
 `InitTrig_Mission__9` listens for entry into `Rect_047` and checks all six inventory slots for `I00A` (“Parasite Sludge”). On success it removes one sample, enables `gg_trg_Lvl_4` and `gg_trg_Mission___9`, and updates the objective. `Rect_047` and `Region_083` source geometries are integrated into the browser region catalog.
 
 **Browser status:** source data and validation are integrated. The browser does not yet simulate h006's health/combat/death, item pickup, or inventory delivery, and the original multiplayer-wide XP distribution remains pending.
+
+## Mission 9 cure sample and Mission 10
+
+The follow-on return trigger checks `I00D` (“Zombie DNA Sample”, custom item based on `ratc`) in any of six inventory slots when a unit enters `Rect_047`. It removes one sample, waits 10 seconds, sets the game time to 18:00, relocates Robert to `Region_050` facing 90 degrees, closes `DTg3_2747`, and starts the 300-second `udg_CureTimer` with a timer dialog.
+
+Mission 10 runs on that timer's expiration. If Robert is alive, it creates 12 invulnerable Player(11) `nzom` units at `Region_052`, kills all units of types `h002`, `h00A`, `h00B`, `h008`, and `o000`, orders the created zombie group to attack `DTg3_2747`, relocates player-owned units to `Region_103`, `N000` units to `Region_053`, and Robert to `Region_052`, closes `DTg5_0001`, and runs a camera/dialogue sequence. It then destroys `DTg3_2747`, creates three Player(8) `h007` Dummy Units at Regions 050, 052, and 051, kills Robert and all `nzom` units, enables `Untitled_Trigger_003`, and pings `Region_055`. If Robert is dead at timer expiry, Player(0)–Player(7) are defeated.
+
+The exact source/runtime bounds for Regions 050–053, 055–057, and 103 have been added. Browser status is source metadata and validation only; no working cure timer, inventory delivery, Robert health/movement, zombie combat, mass relocation, or cinematic is claimed.

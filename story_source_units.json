@@ -1410,5 +1410,164 @@
     "quest_text_id": "TRIGSTR_1214",
     "followup_trigger": "gg_trg_Mission___9",
     "source_status": "Six-slot item condition, return region, single-item removal, and trigger links recovered; no browser inventory delivery action is claimed."
+  },
+  "mission_9_cure_handoff": {
+    "source_function": "Trig_Mission___9_Actions",
+    "initializer": "InitTrig_Mission___9",
+    "source_lines": [
+      10222,
+      10265
+    ],
+    "event_region": "gg_rct_Rect_047",
+    "condition": "The entering unit has I00D in any of inventory slots 1 through 6.",
+    "item": {
+      "rawcode": "I00D",
+      "base_rawcode": "ratc",
+      "name": "Zombie DNA Sample",
+      "tooltip": "Dna From a Zombie",
+      "description": "Dna From a Zombie",
+      "model": "Objects\\InventoryItems\\ThunderLizardEgg\\ThunderLizardEgg.mdl"
+    },
+    "actions": [
+      "DisableTrigger(GetTriggeringTrigger())",
+      "Display TRIGSTR_733",
+      "Remove one I00D from entering unit",
+      "Play ALICEBeep; wait 0.30 seconds; stop sound",
+      "Wait 10.00 seconds",
+      "Set time of day to 18.00",
+      "Display TRIGSTR_780 and set quest description TRIGSTR_1215",
+      "Set udg_Ping to center of Region_051 (source does not explicitly ping here)",
+      "Move Robert (nenf_0009) to center of Region_050 facing 90 degrees",
+      "Close destructable gate DTg3_2747",
+      "Play ALICEBeep; wait 0.30 seconds; stop sound",
+      "Start udg_CureTimer for 300.00 seconds",
+      "Create and display timer dialog using TRIGSTR_781",
+      "Wait 1.00 second; destroy this trigger"
+    ],
+    "cure_timer_seconds": 300,
+    "time_of_day": 18,
+    "robert_rawcode": "nenf_0009",
+    "robert_source_ref": "gg_unit_nenf_0009",
+    "robert_destination_region": "gg_rct_Region_050",
+    "robert_facing_degrees": 90,
+    "gate_closed": "DTg3_2747",
+    "timer_dialog_text_id": "TRIGSTR_781",
+    "next_trigger": "gg_trg_Mission_10",
+    "next_event": "udg_CureTimer expires",
+    "source_status": "Exact six-slot I00D predicate, single item removal, 10-second delay, time, Robert relocation, gate close, 300-second timer, timer dialog, and Mission 10 timer-expiry link recovered.",
+    "limitations": [
+      "Browser inventory does not yet implement I00D pickup/slot storage/removal.",
+      "Browser does not yet reproduce the Warcraft timer dialog or exact shared timer presentation.",
+      "Robert movement and survival are not yet simulated as a source-accurate unit movement/health loop."
+    ]
+  },
+  "mission_10": {
+    "source_function": "Trig_Mission_10_Actions",
+    "initializer": "InitTrig_Mission_10",
+    "source_lines": [
+      10266,
+      10474
+    ],
+    "event_api": "TriggerRegisterTimerExpireEventBJ",
+    "event_timer": "udg_CureTimer",
+    "condition": "Robert nenf_0009 has UNIT_STATE_LIFE > 0.00.",
+    "failure_actions": [
+      "Defeat Player(0) through Player(7) using TRIGSTR_782 through TRIGSTR_789."
+    ],
+    "success_actions": [
+      "Set time of day to 18.00 and close DTg3_2747",
+      "Create 12 nzom owned by Player(11) at center of Region_052",
+      "Make all 12 newly created nzom invulnerable",
+      "Capture the last enumerated created zombie as udg_Zombies111",
+      "Kill every unit of rawcode h002, then h00A, h00B, h008, and o000",
+      "Order the created zombie group to attack destructable DTg3_2747",
+      "Set all units owned by Player(0) through Player(7) within playable map rect to center of Region_103",
+      "Set all N000 units to center of Region_053",
+      "Move Robert to center of Region_052 facing 90 degrees",
+      "Close DTg5_0001",
+      "Enter cinematic mode, pan player cameras to Robert, and execute source dialogue/camera waits",
+      "Destroy gate DTg3_2747",
+      "Create three h007 Dummy Units owned by Player(8), at centers of Region_050, Region_052, and Region_051",
+      "Kill Robert, udg_Zombies111, and all nzom units",
+      "Leave cinematic mode, enable Untitled_Trigger_003, display TRIGSTR_798, and ping Region_055 for 20 seconds"
+    ],
+    "zombie_spawn": {
+      "rawcode": "nzom",
+      "owner_player_slot": 11,
+      "count": 12,
+      "region": "gg_rct_Region_052",
+      "invulnerable": true,
+      "attack_target": "DTg3_2747"
+    },
+    "destroyed_unit_rawcodes": [
+      "h002",
+      "h00A",
+      "h00B",
+      "h008",
+      "o000"
+    ],
+    "player_unit_relocation": {
+      "owner_player_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "destination_region": "gg_rct_Region_103",
+      "method": "SetUnitPositionLoc"
+    },
+    "other_unit_relocation": {
+      "rawcode": "N000",
+      "destination_region": "gg_rct_Region_053",
+      "method": "SetUnitPositionLoc"
+    },
+    "robert": {
+      "rawcode": "nenf_0009",
+      "destination_region": "gg_rct_Region_052",
+      "facing_degrees": 90
+    },
+    "gates_closed": [
+      "DTg3_2747",
+      "DTg5_0001"
+    ],
+    "gate_destroyed": "DTg3_2747",
+    "dummy_units": {
+      "rawcode": "h007",
+      "base_rawcode": "hpea",
+      "name": "Dummy Unit",
+      "model": "war3mapImported\\NewMassiveEX.mdl",
+      "owner_player_slot": 8,
+      "count": 3,
+      "regions": [
+        "gg_rct_Region_050",
+        "gg_rct_Region_052",
+        "gg_rct_Region_051"
+      ]
+    },
+    "cinematic_camera": "gg_cam_Camera_008",
+    "dialogue_text_ids": [
+      "TRIGSTR_790",
+      "TRIGSTR_791",
+      "TRIGSTR_792",
+      "TRIGSTR_793",
+      "TRIGSTR_794",
+      "TRIGSTR_795",
+      "TRIGSTR_796",
+      "TRIGSTR_798"
+    ],
+    "followup_trigger": "gg_trg_Untitled_Trigger_003",
+    "followup_ping_region": "gg_rct_Region_055",
+    "followup_ping_seconds": 20,
+    "source_status": "Timer-expiry condition, both branches, all listed rawcodes, source region targets, gates, dummy unit placements, camera/dialogue references, and follow-up trigger are recovered. Browser does not claim the timer sequence or unit effects are playable.",
+    "limitations": [
+      "Robert's life/death state and source-accurate movement are not implemented.",
+      "Mission 10 zombie creation, invulnerability, attack orders, mass relocation, and cleanup are not simulated.",
+      "Several destroyed unit rawcodes and h007 inherit object data not fully resolved; h007 model asset NewMassiveEX.mdl is not recovered.",
+      "Camera setup and resolved dialogue strings are not available in the browser implementation."
+    ]
   }
 }

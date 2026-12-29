@@ -134,3 +134,13 @@ A non-Player(11) unit entering `Region_104` starts Mission 8's UV-light phase, s
 The return trigger listens for a non-specified-owner entrant in `Rect_047` who carries item `I00A` (“Parasite Sludge”) in any of inventory slots 1–6. It removes one `I00A`, enables `gg_trg_Lvl_4` and `gg_trg_Mission___9`, and updates the objective. The source `Rect_047` and the earlier `Region_083` parasite objective location are now in the source/runtime region catalog.
 
 **Browser status:** the h006 source identity/placement/object modifications, death-trigger metadata, XP formula, sample item definition, six-slot inventory predicate, return region, and trigger dependencies are recorded and validated. The browser does not yet simulate h006 combat/death or the inventory pickup-and-return flow; no playable parasite fight or sample delivery is claimed.
+
+## Mission 9 cure handoff and Mission 10 timer expiry
+
+**Source-confirmed:** after a unit enters `Rect_047` carrying `I00D` (“Zombie DNA Sample”) in any of its six inventory slots, the source disables the return trigger, removes one sample, waits 10 seconds, sets time to 18:00, updates the objective, moves Robert to `Region_050` facing 90 degrees, closes `DTg3_2747`, and starts the 300-second `udg_CureTimer` with timer dialog text `TRIGSTR_781`. The item is custom `I00D` based on `ratc`; its source object data identifies its name, description, icon, and ThunderLizardEgg model.
+
+When `udg_CureTimer` expires, Mission 10 checks Robert's life state. If alive, it creates 12 Player(11) `nzom` at `Region_052`, makes them invulnerable, kills all units of types `h002`, `h00A`, `h00B`, `h008`, and `o000`, orders the zombie group against gate `DTg3_2747`, relocates player-owned units and `N000` units to their source regions, relocates Robert, closes `DTg5_0001`, runs the cinematic sequence, destroys `DTg3_2747`, creates three Player(8) `h007` Dummy Units at Regions 050, 052, and 051, kills Robert and the zombie units, then enables `Untitled_Trigger_003` and pings `Region_055`. If Robert is dead at timer expiry, the source defeats Player(0) through Player(7).
+
+The exact bounds of Regions 050–053, 055–057, and 103 are now included in the source/runtime region catalog.
+
+**Browser status:** the I00D source item definition, six-slot condition, exact cure timer and Robert/gate actions, Mission 10 timer-expiry condition and branches, unit type references, and source region geometries are recorded and validated. The browser does not yet implement the cure timer, inventory delivery, Robert life/movement, Mission 10 mass unit actions, or cinematic. The custom `h007` model asset is not recovered, and its inherited `hpea` data is not fully resolved.

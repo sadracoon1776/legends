@@ -210,3 +210,32 @@ assert runtime["region083"]["sourceBounds"] == [-3040, 9248, -2816, 9888]
 assert [runtime["region083"]["x1"], runtime["region083"]["y1"], runtime["region083"]["x2"], runtime["region083"]["y2"]] == [13344, 25632, 13568, 26272]
 assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
 print("Validated Mission 9 h006 death event, exact target placement/object data, 14000 XP formula, I00A six-slot inventory condition, sample return region, and source geometry.")
+
+# Mission 9 cure handoff and Mission 10 timer expiry.
+cure = source_units["mission_9_cure_handoff"]
+assert cure["item"]["rawcode"] == "I00D" and cure["item"]["base_rawcode"] == "ratc"
+assert cure["condition"].endswith("slots 1 through 6.")
+assert cure["cure_timer_seconds"] == 300 and cure["time_of_day"] == 18
+assert cure["robert_destination_region"] == "gg_rct_Region_050"
+assert cure["gate_closed"] == "DTg3_2747" and cure["next_trigger"] == "gg_trg_Mission_10"
+mission10 = source_units["mission_10"]
+assert mission10["event_api"] == "TriggerRegisterTimerExpireEventBJ"
+assert mission10["event_timer"] == "udg_CureTimer"
+assert mission10["zombie_spawn"] == {"rawcode":"nzom","owner_player_slot":11,"count":12,"region":"gg_rct_Region_052","invulnerable":True,"attack_target":"DTg3_2747"}
+assert mission10["destroyed_unit_rawcodes"] == ["h002","h00A","h00B","h008","o000"]
+assert mission10["dummy_units"]["rawcode"] == "h007" and mission10["dummy_units"]["count"] == 3
+assert mission10["followup_trigger"] == "gg_trg_Untitled_Trigger_003"
+for key, source_bounds, browser_bounds in [
+    ("region050",[-5152,-5216,-4992,-5056],[11232,11168,11392,11328]),
+    ("region051",[-5472,-4928,-5184,-4672],[10912,11456,11200,11712]),
+    ("region052",[-5312,-5952,-4896,-5632],[11072,10432,11488,10752]),
+    ("region053",[-5408,-4064,-5184,-3840],[10976,12320,11200,12544]),
+    ("region055",[64,14976,928,15328],[16448,31360,17312,31712]),
+    ("region056",[14400,9792,14784,9984],[30784,26176,31168,26368]),
+    ("region057",[14336,12160,14816,12576],[30720,28544,31200,28960]),
+    ("region103",[-13792,-14208,-13440,-13888],[2592,2176,2944,2496]),
+]:
+    assert runtime[key]["sourceBounds"] == source_bounds
+    assert [runtime[key]["x1"],runtime[key]["y1"],runtime[key]["x2"],runtime[key]["y2"]] == browser_bounds
+assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
+print("Validated I00D six-slot cure handoff, 300-second cure timer, Mission 10 timer-expiry branches and source unit/gate actions, and eight source regions.")
