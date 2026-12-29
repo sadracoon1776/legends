@@ -557,3 +557,26 @@ for expected in targets7:
 for actual, expected in zip(parsed_extras7, extras7):
     assert actual == {key: expected[key] for key in ("source_ref", "source_position", "browser_position", "facing_degrees", "source_line")}
 print("Validated all 38 Player(11) emtg placements: 22 Mission 7 gate targets plus 16 additional unreferenced units.")
+
+# Mission 8/9 named infected positions are parsed from the same Player(11) creation function.
+pattern89 = re.compile(r"set (gg_unit_h003_\\d+|gg_unit_h006_\\d+)=CreateUnit\\(p,'(h003|h006)',(-?\\d+(?:\\.\\d+)?),(-?\\d+(?:\\.\\d+)?),(-?\\d+(?:\\.\\d+)?)\\)")
+parsed89 = []
+for offset, line in enumerate(jass_function, start=jass_start + 1):
+    match = pattern89.search(line)
+    if match:
+        x, y, facing = map(float, match.groups()[2:])
+        parsed89.append({"source_ref": match.group(1), "rawcode": match.group(2), "owner_player_slot": 11, "source_position": [x, y], "browser_position": [round(x + 16384, 1), round(y + 16384, 1)], "facing_degrees": facing, "source_line": offset})
+assert len(parsed89) == 7
+parsed89_by_ref = {item["source_ref"]: item for item in parsed89}
+mission8 = source_units["mission_8"]
+mission9 = source_units["mission_9"]
+assert mission8["source_unit_placements_lines"] == [2969, 3012]
+assert mission9["source_unit_placements_lines"] == [2973, 2973]
+assert len(mission8["condition_target_placements"]) == 6
+assert set(parsed89_by_ref) == set(mission8["condition_unit_refs"] + [mission9["event_unit_ref"]])
+for expected in mission8["condition_target_placements"] + [mission9["event_target_placement"]]:
+    actual = parsed89_by_ref[expected["source_ref"]]
+    assert actual == {key: expected[key] for key in ("source_ref", "rawcode", "owner_player_slot", "source_position", "browser_position", "facing_degrees", "source_line")}
+assert all(item["rawcode"] == "h003" for item in mission8["condition_target_placements"])
+assert mission9["event_target_placement"]["rawcode"] == "h006"
+print("Validated six Mission 8 h003 placements and the Mission 9 h006 placement against JASS.")
