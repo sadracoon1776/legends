@@ -44,5 +44,5 @@ No remaining source file is removable merely because a portion of it has been us
 2. Resolve the 5,542 unmatched standard/custom object placements, map the recovered MDX/BLP assets to their source objects, convert the relevant models into browser-renderable visuals, map the 20 recovered WAVE files to source sound events, recover remaining asset references, and implement destructible behavior; the 521 custom-matched placements currently use procedural silhouettes.
 3. Port the 97 remaining static item effects and resolve Tank weapon behavior; Flamethrower and Sniper Rifle are already selectable, with Sniper damage/cadence still provisional.
 4. Finish infected lifecycle/abilities, vehicle interactions, and buff/upgrade systems.
-5. Implement Story events and Death Match from their recovered trigger dependencies.
+5. Continue Story mission conversion; complete the remaining Death Match multiplayer scoring/match rules beyond the now-integrated single-player respawn adaptation.
 6. Add persistent progression/save-load only after the source rules are corroborated.
