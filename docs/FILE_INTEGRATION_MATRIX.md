@@ -1,6 +1,6 @@
 # Complete repository file integration matrix
 
-Audited against the complete `main` tree: 42 tracked files across 3 directories (45 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
+Audited against the complete `main` tree: 44 tracked files across 4 directories (48 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
 
 ## Runtime and canonical launch files
 
@@ -26,6 +26,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 |---|---|---|---|
 | `war3map.j` | Recovered original JASS | Trigger source; 217 fixed map item placements are parsed into runtime pickups (53 Ammo Boxes are collectible; among the other 164, 49 equip weapons, 12 deploy Ammo Boxes, 6 apply the source-documented Stimpack duration with provisional speed magnitude, and 97 remain inspect-only) | Keep until all relevant triggers and item effects are ported and verified |
 | `inspect_mpq.py` | MPQ inspection utility | Supports source extraction/recovery | Keep with source tooling |
+| `tools/inspect_wpm.py` | Reproducible WPM payload inspector | Reads the canonical workbench ZIP and validates MP3W header, 1024 × 1024 dimensions, payload size, and raw flag histogram; does not infer axis orientation or flag semantics | Keep; CI pathing-source integrity check |
 
 ## Gameplay and trigger evidence
 
@@ -90,6 +91,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `SOURCE_STATUS.md` | Conversion status and uncertainty ledger | Keep |
 | `docs/SOURCE_INTEGRATION_INDEX.md` | Source-to-game integration record | Keep |
 | `docs/VERIFICATION.md` | Static and runtime verification record | Keep |
+| `docs/BUILD_PROGRESS.md` | Current conversion estimate and remaining workstreams | Keep; single progress ledger |
 | `docs/FILE_INTEGRATION_MATRIX.md` | Complete tracked-file inventory and integration/deletion decisions | Keep; this audit is the consolidation ledger |
 | `.github/workflows/validate-game.yml` | CI validation of entry points, scripts, and source integrations | Keep |
 
