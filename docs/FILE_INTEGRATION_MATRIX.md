@@ -73,7 +73,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 |---|---|---|---|
 | `mpq_inventory.csv` | Extracted MPQ inventory | Source provenance and unresolved asset tracking | Keep |
 | `mpq_unmatched_blocks.csv` | Unmatched MPQ blocks | Recovery evidence; archive is not fully decoded | Keep |
-| `BTNRifle Ammo.png` | Recovered weapon UI asset | Source UI asset/reference | Keep until asset usage and provenance are finalized |
+| `BTNRifle Ammo.png` | Recovered original I00C Ammo Box item icon | Loaded by the browser runtime and rendered as the source-item badge above each recovered Ammo Box pickup | Keep; active runtime dependency |
 
 ## Documentation and validation
 
