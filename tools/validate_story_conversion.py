@@ -559,7 +559,7 @@ for actual, expected in zip(parsed_extras7, extras7):
 print("Validated all 38 Player(11) emtg placements: 22 Mission 7 gate targets plus 16 additional unreferenced units.")
 
 # Mission 8/9 named infected positions are parsed from the same Player(11) creation function.
-pattern89 = re.compile(r"set (gg_unit_h003_\\d+|gg_unit_h006_\\d+)=CreateUnit\\(p,'(h003|h006)',(-?\\d+(?:\\.\\d+)?),(-?\\d+(?:\\.\\d+)?),(-?\\d+(?:\\.\\d+)?)\\)")
+pattern89 = re.compile(r"set (gg_unit_h003_\d+|gg_unit_h006_\d+)=CreateUnit\(p,'(h003|h006)',(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)\)")
 parsed89 = []
 for offset, line in enumerate(jass_function, start=jass_start + 1):
     match = pattern89.search(line)
