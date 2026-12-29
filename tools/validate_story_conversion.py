@@ -115,3 +115,27 @@ assert "storyXp+=SOURCE_STORY_UNITS.mission_5.xp_base+storyExpBoost" in game
 assert "storyInRadioPinged=true" in game
 assert "story-inradio-objective" in game
 assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
+
+assert runtime["extraction"]["sourceBounds"] == [14912, -15840, 15520, -15360]
+assert runtime["radio2"]["sourceBounds"] == [-13792, 1056, -13600, 2336]
+assert runtime["rect030"]["sourceBounds"] == [13760, -15808, 14848, -15424]
+assert runtime["region032"]["sourceBounds"] == [-3168, 5600, -1248, 6592]
+assert runtime["region033"]["sourceBounds"] == [-1600, -13248, -864, -12320]
+assert runtime["region034"]["sourceBounds"] == [-9856, -4960, -9760, -4768]
+assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
+assert source_units["mission_6"]["event_region"] == "gg_rct_In_Radio"
+assert source_units["mission_6"]["post_entry_delays_seconds"] == [0.3, 10, 0.3, 30, 0.3, 1]
+assert [(g["count"], g["rawcode"], g["owner_player_slot"]) for g in source_units["mission_6"]["spawned_groups"]] == [(4, "hmtt", 8), (8, "zmar", 8)]
+assert source_units["mission_6"]["spawned_groups"][0]["invulnerable"] is True
+assert source_units["mission_6"]["spawned_groups"][0]["browser_target_bounds"] == [2592, 17440, 2784, 18720]
+assert source_units["mission_6"]["fog_vision"]["player_slots"] == list(range(8))
+assert source_units["mission_6_arrival"]["condition"]["entering_unit_rawcode"] == "hmtt"
+assert source_units["mission_6_arrival"]["survivor_condition"].startswith("At least one")
+assert source_units["mission_6_arrival"]["success_branch"]["xp_base"] == 5000
+assert source_units["mission_6_arrival"]["no_survivors_branch"]["delay_seconds"] == 40
+assert "storyMission6Triggered=true" in game
+assert "storyMission6Extraction={...SOURCE_STORY_UNITS.mission_6,sourceEventRecorded:true" in game
+assert "spawned:false,sourceOrderRecorded:true" in game
+assert "storyMission6Phase===1" in game and "storyMission6Phase===2" in game
+assert "Mission 6 extraction deployment recorded" in game
+print("Validated Mission 6 radio-entry timing, extraction spawn/order metadata, vision parameters, arrival trigger conditions, and both survivor branches.")

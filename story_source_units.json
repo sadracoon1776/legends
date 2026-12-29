@@ -398,5 +398,214 @@
     "followup_trigger": "gg_trg_Mission_6",
     "next_objective_region": "gg_rct_In_Radio",
     "status": "Source condition and action recovered; browser event waits for actual survivor locomotion, which is not implemented yet."
+  },
+  "mission_6": {
+    "source_function": "Trig_Mission_6_Actions",
+    "source_line": 9649,
+    "initializer_line": 9692,
+    "event_region": "gg_rct_In_Radio",
+    "condition": "GetOwningPlayer(GetEnteringUnit()) != Player(11).",
+    "post_entry_delays_seconds": [
+      0.3,
+      10,
+      0.3,
+      30,
+      0.3,
+      1
+    ],
+    "announcements": [
+      "TRIGSTR_643",
+      "TRIGSTR_644",
+      "TRIGSTR_645"
+    ],
+    "spawned_groups": [
+      {
+        "count": 4,
+        "rawcode": "hmtt",
+        "owner_player_slot": 8,
+        "spawn_region": "gg_rct_Extraction",
+        "source_spawn_bounds": [
+          14912,
+          -15840,
+          15520,
+          -15360
+        ],
+        "browser_spawn_bounds": [
+          31296,
+          544,
+          31904,
+          1024
+        ],
+        "invulnerable": true,
+        "order": "attack",
+        "target_region": "gg_rct_Radio_2",
+        "source_target_bounds": [
+          -13792,
+          1056,
+          -13600,
+          2336
+        ],
+        "browser_target_bounds": [
+          2592,
+          17440,
+          2784,
+          18720
+        ],
+        "base_stats": "Not recovered; the source spawns the original base rawcode hmtt. The map's imported M113 APC model asset is not available in the recovered asset set."
+      },
+      {
+        "count": 8,
+        "rawcode": "zmar",
+        "owner_player_slot": 8,
+        "spawn_region": "gg_rct_Extraction",
+        "source_spawn_bounds": [
+          14912,
+          -15840,
+          15520,
+          -15360
+        ],
+        "browser_spawn_bounds": [
+          31296,
+          544,
+          31904,
+          1024
+        ],
+        "order": "attack",
+        "target_region": "gg_rct_Radio_2",
+        "source_target_bounds": [
+          -13792,
+          1056,
+          -13600,
+          2336
+        ],
+        "browser_target_bounds": [
+          2592,
+          17440,
+          2784,
+          18720
+        ],
+        "base_stats": "Not recovered; the source spawns base rawcode zmar without custom stat overrides. The related custom z000 record does not change the rawcode used by this trigger."
+      }
+    ],
+    "fog_vision": {
+      "fog_modifier_region": "gg_rct_Rect_030",
+      "fog_modifier_source_bounds": [
+        13760,
+        -15808,
+        14848,
+        -15424
+      ],
+      "fog_modifier_browser_bounds": [
+        30144,
+        576,
+        31232,
+        960
+      ],
+      "fog_state": "FOG_OF_WAR_VISIBLE",
+      "share_vision_of": "last_created_unit_from_zmar_group",
+      "player_slots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "browser_status": "Source event and spawn/order parameters are catalogued. Browser does not instantiate or move these units because their inherited stats/models and the required squad/vehicle locomotion/combat are not yet recovered or implemented."
+  },
+  "mission_6_arrival": {
+    "source_function": "Trig_Mission__6_Actions",
+    "source_line": 9750,
+    "initializer_line": 9842,
+    "event_region": "gg_rct_Radio_2",
+    "condition": {
+      "entering_unit_rawcode": "hmtt",
+      "owner_not_player_slot": 11
+    },
+    "survivor_condition": "At least one of the nine named nvl2 survivor units has UNIT_STATE_LIFE > 0.00.",
+    "survivor_source_refs": [
+      "gg_unit_nvl2_0019",
+      "gg_unit_nvl2_0047",
+      "gg_unit_nvl2_0048",
+      "gg_unit_nvl2_0049",
+      "gg_unit_nvl2_0050",
+      "gg_unit_nvl2_0051",
+      "gg_unit_nvl2_0052",
+      "gg_unit_nvl2_0053",
+      "gg_unit_nvl2_0054"
+    ],
+    "success_branch": {
+      "announcement": "TRIGSTR_646",
+      "xp_base": 5000,
+      "xp_formula": "5000 + udg_ExpBoost",
+      "xp_award": "AddHeroXPSwapped to every unit in playable map rect whose owner is not Player(11).",
+      "remove_survivors": true,
+      "order_player_slot": 8,
+      "order_region": "gg_rct_Radio_2",
+      "order": "attack",
+      "order_target_region": "gg_rct_Extraction",
+      "next_trigger": "gg_trg_Mission_7",
+      "delay_after_trigger_enabled_seconds": 30,
+      "mission_number": 6,
+      "make_destructables_vulnerable": [
+        "DTg7_1137",
+        "DTg7_1138",
+        "DTg5_1136",
+        "DTg6_0895",
+        "B005_0894"
+      ],
+      "minimap_pings": [
+        {
+          "region": "gg_rct_Region_032",
+          "duration_seconds": 360
+        },
+        {
+          "region": "gg_rct_Region_034",
+          "duration_seconds": 360
+        },
+        {
+          "region": "gg_rct_Region_033",
+          "duration_seconds": 360
+        }
+      ],
+      "announcements_after_xp": [
+        "TRIGSTR_648",
+        "TRIGSTR_649"
+      ]
+    },
+    "no_survivors_branch": {
+      "announcement": "TRIGSTR_653",
+      "delay_seconds": 40,
+      "next_announcement": "TRIGSTR_654",
+      "quest_text_id": "TRIGSTR_1210",
+      "mission_number": 6,
+      "make_destructables_vulnerable": [
+        "DTg7_1137",
+        "DTg7_1138",
+        "DTg5_1136",
+        "DTg6_0895",
+        "B005_0894"
+      ],
+      "enable_trigger": "gg_trg_Mission_7",
+      "minimap_pings": [
+        {
+          "region": "gg_rct_Region_032",
+          "duration_seconds": 360
+        },
+        {
+          "region": "gg_rct_Region_034",
+          "duration_seconds": 240
+        },
+        {
+          "region": "gg_rct_Region_033",
+          "duration_seconds": 360
+        }
+      ]
+    },
+    "final_delay_seconds": 1,
+    "browser_status": "Source trigger and both branches catalogued only. The original hmtt entity is not yet represented as a controllable browser vehicle, and survivor life/death is not simulated; therefore the arrival condition and branch effects are not enabled in browser gameplay."
   }
 }

@@ -133,8 +133,116 @@
       ],
       "jass_line": 3221,
       "trigger": "InitTrig_Mission_4"
+    },
+    {
+      "key": "extraction",
+      "jass_id": "gg_rct_Extraction",
+      "source_bounds": [
+        14912,
+        -15840,
+        15520,
+        -15360
+      ],
+      "browser_bounds": [
+        31296,
+        544,
+        31904,
+        1024
+      ],
+      "jass_line": 3225,
+      "trigger": "InitTrig_Mission_6"
+    },
+    {
+      "key": "radio2",
+      "jass_id": "gg_rct_Radio_2",
+      "source_bounds": [
+        -13792,
+        1056,
+        -13600,
+        2336
+      ],
+      "browser_bounds": [
+        2592,
+        17440,
+        2784,
+        18720
+      ],
+      "jass_line": 3225,
+      "trigger": "InitTrig_Mission__6"
+    },
+    {
+      "key": "rect030",
+      "jass_id": "gg_rct_Rect_030",
+      "source_bounds": [
+        13760,
+        -15808,
+        14848,
+        -15424
+      ],
+      "browser_bounds": [
+        30144,
+        576,
+        31232,
+        960
+      ],
+      "jass_line": 3225,
+      "trigger": "InitTrig_Mission_6"
+    },
+    {
+      "key": "region032",
+      "jass_id": "gg_rct_Region_032",
+      "source_bounds": [
+        -3168,
+        5600,
+        -1248,
+        6592
+      ],
+      "browser_bounds": [
+        13216,
+        21984,
+        15136,
+        22976
+      ],
+      "jass_line": 3225,
+      "trigger": "InitTrig_Mission__6"
+    },
+    {
+      "key": "region033",
+      "jass_id": "gg_rct_Region_033",
+      "source_bounds": [
+        -1600,
+        -13248,
+        -864,
+        -12320
+      ],
+      "browser_bounds": [
+        14784,
+        3136,
+        15520,
+        4064
+      ],
+      "jass_line": 3225,
+      "trigger": "InitTrig_Mission__6"
+    },
+    {
+      "key": "region034",
+      "jass_id": "gg_rct_Region_034",
+      "source_bounds": [
+        -9856,
+        -4960,
+        -9760,
+        -4768
+      ],
+      "browser_bounds": [
+        6528,
+        11424,
+        6624,
+        11616
+      ],
+      "jass_line": 3225,
+      "trigger": "InitTrig_Mission__6"
     }
   ],
   "source_status": "Coordinates transcribed from original war3map.j; mission event and entity references cross-checked against mission_trigger_catalog.json.",
-  "runtime_status": "Drop Zone, Robert, School_2, School_1, School_3, Radio_Tower, and In_Radio source rectangles are integrated. Mission 4 starts on School_1 hero entry, transfers the nine source-placed survivor actors, applies the three source gate state changes, sequences source dialogue, records the 12-unit nvil spawn/order event, and marks Radio_Tower. Survivor combat/escort locomotion, nvil combat/AI, and the enabled follow-on trigger remain pending."
+  "runtime_status": "Drop Zone, Robert, School_2, School_1, School_3, Radio_Tower, In_Radio, Extraction, Radio_2, Rect_030, Region_032, Region_033, and Region_034 source rectangles are integrated. Mission 4–5 event logic and Mission 6 radio-entry timing/source spawn event are represented. Mission 6 spawned hmtt/zmar units are catalogued but not instantiated or moved; the follow-on hmtt arrival trigger is source-catalogued only. Survivor locomotion, combat/death, and extraction vehicle locomotion remain pending."
 }
