@@ -2367,6 +2367,59 @@
         "The 25-second order-to-spell linkage is inferred from the shared order string and ability rawcode, not runtime-tested.",
         "No browser jump behavior is implemented by this catalog update."
       ]
+    },
+    "base_game_reference_context": {
+      "source_map_info": {
+        "file_format_version": 25,
+        "editor_version": 1069,
+        "map_save_count": 6059,
+        "format_family": "The Frozen Throne",
+        "game_version_fields_present": false,
+        "interpretation": "W3I format 25 predates the format-28 game-version fields. This identifies the TFT map format but does not pin the exact Warcraft III client patch or base MPQ build."
+      },
+      "profiles": [
+        {
+          "rawcode": "uabo",
+          "canonical_base_name": "Abomination",
+          "reference_baseline": {
+            "hit_points": 1175,
+            "armor": 2,
+            "armor_type": "Heavy",
+            "movement_speed": 270,
+            "attack_type": "Normal",
+            "attack_damage_average": 36,
+            "attack_cooldown_seconds": 1.9,
+            "day_sight": 140,
+            "night_sight": 80,
+            "range": "Melee"
+          },
+          "reference_source": "Blizzard Classic Warcraft III Undead unit reference",
+          "reference_url": "https://classic.battle.net/war3/undead/units/abomination.shtml",
+          "status": "external-reference-baseline; not verified against the exact map runtime MPQ",
+          "notes": "Map-local object changes only the display name and model. No upgrade level is assumed. The attack value is an average from the reference page, not an extracted ua1b/dice/sides record."
+        },
+        {
+          "rawcode": "ugho",
+          "canonical_base_name": "Ghoul",
+          "reference_baseline": {
+            "hit_points": 340,
+            "armor": 0,
+            "armor_type": "Heavy",
+            "movement_speed": 270,
+            "attack_type": "Normal",
+            "attack_damage_average": 13,
+            "attack_cooldown_seconds": 1.3,
+            "day_sight": 140,
+            "night_sight": 80,
+            "range": "Melee"
+          },
+          "reference_source": "Blizzard Classic Warcraft III Undead unit reference",
+          "reference_url": "https://classic.battle.net/war3/undead/units/ghoul.shtml",
+          "status": "external-reference-baseline; not verified against the exact map runtime MPQ",
+          "notes": "Map-local object changes only the display name. The 350 movement speed and 1.04-second cooldown are upgraded Ghoul Frenzy values and are not applied to the baseline."
+        }
+      ],
+      "use_policy": "These published values help identify standard TFT base-unit baselines, but they are not treated as map-extracted object fields or exact runtime verification. Do not replace unresolved object data or mark browser combat as source-verified until the original client/base MPQ version and any relevant game constants are confirmed."
     }
   }
 }

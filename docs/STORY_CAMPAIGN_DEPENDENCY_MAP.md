@@ -278,3 +278,19 @@ The original war3map.w3a record for AEbl is an original-table ability record who
 The source also checks udg_Point2 against the water terrain type in the AEbl/A00I branch; the branch does not assign that point from the spell target before this check. This detail is retained rather than silently rewriting the condition as a target-point check.
 
 No Warcraft III runtime was executed. This update is a source audit only: it does not implement the jump animation, movement, collision/pathing state, or infected auto-blink in the browser. Inherited base unit/ability values remain open pending the exact game-data tables for the map's runtime version.
+
+
+### External TFT base-unit reference baseline (not runtime-verified)
+
+The recovered W3I metadata records file format 25, editor version 1069, and map save count 6059. Format 25 identifies the Frozen Throne map format. The game-version fields were introduced in W3I format 28, so this map does not record an exact Warcraft III client patch/build. The format and version-field distinction is documented in the W3I format reference: https://github-wiki-see.page/m/stijnherfst/HiveWE/wiki/war3map.w3i---Map-Info
+
+For planning only, the archived Blizzard Classic unit pages provide these standard Undead baselines:
+
+| Rawcode | Standard base unit | HP | Armor | Move speed | Average attack | Cooldown | Sight (day/night) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| uabo | Abomination | 1,175 | 2 Heavy | 270 | 36 | 1.90 s | 140 / 80 |
+| ugho | Ghoul | 340 | 0 Heavy | 270 | 13 | 1.30 s | 140 / 80 |
+
+References: Blizzard Classic [Abomination](https://classic.battle.net/war3/undead/units/abomination.shtml) and [Ghoul](https://classic.battle.net/war3/undead/units/ghoul.shtml).
+
+These are **external reference baselines**, not values extracted from this map's object files or verified against its exact client MPQ. The Ghoul's faster movement and attack cooldown are upgrade-dependent; the unupgraded values above are retained. Average attack values are not a substitute for the underlying object-editor damage base/dice/sides fields. The browser runtime must not mark these as source-verified combat values until the original client/base-data version and relevant game constants are confirmed.

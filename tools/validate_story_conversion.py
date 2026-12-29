@@ -362,3 +362,29 @@ assert jump["periodic_infected_link"]["order"] == "blink"
 assert "inferred" in jump["periodic_infected_link"]["source_status"]
 assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
 print("Validated uabo/ugho map-local overrides, unresolved inherited fields, AEbl jump-system parameters, and the inferred 25-second order-to-spell link.")
+
+
+# Version-qualified external reference baselines for inherited Warcraft units.
+base_context = support["base_game_reference_context"]
+assert base_context["source_map_info"] == {
+    "file_format_version": 25,
+    "editor_version": 1069,
+    "map_save_count": 6059,
+    "format_family": "The Frozen Throne",
+    "game_version_fields_present": False,
+    "interpretation": "W3I format 25 predates the format-28 game-version fields. This identifies the TFT map format but does not pin the exact Warcraft III client patch or base MPQ build."
+}
+external = {p["rawcode"]: p for p in base_context["profiles"]}
+assert set(external) == {"uabo","ugho"}
+assert external["uabo"]["reference_baseline"]["hit_points"] == 1175
+assert external["uabo"]["reference_baseline"]["movement_speed"] == 270
+assert external["uabo"]["reference_baseline"]["attack_damage_average"] == 36
+assert external["uabo"]["reference_baseline"]["attack_cooldown_seconds"] == 1.9
+assert external["ugho"]["reference_baseline"]["hit_points"] == 340
+assert external["ugho"]["reference_baseline"]["movement_speed"] == 270
+assert external["ugho"]["reference_baseline"]["attack_damage_average"] == 13
+assert external["ugho"]["reference_baseline"]["attack_cooldown_seconds"] == 1.3
+assert all(p["status"] == "external-reference-baseline; not verified against the exact map runtime MPQ" for p in external.values())
+assert "not treated as map-extracted" in base_context["use_policy"]
+assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
+print("Validated TFT-format metadata and externally sourced, explicitly unverified Abomination/Ghoul base-reference profiles.")
