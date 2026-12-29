@@ -1324,5 +1324,91 @@
       "The browser does not yet instantiate/build h00J lights or check their presence in both regions.",
       "The four I00K source items are catalogued; their Warcraft pickup/build-consumption flow is not reproduced."
     ]
+  },
+  "mission_9_target": {
+    "source_ref": "gg_unit_h006_0137",
+    "rawcode": "h006",
+    "base_rawcode": "hpea",
+    "name": "Evolved Infected Human",
+    "owner_player_slot": 11,
+    "source_position": [
+      -2069.9,
+      9260.6
+    ],
+    "browser_position": [
+      14314.1,
+      25644.6
+    ],
+    "facing_degrees": 131.3,
+    "source_object_modifications": {
+      "name": "Evolved Infected Human",
+      "model": "units\\undead\\Ghoul\\Ghoul.mdl",
+      "icon": "ReplaceableTextures\\CommandButtons\\BTNSludgeCreature.blp"
+    },
+    "inherited_stats": "Not resolved. The custom h006 record inherits hpea and only overrides its name, model, tooltip, and icon."
+  },
+  "mission_9": {
+    "source_function": "Trig_Mission_9_Actions",
+    "initializer": "InitTrig_Mission_9",
+    "source_lines": [
+      10148,
+      10175
+    ],
+    "event_api": "TriggerRegisterUnitEvent(EVENT_UNIT_DEATH)",
+    "event_unit_ref": "gg_unit_h006_0137",
+    "condition": "No explicit trigger condition; the registered h006 death event invokes the action.",
+    "action_sequence_seconds": [
+      0.3,
+      10,
+      0.3,
+      10,
+      0.3,
+      1
+    ],
+    "source_text_ids": [
+      "TRIGSTR_725",
+      "TRIGSTR_727"
+    ],
+    "xp_base": 14000,
+    "xp_formula": "14000 + udg_ExpBoost",
+    "xp_semantics": "AddHeroXPSwapped(14000 + udg_ExpBoost, each unit in playable map rect whose owner is not Player(11)).",
+    "next_objective_text_id": "TRIGSTR_1213",
+    "objective_region": "gg_rct_Rect_047",
+    "source_location_assignment": "udg_Ping = GetRectCenter(gg_rct_Rect_047); no explicit PingMinimapLocForForce call in this action.",
+    "followup_trigger": "gg_trg_Mission__9",
+    "source_status": "Death event and reward/objective action recovered. Browser does not yet instantiate h006 with source-accurate combat/life behavior.",
+    "limitations": [
+      "h006 inherits hpea statistics; source object data only overrides display name, model, tooltip, and icon.",
+      "The browser does not yet simulate h006 combat or death, so the event is source metadata only.",
+      "The original group-wide XP distribution is not implemented; the current browser Story XP ledger is single-player."
+    ]
+  },
+  "mission_9_sample_return": {
+    "source_function": "Trig_Mission__9_Actions",
+    "initializer": "InitTrig_Mission__9",
+    "source_lines": [
+      10176,
+      10221
+    ],
+    "event_api": "TriggerRegisterEnterRectSimple",
+    "event_region": "gg_rct_Rect_047",
+    "condition": "The entering unit has item I00A in at least one of inventory slots 1 through 6.",
+    "item_rawcode": "I00A",
+    "item_name": "Parasite Sludge",
+    "item_base_rawcode": "ratc",
+    "item_description": "Sludge From a Parasite.",
+    "actions": [
+      "DisableTrigger(gg_trg_Mission__9)",
+      "EnableTrigger(gg_trg_Lvl_4)",
+      "EnableTrigger(gg_trg_Mission___9)",
+      "display TRIGSTR_728",
+      "set quest description TRIGSTR_1214",
+      "remove one I00A item from entering unit",
+      "play/stop ALICEBeep with 0.3-second delay, then wait 1 second"
+    ],
+    "source_text_id": "TRIGSTR_728",
+    "quest_text_id": "TRIGSTR_1214",
+    "followup_trigger": "gg_trg_Mission___9",
+    "source_status": "Six-slot item condition, return region, single-item removal, and trigger links recovered; no browser inventory delivery action is claimed."
   }
 }

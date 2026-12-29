@@ -331,8 +331,44 @@
       ],
       "jass_line": 3303,
       "trigger": "InitTrig_Mission_8New"
+    },
+    {
+      "key": "rect047",
+      "jass_id": "gg_rct_Rect_047",
+      "source_bounds": [
+        -5216,
+        -6304,
+        -4896,
+        -6112
+      ],
+      "browser_bounds": [
+        11168,
+        10080,
+        11488,
+        10272
+      ],
+      "jass_line": 3244,
+      "trigger": "InitTrig_Mission__9"
+    },
+    {
+      "key": "region083",
+      "jass_id": "gg_rct_Region_083",
+      "source_bounds": [
+        -3040,
+        9248,
+        -2816,
+        9888
+      ],
+      "browser_bounds": [
+        13344,
+        25632,
+        13568,
+        26272
+      ],
+      "jass_line": 3279,
+      "trigger": "Trig_Mission_8New_Actions"
     }
   ],
-  "source_status": "Coordinates transcribed from original war3map.j; mission event and entity references cross-checked against mission_trigger_catalog.json. Mission 7 objective and minimap-ping rectangles recovered from JASS. Mission 8 Region_104, Region_067, and Region_068 source bounds recovered from JASS.",
-  "runtime_status": "Drop Zone, Robert, School_2, School_1, School_3, Radio_Tower, In_Radio, Extraction, Radio_2, Rect_030, Region_032, Region_033, and Region_034 source rectangles are integrated. Mission 4–5 event logic and Mission 6 radio-entry timing/source spawn event are represented. Mission 6 spawned hmtt/zmar units are catalogued but not instantiated or moved; the follow-on hmtt arrival trigger is source-catalogued only. Survivor locomotion, combat/death, and extraction vehicle locomotion remain pending. Mission 7 Region_043 and Rect_046 are integrated into the runtime region catalog; the all-22-infected-dead condition remains source-catalogued, not playable. Mission 8 objective, UV light build-site, and light pickup regions are integrated into the runtime region catalog; six Parasite death conditions and UV light build logic remain source-catalogued, not playable."
+  "source_status": "Coordinates transcribed from original war3map.j; mission event and entity references cross-checked against mission_trigger_catalog.json. Mission 7 objective and minimap-ping rectangles recovered from JASS. Mission 8 Region_104, Region_067, and Region_068 source bounds recovered from JASS. Mission 9 Rect_047 return region and Region_083 parasite objective location recovered from JASS.",
+  "runtime_status": "Drop Zone, Robert, School_2, School_1, School_3, Radio_Tower, In_Radio, Extraction, Radio_2, Rect_030, Region_032, Region_033, and Region_034 source rectangles are integrated. Mission 4–5 event logic and Mission 6 radio-entry timing/source spawn event are represented. Mission 6 spawned hmtt/zmar units are catalogued but not instantiated or moved; the follow-on hmtt arrival trigger is source-catalogued only. Survivor locomotion, combat/death, and extraction vehicle locomotion remain pending. Mission 7 Region_043 and Rect_046 are integrated into the runtime region catalog; the all-22-infected-dead condition remains source-catalogued, not playable. Mission 8 objective, UV light build-site, and light pickup regions are integrated into the runtime region catalog; six Parasite death conditions and UV light build logic remain source-catalogued, not playable. Mission 9 parasite target and sample-return geometry are integrated into source/runtime catalogs; h006 combat/death and I00A inventory-return gameplay remain pending."
 }

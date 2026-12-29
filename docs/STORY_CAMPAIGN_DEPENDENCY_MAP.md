@@ -154,3 +154,11 @@ The success action awards `10000 + udg_ExpBoost` XP to eligible units, performs 
 The build trigger listens for spell ability `A00Y` (“Build UV Light”) and requires at least one `h00J` (“Ultra-Violet Light”) unit in each of `Region_067` and `Region_068`. Success sets mission 9, awards `7000 + udg_ExpBoost` XP, disables `gg_trg_Prevent_Copy_2`, makes `DTg7_1403` vulnerable, and pings `Region_083`.
 
 **Browser status:** exact source unit/item/ability references, all six parasite placements, three region bounds, objective sequencing, XP formulas, and terminal actions are integrated as metadata and validator assertions. The browser does not yet implement Parasite health/death, I00K pickup/consumption, A00Y casting/build mechanics, or h00J light placement. The original multiplayer-wide XP distribution also remains pending.
+
+## Mission 9 — parasite and sludge sample return
+
+**Source-confirmed:** `InitTrig_Mission_9` registers `EVENT_UNIT_DEATH` on `gg_unit_h006_0137`. This Player(11) `h006` unit is at (-2069.9, 9260.6), facing 131.3 degrees. The custom unit inherits `hpea` and changes its name to “Evolved Infected Human”, model, tooltip, and icon; inherited stats are unresolved. Its death action awards `14000 + udg_ExpBoost` XP to eligible units and updates the objective to return to `Rect_047`.
+
+`InitTrig_Mission__9` listens for entry into `Rect_047` and checks all six inventory slots for `I00A` (“Parasite Sludge”). On success it removes one sample, enables `gg_trg_Lvl_4` and `gg_trg_Mission___9`, and updates the objective. `Rect_047` and `Region_083` source geometries are integrated into the browser region catalog.
+
+**Browser status:** source data and validation are integrated. The browser does not yet simulate h006's health/combat/death, item pickup, or inventory delivery, and the original multiplayer-wide XP distribution remains pending.

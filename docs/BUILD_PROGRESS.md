@@ -126,3 +126,11 @@ On success, the source awards `10000 + udg_ExpBoost` XP to eligible units, runs 
 A non-Player(11) unit entering `Region_104` starts Mission 8's UV-light phase, sets `udg_Mission=8`, enables the light-build trigger, updates the objective, and pings `Region_068` and `Region_067`. The next trigger listens for the `A00Y` Build UV Light spell effect and requires at least one `h00J` Ultra-Violet Light unit in each of those two regions. Success sets mission 9, awards `7000 + udg_ExpBoost` XP, makes `DTg7_1403` vulnerable, and pings `Region_083`.
 
 **Browser status:** the six exact Parasite source placements and conditions, three region geometries, item/build rawcodes, source XP formulas, objective sequence, and follow-up actions are integrated as source metadata and validated. The browser does not yet implement Parasite health/death, the four-item pickup flow, the Warcraft `A00Y` build ability, or `h00J` placement. No working light-building gameplay is claimed.
+
+## Mission 9 — evolved infected and Parasite Sludge return
+
+**Source-confirmed:** the death of `gg_unit_h006_0137` triggers Mission 9's announcement and `14000 + udg_ExpBoost` group-wide eligible-unit XP award, then changes the objective to returning to `Rect_047`. The unit is a Player(11) preplacement at source (-2069.9, 9260.6), facing 131.3 degrees. Custom `h006` inherits `hpea` and changes its display name to “Evolved Infected Human”, model, tooltip, and icon; inherited combat/life statistics are not recovered.
+
+The return trigger listens for a non-specified-owner entrant in `Rect_047` who carries item `I00A` (“Parasite Sludge”) in any of inventory slots 1–6. It removes one `I00A`, enables `gg_trg_Lvl_4` and `gg_trg_Mission___9`, and updates the objective. The source `Rect_047` and the earlier `Region_083` parasite objective location are now in the source/runtime region catalog.
+
+**Browser status:** the h006 source identity/placement/object modifications, death-trigger metadata, XP formula, sample item definition, six-slot inventory predicate, return region, and trigger dependencies are recorded and validated. The browser does not yet simulate h006 combat/death or the inventory pickup-and-return flow; no playable parasite fight or sample delivery is claimed.

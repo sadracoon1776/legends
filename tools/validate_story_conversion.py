@@ -187,3 +187,26 @@ for key, source_bounds, browser_bounds in [
     assert [runtime[key]["x1"], runtime[key]["y1"], runtime[key]["x2"], runtime[key]["y2"]] == browser_bounds
 assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
 print("Validated Mission 8 six Parasite death events, all-dead predicate, four I00K pickups, Region_104 transition, A00Y/two-site h00J build condition, XP, gate, and three source regions.")
+
+# Mission 9: evolved infected death and Parasite Sludge return.
+mission9 = source_units["mission_9"]
+assert mission9["event_unit_ref"] == "gg_unit_h006_0137"
+assert mission9["event_api"] == "TriggerRegisterUnitEvent(EVENT_UNIT_DEATH)"
+assert mission9["xp_base"] == 14000 and mission9["xp_formula"] == "14000 + udg_ExpBoost"
+assert mission9["followup_trigger"] == "gg_trg_Mission__9"
+target = source_units["mission_9_target"]
+assert target["rawcode"] == "h006" and target["base_rawcode"] == "hpea"
+assert target["owner_player_slot"] == 11
+assert target["source_position"] == [-2069.9, 9260.6]
+assert target["browser_position"] == [14314.1, 25644.6]
+sample = source_units["mission_9_sample_return"]
+assert sample["event_region"] == "gg_rct_Rect_047"
+assert sample["item_rawcode"] == "I00A"
+assert sample["followup_trigger"] == "gg_trg_Mission___9"
+assert "slots 1 through 6" in sample["condition"]
+assert runtime["rect047"]["sourceBounds"] == [-5216, -6304, -4896, -6112]
+assert [runtime["rect047"]["x1"], runtime["rect047"]["y1"], runtime["rect047"]["x2"], runtime["rect047"]["y2"]] == [11168, 10080, 11488, 10272]
+assert runtime["region083"]["sourceBounds"] == [-3040, 9248, -2816, 9888]
+assert [runtime["region083"]["x1"], runtime["region083"]["y1"], runtime["region083"]["x2"], runtime["region083"]["y2"]] == [13344, 25632, 13568, 26272]
+assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
+print("Validated Mission 9 h006 death event, exact target placement/object data, 14000 XP formula, I00A six-slot inventory condition, sample return region, and source geometry.")
