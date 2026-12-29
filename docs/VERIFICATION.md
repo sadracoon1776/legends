@@ -74,7 +74,7 @@ CI verifies that the browser runtime embeds 164 additional fixed item placements
 - JASS item-use handlers identify `I003` as M16, `I00J` as SMG, `I002` as Shotgun, `I00B` as Minigun, and `I00F` as Laser Gun.
 - The 43 fixed placements across those five rawcodes now equip the corresponding browser weapon and are consumed on interaction. This is an explicit browser adaptation of source item-use behavior, not a claim of Warcraft inventory or unit-morph equivalence.
 - CI checks the rawcode-to-weapon mapping, consumption/equip path, prompt, and identical HTML launch files.
-- Flamethrower (`I000`/`N003`) and Sniper Rifle (`I001`/`N005`) now equip their browser weapons from the six fixed placements. Flamethrower area damage is source-derived; Sniper numeric damage/cadence remain provisional. The other 103 non-ammo item effects remain pending.
+- Flamethrower (`I000`/`N003`) and Sniper Rifle (`I001`/`N005`) now equip their browser weapons from the six fixed placements. Flamethrower area damage is source-derived; Sniper numeric damage/cadence remain provisional. The other 97 non-ammo fixed placements remain inspect-only pending source behavior verification.
 
 
 ## Flamethrower and Sniper Rifle source weapon merge
