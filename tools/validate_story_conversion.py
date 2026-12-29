@@ -599,7 +599,7 @@ assert "GetSpellAbilityId()=='A00Y'" in mission8_lights_condition_jass
 assert "CountUnitsInGroup(GetUnitsInRectMatching(gg_rct_Region_067" in source_function("Trig_Mission_8New_Func034C")
 assert "CountUnitsInGroup(GetUnitsInRectMatching(gg_rct_Region_068" in source_function("Trig_Mission_8New_Func034C")
 mission8_lights_actions_jass = source_function("Trig_Mission_8New_Actions")
-assert "AddHeroXPSwapped((7000+udg_ExpBoost)" in mission8_lights_actions_jass
+assert "AddHeroXPSwapped((7000+udg_ExpBoost)" in source_function("Trig_Mission_8New_Func015002")
 assert "SetDestructableInvulnerableBJ(gg_dest_DTg7_1403,false)" in mission8_lights_actions_jass
 assert "GetRectCenter(gg_rct_Region_083)" in mission8_lights_actions_jass
 mission9_init_jass = source_function("InitTrig_Mission_9")
