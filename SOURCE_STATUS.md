@@ -149,3 +149,8 @@ Browser sewer entry/exit now follows the source rectangles: Rect_037/038 -> Sewa
 ## Recovered-model provenance
 
 The asset pipeline now emits `source_model_asset_inventory.csv` (64 source model references) and `recovered_model_usage_crosswalk.csv` (22 recovered MDX models). Four recovered models have exact object-table references, nine have only basename candidates, and nine have no direct object-manifest path match. Candidate-only matches remain unverified; world-object placement is not inferred.
+
+
+## Mission 6 extraction arrival checkpoint
+
+The browser now displays Radio_2 as the pending extraction-arrival objective after the dispatch sequence. The source condition is preserved in validation: a friendly `hmtt` must enter Radio_2. The four APC/eight marine spawn and order data, nine survivor handles, success and no-survivor branches, XP, and delays are checked. Convoy movement/combat, survivor damage/death, and Mission 7 activation remain pending.

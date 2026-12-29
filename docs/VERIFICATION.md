@@ -127,3 +127,12 @@ CI verifies that the browser runtime embeds 164 additional fixed item placements
 - Four recovered MDX files have exact object-table references; nine recovered models have candidate-only matches; nine have no direct object-manifest path match.
 - Candidate matches retain the explicit `same_basename_only_path_or_extension_mismatch` evidence label. They are not promoted to confirmed model-to-world mappings.
 - The anonymous asset recovery ZIP includes the manifest, both crosswalks, generator, and crosswalk test.
+
+
+## Mission 6 extraction checkpoint
+
+- CI checks the source Mission 6 dispatch counts, owner slots, spawn region, attack target region, and order.
+- CI checks the exact friendly-`hmtt` Radio_2 arrival condition and all nine survivor handles.
+- CI checks both arrival branches: success XP/removal/follow-up, and no-survivors delay/follow-up.
+- CI checks the browser's stage-9 arrival checkpoint and its marker at the exact Radio_2 source rectangle.
+- The browser does not claim convoy movement, combat, survivor death, or Mission 7 activation before the source `hmtt` arrival event is simulated.

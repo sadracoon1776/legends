@@ -188,3 +188,12 @@ The periodic sewer-spawn trigger remains unimplemented: the source timer fires e
 The build now emits two source-linked crosswalks. `source_model_asset_inventory.csv` records all 64 model paths referenced by the extracted object manifest, their MPQ recovery status, block index/local path, and exact object-table references. `recovered_model_usage_crosswalk.csv` classifies all 22 recovered MDX models by exact object-manifest reference, unverified same-basename candidate, or no direct object-manifest path match.
 
 Current verified counts: four recovered models have exact object-table references (nine object-field references across them); eleven models have basename-only candidate rows, including two that also have exact references; nine models have neither an exact path match nor a basename candidate. The crosswalk deliberately does not infer world placements from names.
+
+
+## Mission 6 extraction arrival objective — 2026-12-29
+
+The browser Story journal now advances to an explicit extraction-arrival checkpoint after the existing radio-building dispatch sequence. It displays the original Radio_2 trigger region in-world and identifies the required arrival as a friendly `hmtt` (the source M113 APC rawcode), not an arbitrary player or vehicle.
+
+Source facts retained in the validator: four Player(8) `hmtt` and eight Player(8) `zmar` units spawn at the exact Extraction region and receive attack orders toward Radio_2. The arrival trigger requires an entering `hmtt` not owned by Player(11). It checks whether any of nine named `nvl2` survivors remain alive. The success branch awards 5,000 + difficulty XP, removes all nine survivor handles, orders Player(8) units in Radio_2 toward Extraction, enables Mission 7, then after 30 seconds updates the objective. The no-survivors branch announces failure, waits 40 seconds, and also enables Mission 7.
+
+This increment adds only the accurate arrival objective marker and journal checkpoint. The M113/zmar units, inherited combat statistics, locomotion, survivor damage/death, and the arrival branch remain unimplemented; Mission 7 is not falsely activated by entering Radio_2 on foot.

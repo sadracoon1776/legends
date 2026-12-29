@@ -38,6 +38,35 @@ assert '<option value="story">STORY · ORIGINAL CAMPAIGN</option>' in game
 assert "function sourceStoryInside(region,x=player.x,y=player.y)" in game
 assert "function sourceStoryUpdate(dt)" in game
 assert "sourceStoryUpdate(dt);" in game
+assert "storyMission6ArrivalPinged=false" in game
+assert "storyMission6ArrivalPinged=true;storyStage=9" in game
+assert "kind:'story-extraction-objective'" in game
+assert "M113 ARRIVAL · RADIO STATION" in game
+assert "Await the M113 at the radio station" in game
+assert "Await the source M113 arrival trigger at Radio_2" in game
+mission6 = source_units["mission_6"]
+arrival6 = source_units["mission_6_arrival"]
+assert mission6["event_region"] == "gg_rct_In_Radio"
+assert [(g["count"], g["rawcode"], g["owner_player_slot"]) for g in mission6["spawned_groups"]] == [
+    (4, "hmtt", 8), (8, "zmar", 8)
+]
+assert all(g["spawn_region"] == "gg_rct_Extraction" for g in mission6["spawned_groups"])
+assert all(g["target_region"] == "gg_rct_Radio_2" and g["order"] == "attack" for g in mission6["spawned_groups"])
+assert arrival6["condition"] == {"entering_unit_rawcode": "hmtt", "owner_not_player_slot": 11}
+assert arrival6["survivor_source_refs"] == [
+    "gg_unit_nvl2_0019","gg_unit_nvl2_0047","gg_unit_nvl2_0048",
+    "gg_unit_nvl2_0049","gg_unit_nvl2_0050","gg_unit_nvl2_0051",
+    "gg_unit_nvl2_0052","gg_unit_nvl2_0053","gg_unit_nvl2_0054"
+]
+assert arrival6["success_branch"]["xp_base"] == 5000
+assert arrival6["success_branch"]["remove_survivors"] is True
+assert arrival6["success_branch"]["next_trigger"] == "gg_trg_Mission_7"
+assert arrival6["no_survivors_branch"]["delay_seconds"] == 40
+assert arrival6["no_survivors_branch"]["enable_trigger"] == "gg_trg_Mission_7"
+assert arrival6["browser_status"].startswith("Source trigger and both branches catalogued only")
+assert runtime["radio2"]["sourceBounds"] == [-13792,1056,-13600,2336]
+assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
+
 assert "storyTransitionTimer=10.3" in game
 assert "storyStage===2&&sourceStoryInside('robert')" in game
 assert "const SOURCE_STORY_UNITS=" in game
