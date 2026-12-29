@@ -1,0 +1,665 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Weapon & Ammo Source Audit</title><style>body{font:16px system-ui;max-width:1100px;margin:2rem auto;padding:0 1rem;background:#111820;color:#e9eef4}h1{color:#fff}details{background:#1b2732;border:1px solid #40505e;border-radius:9px;padding:1rem;margin:1rem 0}summary{cursor:pointer;font-size:1.1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#10171e;padding:1rem;border-radius:6px;font-size:12px}small{color:#aab8c5}.note{background:#253442;padding:1rem;border-radius:8px}</style></head><body><h1>Weapon & Ammunition — Source Audit</h1><p class="note">Static analysis of the recovered original JASS. Every finding is linked to source line ranges. This is evidence, not a claim of runtime equivalence.</p><details><summary><b>Ammo pickup</b> — Adding_Ammo</summary><p><b>Event:</b> EVENT_PLAYER_UNIT_PICKUP_ITEM<br><b>Condition:</b> manipulated item type I00C<br><b>Evidence lines:</b> 6918–6937</p><ul><li>Adds the picked-up item&#x27;s charge count to the owning player&#x27;s lumber resource (used as ammunition).</li><li>Displays the resulting ammunition total, plays reload sound, then removes the item.</li></ul><pre>6918: function Trig_Adding_Ammo_Conditions takes nothing returns boolean
+6919: if(not(GetItemTypeId(GetManipulatedItem())==&#x27;I00C&#x27;))then
+6920: return false
+6921: endif
+6922: return true
+6923: endfunction
+6924: function Trig_Adding_Ammo_Func002001001 takes nothing returns boolean
+6925: return(GetOwningPlayer(GetManipulatingUnit())==GetFilterPlayer())
+6926: endfunction
+6927: function Trig_Adding_Ammo_Actions takes nothing returns nothing
+6928: call AdjustPlayerStateBJ(GetItemCharges(GetManipulatedItem()),GetOwningPlayer(GetManipulatingUnit()),PLAYER_STATE_RESOURCE_LUMBER)
+6929: call DisplayTimedTextToForce(GetPlayersMatching(Condition(function Trig_Adding_Ammo_Func002001001)),1.00,((&quot;|cffCA0005 &quot;+&quot;You Now Have &quot;)+(I2S(GetPlayerState(GetOwningPlayer(GetManipulatingUnit()),PLAYER_STATE_RESOURCE_LUMBER))+&quot; Ammo&quot;)))
+6930: call PlaySoundOnUnitBJ(gg_snd_RELOAD,100,GetManipulatingUnit())
+6931: call RemoveItem(GetManipulatedItem())
+6932: endfunction
+6933: function InitTrig_Adding_Ammo takes nothing returns nothing
+6934: set gg_trg_Adding_Ammo=CreateTrigger()
+6935: call TriggerRegisterAnyUnitEventBJ(gg_trg_Adding_Ammo,EVENT_PLAYER_UNIT_PICKUP_ITEM)
+6936: call TriggerAddCondition(gg_trg_Adding_Ammo,Condition(function Trig_Adding_Ammo_Conditions))
+6937: call TriggerAddAction(gg_trg_Adding_Ammo,function Trig_Adding_Ammo_Actions)</pre><small>direct source behavior</small></details><details><summary><b>Purchase/drop ammunition clip</b> — Drop_Clip</summary><p><b>Event:</b> EVENT_PLAYER_UNIT_SPELL_CAST<br><b>Condition:</b> spell ability A00B and player lumber &gt;= 50<br><b>Evidence lines:</b> 4429–4461</p><ul><li>Deducts 50 lumber and creates item I00C at the casting unit&#x27;s location.</li><li>If the player has insufficient lumber, displays TRIGSTR_1291.</li></ul><pre>4429: function Trig_Drop_Clip_Conditions takes nothing returns boolean
+4430: if(not(GetSpellAbilityId()==&#x27;A00B&#x27;))then
+4431: return false
+4432: endif
+4433: return true
+4434: endfunction
+4435: function Trig_Drop_Clip_Func001Func002001001 takes nothing returns boolean
+4436: return(GetOwningPlayer(GetSpellAbilityUnit())==GetFilterPlayer())
+4437: endfunction
+4438: function Trig_Drop_Clip_Func001C takes nothing returns boolean
+4439: if(not(GetSpellAbilityId()==&#x27;A00B&#x27;))then
+4440: return false
+4441: endif
+4442: if(not(GetPlayerState(GetOwningPlayer(GetSpellAbilityUnit()),PLAYER_STATE_RESOURCE_LUMBER)&gt;=50))then
+4443: return false
+4444: endif
+4445: return true
+4446: endfunction
+4447: function Trig_Drop_Clip_Actions takes nothing returns nothing
+4448: if(Trig_Drop_Clip_Func001C())then
+4449: call SetPlayerStateBJ(GetOwningPlayer(GetSpellAbilityUnit()),PLAYER_STATE_RESOURCE_LUMBER,(GetPlayerState(GetOwningPlayer(GetSpellAbilityUnit()),PLAYER_STATE_RESOURCE_LUMBER)-50))
+4450: set udg_Point2=GetUnitLoc(GetSpellAbilityUnit())
+4451: call CreateItemLoc(&#x27;I00C&#x27;,udg_Point2)
+4452: call RemoveLocation(udg_Point2)
+4453: else
+4454: call DisplayTextToForce(GetPlayersMatching(Condition(function Trig_Drop_Clip_Func001Func002001001)),&quot;TRIGSTR_1291&quot;)
+4455: endif
+4456: endfunction
+4457: function InitTrig_Drop_Clip takes nothing returns nothing
+4458: set gg_trg_Drop_Clip=CreateTrigger()
+4459: call TriggerRegisterAnyUnitEventBJ(gg_trg_Drop_Clip,EVENT_PLAYER_UNIT_SPELL_CAST)
+4460: call TriggerAddCondition(gg_trg_Drop_Clip,Condition(function Trig_Drop_Clip_Conditions))
+4461: call TriggerAddAction(gg_trg_Drop_Clip,function Trig_Drop_Clip_Actions)</pre><small>direct source behavior</small></details><details><summary><b>Laser gun</b> — Lasergun</summary><p><b>Event:</b> EVENT_PLAYER_UNIT_ATTACKED<br><b>Condition:</b> attacker unit type N006<br><b>Evidence lines:</b> 7301–7362</p><ul><li>Uses item I00F as its charge store.</li><li>A successful attack consumes 2 charges and creates a hit effect.</li><li>When empty, reloads to 150 charges if the player has at least 150 lumber; deducts 150.</li><li>No-ammo branch stops the attacker and plays the no-ammo sound.</li></ul><pre>7301: if(not(GetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I00F&#x27;))==0))then
+7302: return false
+7303: endif
+7304: if(not(GetUnitTypeId(GetAttacker())==&#x27;N006&#x27;))then
+7305: return false
+7306: endif
+7307: if(not(GetPlayerState(GetOwningPlayer(GetAttacker()),PLAYER_STATE_RESOURCE_LUMBER)==0))then
+7308: return false
+7309: endif
+7310: return true
+7311: endfunction
+7312: function Trig_Lasergun_Func001C takes nothing returns boolean
+7313: if(not(GetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I00F&#x27;))&gt;0))then
+7314: return false
+7315: endif
+7316: return true
+7317: endfunction
+7318: function Trig_Lasergun_Actions takes nothing returns nothing
+7319: if(Trig_Lasergun_Func001C())then
+7320: call SetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I00F&#x27;),(GetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I00F&#x27;))-2))
+7321: call TriggerSleepAction(0.30)
+7322: call AddSpecialEffectTargetUnitBJ(&quot;origin&quot;,GetAttackedUnitBJ(),&quot;Objects\\Spawnmodels\\Human\\HumanLargeDeathExplode\\HumanLargeDeathExplode.mdl&quot;)
+7323: set udg_TempSFX=GetLastCreatedEffectBJ()
+7324: call TriggerSleepAction(0.30)
+7325: call DestroyEffectBJ(udg_TempSFX)
+7326: else
+7327: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7328: if(Trig_Lasergun_Func001Func002C())then
+7329: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7330: call PlaySoundOnUnitBJ(gg_snd_No_ammo__u,100,GetAttacker())
+7331: call TriggerSleepAction(1.00)
+7332: call StopSoundBJ(gg_snd_No_ammo__u,false)
+7333: else
+7334: if(Trig_Lasergun_Func001Func002Func001C())then
+7335: call SetUnitAnimation(GetAttacker(),&quot;Spell second&quot;)
+7336: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7337: call CreateTextTagUnitBJ(((&quot;|c008A8A00&quot;+(GetPlayerName(GetOwningPlayer(GetAttacker()))+&quot;|r&quot;))+&quot; |c00FF0000: Reloading...|r&quot;),GetAttacker(),0,8.00,0.00,0.00,0.00,0)
+7338: call SetTextTagPermanentBJ(GetLastCreatedTextTag(),false)
+7339: call SetTextTagVelocityBJ(GetLastCreatedTextTag(),40.00,90)
+7340: call SetTextTagFadepointBJ(GetLastCreatedTextTag(),2.00)
+7341: call SetTextTagLifespanBJ(GetLastCreatedTextTag(),6.00)
+7342: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7343: call PlaySoundOnUnitBJ(gg_snd_RELOAD,100,GetManipulatingUnit())
+7344: call SetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I00F&#x27;),150)
+7345: call AdjustPlayerStateBJ(-150,GetOwningPlayer(GetAttacker()),PLAYER_STATE_RESOURCE_LUMBER)
+7346: call PlaySoundOnUnitBJ(gg_snd_RELOAD,100,GetManipulatingUnit())
+7347: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7348: else
+7349: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7350: call PlaySoundOnUnitBJ(gg_snd_No_ammo__u,100,GetAttacker())
+7351: call TriggerSleepAction(1.00)
+7352: call StopSoundBJ(gg_snd_No_ammo__u,false)
+7353: endif
+7354: endif
+7355: endif
+7356: endfunction
+7357: function InitTrig_Lasergun takes nothing returns nothing
+7358: set gg_trg_Lasergun=CreateTrigger()
+7359: call TriggerRegisterAnyUnitEventBJ(gg_trg_Lasergun,EVENT_PLAYER_UNIT_ATTACKED)
+7360: call TriggerAddCondition(gg_trg_Lasergun,Condition(function Trig_Lasergun_Conditions))
+7361: call TriggerAddAction(gg_trg_Lasergun,function Trig_Lasergun_Actions)
+7362: endfunction</pre><small>direct source behavior; note source condition also tests zero ammo and zero lumber</small></details><details><summary><b>M16</b> — M16_Gun</summary><p><b>Event:</b> EVENT_PLAYER_UNIT_ATTACKED<br><b>Condition:</b> attacker unit type N00A<br><b>Evidence lines:</b> 7363–7443</p><ul><li>Uses item I003 as its charge store.</li><li>A successful attack consumes 1 charge.</li><li>When empty, reloads to 50 charges if the player has at least 50 lumber; deducts 50.</li><li>No-ammo branch stops the attacker and plays the no-ammo sound.</li></ul><pre>7363: function Trig_M16_Gun_Conditions takes nothing returns boolean
+7364: if(not(GetUnitTypeId(GetAttacker())==&#x27;N00A&#x27;))then
+7365: return false
+7366: endif
+7367: return true
+7368: endfunction
+7369: function Trig_M16_Gun_Func001Func002Func001C takes nothing returns boolean
+7370: if(not(GetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I003&#x27;))==0))then
+7371: return false
+7372: endif
+7373: if(not(GetUnitTypeId(GetAttacker())==&#x27;N00A&#x27;))then
+7374: return false
+7375: endif
+7376: if(not(GetPlayerState(GetOwningPlayer(GetAttacker()),PLAYER_STATE_RESOURCE_LUMBER)&gt;=50))then
+7377: return false
+7378: endif
+7379: return true
+7380: endfunction
+7381: function Trig_M16_Gun_Func001Func002C takes nothing returns boolean
+7382: if(not(GetUnitTypeId(GetAttacker())==&#x27;N00A&#x27;))then
+7383: return false
+7384: endif
+7385: if(not(GetPlayerState(GetOwningPlayer(GetAttacker()),PLAYER_STATE_RESOURCE_LUMBER)==0))then
+7386: return false
+7387: endif
+7388: if(not(GetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I003&#x27;))==0))then
+7389: return false
+7390: endif
+7391: return true
+7392: endfunction
+7393: function Trig_M16_Gun_Func001C takes nothing returns boolean
+7394: if(not(GetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I003&#x27;))&gt;0))then
+7395: return false
+7396: endif
+7397: return true
+7398: endfunction
+7399: function Trig_M16_Gun_Actions takes nothing returns nothing
+7400: if(Trig_M16_Gun_Func001C())then
+7401: call PlaySoundOnUnitBJ(gg_snd_MarksmanRifle,100,GetAttacker())
+7402: call SetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I003&#x27;),(GetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I003&#x27;))-1))
+7403: call TriggerSleepAction(0.30)
+7404: call AddSpecialEffectTargetUnitBJ(&quot;origin&quot;,GetAttackedUnitBJ(),&quot;Objects\\Spawnmodels\\Human\\HumanLargeDeathExplode\\HumanLargeDeathExplode.mdl&quot;)
+7405: set udg_TempSFX=GetLastCreatedEffectBJ()
+7406: call TriggerSleepAction(0.30)
+7407: call DestroyEffectBJ(udg_TempSFX)
+7408: else
+7409: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7410: if(Trig_M16_Gun_Func001Func002C())then
+7411: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7412: call PlaySoundOnUnitBJ(gg_snd_No_ammo__u,100,GetAttacker())
+7413: call TriggerSleepAction(1.00)
+7414: call StopSoundBJ(gg_snd_No_ammo__u,false)
+7415: else
+7416: if(Trig_M16_Gun_Func001Func002Func001C())then
+7417: call SetUnitAnimation(GetAttacker(),&quot;Spell second&quot;)
+7418: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7419: call CreateTextTagUnitBJ(((&quot;|c008A8A00&quot;+(GetPlayerName(GetOwningPlayer(GetAttacker()))+&quot;|r&quot;))+&quot; |c00FF0000: Reloading...|r&quot;),GetAttacker(),0,8.00,0.00,0.00,0.00,0)
+7420: call SetTextTagPermanentBJ(GetLastCreatedTextTag(),false)
+7421: call SetTextTagVelocityBJ(GetLastCreatedTextTag(),40.00,90)
+7422: call SetTextTagFadepointBJ(GetLastCreatedTextTag(),2.00)
+7423: call SetTextTagLifespanBJ(GetLastCreatedTextTag(),6.00)
+7424: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7425: call PlaySoundOnUnitBJ(gg_snd_RELOAD,100,GetManipulatingUnit())
+7426: call SetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I003&#x27;),50)
+7427: call AdjustPlayerStateBJ(-50,GetOwningPlayer(GetAttacker()),PLAYER_STATE_RESOURCE_LUMBER)
+7428: call PlaySoundOnUnitBJ(gg_snd_RELOAD,100,GetManipulatingUnit())
+7429: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7430: else
+7431: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7432: call PlaySoundOnUnitBJ(gg_snd_No_ammo__u,100,GetAttacker())
+7433: call TriggerSleepAction(1.00)
+7434: call StopSoundBJ(gg_snd_No_ammo__u,false)
+7435: endif
+7436: endif
+7437: endif
+7438: endfunction
+7439: function InitTrig_M16_Gun takes nothing returns nothing
+7440: set gg_trg_M16_Gun=CreateTrigger()
+7441: call TriggerRegisterAnyUnitEventBJ(gg_trg_M16_Gun,EVENT_PLAYER_UNIT_ATTACKED)
+7442: call TriggerAddCondition(gg_trg_M16_Gun,Condition(function Trig_M16_Gun_Conditions))
+7443: call TriggerAddAction(gg_trg_M16_Gun,function Trig_M16_Gun_Actions)</pre><small>direct source behavior</small></details><details><summary><b>SMG</b> — SMG</summary><p><b>Event:</b> EVENT_PLAYER_UNIT_ATTACKED<br><b>Condition:</b> attacker unit type N00C<br><b>Evidence lines:</b> 7445–7520</p><ul><li>Uses item I00J as its charge store.</li><li>A successful attack consumes 1 charge.</li><li>When empty, reloads to 25 charges if the player has at least 25 lumber; deducts 25.</li><li>No-ammo branch stops the attacker and plays the no-ammo sound.</li></ul><pre>7445: function Trig_SMG_Conditions takes nothing returns boolean
+7446: if(not(GetUnitTypeId(GetAttacker())==&#x27;N00C&#x27;))then
+7447: return false
+7448: endif
+7449: return true
+7450: endfunction
+7451: function Trig_SMG_Func001Func002Func001C takes nothing returns boolean
+7452: if(not(GetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I00J&#x27;))==0))then
+7453: return false
+7454: endif
+7455: if(not(GetUnitTypeId(GetAttacker())==&#x27;N00C&#x27;))then
+7456: return false
+7457: endif
+7458: if(not(GetPlayerState(GetOwningPlayer(GetAttacker()),PLAYER_STATE_RESOURCE_LUMBER)&gt;=25))then
+7459: return false
+7460: endif
+7461: return true
+7462: endfunction
+7463: function Trig_SMG_Func001Func002C takes nothing returns boolean
+7464: if(not(GetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I00J&#x27;))==0))then
+7465: return false
+7466: endif
+7467: if(not(GetUnitTypeId(GetAttacker())==&#x27;N00C&#x27;))then
+7468: return false
+7469: endif
+7470: if(not(GetPlayerState(GetOwningPlayer(GetAttacker()),PLAYER_STATE_RESOURCE_LUMBER)==0))then
+7471: return false
+7472: endif
+7473: return true
+7474: endfunction
+7475: function Trig_SMG_Func001C takes nothing returns boolean
+7476: if(not(GetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I00J&#x27;))&gt;0))then
+7477: return false
+7478: endif
+7479: return true
+7480: endfunction
+7481: function Trig_SMG_Actions takes nothing returns nothing
+7482: if(Trig_SMG_Func001C())then
+7483: call PlaySoundOnUnitBJ(gg_snd_OIH,100,GetAttacker())
+7484: call SetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I00J&#x27;),(GetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I00J&#x27;))-1))
+7485: call TriggerSleepAction(0.30)
+7486: call AddSpecialEffectTargetUnitBJ(&quot;origin&quot;,GetAttackedUnitBJ(),&quot;Objects\\Spawnmodels\\Human\\HumanLargeDeathExplode\\HumanLargeDeathExplode.mdl&quot;)
+7487: set udg_TempSFX=GetLastCreatedEffectBJ()
+7488: call TriggerSleepAction(0.30)
+7489: call DestroyEffectBJ(udg_TempSFX)
+7490: else
+7491: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7492: if(Trig_SMG_Func001Func002C())then
+7493: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7494: call PlaySoundOnUnitBJ(gg_snd_No_ammo__u,100,GetAttacker())
+7495: call TriggerSleepAction(1.00)
+7496: call StopSoundBJ(gg_snd_No_ammo__u,false)
+7497: else
+7498: if(Trig_SMG_Func001Func002Func001C())then
+7499: call SetUnitAnimation(GetAttacker(),&quot;Spell second&quot;)
+7500: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7501: call CreateTextTagUnitBJ(((&quot;|c008A8A00&quot;+(GetPlayerName(GetOwningPlayer(GetAttacker()))+&quot;|r&quot;))+&quot; |c00FF0000: Reloading...|r&quot;),GetAttacker(),0,8.00,0.00,0.00,0.00,0)
+7502: call SetTextTagPermanentBJ(GetLastCreatedTextTag(),false)
+7503: call SetTextTagVelocityBJ(GetLastCreatedTextTag(),40.00,90)
+7504: call SetTextTagFadepointBJ(GetLastCreatedTextTag(),2.00)
+7505: call SetTextTagLifespanBJ(GetLastCreatedTextTag(),6.00)
+7506: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7507: call PlaySoundOnUnitBJ(gg_snd_RELOAD,100,GetManipulatingUnit())
+7508: call SetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I00J&#x27;),25)
+7509: call AdjustPlayerStateBJ(-25,GetOwningPlayer(GetAttacker()),PLAYER_STATE_RESOURCE_LUMBER)
+7510: call PlaySoundOnUnitBJ(gg_snd_RELOAD,100,GetManipulatingUnit())
+7511: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7512: else
+7513: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7514: call PlaySoundOnUnitBJ(gg_snd_No_ammo__u,100,GetAttacker())
+7515: call TriggerSleepAction(1.00)
+7516: call StopSoundBJ(gg_snd_No_ammo__u,false)
+7517: endif
+7518: endif
+7519: endif
+7520: endfunction</pre><small>direct source behavior</small></details><details><summary><b>Shotgun</b> — Shotgun_Pump_Gun</summary><p><b>Event:</b> EVENT_PLAYER_UNIT_ATTACKED<br><b>Condition:</b> attacker weapon unit and item I002 charge checks<br><b>Evidence lines:</b> 7727–7768</p><ul><li>Uses item I002 as its charge store.</li><li>A successful attack consumes 1 charge.</li><li>When empty, reloads to 5 charges if the player has at least 5 lumber; deducts 5.</li><li>The no-ammo branch disables the separate Shotgun trigger; the reload branch re-enables it.</li></ul><pre>7727: function Trig_Shotgun_Pump_Gun_Actions takes nothing returns nothing
+7728: if(Trig_Shotgun_Pump_Gun_Func001C())then
+7729: call PlaySoundOnUnitBJ(gg_snd_shotgun,100,GetAttacker())
+7730: call SetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I002&#x27;),(GetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I002&#x27;))-1))
+7731: call TriggerSleepAction(0.30)
+7732: call AddSpecialEffectTargetUnitBJ(&quot;origin&quot;,GetAttackedUnitBJ(),&quot;Objects\\Spawnmodels\\Human\\HumanLargeDeathExplode\\HumanLargeDeathExplode.mdl&quot;)
+7733: set udg_TempSFX=GetLastCreatedEffectBJ()
+7734: call TriggerSleepAction(0.30)
+7735: call DestroyEffectBJ(udg_TempSFX)
+7736: else
+7737: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7738: if(Trig_Shotgun_Pump_Gun_Func001Func002C())then
+7739: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7740: call PlaySoundOnUnitBJ(gg_snd_No_ammo__u,100,GetAttacker())
+7741: call TriggerSleepAction(1.00)
+7742: call StopSoundBJ(gg_snd_No_ammo__u,false)
+7743: call DisableTrigger(gg_trg_Shotgun)
+7744: else
+7745: if(Trig_Shotgun_Pump_Gun_Func001Func002Func001C())then
+7746: call SetUnitAnimation(GetAttacker(),&quot;Spell second&quot;)
+7747: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7748: call CreateTextTagUnitBJ(((&quot;|c008A8A00&quot;+(GetPlayerName(GetOwningPlayer(GetAttacker()))+&quot;|r&quot;))+&quot; |c00FF0000: Reloading...|r&quot;),GetAttacker(),0,8.00,0.00,0.00,0.00,0)
+7749: call SetTextTagPermanentBJ(GetLastCreatedTextTag(),false)
+7750: call SetTextTagVelocityBJ(GetLastCreatedTextTag(),40.00,90)
+7751: call SetTextTagFadepointBJ(GetLastCreatedTextTag(),2.00)
+7752: call SetTextTagLifespanBJ(GetLastCreatedTextTag(),6.00)
+7753: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7754: call PlaySoundOnUnitBJ(gg_snd_RELOAD,100,GetManipulatingUnit())
+7755: call SetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I002&#x27;),5)
+7756: call AdjustPlayerStateBJ(-5,GetOwningPlayer(GetAttacker()),PLAYER_STATE_RESOURCE_LUMBER)
+7757: call EnableTrigger(gg_trg_Shotgun)
+7758: call PlaySoundOnUnitBJ(gg_snd_RELOAD,100,GetManipulatingUnit())
+7759: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7760: else
+7761: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7762: call PlaySoundOnUnitBJ(gg_snd_No_ammo__u,100,GetAttacker())
+7763: call TriggerSleepAction(1.00)
+7764: call StopSoundBJ(gg_snd_No_ammo__u,false)
+7765: endif
+7766: endif
+7767: endif
+7768: endfunction</pre><small>direct source behavior; trigger interaction needs runtime validation</small></details><details><summary><b>Minigun</b> — Minigun_Gun</summary><p><b>Event:</b> EVENT_PLAYER_UNIT_ATTACKED<br><b>Condition:</b> attacker minigun weapon unit and item I00B charge checks<br><b>Evidence lines:</b> 7811–7854</p><ul><li>Uses item I00B as its charge store.</li><li>A successful attack consumes 3 charges.</li><li>When empty, reloads to 300 charges if the player has at least 300 lumber; deducts 300.</li><li>Adds a muzzle effect and plays its firing sound.</li></ul><pre>7811: function Trig_Minigun_Gun_Actions takes nothing returns nothing
+7812: if(Trig_Minigun_Gun_Func001C())then
+7813: call AddSpecialEffectTargetUnitBJ(&quot;weapon&quot;,GetAttacker(),&quot;war3mapImported\\Minigun Effect.MDX&quot;)
+7814: set udg_TempSFX=GetLastCreatedEffectBJ()
+7815: call TriggerSleepAction(0.30)
+7816: call DestroyEffectBJ(udg_TempSFX)
+7817: call PlaySoundOnUnitBJ(gg_snd_Dual,100,GetAttacker())
+7818: call SetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I00B&#x27;),(GetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I00B&#x27;))-3))
+7819: call TriggerSleepAction(0.30)
+7820: call AddSpecialEffectTargetUnitBJ(&quot;origin&quot;,GetAttackedUnitBJ(),&quot;Objects\\Spawnmodels\\Human\\HumanLargeDeathExplode\\HumanLargeDeathExplode.mdl&quot;)
+7821: set udg_TempSFX=GetLastCreatedEffectBJ()
+7822: call TriggerSleepAction(0.30)
+7823: call DestroyEffectBJ(udg_TempSFX)
+7824: else
+7825: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7826: if(Trig_Minigun_Gun_Func001Func006C())then
+7827: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7828: call PlaySoundOnUnitBJ(gg_snd_No_ammo__u,100,GetAttacker())
+7829: call TriggerSleepAction(1.00)
+7830: call StopSoundBJ(gg_snd_No_ammo__u,false)
+7831: else
+7832: if(Trig_Minigun_Gun_Func001Func006Func001C())then
+7833: call SetUnitAnimation(GetAttacker(),&quot;Spell second&quot;)
+7834: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7835: call CreateTextTagUnitBJ(((&quot;|c008A8A00&quot;+(GetPlayerName(GetOwningPlayer(GetAttacker()))+&quot;|r&quot;))+&quot; |c00FF0000: Reloading...|r&quot;),GetAttacker(),0,8.00,0.00,0.00,0.00,0)
+7836: call SetTextTagPermanentBJ(GetLastCreatedTextTag(),false)
+7837: call SetTextTagVelocityBJ(GetLastCreatedTextTag(),40.00,90)
+7838: call SetTextTagFadepointBJ(GetLastCreatedTextTag(),2.00)
+7839: call SetTextTagLifespanBJ(GetLastCreatedTextTag(),6.00)
+7840: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7841: call PlaySoundOnUnitBJ(gg_snd_RELOAD,100,GetManipulatingUnit())
+7842: call SetItemCharges(GetItemOfTypeFromUnitBJ(GetAttacker(),&#x27;I00B&#x27;),300)
+7843: call AdjustPlayerStateBJ(-300,GetOwningPlayer(GetAttacker()),PLAYER_STATE_RESOURCE_LUMBER)
+7844: call PlaySoundOnUnitBJ(gg_snd_RELOAD,100,GetManipulatingUnit())
+7845: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7846: else
+7847: call IssueImmediateOrderBJ(GetAttacker(),&quot;stop&quot;)
+7848: call PlaySoundOnUnitBJ(gg_snd_No_ammo__u,100,GetAttacker())
+7849: call TriggerSleepAction(1.00)
+7850: call StopSoundBJ(gg_snd_No_ammo__u,false)
+7851: endif
+7852: endif
+7853: endif
+7854: endfunction</pre><small>direct source behavior</small></details><details><summary><b>Shotgun area damage</b> — Shotgun</summary><p><b>Event:</b> EVENT_PLAYER_UNIT_ATTACKED<br><b>Condition:</b> attacker unit type check in Trig_Shotgun_Conditions<br><b>Evidence lines:</b> 4039–4097</p><ul><li>Queries eligible units within 250 world units of the attacked unit.</li><li>Applies the damage function to each matching unit.</li></ul><pre>4039: function Trig_Shotgun_Conditions takes nothing returns boolean
+4040: if(not(GetUnitTypeId(GetAttacker())==&#x27;N009&#x27;))then
+4041: return false
+4042: endif
+4043: return true
+4044: endfunction
+4045: function Trig_Shotgun_Func001002003001 takes nothing returns boolean
+4046: return(GetOwningPlayer(GetFilterUnit())!=Player(0))
+4047: endfunction
+4048: function Trig_Shotgun_Func001002003002001 takes nothing returns boolean
+4049: return(GetOwningPlayer(GetFilterUnit())!=Player(1))
+4050: endfunction
+4051: function Trig_Shotgun_Func001002003002002001 takes nothing returns boolean
+4052: return(GetOwningPlayer(GetFilterUnit())!=Player(2))
+4053: endfunction
+4054: function Trig_Shotgun_Func001002003002002002001 takes nothing returns boolean
+4055: return(GetOwningPlayer(GetFilterUnit())!=Player(3))
+4056: endfunction
+4057: function Trig_Shotgun_Func001002003002002002002001 takes nothing returns boolean
+4058: return(GetOwningPlayer(GetFilterUnit())!=Player(4))
+4059: endfunction
+4060: function Trig_Shotgun_Func001002003002002002002002001 takes nothing returns boolean
+4061: return(GetOwningPlayer(GetFilterUnit())!=Player(5))
+4062: endfunction
+4063: function Trig_Shotgun_Func001002003002002002002002002001 takes nothing returns boolean
+4064: return(GetOwningPlayer(GetFilterUnit())!=Player(6))
+4065: endfunction
+4066: function Trig_Shotgun_Func001002003002002002002002002002 takes nothing returns boolean
+4067: return(GetOwningPlayer(GetFilterUnit())!=Player(7))
+4068: endfunction
+4069: function Trig_Shotgun_Func001002003002002002002002002 takes nothing returns boolean
+4070: return GetBooleanAnd(Trig_Shotgun_Func001002003002002002002002002001(),Trig_Shotgun_Func001002003002002002002002002002())
+4071: endfunction
+4072: function Trig_Shotgun_Func001002003002002002002002 takes nothing returns boolean
+4073: return GetBooleanAnd(Trig_Shotgun_Func001002003002002002002002001(),Trig_Shotgun_Func001002003002002002002002002())
+4074: endfunction
+4075: function Trig_Shotgun_Func001002003002002002002 takes nothing returns boolean
+4076: return GetBooleanAnd(Trig_Shotgun_Func001002003002002002002001(),Trig_Shotgun_Func001002003002002002002002())
+4077: endfunction
+4078: function Trig_Shotgun_Func001002003002002002 takes nothing returns boolean
+4079: return GetBooleanAnd(Trig_Shotgun_Func001002003002002002001(),Trig_Shotgun_Func001002003002002002002())
+4080: endfunction
+4081: function Trig_Shotgun_Func001002003002002 takes nothing returns boolean
+4082: return GetBooleanAnd(Trig_Shotgun_Func001002003002002001(),Trig_Shotgun_Func001002003002002002())
+4083: endfunction
+4084: function Trig_Shotgun_Func001002003002 takes nothing returns boolean
+4085: return GetBooleanAnd(Trig_Shotgun_Func001002003002001(),Trig_Shotgun_Func001002003002002())
+4086: endfunction
+4087: function Trig_Shotgun_Func001002003 takes nothing returns boolean
+4088: return GetBooleanAnd(Trig_Shotgun_Func001002003001(),Trig_Shotgun_Func001002003002())
+4089: endfunction
+4090: function Trig_Shotgun_Func002002 takes nothing returns nothing
+4091: call UnitDamageTargetBJ(GetAttacker(),GetEnumUnit(),GetRandomReal(100.00,175.00),ATTACK_TYPE_HERO,DAMAGE_TYPE_NORMAL)
+4092: endfunction
+4093: function Trig_Shotgun_Actions takes nothing returns nothing
+4094: set udg_Temp_Group=GetUnitsInRangeOfLocMatching(250.00,GetUnitLoc(GetTriggerUnit()),Condition(function Trig_Shotgun_Func001002003))
+4095: call ForGroupBJ(udg_Temp_Group,function Trig_Shotgun_Func002002)
+4096: call DestroyGroup(udg_Temp_Group)
+4097: endfunction</pre><small>range direct; damage formula must be read from callback</small></details><details><summary><b>Tank area damage</b> — Tank</summary><p><b>Event:</b> EVENT_PLAYER_UNIT_ATTACKED<br><b>Condition:</b> attacker unit type check in Trig_Tank_Conditions<br><b>Evidence lines:</b> 4100–4168</p><ul><li>Queries eligible units within 400 world units.</li><li>Applies randomized 400–500 damage per eligible unit.</li></ul><pre>4100: call TriggerRegisterAnyUnitEventBJ(gg_trg_Shotgun,EVENT_PLAYER_UNIT_ATTACKED)
+4101: call TriggerAddCondition(gg_trg_Shotgun,Condition(function Trig_Shotgun_Conditions))
+4102: call TriggerAddAction(gg_trg_Shotgun,function Trig_Shotgun_Actions)
+4103: endfunction
+4104: function Trig_Tank_Conditions takes nothing returns boolean
+4105: if(not(GetUnitTypeId(GetAttacker())==&#x27;h00B&#x27;))then
+4106: return false
+4107: endif
+4108: return true
+4109: endfunction
+4110: function Trig_Tank_Func001002003001 takes nothing returns boolean
+4111: return(GetOwningPlayer(GetFilterUnit())!=Player(0))
+4112: endfunction
+4113: function Trig_Tank_Func001002003002001 takes nothing returns boolean
+4114: return(GetOwningPlayer(GetFilterUnit())!=Player(1))
+4115: endfunction
+4116: function Trig_Tank_Func001002003002002001 takes nothing returns boolean
+4117: return(GetOwningPlayer(GetFilterUnit())!=Player(2))
+4118: endfunction
+4119: function Trig_Tank_Func001002003002002002001 takes nothing returns boolean
+4120: return(GetOwningPlayer(GetFilterUnit())!=Player(3))
+4121: endfunction
+4122: function Trig_Tank_Func001002003002002002002001 takes nothing returns boolean
+4123: return(GetOwningPlayer(GetFilterUnit())!=Player(4))
+4124: endfunction
+4125: function Trig_Tank_Func001002003002002002002002001 takes nothing returns boolean
+4126: return(GetOwningPlayer(GetFilterUnit())!=Player(5))
+4127: endfunction
+4128: function Trig_Tank_Func001002003002002002002002002001 takes nothing returns boolean
+4129: return(GetOwningPlayer(GetFilterUnit())!=Player(6))
+4130: endfunction
+4131: function Trig_Tank_Func001002003002002002002002002002 takes nothing returns boolean
+4132: return(GetOwningPlayer(GetFilterUnit())!=Player(7))
+4133: endfunction
+4134: function Trig_Tank_Func001002003002002002002002002 takes nothing returns boolean
+4135: return GetBooleanAnd(Trig_Tank_Func001002003002002002002002002001(),Trig_Tank_Func001002003002002002002002002002())
+4136: endfunction
+4137: function Trig_Tank_Func001002003002002002002002 takes nothing returns boolean
+4138: return GetBooleanAnd(Trig_Tank_Func001002003002002002002002001(),Trig_Tank_Func001002003002002002002002002())
+4139: endfunction
+4140: function Trig_Tank_Func001002003002002002002 takes nothing returns boolean
+4141: return GetBooleanAnd(Trig_Tank_Func001002003002002002002001(),Trig_Tank_Func001002003002002002002002())
+4142: endfunction
+4143: function Trig_Tank_Func001002003002002002 takes nothing returns boolean
+4144: return GetBooleanAnd(Trig_Tank_Func001002003002002002001(),Trig_Tank_Func001002003002002002002())
+4145: endfunction
+4146: function Trig_Tank_Func001002003002002 takes nothing returns boolean
+4147: return GetBooleanAnd(Trig_Tank_Func001002003002002001(),Trig_Tank_Func001002003002002002())
+4148: endfunction
+4149: function Trig_Tank_Func001002003002 takes nothing returns boolean
+4150: return GetBooleanAnd(Trig_Tank_Func001002003002001(),Trig_Tank_Func001002003002002())
+4151: endfunction
+4152: function Trig_Tank_Func001002003 takes nothing returns boolean
+4153: return GetBooleanAnd(Trig_Tank_Func001002003001(),Trig_Tank_Func001002003002())
+4154: endfunction
+4155: function Trig_Tank_Func002002 takes nothing returns nothing
+4156: call UnitDamageTargetBJ(GetAttacker(),GetEnumUnit(),GetRandomReal(400.00,500.00),ATTACK_TYPE_SIEGE,DAMAGE_TYPE_NORMAL)
+4157: endfunction
+4158: function Trig_Tank_Actions takes nothing returns nothing
+4159: set udg_Temp_Group=GetUnitsInRangeOfLocMatching(400.00,GetUnitLoc(GetTriggerUnit()),Condition(function Trig_Tank_Func001002003))
+4160: call ForGroupBJ(udg_Temp_Group,function Trig_Tank_Func002002)
+4161: call DestroyGroup(udg_Temp_Group)
+4162: endfunction
+4163: function InitTrig_Tank takes nothing returns nothing
+4164: set gg_trg_Tank=CreateTrigger()
+4165: call TriggerRegisterAnyUnitEventBJ(gg_trg_Tank,EVENT_PLAYER_UNIT_ATTACKED)
+4166: call TriggerAddCondition(gg_trg_Tank,Condition(function Trig_Tank_Conditions))
+4167: call TriggerAddAction(gg_trg_Tank,function Trig_Tank_Actions)
+4168: endfunction</pre><small>direct source behavior</small></details><details><summary><b>Flamethrower area damage</b> — Flame_Thrower</summary><p><b>Event:</b> EVENT_PLAYER_UNIT_ATTACKED<br><b>Condition:</b> attacker unit type N003<br><b>Evidence lines:</b> 4169–4233</p><ul><li>Queries eligible units within 300 world units.</li><li>Applies randomized 3–7 damage per eligible unit.</li></ul><pre>4169: function Trig_Flame_Thrower_Conditions takes nothing returns boolean
+4170: if(not(GetUnitTypeId(GetAttacker())==&#x27;N003&#x27;))then
+4171: return false
+4172: endif
+4173: return true
+4174: endfunction
+4175: function Trig_Flame_Thrower_Func001002003001 takes nothing returns boolean
+4176: return(GetOwningPlayer(GetFilterUnit())!=Player(0))
+4177: endfunction
+4178: function Trig_Flame_Thrower_Func001002003002001 takes nothing returns boolean
+4179: return(GetOwningPlayer(GetFilterUnit())!=Player(1))
+4180: endfunction
+4181: function Trig_Flame_Thrower_Func001002003002002001 takes nothing returns boolean
+4182: return(GetOwningPlayer(GetFilterUnit())!=Player(2))
+4183: endfunction
+4184: function Trig_Flame_Thrower_Func001002003002002002001 takes nothing returns boolean
+4185: return(GetOwningPlayer(GetFilterUnit())!=Player(3))
+4186: endfunction
+4187: function Trig_Flame_Thrower_Func001002003002002002002001 takes nothing returns boolean
+4188: return(GetOwningPlayer(GetFilterUnit())!=Player(4))
+4189: endfunction
+4190: function Trig_Flame_Thrower_Func001002003002002002002002001 takes nothing returns boolean
+4191: return(GetOwningPlayer(GetFilterUnit())!=Player(5))
+4192: endfunction
+4193: function Trig_Flame_Thrower_Func001002003002002002002002002001 takes nothing returns boolean
+4194: return(GetOwningPlayer(GetFilterUnit())!=Player(6))
+4195: endfunction
+4196: function Trig_Flame_Thrower_Func001002003002002002002002002002 takes nothing returns boolean
+4197: return(GetOwningPlayer(GetFilterUnit())!=Player(7))
+4198: endfunction
+4199: function Trig_Flame_Thrower_Func001002003002002002002002002 takes nothing returns boolean
+4200: return GetBooleanAnd(Trig_Flame_Thrower_Func001002003002002002002002002001(),Trig_Flame_Thrower_Func001002003002002002002002002002())
+4201: endfunction
+4202: function Trig_Flame_Thrower_Func001002003002002002002002 takes nothing returns boolean
+4203: return GetBooleanAnd(Trig_Flame_Thrower_Func001002003002002002002002001(),Trig_Flame_Thrower_Func001002003002002002002002002())
+4204: endfunction
+4205: function Trig_Flame_Thrower_Func001002003002002002002 takes nothing returns boolean
+4206: return GetBooleanAnd(Trig_Flame_Thrower_Func001002003002002002002001(),Trig_Flame_Thrower_Func001002003002002002002002())
+4207: endfunction
+4208: function Trig_Flame_Thrower_Func001002003002002002 takes nothing returns boolean
+4209: return GetBooleanAnd(Trig_Flame_Thrower_Func001002003002002002001(),Trig_Flame_Thrower_Func001002003002002002002())
+4210: endfunction
+4211: function Trig_Flame_Thrower_Func001002003002002 takes nothing returns boolean
+4212: return GetBooleanAnd(Trig_Flame_Thrower_Func001002003002002001(),Trig_Flame_Thrower_Func001002003002002002())
+4213: endfunction
+4214: function Trig_Flame_Thrower_Func001002003002 takes nothing returns boolean
+4215: return GetBooleanAnd(Trig_Flame_Thrower_Func001002003002001(),Trig_Flame_Thrower_Func001002003002002())
+4216: endfunction
+4217: function Trig_Flame_Thrower_Func001002003 takes nothing returns boolean
+4218: return GetBooleanAnd(Trig_Flame_Thrower_Func001002003001(),Trig_Flame_Thrower_Func001002003002())
+4219: endfunction
+4220: function Trig_Flame_Thrower_Func002002 takes nothing returns nothing
+4221: call UnitDamageTargetBJ(GetAttacker(),GetEnumUnit(),GetRandomReal(3.00,7.00),ATTACK_TYPE_HERO,DAMAGE_TYPE_NORMAL)
+4222: endfunction
+4223: function Trig_Flame_Thrower_Actions takes nothing returns nothing
+4224: set udg_Temp_Group=GetUnitsInRangeOfLocMatching(300.00,GetUnitLoc(GetTriggerUnit()),Condition(function Trig_Flame_Thrower_Func001002003))
+4225: call ForGroupBJ(udg_Temp_Group,function Trig_Flame_Thrower_Func002002)
+4226: call DestroyGroup(udg_Temp_Group)
+4227: endfunction
+4228: function InitTrig_Flame_Thrower takes nothing returns nothing
+4229: set gg_trg_Flame_Thrower=CreateTrigger()
+4230: call TriggerRegisterAnyUnitEventBJ(gg_trg_Flame_Thrower,EVENT_PLAYER_UNIT_ATTACKED)
+4231: call TriggerAddCondition(gg_trg_Flame_Thrower,Condition(function Trig_Flame_Thrower_Conditions))
+4232: call TriggerAddAction(gg_trg_Flame_Thrower,function Trig_Flame_Thrower_Actions)
+4233: endfunction</pre><small>direct source behavior</small></details><details><summary><b>Minigun area damage variants</b> — Minigun_1 and Minigun__2</summary><p><b>Event:</b> EVENT_PLAYER_UNIT_ATTACKED<br><b>Condition:</b> attacker unit type checks in each trigger<br><b>Evidence lines:</b> 4234–4357</p><ul><li>One variant queries eligible units within 300 world units.</li><li>The other variant queries eligible units within 500 world units.</li><li>Damage formulas are retained in source callbacks and not normalized into one assumed value.</li></ul><pre>4234: function Trig_Minigun_1_Conditions takes nothing returns boolean
+4235: if(not(GetUnitTypeId(GetAttacker())==&#x27;N002&#x27;))then
+4236: return false
+4237: endif
+4238: return true
+4239: endfunction
+4240: function Trig_Minigun_1_Func001002003001 takes nothing returns boolean
+4241: return(GetOwningPlayer(GetFilterUnit())!=Player(0))
+4242: endfunction
+4243: function Trig_Minigun_1_Func001002003002001 takes nothing returns boolean
+4244: return(GetOwningPlayer(GetFilterUnit())!=Player(1))
+4245: endfunction
+4246: function Trig_Minigun_1_Func001002003002002001 takes nothing returns boolean
+4247: return(GetOwningPlayer(GetFilterUnit())!=Player(2))
+4248: endfunction
+4249: function Trig_Minigun_1_Func001002003002002002001 takes nothing returns boolean
+4250: return(GetOwningPlayer(GetFilterUnit())!=Player(3))
+4251: endfunction
+4252: function Trig_Minigun_1_Func001002003002002002002001 takes nothing returns boolean
+4253: return(GetOwningPlayer(GetFilterUnit())!=Player(4))
+4254: endfunction
+4255: function Trig_Minigun_1_Func001002003002002002002002001 takes nothing returns boolean
+4256: return(GetOwningPlayer(GetFilterUnit())!=Player(5))
+4257: endfunction
+4258: function Trig_Minigun_1_Func001002003002002002002002002001 takes nothing returns boolean
+4259: return(GetOwningPlayer(GetFilterUnit())!=Player(6))
+4260: endfunction
+4261: function Trig_Minigun_1_Func001002003002002002002002002002 takes nothing returns boolean
+4262: return(GetOwningPlayer(GetFilterUnit())!=Player(7))
+4263: endfunction
+4264: function Trig_Minigun_1_Func001002003002002002002002002 takes nothing returns boolean
+4265: return GetBooleanAnd(Trig_Minigun_1_Func001002003002002002002002002001(),Trig_Minigun_1_Func001002003002002002002002002002())
+4266: endfunction
+4267: function Trig_Minigun_1_Func001002003002002002002002 takes nothing returns boolean
+4268: return GetBooleanAnd(Trig_Minigun_1_Func001002003002002002002002001(),Trig_Minigun_1_Func001002003002002002002002002())
+4269: endfunction
+4270: function Trig_Minigun_1_Func001002003002002002002 takes nothing returns boolean
+4271: return GetBooleanAnd(Trig_Minigun_1_Func001002003002002002002001(),Trig_Minigun_1_Func001002003002002002002002())
+4272: endfunction
+4273: function Trig_Minigun_1_Func001002003002002002 takes nothing returns boolean
+4274: return GetBooleanAnd(Trig_Minigun_1_Func001002003002002002001(),Trig_Minigun_1_Func001002003002002002002())
+4275: endfunction
+4276: function Trig_Minigun_1_Func001002003002002 takes nothing returns boolean
+4277: return GetBooleanAnd(Trig_Minigun_1_Func001002003002002001(),Trig_Minigun_1_Func001002003002002002())
+4278: endfunction
+4279: function Trig_Minigun_1_Func001002003002 takes nothing returns boolean
+4280: return GetBooleanAnd(Trig_Minigun_1_Func001002003002001(),Trig_Minigun_1_Func001002003002002())
+4281: endfunction
+4282: function Trig_Minigun_1_Func001002003 takes nothing returns boolean
+4283: return GetBooleanAnd(Trig_Minigun_1_Func001002003001(),Trig_Minigun_1_Func001002003002())
+4284: endfunction
+4285: function Trig_Minigun_1_Func002002 takes nothing returns nothing
+4286: call UnitDamageTargetBJ(GetAttacker(),GetEnumUnit(),GetRandomReal(3.00,7.00),ATTACK_TYPE_HERO,DAMAGE_TYPE_NORMAL)
+4287: endfunction
+4288: function Trig_Minigun_1_Actions takes nothing returns nothing
+4289: set udg_Temp_Group=GetUnitsInRangeOfLocMatching(300.00,GetUnitLoc(GetTriggerUnit()),Condition(function Trig_Minigun_1_Func001002003))
+4290: call ForGroupBJ(udg_Temp_Group,function Trig_Minigun_1_Func002002)
+4291: call DestroyGroup(udg_Temp_Group)
+4292: endfunction
+4293: function InitTrig_Minigun_1 takes nothing returns nothing
+4294: set gg_trg_Minigun_1=CreateTrigger()
+4295: call TriggerRegisterAnyUnitEventBJ(gg_trg_Minigun_1,EVENT_PLAYER_UNIT_ATTACKED)
+4296: call TriggerAddCondition(gg_trg_Minigun_1,Condition(function Trig_Minigun_1_Conditions))
+4297: call TriggerAddAction(gg_trg_Minigun_1,function Trig_Minigun_1_Actions)
+4298: endfunction
+4299: function Trig_Minigun__2_Conditions takes nothing returns boolean
+4300: if(not(GetUnitTypeId(GetAttacker())==&#x27;N002&#x27;))then
+4301: return false
+4302: endif
+4303: return true
+4304: endfunction
+4305: function Trig_Minigun__2_Func001002003001 takes nothing returns boolean
+4306: return(GetOwningPlayer(GetFilterUnit())!=Player(0))
+4307: endfunction
+4308: function Trig_Minigun__2_Func001002003002001 takes nothing returns boolean
+4309: return(GetOwningPlayer(GetFilterUnit())!=Player(1))
+4310: endfunction
+4311: function Trig_Minigun__2_Func001002003002002001 takes nothing returns boolean
+4312: return(GetOwningPlayer(GetFilterUnit())!=Player(2))
+4313: endfunction
+4314: function Trig_Minigun__2_Func001002003002002002001 takes nothing returns boolean
+4315: return(GetOwningPlayer(GetFilterUnit())!=Player(3))
+4316: endfunction
+4317: function Trig_Minigun__2_Func001002003002002002002001 takes nothing returns boolean
+4318: return(GetOwningPlayer(GetFilterUnit())!=Player(4))
+4319: endfunction
+4320: function Trig_Minigun__2_Func001002003002002002002002001 takes nothing returns boolean
+4321: return(GetOwningPlayer(GetFilterUnit())!=Player(5))
+4322: endfunction
+4323: function Trig_Minigun__2_Func001002003002002002002002002001 takes nothing returns boolean
+4324: return(GetOwningPlayer(GetFilterUnit())!=Player(6))
+4325: endfunction
+4326: function Trig_Minigun__2_Func001002003002002002002002002002 takes nothing returns boolean
+4327: return(GetOwningPlayer(GetFilterUnit())!=Player(7))
+4328: endfunction
+4329: function Trig_Minigun__2_Func001002003002002002002002002 takes nothing returns boolean
+4330: return GetBooleanAnd(Trig_Minigun__2_Func001002003002002002002002002001(),Trig_Minigun__2_Func001002003002002002002002002002())
+4331: endfunction
+4332: function Trig_Minigun__2_Func001002003002002002002002 takes nothing returns boolean
+4333: return GetBooleanAnd(Trig_Minigun__2_Func001002003002002002002002001(),Trig_Minigun__2_Func001002003002002002002002002())
+4334: endfunction
+4335: function Trig_Minigun__2_Func001002003002002002002 takes nothing returns boolean
+4336: return GetBooleanAnd(Trig_Minigun__2_Func001002003002002002002001(),Trig_Minigun__2_Func001002003002002002002002())
+4337: endfunction
+4338: function Trig_Minigun__2_Func001002003002002002 takes nothing returns boolean
+4339: return GetBooleanAnd(Trig_Minigun__2_Func001002003002002002001(),Trig_Minigun__2_Func001002003002002002002())
+4340: endfunction
+4341: function Trig_Minigun__2_Func001002003002002 takes nothing returns boolean
+4342: return GetBooleanAnd(Trig_Minigun__2_Func001002003002002001(),Trig_Minigun__2_Func001002003002002002())
+4343: endfunction
+4344: function Trig_Minigun__2_Func001002003002 takes nothing returns boolean
+4345: return GetBooleanAnd(Trig_Minigun__2_Func001002003002001(),Trig_Minigun__2_Func001002003002002())
+4346: endfunction
+4347: function Trig_Minigun__2_Func001002003 takes nothing returns boolean
+4348: return GetBooleanAnd(Trig_Minigun__2_Func001002003001(),Trig_Minigun__2_Func001002003002())
+4349: endfunction
+4350: function Trig_Minigun__2_Func002002 takes nothing returns nothing
+4351: call UnitDamageTargetBJ(GetAttacker(),GetEnumUnit(),3.00,ATTACK_TYPE_HERO,DAMAGE_TYPE_NORMAL)
+4352: endfunction
+4353: function Trig_Minigun__2_Actions takes nothing returns nothing
+4354: set udg_Temp_Group=GetUnitsInRangeOfLocMatching(500.00,GetUnitLoc(GetTriggerUnit()),Condition(function Trig_Minigun__2_Func001002003))
+4355: call ForGroupBJ(udg_Temp_Group,function Trig_Minigun__2_Func002002)
+4356: call DestroyGroup(udg_Temp_Group)
+4357: endfunction</pre><small>range direct; variant damage callbacks require separate review</small></details><h2>Global observations</h2><ul><li>The source uses PLAYER_STATE_RESOURCE_LUMBER as the shared ammunition reserve.</li><li>Ammo pickups are item I00C; the clip-drop ability is A00B and costs 50 reserve units.</li><li>Weapon firing and area-damage effects are implemented as attack-event triggers, not a conventional browser weapon inventory API.</li><li>Weapon type IDs and item IDs are source identifiers; human-readable display names should be cross-checked against the custom object tables before final UI labels are assigned.</li></ul><h2>Limitations</h2><ul><li>JASS source has been statically inspected; no Warcraft III runtime execution was performed.</li><li>TriggerSleepAction and trigger enable/disable interactions can create timing behavior that requires runtime-equivalent simulation tests.</li><li>Some weapon area-damage callback formulas and all weapon balance values are not yet fully catalogued.</li></ul></body></html>

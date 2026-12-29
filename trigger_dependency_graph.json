@@ -1,0 +1,348 @@
+{
+  "title": "Explicit trigger dependency graph",
+  "source_analysis": "Static JASS references only; edges represent explicit EnableTrigger/DisableTrigger calls inside indexed mission action functions. They do not establish execution order, reachability, or completion predicates.",
+  "node_count": 24,
+  "indexed_mission_initializers": 16,
+  "edge_count": 17,
+  "nodes": [
+    {
+      "id": "InitTrig_Mission_1",
+      "action": "Trig_Mission_1_Actions",
+      "initializer_line": 9240,
+      "action_line": 9228,
+      "indexed_initializer": true
+    },
+    {
+      "id": "InitTrig_Mission__1",
+      "action": "Trig_Mission__1_Actions",
+      "initializer_line": 9333,
+      "action_line": 9302,
+      "indexed_initializer": true
+    },
+    {
+      "id": "InitTrig_Mission_2",
+      "action": "Trig_Mission_2_Actions",
+      "initializer_line": 9382,
+      "action_line": 9351,
+      "indexed_initializer": true
+    },
+    {
+      "id": "InitTrig_Mission_3",
+      "action": "Trig_Mission_3_Actions",
+      "initializer_line": 9453,
+      "action_line": 9401,
+      "indexed_initializer": true
+    },
+    {
+      "id": "InitTrig_Mission_4",
+      "action": "Trig_Mission_4_Actions",
+      "initializer_line": 9528,
+      "action_line": 9464,
+      "indexed_initializer": true
+    },
+    {
+      "id": "InitTrig_Mission_5",
+      "action": "Trig_Mission_5_Actions",
+      "initializer_line": 9635,
+      "action_line": 9588,
+      "indexed_initializer": true
+    },
+    {
+      "id": "InitTrig_Mission_6",
+      "action": "Trig_Mission_6_Actions",
+      "initializer_line": 9692,
+      "action_line": 9649,
+      "indexed_initializer": true
+    },
+    {
+      "id": "InitTrig_Mission__6",
+      "action": "Trig_Mission__6_Actions",
+      "initializer_line": 9838,
+      "action_line": 9750,
+      "indexed_initializer": true
+    },
+    {
+      "id": "InitTrig_Mission_7",
+      "action": "Trig_Mission_7_Actions",
+      "initializer_line": 9962,
+      "action_line": 9925,
+      "indexed_initializer": true
+    },
+    {
+      "id": "InitTrig_Mission_8",
+      "action": "Trig_Mission_8_Actions",
+      "initializer_line": 10033,
+      "action_line": 9996,
+      "indexed_initializer": true
+    },
+    {
+      "id": "InitTrig_Mission___8",
+      "action": "Trig_Mission___8_Actions",
+      "initializer_line": 10068,
+      "action_line": 10051,
+      "indexed_initializer": true
+    },
+    {
+      "id": "InitTrig_Mission_8New",
+      "action": "Trig_Mission_8New_Actions",
+      "initializer_line": 10139,
+      "action_line": 10105,
+      "indexed_initializer": true
+    },
+    {
+      "id": "InitTrig_Mission_9",
+      "action": "Trig_Mission_9_Actions",
+      "initializer_line": 10175,
+      "action_line": 10152,
+      "indexed_initializer": true
+    },
+    {
+      "id": "InitTrig_Mission__9",
+      "action": "Trig_Mission__9_Actions",
+      "initializer_line": 10221,
+      "action_line": 10207,
+      "indexed_initializer": true
+    },
+    {
+      "id": "InitTrig_Mission___9",
+      "action": "Trig_Mission___9_Actions",
+      "initializer_line": 10279,
+      "action_line": 10254,
+      "indexed_initializer": true
+    },
+    {
+      "id": "InitTrig_Mission_10",
+      "action": "Trig_Mission_10_Actions",
+      "initializer_line": 10541,
+      "action_line": 10367,
+      "indexed_initializer": true
+    },
+    {
+      "id": "gg_trg_Lvl_2",
+      "action": null,
+      "initializer_line": null,
+      "action_line": null,
+      "indexed_initializer": false
+    },
+    {
+      "id": "gg_trg_Prevent",
+      "action": null,
+      "initializer_line": null,
+      "action_line": null,
+      "indexed_initializer": false
+    },
+    {
+      "id": "gg_trg_Untitled_Trigger_006",
+      "action": null,
+      "initializer_line": null,
+      "action_line": null,
+      "indexed_initializer": false
+    },
+    {
+      "id": "gg_trg_Lvl_3",
+      "action": null,
+      "initializer_line": null,
+      "action_line": null,
+      "indexed_initializer": false
+    },
+    {
+      "id": "gg_trg_Prevent_Copy",
+      "action": null,
+      "initializer_line": null,
+      "action_line": null,
+      "indexed_initializer": false
+    },
+    {
+      "id": "gg_trg_Prevent_Copy_2",
+      "action": null,
+      "initializer_line": null,
+      "action_line": null,
+      "indexed_initializer": false
+    },
+    {
+      "id": "gg_trg_Lvl_4",
+      "action": null,
+      "initializer_line": null,
+      "action_line": null,
+      "indexed_initializer": false
+    },
+    {
+      "id": "gg_trg_Untitled_Trigger_003",
+      "action": null,
+      "initializer_line": null,
+      "action_line": null,
+      "indexed_initializer": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "InitTrig_Mission__1",
+      "to": "InitTrig_Mission_2",
+      "operation": "enable",
+      "source_action": "Trig_Mission__1_Actions",
+      "source_line": 9302,
+      "raw_target": "gg_trg_Mission_2",
+      "resolution": "matched_initializer"
+    },
+    {
+      "from": "InitTrig_Mission_3",
+      "to": "gg_trg_Lvl_2",
+      "operation": "enable",
+      "source_action": "Trig_Mission_3_Actions",
+      "source_line": 9401,
+      "raw_target": "gg_trg_Lvl_2",
+      "resolution": "unresolved_initializer"
+    },
+    {
+      "from": "InitTrig_Mission_3",
+      "to": "gg_trg_Prevent",
+      "operation": "disable",
+      "source_action": "Trig_Mission_3_Actions",
+      "source_line": 9401,
+      "raw_target": "gg_trg_Prevent",
+      "resolution": "unresolved_initializer"
+    },
+    {
+      "from": "InitTrig_Mission_4",
+      "to": "gg_trg_Untitled_Trigger_006",
+      "operation": "enable",
+      "source_action": "Trig_Mission_4_Actions",
+      "source_line": 9464,
+      "raw_target": "gg_trg_Untitled_Trigger_006",
+      "resolution": "unresolved_initializer"
+    },
+    {
+      "from": "InitTrig_Mission_5",
+      "to": "InitTrig_Mission_6",
+      "operation": "enable",
+      "source_action": "Trig_Mission_5_Actions",
+      "source_line": 9588,
+      "raw_target": "gg_trg_Mission_6",
+      "resolution": "matched_initializer"
+    },
+    {
+      "from": "InitTrig_Mission_5",
+      "to": "gg_trg_Untitled_Trigger_006",
+      "operation": "disable",
+      "source_action": "Trig_Mission_5_Actions",
+      "source_line": 9588,
+      "raw_target": "gg_trg_Untitled_Trigger_006",
+      "resolution": "unresolved_initializer"
+    },
+    {
+      "from": "InitTrig_Mission__6",
+      "to": "InitTrig_Mission_7",
+      "operation": "enable",
+      "source_action": "Trig_Mission__6_Actions",
+      "source_line": 9750,
+      "raw_target": "gg_trg_Mission_7",
+      "resolution": "matched_initializer"
+    },
+    {
+      "from": "InitTrig_Mission_7",
+      "to": "gg_trg_Lvl_3",
+      "operation": "enable",
+      "source_action": "Trig_Mission_7_Actions",
+      "source_line": 9925,
+      "raw_target": "gg_trg_Lvl_3",
+      "resolution": "unresolved_initializer"
+    },
+    {
+      "from": "InitTrig_Mission_7",
+      "to": "InitTrig_Mission_8",
+      "operation": "enable",
+      "source_action": "Trig_Mission_7_Actions",
+      "source_line": 9925,
+      "raw_target": "gg_trg_Mission_8",
+      "resolution": "matched_initializer"
+    },
+    {
+      "from": "InitTrig_Mission_7",
+      "to": "gg_trg_Prevent_Copy",
+      "operation": "disable",
+      "source_action": "Trig_Mission_7_Actions",
+      "source_line": 9925,
+      "raw_target": "gg_trg_Prevent_Copy",
+      "resolution": "unresolved_initializer"
+    },
+    {
+      "from": "InitTrig_Mission_8",
+      "to": "InitTrig_Mission___8",
+      "operation": "enable",
+      "source_action": "Trig_Mission_8_Actions",
+      "source_line": 9996,
+      "raw_target": "gg_trg_Mission___8",
+      "resolution": "matched_initializer"
+    },
+    {
+      "from": "InitTrig_Mission___8",
+      "to": "InitTrig_Mission_8",
+      "operation": "enable",
+      "source_action": "Trig_Mission___8_Actions",
+      "source_line": 10051,
+      "raw_target": "gg_trg_Mission_8",
+      "resolution": "matched_initializer"
+    },
+    {
+      "from": "InitTrig_Mission___8",
+      "to": "InitTrig_Mission_8New",
+      "operation": "enable",
+      "source_action": "Trig_Mission___8_Actions",
+      "source_line": 10051,
+      "raw_target": "gg_trg_Mission_8New",
+      "resolution": "matched_initializer"
+    },
+    {
+      "from": "InitTrig_Mission_8New",
+      "to": "gg_trg_Prevent_Copy_2",
+      "operation": "disable",
+      "source_action": "Trig_Mission_8New_Actions",
+      "source_line": 10105,
+      "raw_target": "gg_trg_Prevent_Copy_2",
+      "resolution": "unresolved_initializer"
+    },
+    {
+      "from": "InitTrig_Mission__9",
+      "to": "gg_trg_Lvl_4",
+      "operation": "enable",
+      "source_action": "Trig_Mission__9_Actions",
+      "source_line": 10207,
+      "raw_target": "gg_trg_Lvl_4",
+      "resolution": "unresolved_initializer"
+    },
+    {
+      "from": "InitTrig_Mission__9",
+      "to": "InitTrig_Mission___9",
+      "operation": "enable",
+      "source_action": "Trig_Mission__9_Actions",
+      "source_line": 10207,
+      "raw_target": "gg_trg_Mission___9",
+      "resolution": "matched_initializer"
+    },
+    {
+      "from": "InitTrig_Mission_10",
+      "to": "gg_trg_Untitled_Trigger_003",
+      "operation": "enable",
+      "source_action": "Trig_Mission_10_Actions",
+      "source_line": 10367,
+      "raw_target": "gg_trg_Untitled_Trigger_003",
+      "resolution": "unresolved_initializer"
+    }
+  ],
+  "unresolved_targets": [
+    "gg_trg_Lvl_2",
+    "gg_trg_Lvl_3",
+    "gg_trg_Lvl_4",
+    "gg_trg_Prevent",
+    "gg_trg_Prevent_Copy",
+    "gg_trg_Prevent_Copy_2",
+    "gg_trg_Untitled_Trigger_003",
+    "gg_trg_Untitled_Trigger_006"
+  ],
+  "limitations": [
+    "Only mission-related initializers in the source catalog are graph roots.",
+    "A target without an indexed initializer remains an external/unresolved node, not a missing trigger.",
+    "Enable/disable calls may occur conditionally; this graph does not evaluate their predicates.",
+    "No edge is inferred from numbering, source order, dialogue, or region names."
+  ]
+}

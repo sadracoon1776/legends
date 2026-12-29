@@ -1,0 +1,4005 @@
+{
+  "schema": "iamlegend.source-object-manifest.v1",
+  "source_map": "I am Legend..w3x",
+  "trigger_string_count": 633,
+  "object_record_count": 433,
+  "referenced_asset_count": 95,
+  "asset_extracted_count": 10,
+  "objects": [
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "AId1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "amat": "war3mapImported\\SpaceMarieFinal.mdx",
+        "asat": "war3mapImported\\PTR-5SniperRifle-Attachment.mdx",
+        "atat": "war3mapImported\\PTR-5SniperRifle-Attachment.mdx"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "Asph",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "atat": "Konstrukt_FlameThrowerAttachment.MDX"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "AOcl",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "ACbc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "anam": "Flame"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "Amnx",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "asat": "war3mapImported\\NewMassiveEX.mdx",
+        "amat": "war3mapImported\\NewMassiveEX.mdx",
+        "atat": "war3mapImported\\NewMassiveEX.mdx"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "Amin",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "asat": "war3mapImported\\NewMassiveEX.mdx"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "AEim",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "anam": "Immm"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "Aap1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "Acn2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "Afsh",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "atat": "war3mapImported\\NewMassiveEX.mdx"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "Apts",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "AHfs",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "asat": ""
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "Absk",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "Ault",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "AEbl",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "asat": ""
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "AOsh",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "anam": "Laser Gun",
+        "amat": "war3mapImported\\LaserRay.mdx"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "Acan",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "AIxk",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "Aloa",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "AIuv",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "AHbh",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "AOcr",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "original",
+      "base_id": "AHad",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AIfs",
+      "new_id": "A00C",
+      "modifications": {
+        "anam": "dummyabilty",
+        "atat": ""
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "Awrs",
+      "new_id": "A00E",
+      "modifications": {
+        "anam": "Take Away Currently weapon",
+        "aart": "ReplaceableTextures\\CommandButtons\\BTNDwarvenLongRifle.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "Absk",
+      "new_id": "A000",
+      "modifications": {
+        "anam": "Reload"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "Adef",
+      "new_id": "A001",
+      "modifications": {
+        "anam": "Crawling Mode",
+        "aart": "war3mapImported\\BTNCrawl.tga",
+        "auar": "war3mapImported\\BTNStand.tga"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "Aamk",
+      "new_id": "A007",
+      "modifications": {
+        "anam": "Minigun Set Up"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "Aamk",
+      "new_id": "A009",
+      "modifications": {
+        "anam": "Minigun Not Set Up"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AIrl",
+      "new_id": "A00F",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AIrl",
+      "new_id": "A00G",
+      "modifications": {
+        "anam": "Revive",
+        "aart": "ReplaceableTextures\\CommandButtons\\BTNCloakOfFlames.blp",
+        "atat": "Abilities\\Spells\\Orc\\Voodoo\\VoodooAuraTarget.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AEme",
+      "new_id": "A00H",
+      "modifications": {
+        "anam": "Fly Trick"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "ACsh",
+      "new_id": "A00I",
+      "modifications": {
+        "anam": "Jump",
+        "amat": "",
+        "aart": "ReplaceableTextures\\CommandButtons\\BTNBoots.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AIbf",
+      "new_id": "A00J",
+      "modifications": {
+        "anam": "Build Barricade"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AIbf",
+      "new_id": "A00K",
+      "modifications": {
+        "anam": "Build Turret"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AEim",
+      "new_id": "A002",
+      "modifications": {
+        "anam": "Engine On",
+        "aart": "ReplaceableTextures\\CommandButtons\\BTNBloodKey.blp",
+        "auar": "ReplaceableTextures\\CommandButtons\\BTNGhostKey.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "Aspb",
+      "new_id": "A00L",
+      "modifications": {
+        "anam": "Marine Actions.",
+        "aart": "ReplaceableTextures\\CommandButtons\\BTNStatUp.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "Aroa",
+      "new_id": "A00B",
+      "modifications": {
+        "aart": "war3mapImported\\BTNM4A1.blp",
+        "anam": "Drop Clip"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AHbh",
+      "new_id": "A00M",
+      "modifications": {
+        "anam": "Deadly Aim",
+        "aart": "ReplaceableTextures\\PassiveButtons\\PASBTNEnvenomedSpear.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AOcr",
+      "new_id": "A00N",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "Aspb",
+      "new_id": "A00Q",
+      "modifications": {
+        "anam": "dummy2"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AHad",
+      "new_id": "A00D",
+      "modifications": {
+        "anam": "Medium Mode",
+        "atat": ""
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AHad",
+      "new_id": "A00S",
+      "modifications": {
+        "anam": "Hard Mode",
+        "atat": ""
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AHad",
+      "new_id": "A00T",
+      "modifications": {
+        "anam": "Legendary Mode",
+        "atat": ""
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AOae",
+      "new_id": "A00U",
+      "modifications": {
+        "anam": "Hard Mode",
+        "atat": ""
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AOae",
+      "new_id": "A00A",
+      "modifications": {
+        "anam": "Legendary Mode",
+        "atat": ""
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "ACac",
+      "new_id": "A00V",
+      "modifications": {
+        "atat": "",
+        "anam": "Legendary"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "ACac",
+      "new_id": "A00W",
+      "modifications": {
+        "atat": "",
+        "anam": "Hard Mode"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "ACac",
+      "new_id": "A00X",
+      "modifications": {
+        "atat": "",
+        "anam": "Medium Mode"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "Aroa",
+      "new_id": "A006",
+      "modifications": {
+        "aart": "war3mapImported\\BTNMinigun.blp",
+        "anam": "Set Up Minigun 2"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "Aroa",
+      "new_id": "A008",
+      "modifications": {
+        "aart": "war3mapImported\\BTNMinigun.blp",
+        "anam": "Set Up Minigun 1"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AIbf",
+      "new_id": "A00Y",
+      "modifications": {
+        "anam": "Build UV Light"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AOsh",
+      "new_id": "A010",
+      "modifications": {
+        "anam": "Road Flare",
+        "amat": ""
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "AIbf",
+      "new_id": "A003",
+      "modifications": {
+        "anam": "Build Spike Barricade"
+      }
+    },
+    {
+      "source_file": "war3map.w3a.json",
+      "table": "custom",
+      "base_id": "Ablo",
+      "new_id": "A005",
+      "modifications": {
+        "anam": "Motivate",
+        "aart": "ReplaceableTextures\\CommandButtons\\BTNAvatarOn.blp",
+        "auar": "ReplaceableTextures\\CommandButtons\\BTNAvatarOff.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ATtr",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "BTtw",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "CTtr",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "FTtw",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LOcg",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTba",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTcr",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTbr",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTbx",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTbs",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTex",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTg1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTg2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTg3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTg4",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTe1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTe2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTe3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTe4",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ATg1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ATg2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ATg3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ATg4",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTg5",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTg6",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTg7",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTg8",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTg1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTg2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTg3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTg4",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTlt",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "NTtw",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "WTtw",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "WTst",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YTct",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YTwt",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YTst",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YTft",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "VTlt",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTw0",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTw1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTw2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTw3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT00",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT01",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT02",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT03",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT04",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT05",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT06",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT07",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT08",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT09",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT10",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT11",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT12",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT13",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT14",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT15",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT16",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT17",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT18",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT19",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT20",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT21",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT22",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT23",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LT00",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LT01",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LT02",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LT03",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LT04",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LT05",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LT06",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LT07",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LT08",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LT09",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LT10",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LT11",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "XTbd",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "XTvt",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTr1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTr2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTr3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTr4",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTr5",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTr6",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTr7",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTr8",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "NTbd",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTes",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTsh",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YSdb",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YSdc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "XOkt",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "XOk1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "XOk2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTc1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTc2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTsp",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTrc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTsb",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTs1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTs2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTs3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "Dofw",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "Dofv",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT24",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT25",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT26",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT27",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT28",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT29",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT30",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT31",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT32",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT33",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT34",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT35",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT36",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT37",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT38",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT39",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT40",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT41",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT42",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT43",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT44",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT45",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT46",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT47",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTr0",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTr1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTr2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTr3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTtw",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTw0",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTw1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTw2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTw3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTg1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTg2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTg3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTg4",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITtw",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTd1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTd2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTd3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTd4",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTd5",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTd6",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTd7",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTd8",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITib",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITi2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITi3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITi4",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITg1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITg2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITg3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITg4",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITw0",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITw1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITw2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITw3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTt0",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTt1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTt2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTt3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTt4",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ATt0",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ATt1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTt5",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTnc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITf1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITf2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITf3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITf4",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITx1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITx2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITx3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITx4",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ATtc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "OTtw",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "KTtw",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITig",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTrf",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTrx",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "XTmp",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "XTm5",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "XTmx",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "XTx5",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITcr",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTep",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ATwf",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YTfb",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YTfc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YTlb",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "Ytlc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YTpb",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YTpc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YTab",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YTac",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTsg",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTsx",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTfp",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTfx",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "DTlv",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YTce",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YTcx",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTtc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTtx",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "JTct",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "JTtw",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITtg",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "GTsh",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "BTrs",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "BTrx",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "OTsp",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "OTip",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "OTis",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "BTtc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "CTtc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "NTtc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ZTtc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITtc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "IOt0",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "IOt1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "IOt2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTrc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT48",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT49",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT50",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "YT51",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "OTds",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "ITag",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "BTsc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTs1",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTs2",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTs3",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTs4",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTs5",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTs6",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTs7",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "original",
+      "base_id": "LTs8",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "custom",
+      "base_id": "YT22",
+      "new_id": "B000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "custom",
+      "base_id": "DTg7",
+      "new_id": "B002",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "custom",
+      "base_id": "DTc1",
+      "new_id": "B001",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "custom",
+      "base_id": "DTg7",
+      "new_id": "B003",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "custom",
+      "base_id": "JTct",
+      "new_id": "B004",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3b.json",
+      "table": "custom",
+      "base_id": "DTg5",
+      "new_id": "B005",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "original",
+      "base_id": "OOgr",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "YPbs",
+      "new_id": "D000",
+      "modifications": {
+        "dnam": "Jeep",
+        "dfil": "war3mapImported\\Jeep.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D001",
+      "modifications": {
+        "dnam": "Computer",
+        "dfil": "war3mapImported\\Computer.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D002",
+      "modifications": {
+        "dnam": "Sun",
+        "dfil": "war3mapImported\\Sun.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D003",
+      "modifications": {
+        "dnam": "Piano",
+        "dfil": "war3mapImported\\PianoOpen.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D004",
+      "modifications": {
+        "dnam": "Hooked Peasent",
+        "dfil": "war3mapImported\\Hooked Peasant.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D005",
+      "modifications": {
+        "dnam": "Etagere",
+        "dfil": "war3mapImported\\Etagere.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D006",
+      "modifications": {
+        "dnam": "Stairs2",
+        "dfil": "war3mapImported\\Stairs.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D007",
+      "modifications": {
+        "dnam": "Bed",
+        "dfil": "war3mapImported\\bed2.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D008",
+      "modifications": {
+        "dnam": "Farm",
+        "dfil": "war3mapImported\\ViligeFarm.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D009",
+      "modifications": {
+        "dnam": "Building 2",
+        "dfil": "war3mapImported\\Building2.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D00A",
+      "modifications": {
+        "dnam": "Stairs",
+        "dfil": "war3mapImported\\NabooStairs.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D00B",
+      "modifications": {
+        "dnam": "vette",
+        "dfil": "war3mapImported\\Vette.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D00C",
+      "modifications": {
+        "dnam": "Blood",
+        "dfil": "war3mapImported\\blood.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D00D",
+      "modifications": {
+        "dnam": "Building 3",
+        "dfil": "war3mapImported\\Building3.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D00E",
+      "modifications": {
+        "dnam": "Torture",
+        "dfil": "war3mapImported\\TortureTableCorpse.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D00F",
+      "modifications": {
+        "dnam": "PC",
+        "dfil": "war3mapImported\\PC.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D00G",
+      "modifications": {
+        "dnam": "Wall",
+        "dfil": "war3mapImported\\Wall01.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D00H",
+      "modifications": {
+        "dnam": "Console",
+        "dfil": "war3mapImported\\tactic.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D00I",
+      "modifications": {
+        "dnam": "Railroad",
+        "dfil": "war3mapImported\\Railway_Long.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D00J",
+      "modifications": {
+        "dnam": "Train",
+        "dfil": "war3mapImported\\train1.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D00K",
+      "modifications": {
+        "dnam": "Wagon1",
+        "dfil": "war3mapImported\\wagon1.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D00L",
+      "modifications": {
+        "dnam": "Wagon2",
+        "dfil": "war3mapImported\\Wagon2.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D00M",
+      "modifications": {
+        "dnam": "Train Station",
+        "dfil": "war3mapImported\\hochhaus2.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "LOar",
+      "new_id": "D00N",
+      "modifications": {
+        "dnam": "HarborFloor",
+        "dfil": "war3mapImported\\blood.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "YSlt",
+      "new_id": "D00O",
+      "modifications": {
+        "dnam": "Iron Fence",
+        "dfil": "IronFence.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "YSlt",
+      "new_id": "D00P",
+      "modifications": {
+        "dnam": "Iron Fence Corner",
+        "dfil": "IronFenceCorner.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "YSlt",
+      "new_id": "D00Q",
+      "modifications": {
+        "dnam": "Streetlight",
+        "dfil": "war3mapImported\\StreetLight.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "YPbs",
+      "new_id": "D00R",
+      "modifications": {
+        "dnam": "PoliceCar",
+        "dfil": "war3mapImported\\Police car.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3d.json",
+      "table": "custom",
+      "base_id": "YPbs",
+      "new_id": "D00S",
+      "modifications": {
+        "dnam": "Ford Falcon",
+        "dfil": "war3mapImported\\Ford Falcon.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "original",
+      "base_id": "afac",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "utub": "TRIGSTR_011",
+        "ides": "TRIGSTR_012",
+        "unam": "TRIGSTR_013",
+        "iico": "UI\\Glues\\ScoreScreen\\scorescreen-hero-archmage.blp",
+        "ifil": "war3mapImported\\PTR-5SniperRifle-Attachment.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "original",
+      "base_id": "ratc",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "pghe",
+      "new_id": "I001",
+      "modifications": {
+        "unam": "TRIGSTR_017",
+        "utip": "TRIGSTR_018",
+        "ides": "|n|n|cffffcc00Description:|r Sniper. Can load 10 ammo. Deals High damage. |n|n|cffffcc00Weapon Type:|r Sniper",
+        "utub": "|n|n|cffffcc00Description:|r Sniper. Can load 10 ammo. Deals High damage. |n|n|cffffcc00Weapon Type:|r Sniper",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl",
+        "iico": "war3mapImported\\BTNSniper Rifle.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "pghe",
+      "new_id": "I00B",
+      "modifications": {
+        "unam": "Minigun",
+        "utip": "Minigun",
+        "ides": "|n|n|cffffcc00Description:|r Minigun. Can load 300 ammo. Deals medium damage. |n|n|cffffcc00Weapon Type:|r Machine Gun",
+        "utub": "|n|n|cffffcc00Description:|r Minigun. Can load 300 ammo. Deals medium damage. |n|n|cffffcc00Weapon Type:|r Machine Gun",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl",
+        "iico": "war3mapImported\\BTNMinigun.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "pghe",
+      "new_id": "I00C",
+      "modifications": {
+        "unam": "Ammo Box",
+        "utip": "Ammo Box",
+        "ides": "|n|n|cffffcc00Description:|r Ammo for All Weapons                    |n|n|cffffcc00Item Type:|r Ammo",
+        "utub": "|n|n|cffffcc00Description:|r Ammo for All Weapons                    |n|n|cffffcc00Item Type:|r Ammo",
+        "ifil": "buildings\\other\\WyvernCage\\WyvernCage.mdl",
+        "iico": "war3mapImported\\BTNRifle Ammo.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "pghe",
+      "new_id": "I000",
+      "modifications": {
+        "unam": "Flamethrower",
+        "utip": "Flamethrower",
+        "ides": "|n|n|cffffcc00Description:|r Flamethrower. Can load 50 ammo. Deals medium damage. |n|n|cffffcc00Weapon Type:|r Flame",
+        "utub": "|n|n|cffffcc00Description:|r Flamethrower. Can load 50 ammo. Deals medium damage. |n|n|cffffcc00Weapon Type:|r Flame",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl",
+        "iico": "ReplaceableTextures\\CommandButtons\\BTNFlamingArrows.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "pghe",
+      "new_id": "I002",
+      "modifications": {
+        "unam": "Shotgun",
+        "utip": "Shotgun",
+        "ides": "|n|n|cffffcc00Description:|r Shotgun. Can load 1 ammo. Deals High damage. |n|n|cffffcc00Weapon Type:|r Scatter Shot",
+        "utub": "|n|n|cffffcc00Description:|r Shotgun. Can load 1 ammo. Deals High damage. |n|n|cffffcc00Weapon Type:|r Scatter Shot",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl",
+        "iico": "war3mapImported\\BTNPump-Action Shotgun.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "pghe",
+      "new_id": "I003",
+      "modifications": {
+        "unam": "Rifle",
+        "utip": "Rifle",
+        "ides": "|n|n|cffffcc00Description:|r Rifle. Can load 50 ammo. Deals Low damage. Fast Attack Speed. |n|n|cffffcc00Weapon Type:|r Burst",
+        "utub": "|n|n|cffffcc00Description:|r Rifle. Can load 50 ammo. Deals Low damage. Fast Attack Speed. |n|n|cffffcc00Weapon Type:|r Burst",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl",
+        "iico": "war3mapImported\\BTNM4A1.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "gobm",
+      "new_id": "I004",
+      "modifications": {
+        "unam": "Land Mine",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "tels",
+      "new_id": "I005",
+      "modifications": {
+        "unam": "Night Vision Scope",
+        "utub": "Provides an increase to the Marines line of sight radius at night when carried.",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "hbth",
+      "new_id": "I006",
+      "modifications": {
+        "unam": "Stimpack",
+        "utub": "Causes the Marine to move faster for 15 seconds.",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl",
+        "ides": "Causes the Marine to move faster for 15 seconds.",
+        "iico": "ReplaceableTextures\\CommandButtons\\BTNUnholyFrenzy.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "hslv",
+      "new_id": "I007",
+      "modifications": {
+        "unam": "Medkit",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "rat9",
+      "new_id": "I009",
+      "modifications": {
+        "unam": "Grenade",
+        "utub": "Can be thrown dealing alot of damage in an area.",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl",
+        "ides": "Can be thrown dealing alot of damage in an area.",
+        "iico": "ReplaceableTextures\\CommandButtons\\BTNDizzy.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "ratc",
+      "new_id": "I00A",
+      "modifications": {
+        "unam": "Parasite Sludge",
+        "utip": "Sludge From a Parasite.",
+        "ides": "Sludge From a Parasite.",
+        "utub": "Sludge From a Parasite.",
+        "iico": "ReplaceableTextures\\PassiveButtons\\PASBTNFrost.blp",
+        "ifil": "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "ratc",
+      "new_id": "I00D",
+      "modifications": {
+        "unam": "Zombie DNA Sample",
+        "utip": "Dna From a  Zombie",
+        "ides": "Dna From a  Zombie",
+        "utub": "Dna From a  Zombie",
+        "iico": "ReplaceableTextures\\CommandButtons\\BTNPotionOfClarity.blp",
+        "ifil": "Objects\\InventoryItems\\ThunderLizardEgg\\ThunderLizardEgg.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "pghe",
+      "new_id": "I00E",
+      "modifications": {
+        "unam": "Ammo Drop",
+        "utip": "Ammo Drop",
+        "ides": "Calls For an Ammo Drop.",
+        "utub": "Calls For an Ammo Drop.",
+        "ifil": "buildings\\other\\WyvernCage\\WyvernCage.mdl",
+        "iico": "war3mapImported\\BTNRifle Ammo.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "tfar",
+      "new_id": "I008",
+      "modifications": {
+        "ides": "Creates a Spiked Barriacade",
+        "unam": "Spiked Barriacades",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl",
+        "iico": "ReplaceableTextures\\CommandButtons\\BTNBox.blp",
+        "utub": "Creates a Spiked Barriacade"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "pghe",
+      "new_id": "I00F",
+      "modifications": {
+        "unam": "Laser Gun",
+        "utip": "Laser Gun",
+        "ides": "|n|n|cffffcc00Description:|r Laser Ray. Can load 150 ammo. Deals High damage.  2 ammo per shot                                                                      |n|n|cffffcc00Weapon Type:|r Laser",
+        "utub": "|n|n|cffffcc00Description:|r Laser Ray. Can load 150 ammo. Deals High damage.  2 ammo per shot                                                                      |n|n|cffffcc00Weapon Type:|r Laser",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl",
+        "iico": "war3mapImported\\BTNSniper Rifle.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "pghe",
+      "new_id": "I00G",
+      "modifications": {
+        "unam": "Revive Kit",
+        "utip": "Revive Kit",
+        "ides": "Revives a Teamate.",
+        "utub": "Revives a Teamate",
+        "ifil": "buildings\\other\\WyvernCage\\WyvernCage.mdl",
+        "iico": "ReplaceableTextures\\CommandButtons\\BTNCloakOfFlames.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "tfar",
+      "new_id": "I00H",
+      "modifications": {
+        "ides": "Creates a Barriacade",
+        "unam": "Barriacades",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl",
+        "iico": "ReplaceableTextures\\CommandButtons\\BTNBox.blp",
+        "utub": "Creates a Barriacade"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "tfar",
+      "new_id": "I00I",
+      "modifications": {
+        "ides": "Sets up a Turret.",
+        "unam": "Turret",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl",
+        "iico": "ReplaceableTextures\\PassiveButtons\\PASBTNDrunkenDodge.blp",
+        "utub": "Creates aTurret."
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "pghe",
+      "new_id": "I00J",
+      "modifications": {
+        "unam": "SMG",
+        "utip": "SMG",
+        "ides": "|n|n|cffffcc00Description:|r SMG. Can load 25 ammo. Deals Low damage. |n|n|cffffcc00Weapon Type:|r Auto",
+        "utub": "|n|n|cffffcc00Description:|r SMG. Can load 25 ammo. Deals Low damage. |n|n|cffffcc00Weapon Type:|r Auto",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl",
+        "iico": "war3mapImported\\BTNPump-Action Shotgun.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "tfar",
+      "new_id": "I00K",
+      "modifications": {
+        "ides": "Creates a UV Light",
+        "unam": "Ultra-Voilet Light",
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl",
+        "iico": "ReplaceableTextures\\WorldEditUI\\Doodad-Cinematic.blp",
+        "utub": "Creates a UV Light"
+      }
+    },
+    {
+      "source_file": "war3map.w3t.json",
+      "table": "custom",
+      "base_id": "fgun",
+      "new_id": "I00L",
+      "modifications": {
+        "ifil": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "hrif",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "nzom",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "unam": "Infected Human",
+        "umdl": "units\\critters\\VillagerMan\\VillagerMan.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "Hpal",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "umdl": "war3mapImported\\SpaceMarieFinal.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "nglm",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "unam": "Land Mine"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "hcth",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "hfoo",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "Nkjx",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "Usyl",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "umdl": "war3mapImported\\ZombieMarine2.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "hgyr",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "umdl": "war3mapImported\\Ah-64.mdl",
+        "unam": "Helicopter"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "nbwd",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "ndog",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "unam": "Sam"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "hsor",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "umdl": "war3mapImported\\Holly.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "ebal",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "umdl": "war3mapImported\\HumveeV.2.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "uabo",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "unam": "Infected Human",
+        "umdl": "units\\critters\\VillagerMan\\VillagerMan.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "zmar",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "ugho",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "unam": "Infected Human"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "ncop",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "nvil",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "unam": "Infected Human"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "emtg",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "unam": "Infected Human"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "hmtt",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "umdl": "war3mapImported\\M113 APC.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "hwtw",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "umdl": "Abilities\\Weapons\\SpiritOfVengeanceMissile\\SpiritOfVengeanceMissile.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "nenf",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "unam": "Robert Neville"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "Hblm",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "original",
+      "base_id": "nwgt",
+      "new_id": "\u0000\u0000\u0000\u0000",
+      "modifications": {
+        "unam": "Stairs",
+        "umdl": "buildings\\other\\CircleOfPower\\CircleOfPower.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hpea",
+      "new_id": "h001",
+      "modifications": {
+        "umdl": "Konstrukt_AdvancedLightMarine.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "Nbst",
+      "new_id": "N002",
+      "modifications": {
+        "unam": "Weapon : Minigun",
+        "umdl": "Konstrukt_AdvancedLightMarine.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNmarine.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "Nbst",
+      "new_id": "N003",
+      "modifications": {
+        "unam": "Weapon : Flamethrower",
+        "umdl": "Konstrukt_AdvancedLightMarine.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNmarine.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "nzom",
+      "new_id": "n004",
+      "modifications": {
+        "unam": "Captured Zombie"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "Nbst",
+      "new_id": "N005",
+      "modifications": {
+        "unam": "Weapon : Sniper",
+        "umdl": "Konstrukt_AdvancedLightMarine.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNmarine.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "obot",
+      "new_id": "o000",
+      "modifications": {
+        "umdl": "war3mapImported\\HumveeV.2.mdl",
+        "unam": "Humvee",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNSeigeEngine.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hpea",
+      "new_id": "h002",
+      "modifications": {
+        "unam": "Barricade",
+        "umdl": "Doodads\\LordaeronSummer\\Terrain\\Barricade\\Barricade0.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNBox.blp",
+        "utip": "Build |cffffcc00B|rarricade",
+        "utub": "Basic Defensive Structure."
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hfoo",
+      "new_id": "h004",
+      "modifications": {
+        "unam": "Kamehameha",
+        "umdl": "Abilities\\Weapons\\SpiritOfVengeanceMissile\\SpiritOfVengeanceMissile.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "uabo",
+      "new_id": "u000",
+      "modifications": {
+        "unam": "Infected Marine",
+        "umdl": "war3mapImported\\ZombieMarine2.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNmarine.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "Nbst",
+      "new_id": "N008",
+      "modifications": {
+        "unam": "( No Weapon )",
+        "umdl": "Konstrukt_AdvancedLightMarine.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNmarine.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "ugho",
+      "new_id": "u001",
+      "modifications": {
+        "unam": "Infected Human",
+        "umdl": "war3mapImported\\Dorten.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "Nbst",
+      "new_id": "N009",
+      "modifications": {
+        "unam": "Weapon : Shotgun",
+        "umdl": "Konstrukt_AdvancedLightMarine.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNmarine.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "Nbst",
+      "new_id": "N00A",
+      "modifications": {
+        "unam": "Weapon : Rifle",
+        "umdl": "Konstrukt_AdvancedLightMarine.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNmarine.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hpea",
+      "new_id": "h005",
+      "modifications": {
+        "unam": "Wall",
+        "umdl": "war3mapImported\\Wall01.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNInvulnerable.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "nwc1",
+      "new_id": "n00B",
+      "modifications": {
+        "unam": "Supply Crate"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "uabo",
+      "new_id": "u002",
+      "modifications": {
+        "unam": "Infected Human",
+        "umdl": "units\\critters\\VillagerMan\\VillagerMan.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "ugho",
+      "new_id": "u003",
+      "modifications": {
+        "unam": "Infected Human"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hpea",
+      "new_id": "h003",
+      "modifications": {
+        "umdl": "units\\creeps\\SludgeMonster\\SludgeMonster.mdl",
+        "unam": "Parasite",
+        "utip": "",
+        "utub": "",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNSludgeCreature.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hpea",
+      "new_id": "h006",
+      "modifications": {
+        "umdl": "units\\undead\\Ghoul\\Ghoul.mdl",
+        "unam": "Evolved Infected Human",
+        "utip": "",
+        "utub": "",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNSludgeCreature.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "ugho",
+      "new_id": "u004",
+      "modifications": {
+        "unam": "Infected Human",
+        "utip": "",
+        "utub": ""
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "emtg",
+      "new_id": "e001",
+      "modifications": {
+        "unam": "Infected Human"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hpea",
+      "new_id": "h007",
+      "modifications": {
+        "umdl": "war3mapImported\\NewMassiveEX.mdl",
+        "unam": "Dummy Unit"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hpea",
+      "new_id": "h008",
+      "modifications": {
+        "unam": "Spiked Barricade",
+        "umdl": "Doodads\\LordaeronSummer\\Terrain\\Barricade\\Barricade1.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNBox.blp",
+        "utip": "Build |cffffcc00B|rarricade",
+        "utub": "Basic Defensive Structure."
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hfoo",
+      "new_id": "h009",
+      "modifications": {
+        "unam": "Teshiunata Dummy",
+        "umdl": ".mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "Nbst",
+      "new_id": "N006",
+      "modifications": {
+        "unam": "Weapon : Laser Gun",
+        "umdl": "Konstrukt_AdvancedLightMarine.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNmarine.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "obot",
+      "new_id": "o002",
+      "modifications": {
+        "umdl": "war3mapImported\\Ah-64.mdl",
+        "unam": "Helicopter",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNSeigeEngine.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "ugho",
+      "new_id": "u005",
+      "modifications": {
+        "unam": "Human Corpse",
+        "umdl": "Doodads\\LordaeronSummer\\Props\\SittingCorpse\\SittingCorpse.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hpea",
+      "new_id": "h00A",
+      "modifications": {
+        "unam": "Vulcan Turret",
+        "umdl": "war3mapImported\\vulcan-B.mdl",
+        "uico": "ReplaceableTextures\\PassiveButtons\\PASBTNDrunkenDodge.blp",
+        "utip": "Build |cffffcc00T|rurret",
+        "utub": "Basic Defensive Structure."
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hmtt",
+      "new_id": "h00B",
+      "modifications": {
+        "unam": "Tank",
+        "utip": "Train |cffffcc00T|rank",
+        "umdl": "war3mapImported\\TankT34.mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hpea",
+      "new_id": "h00C",
+      "modifications": {
+        "unam": "Anti-cheat_2",
+        "utip": "",
+        "utub": "A unit used in the Anti-cheat system",
+        "umdl": "None.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNAntiMagicShell.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hmpr",
+      "new_id": "h00D",
+      "modifications": {
+        "unam": "Anti-cheat_1",
+        "utub": "A unit used in the Anti-cheat system",
+        "utip": "",
+        "umdl": "None.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNAntiMagicShell.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hbar",
+      "new_id": "h00E",
+      "modifications": {
+        "unam": "Anti-cheat_3",
+        "utip": "",
+        "utub": "A building used in the Anti-cheat system",
+        "umdl": "None.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNAntiMagicShell.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "Nbst",
+      "new_id": "N00C",
+      "modifications": {
+        "unam": "Weapon : SMG",
+        "umdl": "Konstrukt_AdvancedLightMarine.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNmarine.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hpea",
+      "new_id": "h000",
+      "modifications": {
+        "umdl": "Doodads\\LordaeronSummer\\Props\\SittingCorpse\\SittingCorpse.mdl",
+        "unam": "Human Corpse"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hfoo",
+      "new_id": "h00F",
+      "modifications": {
+        "unam": "Infected Human",
+        "umdl": "units\\critters\\VillagerMan\\VillagerMan.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNVillagerMan.blp"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "Nbst",
+      "new_id": "N000",
+      "modifications": {
+        "unam": "Human Corpse",
+        "umdl": "Doodads\\LordaeronSummer\\Props\\SittingCorpse\\SittingCorpse.mdl",
+        "uico": "ReplaceableTextures\\CommandButtons\\BTNmarine.blp",
+        "utip": "Summon Marine",
+        "utub": "Warrior Hero, adept at summoning beasts into battle."
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "ugho",
+      "new_id": "u006",
+      "modifications": {
+        "unam": "Jumper"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "zmar",
+      "new_id": "z000",
+      "modifications": {}
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "Hpal",
+      "new_id": "H00G",
+      "modifications": {
+        "umdl": "none.mdl",
+        "unam": "Hard Mode"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "Hpal",
+      "new_id": "H00H",
+      "modifications": {
+        "umdl": "none.mdl",
+        "unam": "Medium Mode"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "Hpal",
+      "new_id": "H00I",
+      "modifications": {
+        "umdl": "none.mdl",
+        "unam": "Legendary"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hpea",
+      "new_id": "h00J",
+      "modifications": {
+        "unam": "Ultra-Violet Light",
+        "umdl": "Doodads\\Cityscape\\Props\\City_Oblisk\\City_Oblisk.mdl",
+        "uico": "ReplaceableTextures\\WorldEditUI\\Doodad-Cinematic.blp",
+        "utip": "Build |cffffcc00L|right",
+        "utub": "Powerful Light that burns the flesh of the infected."
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hpea",
+      "new_id": "h00K",
+      "modifications": {
+        "umdl": "abilities\\weapons\\catapult\\catapultmissile.mdl",
+        "unam": "Dummy Unit G"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hpea",
+      "new_id": "h00L",
+      "modifications": {
+        "umdl": "Abilities\\Weapons\\LavaSpawnMissile\\LavaSpawnMissile.mdl",
+        "unam": "Dummy Unit F"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hpea",
+      "new_id": "h00M",
+      "modifications": {
+        "umdl": "Doodads\\Cinematic\\TownBurningFireEmitter\\TownBurningFireEmitter.mdl",
+        "unam": "DFlame"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hfoo",
+      "new_id": "h00N",
+      "modifications": {
+        "unam": "2nd lt. Rank",
+        "umdl": ".mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hfoo",
+      "new_id": "h00O",
+      "modifications": {
+        "unam": "1st lt. Rank",
+        "umdl": ".mdl"
+      }
+    },
+    {
+      "source_file": "war3map.w3u.json",
+      "table": "custom",
+      "base_id": "hfoo",
+      "new_id": "h00P",
+      "modifications": {
+        "unam": "Col. Rank",
+        "umdl": ".mdl"
+      }
+    }
+  ],
+  "assets": [
+    {
+      "path": "Abilities\\Spells\\Orc\\Voodoo\\VoodooAuraTarget.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "Abilities\\Weapons\\LavaSpawnMissile\\LavaSpawnMissile.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "Abilities\\Weapons\\SpiritOfVengeanceMissile\\SpiritOfVengeanceMissile.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "Doodads\\Cinematic\\TownBurningFireEmitter\\TownBurningFireEmitter.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "Doodads\\Cityscape\\Props\\City_Oblisk\\City_Oblisk.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "Doodads\\LordaeronSummer\\Props\\SittingCorpse\\SittingCorpse.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "Doodads\\LordaeronSummer\\Terrain\\Barricade\\Barricade0.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "Doodads\\LordaeronSummer\\Terrain\\Barricade\\Barricade1.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "IronFence.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "IronFenceCorner.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "Konstrukt_AdvancedLightMarine.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "Konstrukt_FlameThrowerAttachment.MDX",
+      "status": "extracted",
+      "bytes": 9929,
+      "local_file": "source_extracted/referenced_assets/Konstrukt_FlameThrowerAttachment.MDX",
+      "block_index": 21
+    },
+    {
+      "path": "None.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "Objects\\InventoryItems\\CrystalShard\\CrystalShard.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "Objects\\InventoryItems\\ThunderLizardEgg\\ThunderLizardEgg.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNAntiMagicShell.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNAvatarOff.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNAvatarOn.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNBloodKey.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNBoots.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNBox.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNCloakOfFlames.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNDizzy.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNDwarvenLongRifle.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNFlamingArrows.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNGhostKey.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNInvulnerable.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNPotionOfClarity.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNSeigeEngine.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNSludgeCreature.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNStatUp.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNUnholyFrenzy.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNVillagerMan.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\CommandButtons\\BTNmarine.blp",
+      "status": "extracted",
+      "bytes": 8299,
+      "local_file": "source_extracted/referenced_assets/BTNmarine.blp",
+      "block_index": 39
+    },
+    {
+      "path": "ReplaceableTextures\\PassiveButtons\\PASBTNDrunkenDodge.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\PassiveButtons\\PASBTNEnvenomedSpear.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\PassiveButtons\\PASBTNFrost.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "ReplaceableTextures\\WorldEditUI\\Doodad-Cinematic.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "UI\\Glues\\ScoreScreen\\scorescreen-hero-archmage.blp",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "abilities\\weapons\\catapult\\catapultmissile.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "buildings\\other\\CircleOfPower\\CircleOfPower.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "buildings\\other\\WyvernCage2\\WyvernCage2.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "buildings\\other\\WyvernCage\\WyvernCage.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "none.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "units\\creeps\\SludgeMonster\\SludgeMonster.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "units\\critters\\VillagerMan\\VillagerMan.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "units\\undead\\Ghoul\\Ghoul.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Ah-64.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\BTNCrawl.tga",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\BTNM4A1.blp",
+      "status": "extracted",
+      "bytes": 4640,
+      "local_file": "source_extracted/referenced_assets/BTNM4A1.blp",
+      "block_index": 101
+    },
+    {
+      "path": "war3mapImported\\BTNMinigun.blp",
+      "status": "extracted",
+      "bytes": 6607,
+      "local_file": "source_extracted/referenced_assets/BTNMinigun.blp",
+      "block_index": 102
+    },
+    {
+      "path": "war3mapImported\\BTNPump-Action Shotgun.blp",
+      "status": "extracted",
+      "bytes": 4218,
+      "local_file": "source_extracted/referenced_assets/BTNPump-Action Shotgun.blp",
+      "block_index": 103
+    },
+    {
+      "path": "war3mapImported\\BTNRifle Ammo.blp",
+      "status": "extracted",
+      "bytes": 7143,
+      "local_file": "source_extracted/referenced_assets/BTNRifle Ammo.blp",
+      "block_index": 104
+    },
+    {
+      "path": "war3mapImported\\BTNSniper Rifle.blp",
+      "status": "extracted",
+      "bytes": 5416,
+      "local_file": "source_extracted/referenced_assets/BTNSniper Rifle.blp",
+      "block_index": 105
+    },
+    {
+      "path": "war3mapImported\\BTNStand.tga",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Building2.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Building3.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Computer.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Dorten.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Etagere.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Ford Falcon.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Holly.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Hooked Peasant.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\HumveeV.2.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Jeep.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\LaserRay.mdx",
+      "status": "extracted",
+      "bytes": 1180,
+      "local_file": "source_extracted/referenced_assets/LaserRay.mdx",
+      "block_index": 68
+    },
+    {
+      "path": "war3mapImported\\M113 APC.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\NabooStairs.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\NewMassiveEX.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\NewMassiveEX.mdx",
+      "status": "extracted",
+      "bytes": 13642,
+      "local_file": "source_extracted/referenced_assets/NewMassiveEX.mdx",
+      "block_index": 23
+    },
+    {
+      "path": "war3mapImported\\PC.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\PTR-5SniperRifle-Attachment.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\PTR-5SniperRifle-Attachment.mdx",
+      "status": "extracted",
+      "bytes": 13449,
+      "local_file": "source_extracted/referenced_assets/PTR-5SniperRifle-Attachment.mdx",
+      "block_index": 19
+    },
+    {
+      "path": "war3mapImported\\PianoOpen.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Police car.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Railway_Long.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\SpaceMarieFinal.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\SpaceMarieFinal.mdx",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Stairs.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\StreetLight.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Sun.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\TankT34.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\TortureTableCorpse.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Vette.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\ViligeFarm.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Wagon2.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\Wall01.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\ZombieMarine2.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\bed2.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\blood.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\hochhaus2.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\tactic.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\train1.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\vulcan-B.mdl",
+      "status": "not-found-in-mpq"
+    },
+    {
+      "path": "war3mapImported\\wagon1.mdl",
+      "status": "not-found-in-mpq"
+    }
+  ]
+}
