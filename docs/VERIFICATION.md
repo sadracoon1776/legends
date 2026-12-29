@@ -46,3 +46,11 @@ The historical extracted Python test suite previously reported **63 passed, 1 fa
 - Minigun hit events apply both source trigger effects: 300 world units for randomized 3–7 damage, and 500 world units for fixed 3 damage.
 - The browser shotgun's six visual pellets share one source attack-event marker so the area-damage callback is not multiplied by pellet count.
 - Tank and Flamethrower callbacks remain source-evidence-only until those weapons exist in the active browser loadout.
+
+
+## Original ammunition box placement merge
+
+- All 53 `CreateItem('I00C', x, y)` placements in `war3map.j` are embedded in the browser runtime and translated by +16,384 into browser world coordinates.
+- Randomly positioned ammunition loot was removed in favor of the recovered source placements; medical loot remains a browser adaptation.
+- The source pickup trigger adds the item's charge count to player ammunition. The exact source charge value has not yet been verified, so the current +18 browser reserve award is explicitly provisional.
+- CI checks for the embedded source placement array, the single source rawcode integration point, and identical launch files.
