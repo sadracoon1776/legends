@@ -56,7 +56,7 @@ jobs:
           python3 tests/test_model_crosswalks.py
           python3 - <<'PY'
           from pathlib import Path
-          from zipfile import ZIP_DEFLATED, ZipFile
+          from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
           bundle = Path("I_Am_Legend_Anonymous_Asset_Recovery.zip")
           additions = [
@@ -71,7 +71,7 @@ jobs:
               existing = set(archive.namelist())
               for source, target in additions:
                   if target not in existing:
-                      archive.write(source, target)
+                      archive.writestr(ZipInfo(target, date_time=(1980, 1, 1, 0, 0, 0)), Path(source).read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
           PY
       - name: Render MDX models with explicit missing-texture fallbacks
         run: npm run --prefix tools/model-catalog test:viewer
