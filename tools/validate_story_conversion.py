@@ -45,8 +45,7 @@ assert "storyStage===2&&sourceStoryInside('robert')" in game
 assert "const SOURCE_STORY_UNITS=" in game
 unit_marker = "const SOURCE_STORY_UNITS="
 unit_start = game.find(unit_marker) + len(unit_marker)
-unit_end = game.find(";", unit_start)
-runtime_units = json.loads(game[unit_start:unit_end])
+runtime_units, unit_end = json.JSONDecoder().raw_decode(game, unit_start)
 source_units = json.loads((ROOT / "story_source_units.json").read_text(encoding="utf-8"))
 assert runtime_units == source_units, "Runtime Robert/Sam source data differs from source catalog"
 assert runtime_units["actors"]["robert"]["source_position"] == [-4988.8, -6029.7]
