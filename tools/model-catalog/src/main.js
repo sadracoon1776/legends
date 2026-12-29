@@ -103,6 +103,15 @@ async function loadModel(item) {
     }
     const gl = initGL();
     const renderer = new ModelRenderer(model);
+    // war3-model 4.0.1 destroy() visits optional environment shader programs
+    // even when they were not created. Skip only absent programs; destroy all
+    // initialized programs and buffers normally when switching models.
+    const destroyShaderProgramObject = renderer.destroyShaderProgramObject?.bind(renderer);
+    if (destroyShaderProgramObject) {
+        renderer.destroyShaderProgramObject = program => {
+            if (program?.program) destroyShaderProgramObject(program);
+        };
+    }
     renderer.initGL(gl);
     const missing = [];
     const loaded = [];
