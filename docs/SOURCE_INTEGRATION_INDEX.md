@@ -21,7 +21,7 @@ These files are not safe to delete because their information is not fully repres
 
 - war3map.j, jass_source_audit.json, all_trigger_catalog.json, gameplay_source_spec.json, trigger_dependency_graph.json, and trigger_recovery_audit.json.
 - mission_trigger_catalog.json, weapon_ammo_audit.json, and infected combat/lifecycle/roster/systems audits.
-- source_object_manifest.json, source_object_catalog.csv, auxiliary object tables, and custom-skin asset audit.
+- source_object_manifest.json, auxiliary object tables, and custom-skin asset audit.
 - terrain.json, doodads.json, resolved placement JSON, and world-grid alignment data. The active payload uses a compact subset; unresolved semantics and fields remain.
 - Map metadata, player/force records, minimap markers, pathing summaries, and diagnostic previews.
 - The canonical source workbench ZIP retains full WPM pathing, object-table payloads, parser tools, and test files. These have not been fully integrated into runtime collision or object rendering.
@@ -50,4 +50,5 @@ No original W3X, JASS, pathing, object-table, or unresolved source evidence was 
 - **Prototype spawn cleanup:** removed the obsolete random-near-player `spawn()` routine, its unused timer, and its unused day/night cap. The source-derived six-region Night trigger is now the non-wave mode spawn path; there is no second generic spawn stream.
 
 - `resolved_doodad_placements.csv` was removed as a reduced duplicate of `resolved_doodad_placements.json` (same 6,063 placement records; JSON retains the richer resolved definitions). The full `world_grid_alignment.json`, raw `doodads.json`, terrain data, source archive, and workbench remain.
+- `source_object_catalog.csv` was removed after verifying all 433 rows map one-to-one to `source_object_manifest.json`; its flattened fields are recoverable from the manifest's object modifications. `aux_object_catalog.csv` remains because its 13 W3H/W3Q records are not represented in that manifest.
 - Stair portal and House infected behavior were merged from `gg_trg_House_To_Lab`, `gg_trg_Lab_To_House`, `gg_trg_House_to_Rooms`, `gg_trg_Rooms_to_House`, and `gg_trg_House`; their source regions and counters are now represented in the active runtime.

@@ -64,5 +64,6 @@ jobs:
           assert "cap=dark?28:9" not in game
           assert archive.exists() and archive.stat().st_size > 6_000_000
           assert workbench.exists() and workbench.stat().st_size > 1_000_000
+          assert not pathlib.Path("source_object_catalog.csv").exists()
           print(f"Validated {len(missions)} source Story trigger records.")
           PY

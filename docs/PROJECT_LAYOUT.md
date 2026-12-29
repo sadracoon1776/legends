@@ -13,7 +13,7 @@ The active HTML embeds the original W3E terrain grid and all 6,063 W3D placement
 
 ## Structured source evidence
 
-The repository retains structured JSON/CSV records needed for unfinished conversion: JASS/trigger catalogs, mission and dependency evidence, infected and weapon audits, object definitions/manifests, map metadata, minimap markers, custom-skin records, terrain and placement exports, and diagnostic previews.
+The repository retains structured JSON/CSV records needed for unfinished conversion: JASS/trigger catalogs, mission and dependency evidence, infected and weapon audits, object definitions/manifests, map metadata, minimap markers, custom-skin records, terrain and placement exports, and diagnostic previews. The flattened `source_object_catalog.csv` view was removed because all 433 records are represented in the richer object manifest; the separate auxiliary-object catalog remains.
 
 The source workbench ZIP retains additional extracted payloads (including WPM pathing and object-table data), parser/build tools, and tests. The full HTML source archive preserves the historical 162-record collection.
 
