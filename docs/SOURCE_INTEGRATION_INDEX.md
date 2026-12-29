@@ -4,7 +4,7 @@ This file records what has been merged into the standalone game, what remains as
 
 ## Merged into the active game
 
-- **Original ammunition boxes:** all 53 original `I00C` Ammo Box map placements recovered from `war3map.j` are now placed at their source coordinates (raw map coordinates translated by +16,384). They replace the previous randomly positioned ammunition loot. The browser currently awards +18 reserve per box as a clearly provisional pickup value; the extracted item charge count is not yet verified, so `sourceCharges` remains null.
+- **Original ammunition boxes:** all 53 original `I00C` Ammo Box map placements recovered from `war3map.j` are now placed at their source coordinates (raw map coordinates translated by +16,384). The object manifest resolves `I00C` as custom item `Ammo Box`, based on `pghe`, with the original rifle-ammo button asset `BTNRifle Ammo.blp`. The browser now distinguishes these source boxes visually and labels their pickup prompt. The browser currently awards +18 reserve per box as a clearly provisional pickup value; the extracted item charge count is not yet verified, so `sourceCharges` remains null.
 - **Original survivor start:** the controlled browser player now initializes from Player 0 in recovered `map_info.json`: raw W3I coordinates `(-2,752, 640)` translated by the verified terrain-origin offset `+16,384` to browser coordinates `(13,632, 17,024)`. The runtime stores this as `SOURCE_PLAYER_START`; CI asserts both the source record and runtime binding. Other original player slots remain source metadata, not selectable browser characters yet.
 
 | Source evidence | Active-game integration | Boundary |
