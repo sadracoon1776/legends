@@ -139,7 +139,8 @@ function spawnSurvivalWave(){const groups=survivalPhase===3?SURVIVAL_LVL3:SURVIV
 function spawnNextSurvivalGroup(){const g=survivalSpawnQueue.shift();if(g)sourceSurvivalSpawnGroup(g.rawcode,g.count,g.center[0],g.center[1])}
 let vw=innerWidth,vh=innerHeight,dpr=1,last=0,elapsed=0,active=false,paused=false,dead=false,raf=0,msgTimer=0,kills=0,interior=null;
 const keys=new Set(),mouse={x:vw/2,y:vh/2,down:false};
-const player={x:13632,y:17024,r:12,hp:100,stamina:100,ammo:12,reserve:48,reload:0,cooldown:0,angle:0,invuln:0,vehicle:null};
+const SOURCE_PLAYER_START={x:13632,y:17024,sourceRaw:{x:-2752,y:640},translation:16384}; // map_info.json Player 0, raw W3I start translated into browser world coordinates.
+const player={x:SOURCE_PLAYER_START.x,y:SOURCE_PLAYER_START.y,r:12,hp:100,stamina:100,ammo:12,reserve:48,reload:0,cooldown:0,angle:0,invuln:0,vehicle:null};
 let infected=[],shots=[],loot=[],buildings=[],trees=[],vehicles=[];
 const sites=[
  {id:'police',name:'Police Station',x:14162,y:17414,w:220,h:155,kind:'police',color:'#59645d',quest:'radio'},
