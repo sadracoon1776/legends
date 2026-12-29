@@ -248,6 +248,25 @@ for key, source_bounds, browser_bounds in [
     assert [runtime[key]["x1"], runtime[key]["y1"], runtime[key]["x2"], runtime[key]["y2"]] == browser_bounds
 assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
 print("Validated Mission 8 six Parasite death events, all-dead predicate, four I00K pickups, Region_104 transition, A00Y/two-site h00J build condition, XP, gate, and three source regions.")
+# Browser runtime: source Parasite roster, I00K pickup transition, two h00J build sites,
+# and the delayed 10000/7000 XP progression are represented as a bounded adaptation.
+assert "function sourceStorySpawnMission8()" in game
+assert "const placements=SOURCE_STORY_UNITS.mission_8.condition_target_placements" in game
+assert "sourceSpawn('e001',p.browser_position[0],p.browser_position[1])" in game
+assert "z.rawcode='h003';z.r=14;z.sourceRef=p.source_ref;z.storyMission8Target=true" in game
+assert "storyMission8Targets.length===6&&storyMission8Targets.every(z=>z.hp<=0)" in game
+assert "for(let i=0;i<SOURCE_STORY_UNITS.mission_8.light_item_count;i++)loot.push" in game
+assert "storyMission8EntryArmed=true" in game and "sourceStoryInside('region104')" in game
+assert "o.sourceRawcode==='I00K'&&dist(player,o)<46" in game
+assert "storyUVLightStructures.push({rawcode:'h00J'" in game
+assert "sourceStoryInside('region067',o.x,o.y)" in game and "sourceStoryInside('region068',o.x,o.y)" in game
+assert "SOURCE_STORY_UNITS.mission_8.xp_base+storyExpBoost" in game
+assert "SOURCE_STORY_UNITS.mission_8_lights.xp_base+storyExpBoost" in game
+assert "storyMission9Enabled=true;storyStage=13" in game
+assert "||z.storyMission8Target" in game, "Active Parasite targets must survive dawn cleanup"
+assert "sourceStoryMission8Update(dt);" in game
+print("Validated Mission 8 browser runtime: six provisional Parasite actors, four UV items, Region_104 entry, two h00J build sites, XP, and Mission 9 unlock.")
+
 
 # Mission 9: evolved infected death and Parasite Sludge return.
 mission9 = source_units["mission_9"]
