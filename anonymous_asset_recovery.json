@@ -1489,6 +1489,831 @@
       "match_basis": "same_basename_only_path_or_extension_mismatch"
     }
   ],
+  "model_catalog": [
+    {
+      "path": "IronFence.mdx",
+      "block_index": 65,
+      "sha256": "7ba1725ac4b4e30f575d378b2ce10e3f6b48bf6eb22aa2b4ffe9c6cb5f5f6091",
+      "parse_status": "ok",
+      "internal_name": "IronFence",
+      "version": 800,
+      "sequence_count": 0,
+      "sequences": [],
+      "geoset_count": 1,
+      "vertex_count": 168,
+      "triangle_count": 56,
+      "material_count": 1,
+      "texture_paths": [
+        "Textures\\Doodads0.blp"
+      ],
+      "bone_count": 1,
+      "attachment_count": 0,
+      "particle_emitter_count": 0,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "IronFenceCorner.mdx",
+      "block_index": 66,
+      "sha256": "f20273602feed1e83dc8944d51a23ca491a5b15a4b52779f8d95f99a09bccd61",
+      "parse_status": "ok",
+      "internal_name": "IronFenceCorner",
+      "version": 800,
+      "sequence_count": 0,
+      "sequences": [],
+      "geoset_count": 1,
+      "vertex_count": 306,
+      "triangle_count": 102,
+      "material_count": 1,
+      "texture_paths": [
+        "Textures\\Doodads0.blp"
+      ],
+      "bone_count": 1,
+      "attachment_count": 0,
+      "particle_emitter_count": 0,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "Konstrukt_FlameThrowerAttachment.MDX",
+      "block_index": 21,
+      "sha256": "3f608861795f83aa1ddbb21b299f596461a7499a922b0e8951b5076a05685efc",
+      "parse_status": "ok",
+      "internal_name": "Konstrukt_FlameThrowerAttachment",
+      "version": 800,
+      "sequence_count": 1,
+      "sequences": [
+        {
+          "name": "Stand",
+          "start": 167,
+          "end": 833,
+          "non_looping": false,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 1,
+      "vertex_count": 190,
+      "triangle_count": 128,
+      "material_count": 1,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp",
+        "Textures\\clouds_anim1_bw.blp"
+      ],
+      "bone_count": 1,
+      "attachment_count": 0,
+      "particle_emitter_count": 1,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "LoadingScreen.mdx",
+      "block_index": 70,
+      "sha256": "ab8e2d2f5814ea3cb6b56fb899e55738c53ed0bcd098bebf3585f40085df56f1",
+      "parse_status": "ok",
+      "internal_name": "LoadingScreen\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000PDR",
+      "version": 800,
+      "sequence_count": 1,
+      "sequences": [
+        {
+          "name": "Birth",
+          "start": 0,
+          "end": 2000,
+          "non_looping": false,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 1,
+      "vertex_count": 4,
+      "triangle_count": 2,
+      "material_count": 1,
+      "texture_paths": [
+        "IAL512x512.blp"
+      ],
+      "bone_count": 1,
+      "attachment_count": 0,
+      "particle_emitter_count": 0,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/Blood.mdx",
+      "block_index": 35,
+      "sha256": "cfa7bf8d9e6d68d59048dda11e49990a224bb1935cf3615c3ff316a8969dcd4e",
+      "parse_status": "ok",
+      "internal_name": "Blood\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000PDR",
+      "version": 800,
+      "sequence_count": 1,
+      "sequences": [
+        {
+          "name": "Stand",
+          "start": 0,
+          "end": 3333,
+          "non_looping": false,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 1,
+      "vertex_count": 4,
+      "triangle_count": 2,
+      "material_count": 1,
+      "texture_paths": [
+        "textures\\BloodSplash.blp"
+      ],
+      "bone_count": 1,
+      "attachment_count": 0,
+      "particle_emitter_count": 0,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/Etagere.mdx",
+      "block_index": 33,
+      "sha256": "65ac8456dfabd1d42210dae19d04eef13dfa9e823e9b7dbc1b15b3d75c59a1b6",
+      "parse_status": "ok",
+      "internal_name": "Etagere\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000PDR",
+      "version": 800,
+      "sequence_count": 1,
+      "sequences": [
+        {
+          "name": "Stand",
+          "start": 0,
+          "end": 152778,
+          "non_looping": false,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 1,
+      "vertex_count": 56,
+      "triangle_count": 84,
+      "material_count": 1,
+      "texture_paths": [
+        "etagereenbois.blp"
+      ],
+      "bone_count": 1,
+      "attachment_count": 0,
+      "particle_emitter_count": 0,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/Ford Falcon.mdx",
+      "block_index": 79,
+      "sha256": "08bd4ed0114a38f2911d777dde1d4748ca4aefe9025b57e2bfee0fafb747e714",
+      "parse_status": "ok",
+      "internal_name": "Ford Falcon\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000PDR",
+      "version": 800,
+      "sequence_count": 5,
+      "sequences": [
+        {
+          "name": "Stand",
+          "start": 0,
+          "end": 733,
+          "non_looping": false,
+          "move_speed": 0
+        },
+        {
+          "name": "Walk",
+          "start": 1000,
+          "end": 2333,
+          "non_looping": false,
+          "move_speed": 0
+        },
+        {
+          "name": "Portrait",
+          "start": 2633,
+          "end": 4100,
+          "non_looping": false,
+          "move_speed": 0
+        },
+        {
+          "name": "Death",
+          "start": 9633,
+          "end": 32500,
+          "non_looping": true,
+          "move_speed": 0
+        },
+        {
+          "name": "Decay",
+          "start": 32767,
+          "end": 33033,
+          "non_looping": true,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 2,
+      "vertex_count": 668,
+      "triangle_count": 440,
+      "material_count": 2,
+      "texture_paths": [
+        "Textures\\Ford Falcon.blp",
+        "Abilities\\Weapons\\FlamingArrow\\fire10022.blp"
+      ],
+      "bone_count": 6,
+      "attachment_count": 0,
+      "particle_emitter_count": 2,
+      "camera_count": 1,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/Konstrukt_AssaultRifleAttachment.mdx",
+      "block_index": 54,
+      "sha256": "3b6618ce4f07976dfc6d76f317eafe52d208fc37278662b50ce13f1db1fe0bea",
+      "parse_status": "ok",
+      "internal_name": "Konstrukt_AssaultRifleAttachment",
+      "version": 800,
+      "sequence_count": 1,
+      "sequences": [
+        {
+          "name": "Stand",
+          "start": 0,
+          "end": 3333,
+          "non_looping": false,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 1,
+      "vertex_count": 161,
+      "triangle_count": 84,
+      "material_count": 1,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp"
+      ],
+      "bone_count": 1,
+      "attachment_count": 0,
+      "particle_emitter_count": 0,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/Konstrukt_MinigunAttachment.mdx",
+      "block_index": 22,
+      "sha256": "42bb8cac5f8538431f424561a0bec2767d21f46d0597cdd76aaa6c10ae3d4d1e",
+      "parse_status": "ok",
+      "internal_name": "Konstrukt_MinigunAttachment",
+      "version": 800,
+      "sequence_count": 1,
+      "sequences": [
+        {
+          "name": "Stand",
+          "start": 0,
+          "end": 500,
+          "non_looping": false,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 1,
+      "vertex_count": 218,
+      "triangle_count": 140,
+      "material_count": 1,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp"
+      ],
+      "bone_count": 2,
+      "attachment_count": 0,
+      "particle_emitter_count": 0,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/Konstrukt_MinigunMissile.mdx",
+      "block_index": 27,
+      "sha256": "56c53a8c9e572924b12e02b956a4ad2e9565a1fe13d3f13ef19d2e9c2f0c055d",
+      "parse_status": "ok",
+      "internal_name": "Konstrukt_MinigunMissile",
+      "version": 800,
+      "sequence_count": 6,
+      "sequences": [
+        {
+          "name": "Stand",
+          "start": 0,
+          "end": 67,
+          "non_looping": true,
+          "move_speed": 0
+        },
+        {
+          "name": "Stand 2",
+          "start": 100,
+          "end": 167,
+          "non_looping": true,
+          "move_speed": 0
+        },
+        {
+          "name": "Stand 3",
+          "start": 200,
+          "end": 267,
+          "non_looping": true,
+          "move_speed": 0
+        },
+        {
+          "name": "Death",
+          "start": 2000,
+          "end": 2367,
+          "non_looping": true,
+          "move_speed": 0
+        },
+        {
+          "name": "Death 2",
+          "start": 2400,
+          "end": 2767,
+          "non_looping": true,
+          "move_speed": 0
+        },
+        {
+          "name": "Death 3",
+          "start": 2800,
+          "end": 3167,
+          "non_looping": true,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 1,
+      "vertex_count": 4,
+      "triangle_count": 2,
+      "material_count": 1,
+      "texture_paths": [
+        "Textures\\Yellow_Star_Dim.blp",
+        "Textures\\GenericGlowX.blp"
+      ],
+      "bone_count": 1,
+      "attachment_count": 0,
+      "particle_emitter_count": 1,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/Konstrukt_ShotgunAttachment.mdx",
+      "block_index": 53,
+      "sha256": "6ad7d620948b1953017ab749c99f61916ca99885fcec3a693c25cba57c590463",
+      "parse_status": "ok",
+      "internal_name": "Konstrukt_ShotgunAttachment",
+      "version": 800,
+      "sequence_count": 1,
+      "sequences": [
+        {
+          "name": "Stand",
+          "start": 0,
+          "end": 3333,
+          "non_looping": false,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 1,
+      "vertex_count": 111,
+      "triangle_count": 68,
+      "material_count": 1,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp"
+      ],
+      "bone_count": 1,
+      "attachment_count": 0,
+      "particle_emitter_count": 0,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/Konstrukt_ShotgunMissile.mdx",
+      "block_index": 28,
+      "sha256": "4d91d9879d2a41229fce66833e8e400120e134b88837ab38625c789667fb0383",
+      "parse_status": "ok",
+      "internal_name": "Konstrukt_ShotgunMissile",
+      "version": 800,
+      "sequence_count": 4,
+      "sequences": [
+        {
+          "name": "Stand",
+          "start": 17,
+          "end": 83,
+          "non_looping": true,
+          "move_speed": 0
+        },
+        {
+          "name": "Stand 2",
+          "start": 87,
+          "end": 150,
+          "non_looping": true,
+          "move_speed": 0
+        },
+        {
+          "name": "Stand 3",
+          "start": 153,
+          "end": 217,
+          "non_looping": true,
+          "move_speed": 0
+        },
+        {
+          "name": "Death",
+          "start": 220,
+          "end": 400,
+          "non_looping": true,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 1,
+      "vertex_count": 20,
+      "triangle_count": 10,
+      "material_count": 1,
+      "texture_paths": [
+        "Textures\\Yellow_Star_Dim.blp",
+        "Textures\\GenericGlowX.blp"
+      ],
+      "bone_count": 5,
+      "attachment_count": 0,
+      "particle_emitter_count": 1,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/Konstrukt_SniperAttachment.mdx",
+      "block_index": 67,
+      "sha256": "3800278c5b49979e8b76b293a5682a5489042b194611b144d529cb24acf51a87",
+      "parse_status": "ok",
+      "internal_name": "Konstrukt_SniperAttachment",
+      "version": 800,
+      "sequence_count": 1,
+      "sequences": [
+        {
+          "name": "Stand",
+          "start": 0,
+          "end": 333,
+          "non_looping": false,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 2,
+      "vertex_count": 333,
+      "triangle_count": 180,
+      "material_count": 2,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp"
+      ],
+      "bone_count": 1,
+      "attachment_count": 0,
+      "particle_emitter_count": 0,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/Konstrukt_SniperMissile01.mdx",
+      "block_index": 29,
+      "sha256": "9787d4546f396b9f28b7f7e7549e89b326d301da6c2db16931d7321a36e36fd1",
+      "parse_status": "ok",
+      "internal_name": "Konstrukt_SniperMissile01",
+      "version": 800,
+      "sequence_count": 2,
+      "sequences": [
+        {
+          "name": "Stand",
+          "start": 17,
+          "end": 67,
+          "non_looping": false,
+          "move_speed": 0
+        },
+        {
+          "name": "Death",
+          "start": 70,
+          "end": 333,
+          "non_looping": true,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 1,
+      "vertex_count": 22,
+      "triangle_count": 32,
+      "material_count": 1,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp",
+        "Textures\\clouds_anim1_bw.blp",
+        "Textures\\Yellow_Star_Dim.blp"
+      ],
+      "bone_count": 1,
+      "attachment_count": 0,
+      "particle_emitter_count": 2,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/Konstrukt_SubmachinegunAttachment.mdx",
+      "block_index": 76,
+      "sha256": "c1cde04151d3554d3903e0848e87474d48433c2416d4ec13a6f992cf8602b79e",
+      "parse_status": "ok",
+      "internal_name": "Konstrukt_SubmachinegunAttachment",
+      "version": 800,
+      "sequence_count": 1,
+      "sequences": [
+        {
+          "name": "Stand",
+          "start": 0,
+          "end": 3333,
+          "non_looping": false,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 1,
+      "vertex_count": 146,
+      "triangle_count": 74,
+      "material_count": 1,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp"
+      ],
+      "bone_count": 1,
+      "attachment_count": 0,
+      "particle_emitter_count": 0,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/LaserRay.mdx",
+      "block_index": 68,
+      "sha256": "5cafd80fa23f478935f36606fbd41a9abf672c863d63091330a413ae56798453",
+      "parse_status": "ok",
+      "internal_name": "LaserRay",
+      "version": 800,
+      "sequence_count": 2,
+      "sequences": [
+        {
+          "name": "Birth",
+          "start": 33,
+          "end": 533,
+          "non_looping": true,
+          "move_speed": 0
+        },
+        {
+          "name": "Death",
+          "start": 1300,
+          "end": 3633,
+          "non_looping": true,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 0,
+      "vertex_count": 0,
+      "triangle_count": 0,
+      "material_count": 1,
+      "texture_paths": [
+        "Textures\\GenericGlow64.blp"
+      ],
+      "bone_count": 0,
+      "attachment_count": 0,
+      "particle_emitter_count": 0,
+      "camera_count": 0,
+      "ribbon_emitter_count": 1
+    },
+    {
+      "path": "war3mapImported/NewMassiveEX.mdx",
+      "block_index": 23,
+      "sha256": "58f95423bf37656512389e7c557a864b733bc3dcc69ad361cb3f89a75abcfd02",
+      "parse_status": "ok",
+      "internal_name": "MassiveExplosion",
+      "version": 800,
+      "sequence_count": 1,
+      "sequences": [
+        {
+          "name": "Birth",
+          "start": 0,
+          "end": 13000,
+          "non_looping": true,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 0,
+      "vertex_count": 0,
+      "triangle_count": 0,
+      "material_count": 0,
+      "texture_paths": [
+        "Textures\\Clouds8x8Fire.blp",
+        "Textures\\Clouds8x8.blp",
+        "Textures\\GenericGlow64.blp",
+        "Textures\\Shockwave10.blp",
+        "Textures\\Shockwave1White.blp",
+        "Textures\\Star7b.blp",
+        "Textures\\White_64_Foam1.blp",
+        "Textures\\Flare.blp",
+        "Textures\\Flame4.blp"
+      ],
+      "bone_count": 8,
+      "attachment_count": 0,
+      "particle_emitter_count": 26,
+      "camera_count": 1,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/PTR-5SniperRifle-Attachment.mdx",
+      "block_index": 19,
+      "sha256": "4ab4dc1486151f9eb8b2250e8032f538c00e35a8d4beff52b4a07df40498a1f8",
+      "parse_status": "ok",
+      "internal_name": "Konstrukt_SniperAttachment",
+      "version": 800,
+      "sequence_count": 1,
+      "sequences": [
+        {
+          "name": "Stand",
+          "start": 0,
+          "end": 333,
+          "non_looping": false,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 2,
+      "vertex_count": 333,
+      "triangle_count": 180,
+      "material_count": 2,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp"
+      ],
+      "bone_count": 1,
+      "attachment_count": 0,
+      "particle_emitter_count": 0,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/Police car.mdx",
+      "block_index": 78,
+      "sha256": "93b72f55837f6f622ffab6f79ae7bdefa06438df95b586539044fe0cb6441866",
+      "parse_status": "ok",
+      "internal_name": "Police car\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000PDR",
+      "version": 800,
+      "sequence_count": 6,
+      "sequences": [
+        {
+          "name": "Stand",
+          "start": 333,
+          "end": 1033,
+          "non_looping": false,
+          "move_speed": 0
+        },
+        {
+          "name": "Spell",
+          "start": 1167,
+          "end": 1867,
+          "non_looping": false,
+          "move_speed": 0
+        },
+        {
+          "name": "Walk",
+          "start": 2333,
+          "end": 2967,
+          "non_looping": false,
+          "move_speed": 300
+        },
+        {
+          "name": "Portrait",
+          "start": 3367,
+          "end": 4067,
+          "non_looping": false,
+          "move_speed": 0
+        },
+        {
+          "name": "Death",
+          "start": 6800,
+          "end": 61800,
+          "non_looping": true,
+          "move_speed": 0
+        },
+        {
+          "name": "Decay",
+          "start": 62800,
+          "end": 65200,
+          "non_looping": true,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 5,
+      "vertex_count": 965,
+      "triangle_count": 775,
+      "material_count": 3,
+      "texture_paths": [
+        "Textures\\policecar.blp",
+        "Textures\\GenericGlow64.blp",
+        "Abilities\\Weapons\\FlamingArrow\\fire10022.blp"
+      ],
+      "bone_count": 41,
+      "attachment_count": 0,
+      "particle_emitter_count": 3,
+      "camera_count": 1,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/Vette.mdx",
+      "block_index": 32,
+      "sha256": "997085707f1471c88e009d4d92e0076e141f3b458b5c1ac7b91d6613c8c068b2",
+      "parse_status": "ok",
+      "internal_name": "Vette",
+      "version": 800,
+      "sequence_count": 2,
+      "sequences": [
+        {
+          "name": "Stand - 1",
+          "start": 0,
+          "end": 190,
+          "non_looping": false,
+          "move_speed": 0
+        },
+        {
+          "name": "Walk",
+          "start": 230,
+          "end": 560,
+          "non_looping": false,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 7,
+      "vertex_count": 561,
+      "triangle_count": 667,
+      "material_count": 2,
+      "texture_paths": [
+        "Vette.blp"
+      ],
+      "bone_count": 6,
+      "attachment_count": 4,
+      "particle_emitter_count": 0,
+      "camera_count": 1,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/Wall01.mdx",
+      "block_index": 36,
+      "sha256": "38661f27ded32772afcb721236038b2b52ce4f5137dfabba438b5318f2f76a3f",
+      "parse_status": "ok",
+      "internal_name": "Wall01",
+      "version": 800,
+      "sequence_count": 0,
+      "sequences": [],
+      "geoset_count": 1,
+      "vertex_count": 174,
+      "triangle_count": 58,
+      "material_count": 1,
+      "texture_paths": [
+        "Textures\\HumanTower.blp"
+      ],
+      "bone_count": 1,
+      "attachment_count": 0,
+      "particle_emitter_count": 0,
+      "camera_count": 0,
+      "ribbon_emitter_count": 0
+    },
+    {
+      "path": "war3mapImported/jeep.mdx",
+      "block_index": 77,
+      "sha256": "8aa30e051406c3fca3d94f58a5850d588b7ba911a6941e5b51c53d82f3479bae",
+      "parse_status": "ok",
+      "internal_name": "jeep\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000PDR",
+      "version": 800,
+      "sequence_count": 4,
+      "sequences": [
+        {
+          "name": "stand",
+          "start": 567,
+          "end": 967,
+          "non_looping": false,
+          "move_speed": 0
+        },
+        {
+          "name": "portrait",
+          "start": 2333,
+          "end": 3300,
+          "non_looping": false,
+          "move_speed": 0
+        },
+        {
+          "name": "walk",
+          "start": 4333,
+          "end": 5633,
+          "non_looping": false,
+          "move_speed": 250
+        },
+        {
+          "name": "death",
+          "start": 6633,
+          "end": 8900,
+          "non_looping": true,
+          "move_speed": 0
+        }
+      ],
+      "geoset_count": 2,
+      "vertex_count": 1216,
+      "triangle_count": 575,
+      "material_count": 2,
+      "texture_paths": [
+        "jeep.blp",
+        "Textures\\Clouds8x8.blp",
+        "Textures\\Flame4.blp"
+      ],
+      "bone_count": 8,
+      "attachment_count": 0,
+      "particle_emitter_count": 3,
+      "camera_count": 1,
+      "ribbon_emitter_count": 0
+    }
+  ],
+  "model_catalog_summary": {
+    "total": 22,
+    "parsed": 22,
+    "errors": 0,
+    "animated": 19,
+    "total_vertices": 5660,
+    "total_triangles": 3659
+  },
   "textures": [
     {
       "block_index": 25,
