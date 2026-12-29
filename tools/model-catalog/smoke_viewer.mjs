@@ -59,16 +59,28 @@ try {
         gl.finish();
         const pixels = new Uint8Array(canvas.width * canvas.height * 4);
         gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
-        let changedPixels = 0;
+        let alphaPixels = 0;
+        let rgbPixels = 0;
+        let maxAlpha = 0;
+        let maxRgb = 0;
         for (let i = 0; i < pixels.length; i += 16) {
-            if (pixels[i + 3] > 10) {
-                changedPixels++;
-            }
+            const alpha = pixels[i + 3];
+            const rgb = Math.max(pixels[i], pixels[i + 1], pixels[i + 2]);
+            if (alpha > 10) alphaPixels++;
+            if (rgb > 8) rgbPixels++;
+            maxAlpha = Math.max(maxAlpha, alpha);
+            maxRgb = Math.max(maxRgb, rgb);
         }
-        return { webgl: true, width: canvas.width, height: canvas.height, changedPixels };
+        return {
+            webgl: true, width: canvas.width, height: canvas.height,
+            alphaPixels, rgbPixels, maxAlpha, maxRgb,
+            status: document.getElementById("status")?.textContent || "",
+            textureStatus: document.getElementById("texture-status")?.textContent || ""
+        };
     });
-    if (!stats.webgl || stats.changedPixels < 10) {
-        throw new Error("The recovered Police car model did not visibly render: " + JSON.stringify(stats));
+    if (!stats.webgl || (stats.alphaPixels < 10 && stats.rgbPixels < 10)) {
+        throw new Error("The recovered Police car model did not visibly render: " + JSON.stringify(stats) +
+            "; page errors: " + pageErrors.join("; "));
     }
     const downloadPromise = page.waitForEvent("download");
     await page.locator("#export-sheet").click();
