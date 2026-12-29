@@ -1,0 +1,6346 @@
+{
+  "source_file": "war3map.j",
+  "analysis": "Static lexical index of every InitTrig_* function. Explicit trigger edges are taken from its registered action functions only; conditions are indexed separately. No runtime execution is implied.",
+  "initializer_count": 182,
+  "initializers_with_actions": 181,
+  "initializers_with_conditions": 106,
+  "event_registration_count": 345,
+  "explicit_action_trigger_edges": 158,
+  "matched_edges": 158,
+  "unresolved_edges": 0,
+  "initializers": [
+    {
+      "name": "InitTrig_Jump_Library",
+      "line": 3519,
+      "actions": [],
+      "conditions": [],
+      "events": [],
+      "creates_trigger": false,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Kills",
+      "line": 3579,
+      "actions": [
+        {
+          "name": "Trig_Kills_Actions",
+          "line": 3548
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Kills_Conditions",
+          "line": 3521
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Kills,EVENT_PLAYER_UNIT_DEATH"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Kills"
+      ]
+    },
+    {
+      "name": "InitTrig_Jump2",
+      "line": 3736,
+      "actions": [
+        {
+          "name": "Trig_Jump2_Actions",
+          "line": 3682
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Jump2_Conditions",
+          "line": 3598
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Jump2,EVENT_PLAYER_UNIT_SPELL_EFFECT"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Jump_System_1",
+      "line": 3774,
+      "actions": [
+        {
+          "name": "Trig_Jump_System_1_Actions",
+          "line": 3748
+        }
+      ],
+      "conditions": [],
+      "events": [],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Jump_System_2",
+      "line": 3854,
+      "actions": [
+        {
+          "name": "Trig_Jump_System_2_Actions",
+          "line": 3811
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Jump_System_2,0.02"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Jump_System_2"
+      ]
+    },
+    {
+      "name": "InitTrig_Save_Code_Initialization",
+      "line": 3894,
+      "actions": [
+        {
+          "name": "InitSaveCode",
+          "line": 3860
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEvent",
+          "arguments": "t,.0,false"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Save_Copy",
+      "line": 3948,
+      "actions": [
+        {
+          "name": "Trig_Save_Actions",
+          "line": 3900
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Save_Copy,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Save_Copy,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Save_Copy,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Save_Copy,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Save_Copy,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Save_Copy,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Save_Copy,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Save_Copy,Player(7"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Save_Copy,Player(8"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Save_Copy,Player(9"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Save_Copy,Player(10"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Save_Copy,Player(11"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Load_Copy",
+      "line": 4022,
+      "actions": [
+        {
+          "name": "Trig_Load_Copy_Actions",
+          "line": 3973
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Load_Copy_Conditions",
+          "line": 3964
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Load_Copy,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Load_Copy,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Load_Copy,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Load_Copy,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Load_Copy,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Load_Copy,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Load_Copy,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Load_Copy,Player(7"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Load_Copy,Player(8"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Load_Copy,Player(9"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Load_Copy,Player(10"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Load_Copy,Player(11"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Shotgun",
+      "line": 4098,
+      "actions": [
+        {
+          "name": "Trig_Shotgun_Actions",
+          "line": 4093
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Shotgun_Conditions",
+          "line": 4039
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Shotgun,EVENT_PLAYER_UNIT_ATTACKED"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Tank",
+      "line": 4163,
+      "actions": [
+        {
+          "name": "Trig_Tank_Actions",
+          "line": 4158
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Tank_Conditions",
+          "line": 4104
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Tank,EVENT_PLAYER_UNIT_ATTACKED"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Flame_Thrower",
+      "line": 4228,
+      "actions": [
+        {
+          "name": "Trig_Flame_Thrower_Actions",
+          "line": 4223
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Flame_Thrower_Conditions",
+          "line": 4169
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Flame_Thrower,EVENT_PLAYER_UNIT_ATTACKED"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Minigun_1",
+      "line": 4293,
+      "actions": [
+        {
+          "name": "Trig_Minigun_1_Actions",
+          "line": 4288
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Minigun_1_Conditions",
+          "line": 4234
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Minigun_1,EVENT_PLAYER_UNIT_ATTACKED"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Minigun__2",
+      "line": 4358,
+      "actions": [
+        {
+          "name": "Trig_Minigun__2_Actions",
+          "line": 4353
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Minigun__2_Conditions",
+          "line": 4299
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Minigun__2,EVENT_PLAYER_UNIT_ATTACKED"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_light",
+      "line": 4423,
+      "actions": [
+        {
+          "name": "Trig_light_Actions",
+          "line": 4418
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_light_Conditions",
+          "line": 4364
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_light,EVENT_PLAYER_UNIT_ATTACKED"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Drop_Clip",
+      "line": 4457,
+      "actions": [
+        {
+          "name": "Trig_Drop_Clip_Actions",
+          "line": 4447
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Drop_Clip_Conditions",
+          "line": 4429
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Drop_Clip,EVENT_PLAYER_UNIT_SPELL_CAST"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_LS_ZOMB",
+      "line": 4529,
+      "actions": [
+        {
+          "name": "Trig_LS_ZOMB_Actions",
+          "line": 4490
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_LS_ZOMB_Conditions",
+          "line": 4466
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_LS_ZOMB,30.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_LS_ZOMB"
+      ]
+    },
+    {
+      "name": "InitTrig_LS_zomb_2",
+      "line": 4698,
+      "actions": [
+        {
+          "name": "Trig_LS_zomb_2_Actions",
+          "line": 4653
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_LS_zomb_2,180.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_LS_zomb_2"
+      ]
+    },
+    {
+      "name": "InitTrig_Lvl_2_and_3",
+      "line": 4760,
+      "actions": [
+        {
+          "name": "Trig_Lvl_2_and_3_Actions",
+          "line": 4722
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Lvl_2_and_3,45.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Lvl_2_and_3"
+      ]
+    },
+    {
+      "name": "InitTrig_Ls_Lvl4",
+      "line": 4827,
+      "actions": [
+        {
+          "name": "Trig_Ls_Lvl4_Actions",
+          "line": 4787
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Ls_Lvl4,45.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Ls_Lvl4"
+      ]
+    },
+    {
+      "name": "InitTrig_Ls_Lvl5",
+      "line": 4889,
+      "actions": [
+        {
+          "name": "Trig_Ls_Lvl5_Actions",
+          "line": 4851
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Ls_Lvl5,45.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Ls_Lvl5"
+      ]
+    },
+    {
+      "name": "InitTrig_Ls_Lvl6",
+      "line": 4951,
+      "actions": [
+        {
+          "name": "Trig_Ls_Lvl6_Actions",
+          "line": 4913
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Ls_Lvl6,45.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Ls_Lvl6"
+      ]
+    },
+    {
+      "name": "InitTrig_Ls_Lvl7",
+      "line": 5013,
+      "actions": [
+        {
+          "name": "Trig_Ls_Lvl7_Actions",
+          "line": 4975
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Ls_Lvl7,45.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Ls_Lvl7"
+      ]
+    },
+    {
+      "name": "InitTrig_Ls_Lvl8",
+      "line": 5075,
+      "actions": [
+        {
+          "name": "Trig_Ls_Lvl8_Actions",
+          "line": 5037
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Ls_Lvl8,45.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Ls_Lvl8"
+      ]
+    },
+    {
+      "name": "InitTrig_Ls_Lvl9",
+      "line": 5137,
+      "actions": [
+        {
+          "name": "Trig_Ls_Lvl9_Actions",
+          "line": 5099
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Ls_Lvl9,45.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Ls_Lvl9"
+      ]
+    },
+    {
+      "name": "InitTrig_Ls_Lvl10",
+      "line": 5199,
+      "actions": [
+        {
+          "name": "Trig_Ls_Lvl10_Actions",
+          "line": 5161
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Ls_Lvl10,45.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Ls_Lvl10"
+      ]
+    },
+    {
+      "name": "InitTrig_LS_SR_UL",
+      "line": 5224,
+      "actions": [
+        {
+          "name": "Trig_LS_SR_UL_Actions",
+          "line": 5214
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_LS_SR_UL_Conditions",
+          "line": 5205
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_LS_SR_UL,gg_rct_Rect_077"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_LS_GH",
+      "line": 5260,
+      "actions": [
+        {
+          "name": "Trig_LS_GH_Actions",
+          "line": 5239
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_LS_GH_Conditions",
+          "line": 5230
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_LS_GH,gg_rct_Rect_078"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Dead",
+      "line": 5369,
+      "actions": [
+        {
+          "name": "Trig_Dead_Actions",
+          "line": 5323
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Dead,8.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Dead"
+      ]
+    },
+    {
+      "name": "InitTrig_SR_Block",
+      "line": 5386,
+      "actions": [
+        {
+          "name": "Trig_SR_Block_Actions",
+          "line": 5381
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_SR_Block_Conditions",
+          "line": 5375
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_SR_Block,gg_rct_Rect_079"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_GH_block",
+      "line": 5403,
+      "actions": [
+        {
+          "name": "Trig_GH_block_Actions",
+          "line": 5398
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_GH_block_Conditions",
+          "line": 5392
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_GH_block,gg_rct_Rect_081"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Ls_Drops",
+      "line": 5483,
+      "actions": [
+        {
+          "name": "Trig_Ls_Drops_Actions",
+          "line": 5409
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Ls_Drops,180.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Ls_Drops"
+      ]
+    },
+    {
+      "name": "InitTrig_Ls_SR",
+      "line": 5531,
+      "actions": [
+        {
+          "name": "Trig_Ls_SR_Actions",
+          "line": 5489
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Ls_SR,300.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Ls_SR"
+      ]
+    },
+    {
+      "name": "InitTrig_Inti",
+      "line": 5620,
+      "actions": [
+        {
+          "name": "Trig_Inti_Actions",
+          "line": 5543
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventSingle",
+          "arguments": "gg_trg_Inti,1.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Melee_Initialization",
+      "line": 5696,
+      "actions": [
+        {
+          "name": "Trig_Melee_Initialization_Actions",
+          "line": 5625
+        }
+      ],
+      "conditions": [],
+      "events": [],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Quest",
+      "line": 5714,
+      "actions": [
+        {
+          "name": "Trig_Quest_Actions",
+          "line": 5703
+        }
+      ],
+      "conditions": [],
+      "events": [],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Untitled_Trigger_002",
+      "line": 5732,
+      "actions": [
+        {
+          "name": "Trig_Untitled_Trigger_002_Actions",
+          "line": 5718
+        }
+      ],
+      "conditions": [],
+      "events": [],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Mode_Selection",
+      "line": 5929,
+      "actions": [
+        {
+          "name": "Trig_Mode_Selection_Actions",
+          "line": 5766
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterDialogEventBJ",
+          "arguments": "gg_trg_Mode_Selection,udg_Box"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Dm",
+      "line": 6012,
+      "actions": [
+        {
+          "name": "Trig_Dm_Actions",
+          "line": 5991
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Dm,EVENT_PLAYER_UNIT_DEATH"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Dm"
+      ]
+    },
+    {
+      "name": "InitTrig_Enemy",
+      "line": 6077,
+      "actions": [
+        {
+          "name": "Trig_Enemy_Actions",
+          "line": 6018
+        }
+      ],
+      "conditions": [],
+      "events": [],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_dm2",
+      "line": 6094,
+      "actions": [
+        {
+          "name": "Trig_dm2_Actions",
+          "line": 6087
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_dm2_Conditions",
+          "line": 6081
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_dm2,EVENT_PLAYER_UNIT_DEATH"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_dm2"
+      ]
+    },
+    {
+      "name": "InitTrig_Death",
+      "line": 6205,
+      "actions": [
+        {
+          "name": "Trig_Death_Actions",
+          "line": 6101
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Death,130.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Load_Turn_Off",
+      "line": 6215,
+      "actions": [
+        {
+          "name": "Trig_Load_Turn_Off_Actions",
+          "line": 6210
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventSingle",
+          "arguments": "gg_trg_Load_Turn_Off,140.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Untitled_Trigger_007",
+      "line": 6230,
+      "actions": [
+        {
+          "name": "Trig_Untitled_Trigger_007_Actions",
+          "line": 6223
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Untitled_Trigger_007,0.50"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Untitled_Trigger_007"
+      ]
+    },
+    {
+      "name": "InitTrig_Untitled_Trigger_008",
+      "line": 6240,
+      "actions": [
+        {
+          "name": "Trig_Untitled_Trigger_008_Actions",
+          "line": 6236
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventSingle",
+          "arguments": "gg_trg_Untitled_Trigger_008,145.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Untitled_Trigger_008"
+      ]
+    },
+    {
+      "name": "InitTrig_EMHE",
+      "line": 6259,
+      "actions": [
+        {
+          "name": "Trig_EMHE_Actions",
+          "line": 6246
+        }
+      ],
+      "conditions": [],
+      "events": [],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Difficulty_Select",
+      "line": 6334,
+      "actions": [
+        {
+          "name": "Trig_Difficulty_Select_Actions",
+          "line": 6287
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterDialogEventBJ",
+          "arguments": "gg_trg_Difficulty_Select,udg_EasySelect"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Random",
+      "line": 6422,
+      "actions": [
+        {
+          "name": "Trig_Random_Actions",
+          "line": 6357
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Random,1000.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Sounds",
+      "line": 6452,
+      "actions": [
+        {
+          "name": "Trig_Sounds_Actions",
+          "line": 6427
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Sounds,43.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Sounds"
+      ]
+    },
+    {
+      "name": "InitTrig_House_To_Lab",
+      "line": 6464,
+      "actions": [
+        {
+          "name": "Trig_House_To_Lab_Actions",
+          "line": 6458
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_House_To_Lab,gg_rct_Lab_port1"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Lab_To_House",
+      "line": 6475,
+      "actions": [
+        {
+          "name": "Trig_Lab_To_House_Actions",
+          "line": 6469
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Lab_To_House,gg_rct_Lab_Port"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_House_to_Rooms",
+      "line": 6486,
+      "actions": [
+        {
+          "name": "Trig_House_to_Rooms_Actions",
+          "line": 6480
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_House_to_Rooms,gg_rct_Room_Port1"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Rooms_to_House",
+      "line": 6497,
+      "actions": [
+        {
+          "name": "Trig_Rooms_to_House_Actions",
+          "line": 6491
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Rooms_to_House,gg_rct_Room_Port"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Not_Present",
+      "line": 6609,
+      "actions": [
+        {
+          "name": "Trig_Not_Present_Actions",
+          "line": 6550
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventSingle",
+          "arguments": "gg_trg_Not_Present,2.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Not_Present_Copy",
+      "line": 6770,
+      "actions": [
+        {
+          "name": "Trig_Not_Present_Copy_Actions",
+          "line": 6686
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerEventLeave",
+          "arguments": "gg_trg_Not_Present_Copy,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerEventLeave",
+          "arguments": "gg_trg_Not_Present_Copy,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerEventLeave",
+          "arguments": "gg_trg_Not_Present_Copy,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerEventLeave",
+          "arguments": "gg_trg_Not_Present_Copy,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerEventLeave",
+          "arguments": "gg_trg_Not_Present_Copy,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerEventLeave",
+          "arguments": "gg_trg_Not_Present_Copy,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerEventLeave",
+          "arguments": "gg_trg_Not_Present_Copy,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerEventLeave",
+          "arguments": "gg_trg_Not_Present_Copy,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Kick_blue",
+      "line": 6793,
+      "actions": [
+        {
+          "name": "Trig_Kick_blue_Actions",
+          "line": 6788
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Kick_blue_Conditions",
+          "line": 6782
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Kick_blue,Player(0"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Kick_teal",
+      "line": 6810,
+      "actions": [
+        {
+          "name": "Trig_Kick_teal_Actions",
+          "line": 6805
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Kick_teal_Conditions",
+          "line": 6799
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Kick_teal,Player(0"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Kick_purple",
+      "line": 6827,
+      "actions": [
+        {
+          "name": "Trig_Kick_purple_Actions",
+          "line": 6822
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Kick_purple_Conditions",
+          "line": 6816
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Kick_purple,Player(0"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Kick_yellow",
+      "line": 6844,
+      "actions": [
+        {
+          "name": "Trig_Kick_yellow_Actions",
+          "line": 6839
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Kick_yellow_Conditions",
+          "line": 6833
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Kick_yellow,Player(0"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Kick_orange",
+      "line": 6861,
+      "actions": [
+        {
+          "name": "Trig_Kick_orange_Actions",
+          "line": 6856
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Kick_orange_Conditions",
+          "line": 6850
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Kick_orange,Player(0"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Kick_green",
+      "line": 6878,
+      "actions": [
+        {
+          "name": "Trig_Kick_green_Actions",
+          "line": 6873
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Kick_green_Conditions",
+          "line": 6867
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Kick_green,Player(0"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Kick_pink",
+      "line": 6895,
+      "actions": [
+        {
+          "name": "Trig_Kick_pink_Actions",
+          "line": 6890
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Kick_pink_Conditions",
+          "line": 6884
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Kick_pink,Player(0"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Remove_Weapon_Hand",
+      "line": 6912,
+      "actions": [
+        {
+          "name": "Trig_Remove_Weapon_Hand_Actions",
+          "line": 6907
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Remove_Weapon_Hand_Conditions",
+          "line": 6901
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Remove_Weapon_Hand,EVENT_PLAYER_UNIT_SPELL_CAST"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Adding_Ammo",
+      "line": 6933,
+      "actions": [
+        {
+          "name": "Trig_Adding_Ammo_Actions",
+          "line": 6927
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Adding_Ammo_Conditions",
+          "line": 6918
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Adding_Ammo,EVENT_PLAYER_UNIT_PICKUP_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Laser_Gun",
+      "line": 6957,
+      "actions": [
+        {
+          "name": "Trig_Laser_Gun_Actions",
+          "line": 6948
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Laser_Gun_Conditions",
+          "line": 6939
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Laser_Gun,EVENT_PLAYER_UNIT_USE_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Laser_Gun2",
+      "line": 6982,
+      "actions": [
+        {
+          "name": "Trig_Laser_Gun2_Actions",
+          "line": 6972
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Laser_Gun2_Conditions",
+          "line": 6963
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Laser_Gun2,EVENT_PLAYER_UNIT_USE_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_AWP",
+      "line": 7006,
+      "actions": [
+        {
+          "name": "Trig_AWP_Actions",
+          "line": 6997
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_AWP_Conditions",
+          "line": 6988
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_AWP,EVENT_PLAYER_UNIT_USE_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_AWP2",
+      "line": 7031,
+      "actions": [
+        {
+          "name": "Trig_AWP2_Actions",
+          "line": 7021
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_AWP2_Conditions",
+          "line": 7012
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_AWP2,EVENT_PLAYER_UNIT_USE_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_M16",
+      "line": 7055,
+      "actions": [
+        {
+          "name": "Trig_M16_Actions",
+          "line": 7046
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_M16_Conditions",
+          "line": 7037
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_M16,EVENT_PLAYER_UNIT_USE_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_M16_2",
+      "line": 7080,
+      "actions": [
+        {
+          "name": "Trig_M16_2_Actions",
+          "line": 7070
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_M16_2_Conditions",
+          "line": 7061
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_M16_2,EVENT_PLAYER_UNIT_USE_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_SMG_W",
+      "line": 7104,
+      "actions": [
+        {
+          "name": "Trig_SMG_W_Actions",
+          "line": 7095
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_SMG_W_Conditions",
+          "line": 7086
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_SMG_W,EVENT_PLAYER_UNIT_USE_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_SMG2",
+      "line": 7129,
+      "actions": [
+        {
+          "name": "Trig_SMG2_Actions",
+          "line": 7119
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_SMG2_Conditions",
+          "line": 7110
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_SMG2,EVENT_PLAYER_UNIT_USE_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Flamethrower",
+      "line": 7153,
+      "actions": [
+        {
+          "name": "Trig_Flamethrower_Actions",
+          "line": 7144
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Flamethrower_Conditions",
+          "line": 7135
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Flamethrower,EVENT_PLAYER_UNIT_USE_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Flamethrower_2",
+      "line": 7178,
+      "actions": [
+        {
+          "name": "Trig_Flamethrower_2_Actions",
+          "line": 7168
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Flamethrower_2_Conditions",
+          "line": 7159
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Flamethrower_2,EVENT_PLAYER_UNIT_USE_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Shotgun_Pump",
+      "line": 7202,
+      "actions": [
+        {
+          "name": "Trig_Shotgun_Pump_Actions",
+          "line": 7193
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Shotgun_Pump_Conditions",
+          "line": 7184
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Shotgun_Pump,EVENT_PLAYER_UNIT_USE_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Shotgun_Pump_2",
+      "line": 7227,
+      "actions": [
+        {
+          "name": "Trig_Shotgun_Pump_2_Actions",
+          "line": 7217
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Shotgun_Pump_2_Conditions",
+          "line": 7208
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Shotgun_Pump_2,EVENT_PLAYER_UNIT_USE_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Minigun_Copy",
+      "line": 7251,
+      "actions": [
+        {
+          "name": "Trig_Minigun_Copy_Actions",
+          "line": 7242
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Minigun_Copy_Conditions",
+          "line": 7233
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Minigun_Copy,EVENT_PLAYER_UNIT_USE_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Minigun_2",
+      "line": 7276,
+      "actions": [
+        {
+          "name": "Trig_Minigun_2_Actions",
+          "line": 7266
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Minigun_2_Conditions",
+          "line": 7257
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Minigun_2,EVENT_PLAYER_UNIT_USE_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Lasergun",
+      "line": 7357,
+      "actions": [
+        {
+          "name": "Trig_Lasergun_Actions",
+          "line": 7318
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Lasergun_Conditions",
+          "line": 7282
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Lasergun,EVENT_PLAYER_UNIT_ATTACKED"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_M16_Gun",
+      "line": 7439,
+      "actions": [
+        {
+          "name": "Trig_M16_Gun_Actions",
+          "line": 7399
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_M16_Gun_Conditions",
+          "line": 7363
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_M16_Gun,EVENT_PLAYER_UNIT_ATTACKED"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_SMG",
+      "line": 7521,
+      "actions": [
+        {
+          "name": "Trig_SMG_Actions",
+          "line": 7481
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_SMG_Conditions",
+          "line": 7445
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_SMG,EVENT_PLAYER_UNIT_ATTACKED"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_AWP_Gun",
+      "line": 7603,
+      "actions": [
+        {
+          "name": "Trig_AWP_Gun_Actions",
+          "line": 7563
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_AWP_Gun_Conditions",
+          "line": 7527
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_AWP_Gun,EVENT_PLAYER_UNIT_ATTACKED"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_M4A1_Gun",
+      "line": 7685,
+      "actions": [
+        {
+          "name": "Trig_M4A1_Gun_Actions",
+          "line": 7645
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_M4A1_Gun_Conditions",
+          "line": 7609
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_M4A1_Gun,EVENT_PLAYER_UNIT_ATTACKED"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Shotgun_Pump_Gun",
+      "line": 7769,
+      "actions": [
+        {
+          "name": "Trig_Shotgun_Pump_Gun_Actions",
+          "line": 7727
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Shotgun_Pump_Gun_Conditions",
+          "line": 7691
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Shotgun_Pump_Gun,EVENT_PLAYER_UNIT_ATTACKED"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Minigun_Gun",
+      "line": 7855,
+      "actions": [
+        {
+          "name": "Trig_Minigun_Gun_Actions",
+          "line": 7811
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Minigun_Gun_Conditions",
+          "line": 7775
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Minigun_Gun,EVENT_PLAYER_UNIT_ATTACKED"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Bloody_Effect",
+      "line": 7886,
+      "actions": [
+        {
+          "name": "Trig_Bloody_Effect_Actions",
+          "line": 7870
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Bloody_Effect,EVENT_PLAYER_UNIT_DEATH"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Revive",
+      "line": 8017,
+      "actions": [
+        {
+          "name": "Trig_Revive_Actions",
+          "line": 7948
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Revive_Conditions",
+          "line": 7891
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Revive,EVENT_PLAYER_UNIT_SPELL_CAST"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Revive"
+      ]
+    },
+    {
+      "name": "InitTrig_Create",
+      "line": 8191,
+      "actions": [
+        {
+          "name": "Trig_Create_Actions",
+          "line": 8108
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Create_Conditions",
+          "line": 8051
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Create,EVENT_PLAYER_UNIT_DEATH"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Create"
+      ]
+    },
+    {
+      "name": "InitTrig_Lvl_2",
+      "line": 8293,
+      "actions": [
+        {
+          "name": "Trig_Lvl_2_Actions",
+          "line": 8231
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Lvl_2,60.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Lvl_2"
+      ]
+    },
+    {
+      "name": "InitTrig_Lvl_3",
+      "line": 8394,
+      "actions": [
+        {
+          "name": "Trig_Lvl_3_Actions",
+          "line": 8332
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Lvl_3,60.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Lvl_3"
+      ]
+    },
+    {
+      "name": "InitTrig_Lvl_4",
+      "line": 8496,
+      "actions": [
+        {
+          "name": "Trig_Lvl_4_Actions",
+          "line": 8433
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Lvl_4,60.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Lvl_4"
+      ]
+    },
+    {
+      "name": "InitTrig_Lvl_5",
+      "line": 8597,
+      "actions": [
+        {
+          "name": "Trig_Lvl_5_Actions",
+          "line": 8535
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Lvl_5,60.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Lvl_5"
+      ]
+    },
+    {
+      "name": "InitTrig_Untitled_Trigger_001",
+      "line": 8663,
+      "actions": [
+        {
+          "name": "Trig_Untitled_Trigger_001_Actions",
+          "line": 8660
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Untitled_Trigger_001_Conditions",
+          "line": 8645
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Untitled_Trigger_001,EVENT_PLAYER_UNIT_DEATH"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Night",
+      "line": 8763,
+      "actions": [
+        {
+          "name": "Trig_Night_Actions",
+          "line": 8702
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Night,60.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Day",
+      "line": 8830,
+      "actions": [
+        {
+          "name": "Trig_Day_Actions",
+          "line": 8801
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Day_Conditions",
+          "line": 8768
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterGameStateEventTimeOfDay",
+          "arguments": "gg_trg_Day,EQUAL,6.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_House",
+      "line": 8907,
+      "actions": [
+        {
+          "name": "Trig_House_Actions",
+          "line": 8869
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_House_Conditions",
+          "line": 8845
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_House,10.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Jumping",
+      "line": 8947,
+      "actions": [
+        {
+          "name": "Trig_Jumping_Actions",
+          "line": 8940
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Jumping,25.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Disable_Anticheat_unit_selection",
+      "line": 8973,
+      "actions": [
+        {
+          "name": "Trig_Disable_Anticheat_unit_selection_Actions",
+          "line": 8970
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Disable_Anticheat_unit_selection_Conditions",
+          "line": 8964
+        }
+      ],
+      "events": [],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Initialization_settings",
+      "line": 8984,
+      "actions": [
+        {
+          "name": "Trig_Initialization_settings_Actions",
+          "line": 8978
+        }
+      ],
+      "conditions": [],
+      "events": [],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Settings",
+      "line": 9008,
+      "actions": [
+        {
+          "name": "Trig_Settings_Actions",
+          "line": 9005
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventSingle",
+          "arguments": "gg_trg_Settings,1.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Building_set",
+      "line": 9022,
+      "actions": [
+        {
+          "name": "Trig_Building_set_Actions",
+          "line": 9019
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Building_set_Conditions",
+          "line": 9013
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Building_set,EVENT_PLAYER_UNIT_CONSTRUCT_START"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Anticheat_Loop",
+      "line": 9038,
+      "actions": [
+        {
+          "name": "Trig_Anticheat_Loop_Actions",
+          "line": 9028
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Anticheat_Loop,0.30"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Gold_Lumber_cheat",
+      "line": 9052,
+      "actions": [
+        {
+          "name": "Trig_Gold_Lumber_cheat_Actions",
+          "line": 9047
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Gold_Lumber_cheat,Player(11"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Gold_Lumber_cheat,Player(11"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Food_cheat",
+      "line": 9076,
+      "actions": [
+        {
+          "name": "Trig_Food_cheat_Actions",
+          "line": 9073
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Food_cheat_Conditions",
+          "line": 9058
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Food_cheat,EVENT_PLAYER_UNIT_TRAIN_FINISH"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_NoDefeat_cheat",
+      "line": 9100,
+      "actions": [
+        {
+          "name": "Trig_NoDefeat_cheat_Actions",
+          "line": 9085
+        }
+      ],
+      "conditions": [],
+      "events": [],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Untitled_Trigger_005",
+      "line": 9117,
+      "actions": [
+        {
+          "name": "Trig_Untitled_Trigger_005_Actions",
+          "line": 9113
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Untitled_Trigger_005_Conditions",
+          "line": 9104
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Untitled_Trigger_005,EVENT_PLAYER_UNIT_ATTACKED"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Ping",
+      "line": 9161,
+      "actions": [
+        {
+          "name": "Trig_Ping_Actions",
+          "line": 9135
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Ping,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Ping,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Ping,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Ping,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Ping,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Ping,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Ping,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Ping,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Ping,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Prevent",
+      "line": 9185,
+      "actions": [
+        {
+          "name": "Trig_Prevent_Actions",
+          "line": 9180
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Prevent_Conditions",
+          "line": 9174
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Prevent,gg_rct_Region_085"
+        },
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Prevent,gg_rct_Region_086"
+        },
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Prevent,gg_rct_Region_087"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Prevent_Copy",
+      "line": 9204,
+      "actions": [
+        {
+          "name": "Trig_Prevent_Copy_Actions",
+          "line": 9199
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Prevent_Copy_Conditions",
+          "line": 9193
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Prevent_Copy,gg_rct_Region_095"
+        },
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Prevent_Copy,gg_rct_Region_096"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Prevent_Copy_2",
+      "line": 9222,
+      "actions": [
+        {
+          "name": "Trig_Prevent_Copy_2_Actions",
+          "line": 9217
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Prevent_Copy_2_Conditions",
+          "line": 9211
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Prevent_Copy_2,gg_rct_Region_083"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Mission_1",
+      "line": 9240,
+      "actions": [
+        {
+          "name": "Trig_Mission_1_Actions",
+          "line": 9228
+        }
+      ],
+      "conditions": [],
+      "events": [],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Untitled_Trigger_006",
+      "line": 9289,
+      "actions": [
+        {
+          "name": "Trig_Untitled_Trigger_006_Actions",
+          "line": 9280
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Untitled_Trigger_006_Conditions",
+          "line": 9274
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Untitled_Trigger_006,10.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Untitled_Trigger_006"
+      ]
+    },
+    {
+      "name": "InitTrig_Mission__1",
+      "line": 9333,
+      "actions": [
+        {
+          "name": "Trig_Mission__1_Actions",
+          "line": 9302
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Mission__1_Conditions",
+          "line": 9296
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Mission__1,gg_rct_Drop_Zone"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Mission_2",
+      "line": 9382,
+      "actions": [
+        {
+          "name": "Trig_Mission_2_Actions",
+          "line": 9351
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Mission_2_Conditions",
+          "line": 9339
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Mission_2,gg_rct_Robert"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Mission_2"
+      ]
+    },
+    {
+      "name": "InitTrig_Mission_3",
+      "line": 9453,
+      "actions": [
+        {
+          "name": "Trig_Mission_3_Actions",
+          "line": 9401
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterGameStateEventTimeOfDay",
+          "arguments": "gg_trg_Mission_3,EQUAL,6.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Mission_4",
+      "line": 9528,
+      "actions": [
+        {
+          "name": "Trig_Mission_4_Actions",
+          "line": 9464
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Mission_4_Conditions",
+          "line": 9458
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Mission_4,gg_rct_School_1"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Mission_5",
+      "line": 9635,
+      "actions": [
+        {
+          "name": "Trig_Mission_5_Actions",
+          "line": 9588
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Mission_5,gg_rct_Radio_Tower"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Mission_6",
+      "line": 9692,
+      "actions": [
+        {
+          "name": "Trig_Mission_6_Actions",
+          "line": 9649
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Mission_6_Conditions",
+          "line": 9640
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Mission_6,gg_rct_In_Radio"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Mission_6"
+      ]
+    },
+    {
+      "name": "InitTrig_Mission__6",
+      "line": 9838,
+      "actions": [
+        {
+          "name": "Trig_Mission__6_Actions",
+          "line": 9750
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Mission__6_Conditions",
+          "line": 9699
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Mission__6,gg_rct_Radio_2"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Mission_7",
+      "line": 9962,
+      "actions": [
+        {
+          "name": "Trig_Mission_7_Actions",
+          "line": 9925
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Mission_7_Conditions",
+          "line": 9913
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Mission_7,5.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Mission_7"
+      ]
+    },
+    {
+      "name": "InitTrig_Mission_8",
+      "line": 10033,
+      "actions": [
+        {
+          "name": "Trig_Mission_8_Actions",
+          "line": 9996
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Mission_8_Conditions",
+          "line": 9969
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "arguments": "gg_trg_Mission_8,gg_unit_h003_0196,EVENT_UNIT_DEATH"
+        },
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "arguments": "gg_trg_Mission_8,gg_unit_h003_0197,EVENT_UNIT_DEATH"
+        },
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "arguments": "gg_trg_Mission_8,gg_unit_h003_0135,EVENT_UNIT_DEATH"
+        },
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "arguments": "gg_trg_Mission_8,gg_unit_h003_0132,EVENT_UNIT_DEATH"
+        },
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "arguments": "gg_trg_Mission_8,gg_unit_h003_0134,EVENT_UNIT_DEATH"
+        },
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "arguments": "gg_trg_Mission_8,gg_unit_h003_0136,EVENT_UNIT_DEATH"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Mission_8"
+      ]
+    },
+    {
+      "name": "InitTrig_Mission___8",
+      "line": 10068,
+      "actions": [
+        {
+          "name": "Trig_Mission___8_Actions",
+          "line": 10051
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Mission___8_Conditions",
+          "line": 10045
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Mission___8,gg_rct_Region_104"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Mission___8"
+      ]
+    },
+    {
+      "name": "InitTrig_Mission_8New",
+      "line": 10139,
+      "actions": [
+        {
+          "name": "Trig_Mission_8New_Actions",
+          "line": 10105
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Mission_8New_Conditions",
+          "line": 10090
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Mission_8New,EVENT_PLAYER_UNIT_SPELL_EFFECT"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Mission_8New"
+      ]
+    },
+    {
+      "name": "InitTrig_Mission_9",
+      "line": 10175,
+      "actions": [
+        {
+          "name": "Trig_Mission_9_Actions",
+          "line": 10152
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "arguments": "gg_trg_Mission_9,gg_unit_h006_0137,EVENT_UNIT_DEATH"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Mission__9",
+      "line": 10221,
+      "actions": [
+        {
+          "name": "Trig_Mission__9_Actions",
+          "line": 10207
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Mission__9_Conditions",
+          "line": 10201
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Mission__9,gg_rct_Rect_047"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Mission___9",
+      "line": 10279,
+      "actions": [
+        {
+          "name": "Trig_Mission___9_Actions",
+          "line": 10254
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Mission___9_Conditions",
+          "line": 10248
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Mission___9,gg_rct_Rect_047"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Mission___9"
+      ]
+    },
+    {
+      "name": "InitTrig_Mission_10",
+      "line": 10541,
+      "actions": [
+        {
+          "name": "Trig_Mission_10_Actions",
+          "line": 10367
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerExpireEventBJ",
+          "arguments": "gg_trg_Mission_10,udg_CureTimer"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Untitled_Trigger_003",
+      "line": 10563,
+      "actions": [
+        {
+          "name": "Trig_Untitled_Trigger_003_Actions",
+          "line": 10552
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Untitled_Trigger_003_Conditions",
+          "line": 10546
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Untitled_Trigger_003,gg_rct_Region_055"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Untitled_Trigger_003"
+      ]
+    },
+    {
+      "name": "InitTrig_Untitled_Trigger_004",
+      "line": 10619,
+      "actions": [
+        {
+          "name": "Trig_Untitled_Trigger_004_Actions",
+          "line": 10582
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Untitled_Trigger_004_Conditions",
+          "line": 10570
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Untitled_Trigger_004,gg_rct_Region_057"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Selection",
+      "line": 10673,
+      "actions": [
+        {
+          "name": "Trig_Selection_Actions",
+          "line": 10643
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterDialogEventBJ",
+          "arguments": "gg_trg_Selection,udg_End"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Charge_Stacking",
+      "line": 10810,
+      "actions": [
+        {
+          "name": "Trig_Charge_Stacking_Actions",
+          "line": 10774
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Charge_Stacking,EVENT_PLAYER_UNIT_PICKUP_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Elevator_1",
+      "line": 10819,
+      "actions": [
+        {
+          "name": "Trig_Elevator_1_Actions",
+          "line": 10815
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Elevator_1,gg_rct_Evli_1"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Elevator_2",
+      "line": 10828,
+      "actions": [
+        {
+          "name": "Trig_Elevator_2_Actions",
+          "line": 10824
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Elevator_2,gg_rct_Evli_2"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Elevator_3",
+      "line": 10837,
+      "actions": [
+        {
+          "name": "Trig_Elevator_3_Actions",
+          "line": 10833
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Elevator_3,gg_rct_Evli_3"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Sewer",
+      "line": 10847,
+      "actions": [
+        {
+          "name": "Trig_Sewer_Actions",
+          "line": 10842
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Sewer,gg_rct_Rect_038"
+        },
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Sewer,gg_rct_Rect_037"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Sewer_Spawn_Start",
+      "line": 10862,
+      "actions": [
+        {
+          "name": "Trig_Sewer_Spawn_Start_Actions",
+          "line": 10859
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Sewer_Spawn_Start_Conditions",
+          "line": 10853
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Sewer_Spawn_Start,gg_rct_Sewage_Start"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Sewer_Spawn_Stop",
+      "line": 10880,
+      "actions": [
+        {
+          "name": "Trig_Sewer_Spawn_Stop_Actions",
+          "line": 10874
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Sewer_Spawn_Stop_Conditions",
+          "line": 10868
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Sewer_Spawn_Stop,gg_rct_Rect_042"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Sewer_Spawns",
+      "line": 10917,
+      "actions": [
+        {
+          "name": "Trig_Sewer_Spawns_Actions",
+          "line": 10895
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Sewer_Spawns,60.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Sewer_Spawns"
+      ]
+    },
+    {
+      "name": "InitTrig_Rankss",
+      "line": 10926,
+      "actions": [
+        {
+          "name": "Trig_Rankss_Actions",
+          "line": 10923
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Rankss,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Rankss,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Rankss,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Rankss,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Rankss,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Rankss,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Rankss,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerChatEvent",
+          "arguments": "gg_trg_Rankss,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Car",
+      "line": 10963,
+      "actions": [
+        {
+          "name": "Trig_Car_Actions",
+          "line": 10953
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Car_Conditions",
+          "line": 10938
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Car,gg_rct_Region_044"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Car_Copy_2",
+      "line": 10994,
+      "actions": [
+        {
+          "name": "Trig_Car_Copy_2_Actions",
+          "line": 10984
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Car_Copy_2_Conditions",
+          "line": 10969
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Car_Copy_2,gg_rct_Region_084"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Car_Copy",
+      "line": 11025,
+      "actions": [
+        {
+          "name": "Trig_Car_Copy_Actions",
+          "line": 11015
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Car_Copy_Conditions",
+          "line": 11000
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Car_Copy,gg_rct_Rect_045"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Tankk",
+      "line": 11056,
+      "actions": [
+        {
+          "name": "Trig_Tankk_Actions",
+          "line": 11046
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Tankk_Conditions",
+          "line": 11031
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Tankk,gg_rct_Region_089"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Tankk_Copy",
+      "line": 11087,
+      "actions": [
+        {
+          "name": "Trig_Tankk_Copy_Actions",
+          "line": 11077
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Tankk_Copy_Conditions",
+          "line": 11062
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Tankk_Copy,gg_rct_Region_090"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Car_Reset",
+      "line": 11096,
+      "actions": [
+        {
+          "name": "Trig_Car_Reset_Actions",
+          "line": 11093
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "arguments": "gg_trg_Car_Reset,gg_unit_o000_0133,EVENT_UNIT_DEATH"
+        },
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "arguments": "gg_trg_Car_Reset,gg_unit_o000_0351,EVENT_UNIT_DEATH"
+        },
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "arguments": "gg_trg_Car_Reset,gg_unit_o000_0131,EVENT_UNIT_DEATH"
+        },
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "arguments": "gg_trg_Car_Reset,gg_unit_h00B_0357,EVENT_UNIT_DEATH"
+        },
+        {
+          "api": "TriggerRegisterUnitEvent",
+          "arguments": "gg_trg_Car_Reset,gg_unit_h00B_0356,EVENT_UNIT_DEATH"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_INTI",
+      "line": 11118,
+      "actions": [
+        {
+          "name": "Trig_INTI_Actions",
+          "line": 11105
+        }
+      ],
+      "conditions": [],
+      "events": [],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Pvt_Copy",
+      "line": 11132,
+      "actions": [
+        {
+          "name": "Trig_Pvt_Copy_Actions",
+          "line": 11122
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventSingle",
+          "arguments": "gg_trg_Pvt_Copy,4.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Pvt",
+      "line": 11140,
+      "actions": [
+        {
+          "name": "Trig_Pvt_Actions",
+          "line": 11137
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pvt,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pvt,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pvt,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pvt,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pvt,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pvt,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pvt,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pvt,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Pfc",
+      "line": 11161,
+      "actions": [
+        {
+          "name": "Trig_Pfc_Actions",
+          "line": 11158
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Pfc_Conditions",
+          "line": 11152
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pfc,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pfc,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pfc,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pfc,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pfc,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pfc,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pfc,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Pfc,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_LCpl",
+      "line": 11183,
+      "actions": [
+        {
+          "name": "Trig_LCpl_Actions",
+          "line": 11180
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_LCpl_Conditions",
+          "line": 11174
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_LCpl,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_LCpl,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_LCpl,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_LCpl,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_LCpl,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_LCpl,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_LCpl,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_LCpl,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Cpl",
+      "line": 11206,
+      "actions": [
+        {
+          "name": "Trig_Cpl_Actions",
+          "line": 11202
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Cpl_Conditions",
+          "line": 11196
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Cpl,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Cpl,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Cpl,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Cpl,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Cpl,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Cpl,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Cpl,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Cpl,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Sgt",
+      "line": 11230,
+      "actions": [
+        {
+          "name": "Trig_Sgt_Actions",
+          "line": 11225
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Sgt_Conditions",
+          "line": 11219
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Sgt,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Sgt,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Sgt,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Sgt,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Sgt,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Sgt,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Sgt,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Sgt,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Ammo_Drop",
+      "line": 11266,
+      "actions": [
+        {
+          "name": "Trig_Ammo_Drop_Actions",
+          "line": 11249
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Ammo_Drop_Conditions",
+          "line": 11243
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Ammo_Drop,EVENT_PLAYER_UNIT_USE_ITEM"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Drops",
+      "line": 11283,
+      "actions": [
+        {
+          "name": "Trig_Drops_Actions",
+          "line": 11272
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Drops,100.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Drops"
+      ]
+    },
+    {
+      "name": "InitTrig_Drops_Copy",
+      "line": 11306,
+      "actions": [
+        {
+          "name": "Trig_Drops_Copy_Actions",
+          "line": 11289
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Drops_Copy,100.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Drops_Copy"
+      ]
+    },
+    {
+      "name": "InitTrig_SSgt",
+      "line": 11324,
+      "actions": [
+        {
+          "name": "Trig_SSgt_Actions",
+          "line": 11318
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_SSgt_Conditions",
+          "line": 11312
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SSgt,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SSgt,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SSgt,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SSgt,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SSgt,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SSgt,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SSgt,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SSgt,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_MSgt",
+      "line": 11350,
+      "actions": [
+        {
+          "name": "Trig_MSgt_Actions",
+          "line": 11343
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_MSgt_Conditions",
+          "line": 11337
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_MSgt,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_MSgt,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_MSgt,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_MSgt,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_MSgt,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_MSgt,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_MSgt,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_MSgt,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Turret_Drops",
+      "line": 11368,
+      "actions": [
+        {
+          "name": "Trig_Turret_Drops_Actions",
+          "line": 11363
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Turret_Drops,120.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Turret_Drops"
+      ]
+    },
+    {
+      "name": "InitTrig_Revive_Drops",
+      "line": 11379,
+      "actions": [
+        {
+          "name": "Trig_Revive_Drops_Actions",
+          "line": 11374
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Revive_Drops,120.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Revive_Drops"
+      ]
+    },
+    {
+      "name": "InitTrig_SgtMaj",
+      "line": 11398,
+      "actions": [
+        {
+          "name": "Trig_SgtMaj_Actions",
+          "line": 11391
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_SgtMaj_Conditions",
+          "line": 11385
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SgtMaj,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SgtMaj,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SgtMaj,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SgtMaj,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SgtMaj,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SgtMaj,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SgtMaj,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_SgtMaj,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_GySgt",
+      "line": 11435,
+      "actions": [
+        {
+          "name": "Trig_GySgt_Actions",
+          "line": 11423
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_GySgt_Conditions",
+          "line": 11411
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_GySgt_Copy",
+      "line": 11485,
+      "actions": [
+        {
+          "name": "Trig_GySgt_Copy_Actions",
+          "line": 11466
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_GySgt_Copy_Conditions",
+          "line": 11448
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_GySgt_Copy_Copy",
+      "line": 11536,
+      "actions": [
+        {
+          "name": "Trig_GySgt_Copy_Copy_Actions",
+          "line": 11516
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_GySgt_Copy_Copy_Conditions",
+          "line": 11498
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy_Copy,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy_Copy,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy_Copy,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy_Copy,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy_Copy,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy_Copy,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy_Copy,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_GySgt_Copy_Copy,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Capt",
+      "line": 11591,
+      "actions": [
+        {
+          "name": "Trig_Capt_Actions",
+          "line": 11567
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Capt_Conditions",
+          "line": 11549
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Capt,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Capt,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Capt,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Capt,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Capt,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Capt,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Capt,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Capt,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Maj",
+      "line": 11646,
+      "actions": [
+        {
+          "name": "Trig_Maj_Actions",
+          "line": 11622
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Maj_Conditions",
+          "line": 11604
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Maj,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Maj,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Maj,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Maj,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Maj,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Maj,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Maj,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Maj,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Col",
+      "line": 11702,
+      "actions": [
+        {
+          "name": "Trig_Col_Actions",
+          "line": 11677
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Col_Conditions",
+          "line": 11659
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Col,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Col,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Col,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Col,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Col,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Col,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Col,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_Col,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_General",
+      "line": 11758,
+      "actions": [
+        {
+          "name": "Trig_General_Actions",
+          "line": 11733
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_General_Conditions",
+          "line": 11715
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_General_Copy",
+      "line": 11814,
+      "actions": [
+        {
+          "name": "Trig_General_Copy_Actions",
+          "line": 11789
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_General_Copy_Conditions",
+          "line": 11771
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_General_Copy_Copy",
+      "line": 11870,
+      "actions": [
+        {
+          "name": "Trig_General_Copy_Copy_Actions",
+          "line": 11845
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_General_Copy_Copy_Conditions",
+          "line": 11827
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy_Copy,Player(0"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy_Copy,Player(1"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy_Copy,Player(2"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy_Copy,Player(3"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy_Copy,Player(4"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy_Copy,Player(5"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy_Copy,Player(6"
+        },
+        {
+          "api": "TriggerRegisterPlayerStateEvent",
+          "arguments": "gg_trg_General_Copy_Copy,Player(7"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Story_multi",
+      "line": 11972,
+      "actions": [
+        {
+          "name": "Trig_Story_multi_Actions",
+          "line": 11883
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventSingle",
+          "arguments": "gg_trg_Story_multi,0.10"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Game_Stats",
+      "line": 11988,
+      "actions": [
+        {
+          "name": "Trig_Game_Stats_Actions",
+          "line": 11977
+        }
+      ],
+      "conditions": [],
+      "events": [],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_DM",
+      "line": 12074,
+      "actions": [
+        {
+          "name": "Trig_DM_Actions",
+          "line": 11992
+        }
+      ],
+      "conditions": [],
+      "events": [],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Set_Names",
+      "line": 12112,
+      "actions": [
+        {
+          "name": "Trig_Set_Names_Actions",
+          "line": 12078
+        }
+      ],
+      "conditions": [],
+      "events": [
+        {
+          "api": "TriggerRegisterTimerEventPeriodic",
+          "arguments": "gg_trg_Set_Names,5.00"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": []
+    },
+    {
+      "name": "InitTrig_Set_DM_Sector_NW",
+      "line": 12206,
+      "actions": [
+        {
+          "name": "Trig_Set_DM_Sector_NW_Actions",
+          "line": 12171
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Set_DM_Sector_NW_Conditions",
+          "line": 12117
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Set_DM_Sector_NW,gg_rct_NW"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Set_DM_Sector_NW"
+      ]
+    },
+    {
+      "name": "InitTrig_Set_DM_Sector_N",
+      "line": 12302,
+      "actions": [
+        {
+          "name": "Trig_Set_DM_Sector_N_Actions",
+          "line": 12267
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Set_DM_Sector_N_Conditions",
+          "line": 12213
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Set_DM_Sector_N,gg_rct_N"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Set_DM_Sector_N"
+      ]
+    },
+    {
+      "name": "InitTrig_Set_DM_Sector_NE",
+      "line": 12398,
+      "actions": [
+        {
+          "name": "Trig_Set_DM_Sector_NE_Actions",
+          "line": 12363
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Set_DM_Sector_NE_Conditions",
+          "line": 12309
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Set_DM_Sector_NE,gg_rct_NE"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Set_DM_Sector_NE"
+      ]
+    },
+    {
+      "name": "InitTrig_Set_DM_Sector_W",
+      "line": 12494,
+      "actions": [
+        {
+          "name": "Trig_Set_DM_Sector_W_Actions",
+          "line": 12459
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Set_DM_Sector_W_Conditions",
+          "line": 12405
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Set_DM_Sector_W,gg_rct_W"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Set_DM_Sector_W"
+      ]
+    },
+    {
+      "name": "InitTrig_Set_DM_Sector_C",
+      "line": 12590,
+      "actions": [
+        {
+          "name": "Trig_Set_DM_Sector_C_Actions",
+          "line": 12555
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Set_DM_Sector_C_Conditions",
+          "line": 12501
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Set_DM_Sector_C,gg_rct_C"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Set_DM_Sector_C"
+      ]
+    },
+    {
+      "name": "InitTrig_Set_DM_Sector_E",
+      "line": 12686,
+      "actions": [
+        {
+          "name": "Trig_Set_DM_Sector_E_Actions",
+          "line": 12651
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Set_DM_Sector_E_Conditions",
+          "line": 12597
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Set_DM_Sector_E,gg_rct_E"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Set_DM_Sector_E"
+      ]
+    },
+    {
+      "name": "InitTrig_Set_DM_Sector_SW",
+      "line": 12782,
+      "actions": [
+        {
+          "name": "Trig_Set_DM_Sector_SW_Actions",
+          "line": 12747
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Set_DM_Sector_SW_Conditions",
+          "line": 12693
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Set_DM_Sector_SW,gg_rct_SW"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Set_DM_Sector_SW"
+      ]
+    },
+    {
+      "name": "InitTrig_Set_DM_Sector_S",
+      "line": 12878,
+      "actions": [
+        {
+          "name": "Trig_Set_DM_Sector_S_Actions",
+          "line": 12843
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Set_DM_Sector_S_Conditions",
+          "line": 12789
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Set_DM_Sector_S,gg_rct_S"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Set_DM_Sector_S"
+      ]
+    },
+    {
+      "name": "InitTrig_Set_DM_Sector_SE",
+      "line": 12974,
+      "actions": [
+        {
+          "name": "Trig_Set_DM_Sector_SE_Actions",
+          "line": 12939
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Set_DM_Sector_SE_Conditions",
+          "line": 12885
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterEnterRectSimple",
+          "arguments": "gg_trg_Set_DM_Sector_SE,gg_rct_NW"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Set_DM_Sector_SE"
+      ]
+    },
+    {
+      "name": "InitTrig_Set_DM_Kills",
+      "line": 13073,
+      "actions": [
+        {
+          "name": "Trig_Set_DM_Kills_Actions",
+          "line": 13038
+        }
+      ],
+      "conditions": [
+        {
+          "name": "Trig_Set_DM_Kills_Conditions",
+          "line": 12981
+        }
+      ],
+      "events": [
+        {
+          "api": "TriggerRegisterAnyUnitEventBJ",
+          "arguments": "gg_trg_Set_DM_Kills,EVENT_PLAYER_UNIT_DEATH"
+        }
+      ],
+      "creates_trigger": true,
+      "enable_targets": [],
+      "disable_targets": [
+        "gg_trg_Set_DM_Kills"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source_initializer": "InitTrig_Jump_System_1",
+      "source_action": "Trig_Jump_System_1_Actions",
+      "source_line": 3748,
+      "operation": "enable",
+      "raw_target": "gg_trg_Jump_System_2",
+      "target_initializer": "InitTrig_Jump_System_2",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "enable",
+      "raw_target": "gg_trg_Ls_Lvl10",
+      "target_initializer": "InitTrig_Ls_Lvl10",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "enable",
+      "raw_target": "gg_trg_Ls_Lvl4",
+      "target_initializer": "InitTrig_Ls_Lvl4",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "enable",
+      "raw_target": "gg_trg_Ls_Lvl5",
+      "target_initializer": "InitTrig_Ls_Lvl5",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "enable",
+      "raw_target": "gg_trg_Ls_Lvl6",
+      "target_initializer": "InitTrig_Ls_Lvl6",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "enable",
+      "raw_target": "gg_trg_Ls_Lvl7",
+      "target_initializer": "InitTrig_Ls_Lvl7",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "enable",
+      "raw_target": "gg_trg_Ls_Lvl8",
+      "target_initializer": "InitTrig_Ls_Lvl8",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "enable",
+      "raw_target": "gg_trg_Ls_Lvl9",
+      "target_initializer": "InitTrig_Ls_Lvl9",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "enable",
+      "raw_target": "gg_trg_Lvl_2_and_3",
+      "target_initializer": "InitTrig_Lvl_2_and_3",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "disable",
+      "raw_target": "gg_trg_LS_ZOMB",
+      "target_initializer": "InitTrig_LS_ZOMB",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "disable",
+      "raw_target": "gg_trg_Ls_Lvl4",
+      "target_initializer": "InitTrig_Ls_Lvl4",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "disable",
+      "raw_target": "gg_trg_Ls_Lvl5",
+      "target_initializer": "InitTrig_Ls_Lvl5",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "disable",
+      "raw_target": "gg_trg_Ls_Lvl6",
+      "target_initializer": "InitTrig_Ls_Lvl6",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "disable",
+      "raw_target": "gg_trg_Ls_Lvl7",
+      "target_initializer": "InitTrig_Ls_Lvl7",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "disable",
+      "raw_target": "gg_trg_Ls_Lvl8",
+      "target_initializer": "InitTrig_Ls_Lvl8",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "disable",
+      "raw_target": "gg_trg_Ls_Lvl9",
+      "target_initializer": "InitTrig_Ls_Lvl9",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_zomb_2",
+      "source_action": "Trig_LS_zomb_2_Actions",
+      "source_line": 4653,
+      "operation": "disable",
+      "raw_target": "gg_trg_Lvl_2_and_3",
+      "target_initializer": "InitTrig_Lvl_2_and_3",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_SR_UL",
+      "source_action": "Trig_LS_SR_UL_Actions",
+      "source_line": 5214,
+      "operation": "disable",
+      "raw_target": "gg_trg_SR_Block",
+      "target_initializer": "InitTrig_SR_Block",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_LS_GH",
+      "source_action": "Trig_LS_GH_Actions",
+      "source_line": 5239,
+      "operation": "disable",
+      "raw_target": "gg_trg_GH_block",
+      "target_initializer": "InitTrig_GH_block",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Dead",
+      "source_action": "Trig_Dead_Actions",
+      "source_line": 5323,
+      "operation": "disable",
+      "raw_target": "gg_trg_LS_zomb_2",
+      "target_initializer": "InitTrig_LS_zomb_2",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Dead",
+      "source_action": "Trig_Dead_Actions",
+      "source_line": 5323,
+      "operation": "disable",
+      "raw_target": "gg_trg_Ls_Lvl10",
+      "target_initializer": "InitTrig_Ls_Lvl10",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Dead",
+      "source_action": "Trig_Dead_Actions",
+      "source_line": 5323,
+      "operation": "disable",
+      "raw_target": "gg_trg_Ls_Lvl4",
+      "target_initializer": "InitTrig_Ls_Lvl4",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Dead",
+      "source_action": "Trig_Dead_Actions",
+      "source_line": 5323,
+      "operation": "disable",
+      "raw_target": "gg_trg_Ls_Lvl5",
+      "target_initializer": "InitTrig_Ls_Lvl5",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Dead",
+      "source_action": "Trig_Dead_Actions",
+      "source_line": 5323,
+      "operation": "disable",
+      "raw_target": "gg_trg_Ls_Lvl6",
+      "target_initializer": "InitTrig_Ls_Lvl6",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Dead",
+      "source_action": "Trig_Dead_Actions",
+      "source_line": 5323,
+      "operation": "disable",
+      "raw_target": "gg_trg_Ls_Lvl7",
+      "target_initializer": "InitTrig_Ls_Lvl7",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Dead",
+      "source_action": "Trig_Dead_Actions",
+      "source_line": 5323,
+      "operation": "disable",
+      "raw_target": "gg_trg_Ls_Lvl8",
+      "target_initializer": "InitTrig_Ls_Lvl8",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Dead",
+      "source_action": "Trig_Dead_Actions",
+      "source_line": 5323,
+      "operation": "disable",
+      "raw_target": "gg_trg_Ls_Lvl9",
+      "target_initializer": "InitTrig_Ls_Lvl9",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Create",
+      "target_initializer": "InitTrig_Create",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Dead",
+      "target_initializer": "InitTrig_Dead",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Death",
+      "target_initializer": "InitTrig_Death",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Dm",
+      "target_initializer": "InitTrig_Dm",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_LS_ZOMB",
+      "target_initializer": "InitTrig_LS_ZOMB",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_LS_zomb_2",
+      "target_initializer": "InitTrig_LS_zomb_2",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Ls_Drops",
+      "target_initializer": "InitTrig_Ls_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Lvl_3",
+      "target_initializer": "InitTrig_Lvl_3",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Lvl_4",
+      "target_initializer": "InitTrig_Lvl_4",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Revive",
+      "target_initializer": "InitTrig_Revive",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Set_DM_Kills",
+      "target_initializer": "InitTrig_Set_DM_Kills",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Set_DM_Sector_C",
+      "target_initializer": "InitTrig_Set_DM_Sector_C",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Set_DM_Sector_E",
+      "target_initializer": "InitTrig_Set_DM_Sector_E",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Set_DM_Sector_N",
+      "target_initializer": "InitTrig_Set_DM_Sector_N",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Set_DM_Sector_NE",
+      "target_initializer": "InitTrig_Set_DM_Sector_NE",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Set_DM_Sector_NW",
+      "target_initializer": "InitTrig_Set_DM_Sector_NW",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Set_DM_Sector_S",
+      "target_initializer": "InitTrig_Set_DM_Sector_S",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Set_DM_Sector_SE",
+      "target_initializer": "InitTrig_Set_DM_Sector_SE",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Sounds",
+      "target_initializer": "InitTrig_Sounds",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Untitled_Trigger_007",
+      "target_initializer": "InitTrig_Untitled_Trigger_007",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_Untitled_Trigger_008",
+      "target_initializer": "InitTrig_Untitled_Trigger_008",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "enable",
+      "raw_target": "gg_trg_dm2",
+      "target_initializer": "InitTrig_dm2",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Create",
+      "target_initializer": "InitTrig_Create",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Day",
+      "target_initializer": "InitTrig_Day",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Death",
+      "target_initializer": "InitTrig_Death",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Mission_1",
+      "target_initializer": "InitTrig_Mission_1",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Mission_2",
+      "target_initializer": "InitTrig_Mission_2",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Mission_3",
+      "target_initializer": "InitTrig_Mission_3",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Mission_4",
+      "target_initializer": "InitTrig_Mission_4",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Mission_5",
+      "target_initializer": "InitTrig_Mission_5",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Mission_6",
+      "target_initializer": "InitTrig_Mission_6",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Mission_7",
+      "target_initializer": "InitTrig_Mission_7",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Mission_8",
+      "target_initializer": "InitTrig_Mission_8",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Mission_8New",
+      "target_initializer": "InitTrig_Mission_8New",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Mission_9",
+      "target_initializer": "InitTrig_Mission_9",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Mission__1",
+      "target_initializer": "InitTrig_Mission__1",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Mission__6",
+      "target_initializer": "InitTrig_Mission__6",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Mission__9",
+      "target_initializer": "InitTrig_Mission__9",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Mission___8",
+      "target_initializer": "InitTrig_Mission___8",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Mission___9",
+      "target_initializer": "InitTrig_Mission___9",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Night",
+      "target_initializer": "InitTrig_Night",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Random",
+      "target_initializer": "InitTrig_Random",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mode_Selection",
+      "source_action": "Trig_Mode_Selection_Actions",
+      "source_line": 5766,
+      "operation": "disable",
+      "raw_target": "gg_trg_Revive",
+      "target_initializer": "InitTrig_Revive",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Load_Turn_Off",
+      "source_action": "Trig_Load_Turn_Off_Actions",
+      "source_line": 6210,
+      "operation": "disable",
+      "raw_target": "gg_trg_Load_Copy",
+      "target_initializer": "InitTrig_Load_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Untitled_Trigger_008",
+      "source_action": "Trig_Untitled_Trigger_008_Actions",
+      "source_line": 6236,
+      "operation": "disable",
+      "raw_target": "gg_trg_Untitled_Trigger_007",
+      "target_initializer": "InitTrig_Untitled_Trigger_007",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Random",
+      "source_action": "Trig_Random_Actions",
+      "source_line": 6357,
+      "operation": "enable",
+      "raw_target": "gg_trg_Day",
+      "target_initializer": "InitTrig_Day",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Random",
+      "source_action": "Trig_Random_Actions",
+      "source_line": 6357,
+      "operation": "enable",
+      "raw_target": "gg_trg_Sounds",
+      "target_initializer": "InitTrig_Sounds",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Random",
+      "source_action": "Trig_Random_Actions",
+      "source_line": 6357,
+      "operation": "disable",
+      "raw_target": "gg_trg_Day",
+      "target_initializer": "InitTrig_Day",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Random",
+      "source_action": "Trig_Random_Actions",
+      "source_line": 6357,
+      "operation": "disable",
+      "raw_target": "gg_trg_Night",
+      "target_initializer": "InitTrig_Night",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Random",
+      "source_action": "Trig_Random_Actions",
+      "source_line": 6357,
+      "operation": "disable",
+      "raw_target": "gg_trg_Sounds",
+      "target_initializer": "InitTrig_Sounds",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Shotgun_Pump_Gun",
+      "source_action": "Trig_Shotgun_Pump_Gun_Actions",
+      "source_line": 7727,
+      "operation": "enable",
+      "raw_target": "gg_trg_Shotgun",
+      "target_initializer": "InitTrig_Shotgun",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Shotgun_Pump_Gun",
+      "source_action": "Trig_Shotgun_Pump_Gun_Actions",
+      "source_line": 7727,
+      "operation": "disable",
+      "raw_target": "gg_trg_Shotgun",
+      "target_initializer": "InitTrig_Shotgun",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Lvl_2",
+      "source_action": "Trig_Lvl_2_Actions",
+      "source_line": 8231,
+      "operation": "enable",
+      "raw_target": "gg_trg_Sounds",
+      "target_initializer": "InitTrig_Sounds",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Lvl_2",
+      "source_action": "Trig_Lvl_2_Actions",
+      "source_line": 8231,
+      "operation": "disable",
+      "raw_target": "gg_trg_Night",
+      "target_initializer": "InitTrig_Night",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Lvl_3",
+      "source_action": "Trig_Lvl_3_Actions",
+      "source_line": 8332,
+      "operation": "enable",
+      "raw_target": "gg_trg_Sounds",
+      "target_initializer": "InitTrig_Sounds",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Lvl_3",
+      "source_action": "Trig_Lvl_3_Actions",
+      "source_line": 8332,
+      "operation": "disable",
+      "raw_target": "gg_trg_Lvl_2",
+      "target_initializer": "InitTrig_Lvl_2",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Lvl_4",
+      "source_action": "Trig_Lvl_4_Actions",
+      "source_line": 8433,
+      "operation": "enable",
+      "raw_target": "gg_trg_Sounds",
+      "target_initializer": "InitTrig_Sounds",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Lvl_4",
+      "source_action": "Trig_Lvl_4_Actions",
+      "source_line": 8433,
+      "operation": "disable",
+      "raw_target": "gg_trg_Lvl_3",
+      "target_initializer": "InitTrig_Lvl_3",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Lvl_5",
+      "source_action": "Trig_Lvl_5_Actions",
+      "source_line": 8535,
+      "operation": "enable",
+      "raw_target": "gg_trg_Sounds",
+      "target_initializer": "InitTrig_Sounds",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Night",
+      "source_action": "Trig_Night_Actions",
+      "source_line": 8702,
+      "operation": "enable",
+      "raw_target": "gg_trg_Sounds",
+      "target_initializer": "InitTrig_Sounds",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Day",
+      "source_action": "Trig_Day_Actions",
+      "source_line": 8801,
+      "operation": "disable",
+      "raw_target": "gg_trg_Sounds",
+      "target_initializer": "InitTrig_Sounds",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission__1",
+      "source_action": "Trig_Mission__1_Actions",
+      "source_line": 9302,
+      "operation": "enable",
+      "raw_target": "gg_trg_Mission_2",
+      "target_initializer": "InitTrig_Mission_2",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission_3",
+      "source_action": "Trig_Mission_3_Actions",
+      "source_line": 9401,
+      "operation": "enable",
+      "raw_target": "gg_trg_Lvl_2",
+      "target_initializer": "InitTrig_Lvl_2",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission_3",
+      "source_action": "Trig_Mission_3_Actions",
+      "source_line": 9401,
+      "operation": "disable",
+      "raw_target": "gg_trg_Prevent",
+      "target_initializer": "InitTrig_Prevent",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission_4",
+      "source_action": "Trig_Mission_4_Actions",
+      "source_line": 9464,
+      "operation": "enable",
+      "raw_target": "gg_trg_Untitled_Trigger_006",
+      "target_initializer": "InitTrig_Untitled_Trigger_006",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission_5",
+      "source_action": "Trig_Mission_5_Actions",
+      "source_line": 9588,
+      "operation": "enable",
+      "raw_target": "gg_trg_Mission_6",
+      "target_initializer": "InitTrig_Mission_6",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission_5",
+      "source_action": "Trig_Mission_5_Actions",
+      "source_line": 9588,
+      "operation": "disable",
+      "raw_target": "gg_trg_Untitled_Trigger_006",
+      "target_initializer": "InitTrig_Untitled_Trigger_006",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission__6",
+      "source_action": "Trig_Mission__6_Actions",
+      "source_line": 9750,
+      "operation": "enable",
+      "raw_target": "gg_trg_Mission_7",
+      "target_initializer": "InitTrig_Mission_7",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission_7",
+      "source_action": "Trig_Mission_7_Actions",
+      "source_line": 9925,
+      "operation": "enable",
+      "raw_target": "gg_trg_Lvl_3",
+      "target_initializer": "InitTrig_Lvl_3",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission_7",
+      "source_action": "Trig_Mission_7_Actions",
+      "source_line": 9925,
+      "operation": "enable",
+      "raw_target": "gg_trg_Mission_8",
+      "target_initializer": "InitTrig_Mission_8",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission_7",
+      "source_action": "Trig_Mission_7_Actions",
+      "source_line": 9925,
+      "operation": "disable",
+      "raw_target": "gg_trg_Prevent_Copy",
+      "target_initializer": "InitTrig_Prevent_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission_8",
+      "source_action": "Trig_Mission_8_Actions",
+      "source_line": 9996,
+      "operation": "enable",
+      "raw_target": "gg_trg_Mission___8",
+      "target_initializer": "InitTrig_Mission___8",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission___8",
+      "source_action": "Trig_Mission___8_Actions",
+      "source_line": 10051,
+      "operation": "enable",
+      "raw_target": "gg_trg_Mission_8",
+      "target_initializer": "InitTrig_Mission_8",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission___8",
+      "source_action": "Trig_Mission___8_Actions",
+      "source_line": 10051,
+      "operation": "enable",
+      "raw_target": "gg_trg_Mission_8New",
+      "target_initializer": "InitTrig_Mission_8New",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission_8New",
+      "source_action": "Trig_Mission_8New_Actions",
+      "source_line": 10105,
+      "operation": "disable",
+      "raw_target": "gg_trg_Prevent_Copy_2",
+      "target_initializer": "InitTrig_Prevent_Copy_2",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission__9",
+      "source_action": "Trig_Mission__9_Actions",
+      "source_line": 10207,
+      "operation": "enable",
+      "raw_target": "gg_trg_Lvl_4",
+      "target_initializer": "InitTrig_Lvl_4",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission__9",
+      "source_action": "Trig_Mission__9_Actions",
+      "source_line": 10207,
+      "operation": "enable",
+      "raw_target": "gg_trg_Mission___9",
+      "target_initializer": "InitTrig_Mission___9",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Mission_10",
+      "source_action": "Trig_Mission_10_Actions",
+      "source_line": 10367,
+      "operation": "enable",
+      "raw_target": "gg_trg_Untitled_Trigger_003",
+      "target_initializer": "InitTrig_Untitled_Trigger_003",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Selection",
+      "source_action": "Trig_Selection_Actions",
+      "source_line": 10643,
+      "operation": "disable",
+      "raw_target": "gg_trg_Untitled_Trigger_003",
+      "target_initializer": "InitTrig_Untitled_Trigger_003",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Sewer_Spawn_Start",
+      "source_action": "Trig_Sewer_Spawn_Start_Actions",
+      "source_line": 10859,
+      "operation": "enable",
+      "raw_target": "gg_trg_Sewer_Spawns",
+      "target_initializer": "InitTrig_Sewer_Spawns",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Sewer_Spawn_Stop",
+      "source_action": "Trig_Sewer_Spawn_Stop_Actions",
+      "source_line": 10874,
+      "operation": "disable",
+      "raw_target": "gg_trg_Sewer_Spawns",
+      "target_initializer": "InitTrig_Sewer_Spawns",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Cpl",
+      "source_action": "Trig_Cpl_Actions",
+      "source_line": 11202,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops_Copy",
+      "target_initializer": "InitTrig_Drops_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Sgt",
+      "source_action": "Trig_Sgt_Actions",
+      "source_line": 11225,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops",
+      "target_initializer": "InitTrig_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Sgt",
+      "source_action": "Trig_Sgt_Actions",
+      "source_line": 11225,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops_Copy",
+      "target_initializer": "InitTrig_Drops_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_SSgt",
+      "source_action": "Trig_SSgt_Actions",
+      "source_line": 11318,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops",
+      "target_initializer": "InitTrig_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_SSgt",
+      "source_action": "Trig_SSgt_Actions",
+      "source_line": 11318,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops_Copy",
+      "target_initializer": "InitTrig_Drops_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_SSgt",
+      "source_action": "Trig_SSgt_Actions",
+      "source_line": 11318,
+      "operation": "enable",
+      "raw_target": "gg_trg_Revive_Drops",
+      "target_initializer": "InitTrig_Revive_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_MSgt",
+      "source_action": "Trig_MSgt_Actions",
+      "source_line": 11343,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops",
+      "target_initializer": "InitTrig_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_MSgt",
+      "source_action": "Trig_MSgt_Actions",
+      "source_line": 11343,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops_Copy",
+      "target_initializer": "InitTrig_Drops_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_MSgt",
+      "source_action": "Trig_MSgt_Actions",
+      "source_line": 11343,
+      "operation": "enable",
+      "raw_target": "gg_trg_Revive_Drops",
+      "target_initializer": "InitTrig_Revive_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_MSgt",
+      "source_action": "Trig_MSgt_Actions",
+      "source_line": 11343,
+      "operation": "enable",
+      "raw_target": "gg_trg_Turret_Drops",
+      "target_initializer": "InitTrig_Turret_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_SgtMaj",
+      "source_action": "Trig_SgtMaj_Actions",
+      "source_line": 11391,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops",
+      "target_initializer": "InitTrig_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_SgtMaj",
+      "source_action": "Trig_SgtMaj_Actions",
+      "source_line": 11391,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops_Copy",
+      "target_initializer": "InitTrig_Drops_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_SgtMaj",
+      "source_action": "Trig_SgtMaj_Actions",
+      "source_line": 11391,
+      "operation": "enable",
+      "raw_target": "gg_trg_Revive_Drops",
+      "target_initializer": "InitTrig_Revive_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_SgtMaj",
+      "source_action": "Trig_SgtMaj_Actions",
+      "source_line": 11391,
+      "operation": "enable",
+      "raw_target": "gg_trg_Turret_Drops",
+      "target_initializer": "InitTrig_Turret_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_GySgt",
+      "source_action": "Trig_GySgt_Actions",
+      "source_line": 11423,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops",
+      "target_initializer": "InitTrig_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_GySgt",
+      "source_action": "Trig_GySgt_Actions",
+      "source_line": 11423,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops_Copy",
+      "target_initializer": "InitTrig_Drops_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_GySgt",
+      "source_action": "Trig_GySgt_Actions",
+      "source_line": 11423,
+      "operation": "enable",
+      "raw_target": "gg_trg_Revive_Drops",
+      "target_initializer": "InitTrig_Revive_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_GySgt",
+      "source_action": "Trig_GySgt_Actions",
+      "source_line": 11423,
+      "operation": "enable",
+      "raw_target": "gg_trg_Turret_Drops",
+      "target_initializer": "InitTrig_Turret_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_GySgt_Copy",
+      "source_action": "Trig_GySgt_Copy_Actions",
+      "source_line": 11466,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops",
+      "target_initializer": "InitTrig_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_GySgt_Copy",
+      "source_action": "Trig_GySgt_Copy_Actions",
+      "source_line": 11466,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops_Copy",
+      "target_initializer": "InitTrig_Drops_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_GySgt_Copy",
+      "source_action": "Trig_GySgt_Copy_Actions",
+      "source_line": 11466,
+      "operation": "enable",
+      "raw_target": "gg_trg_Revive_Drops",
+      "target_initializer": "InitTrig_Revive_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_GySgt_Copy",
+      "source_action": "Trig_GySgt_Copy_Actions",
+      "source_line": 11466,
+      "operation": "enable",
+      "raw_target": "gg_trg_Turret_Drops",
+      "target_initializer": "InitTrig_Turret_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_GySgt_Copy_Copy",
+      "source_action": "Trig_GySgt_Copy_Copy_Actions",
+      "source_line": 11516,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops",
+      "target_initializer": "InitTrig_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_GySgt_Copy_Copy",
+      "source_action": "Trig_GySgt_Copy_Copy_Actions",
+      "source_line": 11516,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops_Copy",
+      "target_initializer": "InitTrig_Drops_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_GySgt_Copy_Copy",
+      "source_action": "Trig_GySgt_Copy_Copy_Actions",
+      "source_line": 11516,
+      "operation": "enable",
+      "raw_target": "gg_trg_Revive_Drops",
+      "target_initializer": "InitTrig_Revive_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_GySgt_Copy_Copy",
+      "source_action": "Trig_GySgt_Copy_Copy_Actions",
+      "source_line": 11516,
+      "operation": "enable",
+      "raw_target": "gg_trg_Turret_Drops",
+      "target_initializer": "InitTrig_Turret_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Capt",
+      "source_action": "Trig_Capt_Actions",
+      "source_line": 11567,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops",
+      "target_initializer": "InitTrig_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Capt",
+      "source_action": "Trig_Capt_Actions",
+      "source_line": 11567,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops_Copy",
+      "target_initializer": "InitTrig_Drops_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Capt",
+      "source_action": "Trig_Capt_Actions",
+      "source_line": 11567,
+      "operation": "enable",
+      "raw_target": "gg_trg_Revive_Drops",
+      "target_initializer": "InitTrig_Revive_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Capt",
+      "source_action": "Trig_Capt_Actions",
+      "source_line": 11567,
+      "operation": "enable",
+      "raw_target": "gg_trg_Turret_Drops",
+      "target_initializer": "InitTrig_Turret_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Maj",
+      "source_action": "Trig_Maj_Actions",
+      "source_line": 11622,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops",
+      "target_initializer": "InitTrig_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Maj",
+      "source_action": "Trig_Maj_Actions",
+      "source_line": 11622,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops_Copy",
+      "target_initializer": "InitTrig_Drops_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Maj",
+      "source_action": "Trig_Maj_Actions",
+      "source_line": 11622,
+      "operation": "enable",
+      "raw_target": "gg_trg_Revive_Drops",
+      "target_initializer": "InitTrig_Revive_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Maj",
+      "source_action": "Trig_Maj_Actions",
+      "source_line": 11622,
+      "operation": "enable",
+      "raw_target": "gg_trg_Turret_Drops",
+      "target_initializer": "InitTrig_Turret_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Col",
+      "source_action": "Trig_Col_Actions",
+      "source_line": 11677,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops",
+      "target_initializer": "InitTrig_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Col",
+      "source_action": "Trig_Col_Actions",
+      "source_line": 11677,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops_Copy",
+      "target_initializer": "InitTrig_Drops_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Col",
+      "source_action": "Trig_Col_Actions",
+      "source_line": 11677,
+      "operation": "enable",
+      "raw_target": "gg_trg_Revive_Drops",
+      "target_initializer": "InitTrig_Revive_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_Col",
+      "source_action": "Trig_Col_Actions",
+      "source_line": 11677,
+      "operation": "enable",
+      "raw_target": "gg_trg_Turret_Drops",
+      "target_initializer": "InitTrig_Turret_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_General",
+      "source_action": "Trig_General_Actions",
+      "source_line": 11733,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops",
+      "target_initializer": "InitTrig_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_General",
+      "source_action": "Trig_General_Actions",
+      "source_line": 11733,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops_Copy",
+      "target_initializer": "InitTrig_Drops_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_General",
+      "source_action": "Trig_General_Actions",
+      "source_line": 11733,
+      "operation": "enable",
+      "raw_target": "gg_trg_Revive_Drops",
+      "target_initializer": "InitTrig_Revive_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_General",
+      "source_action": "Trig_General_Actions",
+      "source_line": 11733,
+      "operation": "enable",
+      "raw_target": "gg_trg_Turret_Drops",
+      "target_initializer": "InitTrig_Turret_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_General_Copy",
+      "source_action": "Trig_General_Copy_Actions",
+      "source_line": 11789,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops",
+      "target_initializer": "InitTrig_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_General_Copy",
+      "source_action": "Trig_General_Copy_Actions",
+      "source_line": 11789,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops_Copy",
+      "target_initializer": "InitTrig_Drops_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_General_Copy",
+      "source_action": "Trig_General_Copy_Actions",
+      "source_line": 11789,
+      "operation": "enable",
+      "raw_target": "gg_trg_Revive_Drops",
+      "target_initializer": "InitTrig_Revive_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_General_Copy",
+      "source_action": "Trig_General_Copy_Actions",
+      "source_line": 11789,
+      "operation": "enable",
+      "raw_target": "gg_trg_Turret_Drops",
+      "target_initializer": "InitTrig_Turret_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_General_Copy_Copy",
+      "source_action": "Trig_General_Copy_Copy_Actions",
+      "source_line": 11845,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops",
+      "target_initializer": "InitTrig_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_General_Copy_Copy",
+      "source_action": "Trig_General_Copy_Copy_Actions",
+      "source_line": 11845,
+      "operation": "enable",
+      "raw_target": "gg_trg_Drops_Copy",
+      "target_initializer": "InitTrig_Drops_Copy",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_General_Copy_Copy",
+      "source_action": "Trig_General_Copy_Copy_Actions",
+      "source_line": 11845,
+      "operation": "enable",
+      "raw_target": "gg_trg_Revive_Drops",
+      "target_initializer": "InitTrig_Revive_Drops",
+      "resolution": "matched"
+    },
+    {
+      "source_initializer": "InitTrig_General_Copy_Copy",
+      "source_action": "Trig_General_Copy_Copy_Actions",
+      "source_line": 11845,
+      "operation": "enable",
+      "raw_target": "gg_trg_Turret_Drops",
+      "target_initializer": "InitTrig_Turret_Drops",
+      "resolution": "matched"
+    }
+  ],
+  "limitations": [
+    "A registered action can contain conditional EnableTrigger/DisableTrigger calls; conditions are not evaluated.",
+    "Initializer presence does not prove runtime invocation or reachability.",
+    "Raw gg_trg_* references are matched by exact generated global-name convention only.",
+    "JASS execution, timers, waits, and event order are not simulated."
+  ]
+}
