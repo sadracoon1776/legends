@@ -1,0 +1,9 @@
+{
+  "name": "iamlegend-model-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "war3-model": "4.0.1"
+  }
+}

@@ -231,6 +231,23 @@ def main():
             dest.write_bytes(extracted[model["block_index"]])
             named_models.append({"block_index": model["block_index"], "path": rel, "method": model["resolution_method"]})
 
+        model_index_path = out / "named_model_index.json"
+        model_index_path.write_text(json.dumps(named_models, indent=2), encoding="utf-8")
+        model_catalog_path = out / "model_catalog.json"
+        model_catalog_csv = out / "model_catalog.csv"
+        subprocess.run(["node", str(ROOT / "tools/model-catalog/catalog_models.mjs"),
+                        str(named_dir / "models"), str(model_index_path),
+                        str(model_catalog_path), str(model_catalog_csv)], check=True)
+        model_catalog = json.loads(model_catalog_path.read_text(encoding="utf-8"))
+        model_catalog_summary = {
+            "total": len(model_catalog),
+            "parsed": sum(item["parse_status"] == "ok" for item in model_catalog),
+            "errors": sum(item["parse_status"] != "ok" for item in model_catalog),
+            "animated": sum(bool(item.get("sequences")) for item in model_catalog),
+            "total_vertices": sum(item.get("vertex_count", 0) for item in model_catalog),
+            "total_triangles": sum(item.get("triangle_count", 0) for item in model_catalog)
+        }
+
         blps, named_textures = [], []
         for idx, data in extracted.items():
             if not data.startswith(b"BLP1"): continue
@@ -266,7 +283,7 @@ def main():
             "anonymous_block_count": len(block_rows), "decoded_anonymous_count": sum(r["status"] == "decoded" for r in block_rows),
             "failed_anonymous_count": sum(r["status"] != "decoded" for r in block_rows),
             "decoded_magic_counts": dict(sorted(counts.items())), "object_manifest_asset_matches": object_matches,
-            "models": models, "named_model_files": named_models, "candidate_model_basename_matches": candidate_model_matches, "textures": blps, "named_texture_files": named_textures, "audio_files": audio_files,
+            "models": models, "named_model_files": named_models, "candidate_model_basename_matches": candidate_model_matches, "model_catalog": model_catalog, "model_catalog_summary": model_catalog_summary, "textures": blps, "named_texture_files": named_textures, "audio_files": audio_files,
             "blocks": block_rows,
             "interpretation": {"path_resolution": "Filenames are assigned only after exact MPQ hash-table or object-manifest confirmation.",
                 "unresolved_blocks": f"{sum(row['status'] != 'decoded' for row in block_rows)} blocks remain undecoded; exact failures are retained in the block ledger.",
@@ -299,6 +316,11 @@ def main():
                 for item in codec_root.rglob("*"):
                     if item.is_file():
                         bundle.write(item, Path("tools/mpqcodec") / item.relative_to(codec_root))
+                catalog_root = ROOT / "tools/model-catalog"
+                for name in ("catalog_models.mjs", "package.json", "package-lock.json", "NOTICE.md", "war3-model.LICENSE", ".gitignore"):
+                    item = catalog_root / name
+                    if item.exists():
+                        bundle.write(item, Path("tools/model-catalog") / name)
                 bundle.writestr("source_object_manifest.json", json.dumps(object_data, indent=2))
         print(summary.strip())
         if report["failed_anonymous_count"]:
