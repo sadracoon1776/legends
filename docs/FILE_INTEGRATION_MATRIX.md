@@ -42,6 +42,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `infected_roster_audit.json` | Infected roster | Infected types partially represented | Keep |
 | `infected_systems_audit.json` | Infected system evidence | Day/night and spawn behavior partially converted | Keep |
 | `weapon_ammo_audit.json` | Weapon/ammunition source data | Seven browser weapon slots, ammo/reload and selected splash effects converted; 53 original I00C Ammo Box placements and item identity embedded | Keep; weapon behavior and pickup quantity still have unresolved source details |
+| `war3map.j` periodic item trigger | `Trig_Death_Actions` / `InitTrig_Death` | 34-item supply batch is spawned every 130 seconds at random playable-map locations; unverified item effects remain inspect-only | Keep as source trigger evidence until all item behavior is verified |
 | `custom_skin.json` | Original UI/skin strings | HUD labels and kill-score mapping partly converted | Keep |
 | `custom_skin_asset_audit.json` | Skin asset verification | Reference and asset provenance | Keep |
 | `aux_object_catalog.csv` | Auxiliary W3H/W3Q records | Not represented by the main object manifest | Keep |
