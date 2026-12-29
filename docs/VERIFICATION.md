@@ -28,3 +28,5 @@ The historical extracted Python test suite previously reported **63 passed, 1 fa
 - The validation workflow syntax-checks the inline game scripts and checks the standalone HTML mirror. The infected jumper blink is source-derived and should receive a browser play-test for range, collision, and cadence; automated structural checks do not prove its in-game feel.
 
 - Day/Night integration is checked structurally in CI: six region centers, the 60-second cadence, the 6 × ModeX group size, the 18:00–06:00 night window, and the source Day cleanup rawcode set. Browser play-testing is still required to validate map alignment, spawn pressure, and the 300-second time-scale feel.
+
+- CI asserts the obsolete random-near-player spawn routine and its timer/cap are absent, so a second non-source spawn stream cannot silently return.

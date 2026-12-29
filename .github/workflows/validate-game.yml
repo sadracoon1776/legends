@@ -52,6 +52,9 @@ jobs:
           assert "return t>=.75||t<=.25" in game
           assert "const DAY_CLEANUP_TYPES=new Set(['nzom','e001','u004','u000','ugho','uabo','u001','u006'])" in game
           assert "sourceDayCleanup()" in game
+          assert "function spawn(){" not in game
+          assert "spawnTimer=0" not in game
+          assert "cap=dark?28:9" not in game
           assert archive.exists() and archive.stat().st_size > 6_000_000
           assert workbench.exists() and workbench.stat().st_size > 1_000_000
           print(f"Validated {len(missions)} source Story trigger records.")
