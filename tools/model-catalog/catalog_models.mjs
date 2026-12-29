@@ -22,7 +22,7 @@ async function walk(dir) {
     }
     return result;
 }
-const cleanString = value => typeof value === "string" ? value.split("\\0", 1)[0].trim() : value;
+const cleanString = value => typeof value === "string" ? value.split(String.fromCharCode(0), 1)[0].trim() : value;
 const files = (await walk(modelsRoot)).sort();
 const catalog = [];
 for (const file of files) {
