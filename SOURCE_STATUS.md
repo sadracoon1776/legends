@@ -62,3 +62,14 @@ The playable scene, object placements, building functions, vehicles, infected be
 - Browser units are distributed in a small deterministic spiral around each exact source region center to prevent identical-position stacking. Browser movement, collision, and target selection remain adaptations.
 - Removed the prior provisional `uabo`/`ugho` Survival fallback stats and campaign Level 3/4 wave composition from the Survival mode implementation.
 - Last Stand group spawns now use source region centers with small collision spacing instead of broad random offsets. Infected targeting now switches to a surviving gate rather than continuing to attack a destroyed first gate.
+
+
+## Survival trigger correction — mode selection traced
+
+- A follow-up trace of `Trig_Mode_Selection_Actions` established that Survival mode explicitly disables `gg_trg_Night`, enables `gg_trg_Lvl_3`, waits 860 seconds, then enables `gg_trg_Lvl_4`. The standalone Night trigger is therefore not the correct Survival implementation.
+- The browser Survival mode now follows the actual Level 3/4 composition at the six source region centers. Both source level triggers use 60-second periodic timers and only spawn when the time-of-day condition is night.
+- Level 3 source groups: `uabo` 12, `u004` 12, `e001` 12, `u004` 12, `uabo` 6, `ugho` 12.
+- Level 4 source groups: `u000` `5 * udg_ModeX`, `u000` `5 * udg_ModeX`, `e001` 6, `e001` 6, `u004` 6, `uabo` 12.
+- Easy/Medium map to ModeX 1; Hard/Legendary map to ModeX 2. The two u000 groups therefore scale to 5 or 10 units each.
+- `uabo` and `ugho` inherit base Warcraft object values not resolved in the custom object audit. Their browser stat profiles remain provisional and are flagged on spawned units.
+- The earlier interpretation that Night's six groups of `6 * ModeX` nzom represented Survival was superseded by this mode-selection trace and is not used by the active Survival implementation.

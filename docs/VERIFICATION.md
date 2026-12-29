@@ -39,3 +39,13 @@ The suite also contains environment-specific absolute paths for the original map
 - Added deterministic local collision spacing around each source center; this is a browser adaptation, not a recovered Warcraft placement algorithm.
 - Corrected Last Stand spawn dispersion and gate target selection.
 - Automated JavaScript syntax and browser execution checks are pending for this revision.
+
+
+## Survival mode-selection correction
+
+- Traced `Trig_Mode_Selection_Actions`: Survival disables `gg_trg_Night`, enables `gg_trg_Lvl_3`, waits 860 seconds, then enables `gg_trg_Lvl_4`.
+- Active port now follows the source Level 3 and Level 4 spawn compositions at all six exact source region centers, with 60-second night-only checks.
+- Level 3 group counts: 12/12/12/12/6/12 for `uabo/u004/e001/u004/uabo/ugho`.
+- Level 4 group counts: `5 * ModeX`, `5 * ModeX`, 6/6/6/12 for `u000/u000/e001/e001/u004/uabo`.
+- Easy/Medium use ModeX 1; Hard/Legendary use ModeX 2.
+- `uabo` and `ugho` inherited stats remain provisional; the game marks these spawns accordingly.
