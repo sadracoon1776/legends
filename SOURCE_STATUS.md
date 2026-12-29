@@ -158,3 +158,8 @@ The asset pipeline now emits `source_model_asset_inventory.csv` (64 source model
 ## Mission 6 extraction arrival checkpoint
 
 The browser now displays Radio_2 as the pending extraction-arrival objective after the dispatch sequence. The source condition is preserved in validation: a friendly `hmtt` must enter Radio_2. The four APC/eight marine spawn and order data, nine survivor handles, success and no-survivor branches, XP, and delays are checked. Convoy movement/combat, survivor damage/death, and Mission 7 activation remain pending.
+
+
+### Mission 7 infected roster — source correction
+
+A complete parse of JASS function CreateUnitsForPlayer11 (source lines 2925–3146) finds 38 Player(11) units with rawcode emtg. The Mission 7 periodic all-dead condition references 22 named global handles (placement lines 2931–2966); 16 further emtg units are created through a local unit handle and are not part of that condition. Both sets of exact coordinates, browser-translated positions, facings, and source line numbers are retained in story_source_units.json. The source object modification for base emtg changes its display name but does not recover inherited life, armor, attack, or movement values. Consequently, the roster is now accurately catalogued but is not yet a playable killable group in the browser runtime.
