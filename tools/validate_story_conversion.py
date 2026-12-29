@@ -670,3 +670,28 @@ print("Validated Mission 7 runtime deployment: 38 source placements, 22 tracked 
 
 assert "if(!state||storyMission7Started)return" in game
 assert "storyMission7Started=true;\n storyMission7Enabled=true;" in game
+
+
+# Mission 9 browser conversion: source item drops, independent six-slot checks, and cure timer.
+mission9 = source_units["mission_9"]
+assert mission9["event_unit_ref"] == "gg_unit_h006_0137"
+assert mission9["event_target_placement"]["rawcode"] == "h006"
+assert mission9["event_target_placement"]["browser_position"] == [14314.1, 25644.6]
+assert mission9["xp_base"] == 14000
+assert mission9["objective_region"] == "gg_rct_Rect_047"
+assert "function sourceStorySpawnMission9()" in game
+assert "z.rawcode='h006'" in game
+assert "storyMission9Target.hp<=0&&!storyMission9SludgeDropped" in game
+assert "sourceRawcode:'I00A'" in game
+assert "storyMission9Destructible={x:14944,y:25376,destroyed:false}" in game
+assert "sourceRawcode:'I00D'" in game
+assert "storyMission9Inventory.length>=6" in game
+assert "sourceStoryMission9InventoryHas('I00A')" in game
+assert "sourceStoryMission9InventoryHas('I00D')" in game
+assert "storyMission9SludgeReturned&&!storyMission9DnaReturned" in game
+assert "storyMission9CureTimer=10.3" in game
+assert "storyMission9CureRemaining=300" in game
+assert "storyMission10Unlocked=true;storyStage=14" in game
+assert "sourceStoryMission9Update(dt);" in game
+assert "CURE TIMER · '+Math.ceil(storyMission9CureRemaining)" in game
+print("Validated Mission 9 browser sequence: h006 death -> I00A, DTes destruction -> I00D, independent six-slot sample checks at Rect_047, 10.3-second source transition, 300-second cure, and Mission 10 unlock.")
