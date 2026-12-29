@@ -1509,6 +1509,7 @@
       "bone_count": 1,
       "attachment_count": 0,
       "particle_emitter_count": 0,
+      "structural_class": "static_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -1531,6 +1532,7 @@
       "bone_count": 1,
       "attachment_count": 0,
       "particle_emitter_count": 0,
+      "structural_class": "static_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -1562,6 +1564,7 @@
       "bone_count": 1,
       "attachment_count": 0,
       "particle_emitter_count": 1,
+      "structural_class": "animated_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -1592,6 +1595,7 @@
       "bone_count": 1,
       "attachment_count": 0,
       "particle_emitter_count": 0,
+      "structural_class": "animated_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -1622,6 +1626,7 @@
       "bone_count": 1,
       "attachment_count": 0,
       "particle_emitter_count": 0,
+      "structural_class": "animated_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -1652,6 +1657,7 @@
       "bone_count": 1,
       "attachment_count": 0,
       "particle_emitter_count": 0,
+      "structural_class": "animated_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -1711,6 +1717,7 @@
       "bone_count": 6,
       "attachment_count": 0,
       "particle_emitter_count": 2,
+      "structural_class": "animated_geometry",
       "camera_count": 1,
       "ribbon_emitter_count": 0
     },
@@ -1741,6 +1748,7 @@
       "bone_count": 1,
       "attachment_count": 0,
       "particle_emitter_count": 0,
+      "structural_class": "animated_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -1771,6 +1779,7 @@
       "bone_count": 2,
       "attachment_count": 0,
       "particle_emitter_count": 0,
+      "structural_class": "animated_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -1837,6 +1846,7 @@
       "bone_count": 1,
       "attachment_count": 0,
       "particle_emitter_count": 1,
+      "structural_class": "animated_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -1867,6 +1877,7 @@
       "bone_count": 1,
       "attachment_count": 0,
       "particle_emitter_count": 0,
+      "structural_class": "animated_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -1919,6 +1930,7 @@
       "bone_count": 5,
       "attachment_count": 0,
       "particle_emitter_count": 1,
+      "structural_class": "animated_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -1949,6 +1961,7 @@
       "bone_count": 1,
       "attachment_count": 0,
       "particle_emitter_count": 0,
+      "structural_class": "animated_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -1988,6 +2001,7 @@
       "bone_count": 1,
       "attachment_count": 0,
       "particle_emitter_count": 2,
+      "structural_class": "animated_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -2018,6 +2032,7 @@
       "bone_count": 1,
       "attachment_count": 0,
       "particle_emitter_count": 0,
+      "structural_class": "animated_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -2055,6 +2070,7 @@
       "bone_count": 0,
       "attachment_count": 0,
       "particle_emitter_count": 0,
+      "structural_class": "non_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 1
     },
@@ -2093,6 +2109,7 @@
       "bone_count": 8,
       "attachment_count": 0,
       "particle_emitter_count": 26,
+      "structural_class": "particle_effect",
       "camera_count": 1,
       "ribbon_emitter_count": 0
     },
@@ -2123,6 +2140,7 @@
       "bone_count": 1,
       "attachment_count": 0,
       "particle_emitter_count": 0,
+      "structural_class": "animated_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -2190,6 +2208,7 @@
       "bone_count": 41,
       "attachment_count": 0,
       "particle_emitter_count": 3,
+      "structural_class": "animated_geometry",
       "camera_count": 1,
       "ribbon_emitter_count": 0
     },
@@ -2227,6 +2246,7 @@
       "bone_count": 6,
       "attachment_count": 4,
       "particle_emitter_count": 0,
+      "structural_class": "animated_geometry",
       "camera_count": 1,
       "ribbon_emitter_count": 0
     },
@@ -2249,6 +2269,7 @@
       "bone_count": 1,
       "attachment_count": 0,
       "particle_emitter_count": 0,
+      "structural_class": "static_geometry",
       "camera_count": 0,
       "ribbon_emitter_count": 0
     },
@@ -2302,6 +2323,7 @@
       "bone_count": 8,
       "attachment_count": 0,
       "particle_emitter_count": 3,
+      "structural_class": "animated_geometry",
       "camera_count": 1,
       "ribbon_emitter_count": 0
     }
@@ -2311,6 +2333,10 @@
     "parsed": 22,
     "errors": 0,
     "animated": 19,
+    "static_geometry": 3,
+    "animated_geometry": 17,
+    "particle_effects": 1,
+    "non_geometry": 1,
     "total_vertices": 5660,
     "total_triangles": 3659
   },
