@@ -48,7 +48,7 @@ The canonical workbench contains the original `war3map.wpm`. The consolidated au
 - Dimensions: 1024 × 1024 (1,048,576 cells).
 - Raw flag histogram: 10 distinct byte values, preserved in `source_audit_summary.json`.
 
-A new standard-library inspection tool, `tools/inspect_wpm.py`, reads the WPM directly from the canonical ZIP and verifies its header, dimensions, 1,048,576-cell payload, and exact raw flag histogram. The recovered file has four additional trailing bytes; the inspector preserves and reports them as opaque rather than silently treating them as pathing cells. CI runs this check.
+A new standard-library inspection tool, `tools/inspect_wpm.py`, reads the WPM directly from the canonical ZIP and verifies its header, dimensions, 1,048,576-cell payload, and exact raw flag histogram. The recovered file has a four-byte extension between the standard 12-byte MP3W header and the cell array; the inspector preserves and reports it as opaque. The 1,048,576-byte grid begins at byte offset 16, matching the preserved raw flag histogram. CI runs this check.
 
 **Important boundary:** this validates the extracted bytes and prevents accidental source drift. It does not prove row orientation, flag meanings, walkability, or collision. The raw grid is not yet used as runtime collision truth.
 
