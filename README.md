@@ -13,13 +13,15 @@ The two active HTML files are byte-identical and self-contained. The active buil
 
 - [Full offline source archive](./I_Am_Legend_Source_Archive.html) — the preserved 162-record archive, including the original W3X map, recovered source payloads, audits, assets, tools, and tests.
 - [Source workbench ZIP](./I_Am_Legend_Source_Workbench.zip) — canonical extracted-data/tool/test bundle, including pathing and object-definition data not yet fully merged into the active runtime.
+- [Anonymous MPQ asset recovery bundle](./I_Am_Legend_Anonymous_Asset_Recovery.zip) — 77 decoded anonymous blocks, 22 hash-confirmed MDX model paths, 20 hash-confirmed BLP texture paths, and 30 BLP-to-PNG conversions; 12 blocks remain explicitly unresolved.
+- [Anonymous asset recovery report](./anonymous_asset_recovery.json) — source-map hash, block-level provenance, model/texture path evidence, and unresolved compression records.
 - [Source integration index](./docs/SOURCE_INTEGRATION_INDEX.md) — integrated systems, remaining evidence, and conversion priorities.
 - [Consolidated source audit summary](./source_audit_summary.json) — combined pathing, object-resolution, shadow-payload, and auxiliary object-table summaries.
 - [Complete file integration matrix](./docs/FILE_INTEGRATION_MATRIX.md) — audit of every tracked file, its role, game-integration state, and retention decision.
 - [Conversion status](./SOURCE_STATUS.md) and [verification record](./docs/VERIFICATION.md).
 - [Build progress](./docs/BUILD_PROGRESS.md) — current conversion estimate and the 8 remaining workstreams.
 
-Generated HTML report duplicates and superseded ZIP snapshots were removed during consolidation. Structured source evidence and the two canonical source bundles remain.
+Generated HTML report duplicates and superseded ZIP snapshots were removed during consolidation. Structured source evidence and the three canonical source bundles remain: the historical archive, source workbench, and anonymous asset recovery bundle.
 
 ## Current implementation
 
@@ -36,7 +38,7 @@ Generated HTML report duplicates and superseded ZIP snapshots were removed durin
 
 ## Remaining conversion work
 
-Original pathing/collision, many object definitions and imported models, 97 remaining static item effects, Tank weapon behavior, infected abilities/lifecycle, buff/upgrade systems, Story mission mechanics, and Death Match remain unfinished. The WPM pathing data is preserved but its orientation and flag semantics are not yet verified for collision. Some inherited unit stats, browser movement/targeting, projectile damage/timing, and world interactions remain provisional.
+Original pathing/collision, many object definitions, mapping recovered models to world placements and browser rendering, 97 remaining static item effects, Tank weapon behavior, infected abilities/lifecycle, buff/upgrade systems, Story mission mechanics, and Death Match remain unfinished. The WPM pathing data is preserved but its orientation and flag semantics are not yet verified for collision. Some inherited unit stats, browser movement/targeting, projectile damage/timing, and world interactions remain provisional.
 
 Persistent progression/save-load and multiplayer behavior are not yet ported.
 

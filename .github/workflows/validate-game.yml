@@ -14,6 +14,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install BLP conversion dependency
+        run: python3 -m pip install Pillow
+      - name: Recover anonymous MPQ assets from preserved W3X
+        run: |
+          python3 tools/recover_anonymous_mpq_assets.py \\
+            --source-archive-html I_Am_Legend_Source_Archive.html \\
+            --object-manifest source_object_manifest.json \\
+            --out /tmp/iamlegend-anonymous-assets \\
+            --report-out anonymous_asset_recovery.json \\
+            --bundle I_Am_Legend_Anonymous_Asset_Recovery.zip
+      - name: Verify anonymous MPQ recovery bundle
+        run: python3 tests/test_anonymous_asset_recovery.py
       - name: Generate verified source pathing payload
         run: python3 tools/build_pathing_payload.py
       - name: Verify active entry points are identical
@@ -202,15 +214,15 @@ jobs:
           path: /tmp/war3map-pathing.bin
           retention-days: 1
 
-      - name: Commit generated pathing payload directly to main
+      - name: Commit generated source payloads directly to main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          if git diff --quiet -- I_Am_Legend.html index.html; then
-            echo "Pathing payload is already current."
+          git add I_Am_Legend.html index.html anonymous_asset_recovery.json I_Am_Legend_Anonymous_Asset_Recovery.zip
+          if git diff --cached --quiet; then
+            echo "Generated game and source-recovery payloads are already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add I_Am_Legend.html index.html
-          git commit -m "game: embed validated source WPM walkability grid"
+          git commit -m "source: preserve anonymous MPQ asset recovery"
           git push origin HEAD:main

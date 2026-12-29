@@ -1,6 +1,6 @@
 # Complete repository file integration matrix
 
-Audited against the complete `main` tree: 46 tracked files across 4 directories (50 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
+Audited against the complete `main` tree: 50 tracked files across 5 directories (55 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
 
 ## Runtime and canonical launch files
 
@@ -17,8 +17,10 @@ The two HTML files intentionally have identical content but distinct deployment 
 |---|---|---|---|
 | `I_Am_Legend_Source_Archive.html` | 162-record offline historical archive | Accessible from the game; source evidence is not executed | Keep as immutable historical reference |
 | `I_Am_Legend_Source_Workbench.zip` | Extracted source, parser/build tools, tests, original WPM and object data | Development source for pending conversion; includes the 1024×1024 pathing grid | Keep as canonical rebuild workbench |
+| `I_Am_Legend_Anonymous_Asset_Recovery.zip` | 77 decoded anonymous MPQ blocks, 22 hash-confirmed MDX model paths, 20 hash-confirmed BLP texture paths, PNG conversions, and recovery tools | Recovered source assets are preserved but not yet integrated into browser rendering | Keep as canonical recovered-asset bundle |
+| `anonymous_asset_recovery.json` | Block-level recovery report and source-map SHA-256 | Exact path provenance, decoded/failed block counts, and unresolved compression evidence | Keep as machine-readable recovery ledger |
 
-The workbench contains the original `war3map.wpm`, the parsed `source_data/pathing.json`, object-table extracts, parsers and tests. `tools/inspect_wpm.py` now validates the WPM header, opaque extension, grid size, and raw flag histogram in CI. The row/axis coordinate model is not yet verified against live map behavior, so its data must not be treated as collision truth yet.
+The workbench contains the original `war3map.wpm`, the parsed `source_data/pathing.json`, object-table extracts, parsers and tests. The separate anonymous asset bundle preserves 77 additional decoded blocks and their provenance. `tools/inspect_wpm.py` now validates the WPM header, opaque extension, grid size, and raw flag histogram in CI. The row/axis coordinate model is not yet verified against live map behavior, so its data must not be treated as collision truth yet.
 
 ## Source code and build tooling
 
@@ -29,6 +31,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `tools/inspect_wpm.py` | Reproducible WPM payload inspector | Reads the canonical workbench ZIP and validates MP3W header, 1024 × 1024 dimensions, payload size, and raw flag histogram; does not infer axis orientation or flag semantics | Keep; CI pathing-source integrity check |
 | `tools/validate_pathing_alignment.py` | WPM row-orientation landmark validator | Cross-checks all 11 W3I player starts against all 11 type-2 minimap markers and verifies top-down Y inversion; does not claim full cell collision validation | Keep; CI geometry check |
 | `tools/build_pathing_payload.py` | WPM-to-browser collision payload builder | Extracts the validated 0x02 no-walk bit, run-length encodes the 1024 × 1024 grid, embeds it into both standalone HTML entry points, and verifies round-trip integrity | Keep; deterministic runtime data builder |
+| `tools/recover_anonymous_mpq_assets.py` | Reproducible anonymous MPQ recovery and BLP conversion | Reopens the original W3X from the offline archive, extracts anonymous blocks, resolves only hash-confirmed names, converts BLP1 textures, and emits a provenance report/bundle | Keep; source extraction and asset conversion tool |
 
 ## Gameplay and trigger evidence
 
@@ -82,7 +85,9 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | File | Role | Game integration | Decision |
 |---|---|---|---|
 | `mpq_inventory.csv` | Extracted MPQ inventory | Source provenance and unresolved asset tracking | Keep |
-| `mpq_unmatched_blocks.csv` | Unmatched MPQ blocks | Recovery evidence; archive is not fully decoded | Keep |
+| `mpq_unmatched_blocks.csv` | Original unmatched MPQ inventory | Historical inventory before anonymous-block decompression and hash-based path recovery | Keep as prior audit evidence |
+| `anonymous_asset_recovery.json` | Current anonymous-block recovery report | Records 77 decoded / 12 unresolved blocks and exact model/texture name evidence | Keep; current recovery ledger |
+| `I_Am_Legend_Anonymous_Asset_Recovery.zip` | Raw recovered anonymous assets, named model/texture aliases, PNG previews, scripts, and manifest | Assets are extracted and converted but not yet integrated into the game runtime | Keep as canonical recovery bundle |
 | `BTNRifle Ammo.png` | Recovered original I00C Ammo Box item icon | Loaded by the browser runtime and rendered as the source-item badge above each recovered Ammo Box pickup | Keep; active runtime dependency |
 
 ## Documentation and validation
@@ -95,7 +100,8 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `docs/VERIFICATION.md` | Static and runtime verification record | Keep |
 | `docs/BUILD_PROGRESS.md` | Current conversion estimate and remaining workstreams | Keep; single progress ledger |
 | `docs/FILE_INTEGRATION_MATRIX.md` | Complete tracked-file inventory and integration/deletion decisions | Keep; this audit is the consolidation ledger |
-| `.github/workflows/validate-game.yml` | CI validation of entry points, scripts, and source integrations | Keep |
+| `tests/test_anonymous_asset_recovery.py` | Deterministic checks for the anonymous MPQ report and bundle | Verifies source hash, 77/89 decode count, 22/20 exact paths, 30 BLP conversions, and the 12 unresolved 0x41 blocks | Keep; CI regression test |
+| `.github/workflows/validate-game.yml` | CI validation of entry points, scripts, source integrations, and anonymous asset recovery | Keep |
 
 ## Consolidation and deletion results
 

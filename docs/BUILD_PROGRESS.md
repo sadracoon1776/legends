@@ -156,3 +156,12 @@ A hero entering `Region_057` triggers the final briefing. It awards `30000 + udg
 Recovered exact text: “Mission Success.”; “Robert Neville is A Hero.”; “and This Is His Legend.”; “Thanks For Playing. You have Beaten Story Mode. Save Your Character and Try to Rank Him Up in Some of The Other Game Modes.”; “Would You Like to Go Back To The City?”; “Yes”; “No”.
 
 **Browser status:** ending trigger metadata, source strings, camera values, XP scope, and both dialog branches are validated. The browser does not yet implement the ending sequence, modal, camera behavior, hero teleport, or group-wide XP award.
+
+
+## Anonymous MPQ asset recovery — 2026-12-29
+
+The original W3X map is now decoded beyond the previously named standard payloads. The MPQ listfile yields two paths; 108 occupied blocks comprise 19 named blocks and 89 anonymous blocks. A repeatable recovery pass decodes 77 of those 89 anonymous blocks, recovering 35 MDX models, 30 BLP1 textures, eight RIFF payloads, and four additional text/opaque payloads. Exact MPQ hash-table or original object-manifest evidence resolves 22 model paths and 20 texture paths. All 30 BLP textures are converted to PNG previews and preserved with their raw files in `I_Am_Legend_Anonymous_Asset_Recovery.zip`; `anonymous_asset_recovery.json` records the source-map SHA-256 and per-block provenance.
+
+Twelve anonymous blocks remain unresolved because their compressed sectors use mask `0x41`. Their names and payload types are deliberately not inferred. This improves source extraction and asset availability, but does not increase the gameplay-completion estimate: the recovered models/textures still need mapping to placements and browser rendering, and all previously identified gameplay workstreams remain open.
+
+CI now regenerates the report and recovery bundle directly from the embedded original W3X in `I_Am_Legend_Source_Archive.html`, converts BLP1 images, validates the counts and unresolved-block boundaries, and commits generated artifacts directly to `main`.
