@@ -54,6 +54,18 @@ jobs:
           assert "const SOURCE_CUSTOM_DESTRUCTIBLES={" in game
           assert "function drawSourceObject(o)" in game
           assert "for(const o of sourceVisible)drawSourceObject(o)" in game
+          gate_match = re.search(r"const SOURCE_GATE_PLACEMENTS=(\\[.*?\\]);", game, re.S)
+          assert gate_match, "Source gate placement catalog missing"
+          gate_block = gate_match.group(1)
+          gate_ids = re.findall(r"id:'([^']+)'", gate_block)
+          assert len(gate_ids) == 22, len(gate_ids)
+          assert len(set(gate_ids)) == 22
+          assert all(g in gate_ids for g in ("B002_6876","B002_6188","B002_6877","B005_0894","DTg3_2747","LTg3_6676","LTg3_6687"))
+          assert "{id:'B002_6188',rawcode:'B002',x:11392,y:12992,angle:0,hp:2000}" in gate_block
+          assert "{id:'B005_0894',rawcode:'B005',x:-9408,y:-5760,angle:270,hp:350,invulnerable:true}" in gate_block
+          assert "gates=SOURCE_GATE_PLACEMENTS.map(g=>" in game
+          assert "gates.some(g=>!g.destroyed&&!g.open" in game
+          assert "function drawGate(g)" in game
           assert "Model files are not in the MPQ" in game
           assert "const SOURCE_PLAYER_START={x:13632,y:17024,sourceRaw:{x:-2752,y:640},translation:16384}" in game
           assert "player={x:SOURCE_PLAYER_START.x,y:SOURCE_PLAYER_START.y" in game
