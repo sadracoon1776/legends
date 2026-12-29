@@ -54,3 +54,5 @@ The infected jumper behavior is also source-derived: `u003` infected within 1,00
 The non-wave modes now use the source Day/Night infected cycle: six map-authentic spawn regions, `6 × ModeX` `nzom` per region every 60 seconds at night, and the original Day trigger's eight-type cleanup at daybreak.
 
 The former random-near-player infected spawner has been removed; the non-wave mode uses the recovered six-region Night system instead.
+
+The original `BTNRifle Ammo.png` item icon is bundled with the game and displayed on the 53 source-derived Ammo Box pickups. Their +18 reserve pickup amount is still provisional.
