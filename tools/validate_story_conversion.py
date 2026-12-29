@@ -738,7 +738,7 @@ print("Validated Mission 10 timer-expiry branch, 12 invulnerable zombie source p
 
 
 # Post-Mission 10 hero-entry trigger (gg_trg_Untitled_Trigger_003).
-post_mission_10 = source_units["post_mission_10_hero_entry"]
+post_mission_10 = next(t for t in source_units["story_ending"]["source_triggers"] if t["trigger"] == "gg_trg_Untitled_Trigger_003")
 assert post_mission_10["trigger"] == "gg_trg_Untitled_Trigger_003"
 assert post_mission_10["initial_state"] == "disabled"
 assert post_mission_10["event"] == "Any unit enters Region_055"
@@ -755,3 +755,24 @@ assert "moveOrderRegion:'gg_rct_Region_057'" in game
 assert "f.timer=2;f.heroEntered=true;f.teleported=true" in game
 assert "f.phase=2;f.moveOrderIssued=true;f.completed=true" in game
 print("Validated the disabled hero-entry trigger, Region_055 entry, Region_056 teleport, Camera_009/gate-open references, 2-second wait, and Region_057 move order.")
+
+
+# Post-Mission 10 ending trigger and Player(0) selection dialog.
+ending_triggers = source_units["story_ending"]["source_triggers"]
+ending_success = next(t for t in ending_triggers if t["trigger"] == "gg_trg_Untitled_Trigger_004")
+ending_choice = next(t for t in ending_triggers if t["trigger"] == "gg_trg_Selection")
+assert ending_success["event"] == "Any unit enters Region_057"
+assert ending_success["condition"] == "Entering unit is a hero"
+assert ending_success["actions"][0] == "Disable this trigger"
+assert any("30000 + udg_ExpBoost" in action for action in ending_success["actions"])
+assert ending_success["actions"][-1] == "Destroy this trigger"
+assert ending_choice["event"] == "Dialog button clicked on udg_End"
+assert ending_choice["actions"]["yes"][1] == "Disable gg_trg_Untitled_Trigger_003"
+assert "storyMission10EndingPhase=1;storyMission10EndingTimer=5.3" in game
+assert "SOURCE_STORY_UNITS.story_ending.xp.base+storyExpBoost" in game
+assert "TRIGSTR_801 · ROBERT NEVILLE IS A HERO" in game
+assert "TRIGSTR_802 · AND THIS IS HIS LEGEND" in game
+assert "TRIGSTR_803 · STORY MODE COMPLETE" in game
+assert "sourceStoryMission10ChooseEnding(k==='y'?'yes':'no')" in game
+assert "heroReturnRegion:'gg_rct_Region_055'" in game
+print("Validated Mission 10 final hero-entry success, 30,000+boost XP award, closing text sequence, and Player(0) Yes/No ending branches.")
