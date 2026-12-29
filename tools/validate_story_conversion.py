@@ -283,9 +283,9 @@ assert [g["rawcode"] for g in waves["gg_trg_Lvl_3"]["spawn_groups"]] == ["uabo",
 assert [g["rawcode"] for g in waves["gg_trg_Lvl_4"]["spawn_groups"]] == ["u000","u000","e001","e001","u004","uabo"]
 assert all(w["initial_state"] == "disabled" and w["event"] == "Periodic timer every 60 seconds" for w in waves.values())
 assert [b["disabled_by"] for b in support["progression_barriers"]] == [
-    "Mission 3 success (Trig_Mission_3_Actions)",
-    "Mission 7 success (Trig_Mission_7_Actions)",
-    "Mission 8 UV-light success (Trig_Mission_8New_Actions)"
+    "Mission 3 success (Trig_Mission_3_Actions).",
+    "Mission 7 success (Trig_Mission_7_Actions).",
+    "Mission 8 UV-light success (Trig_Mission_8New_Actions)."
 ]
 assert support["sewer_system"]["periodic_spawns"]["interval_seconds"] == 60
 assert sum(g["count"] for g in support["sewer_system"]["periodic_spawns"]["spawn_groups"]) == 15
