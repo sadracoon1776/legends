@@ -39,7 +39,7 @@ No remaining source file is removable merely because a portion of it has been us
 
 ## Next conversion priorities
 
-1. Validate WPM row/axis orientation against known map landmarks; then apply the standard 0x02 no-walk flag to browser movement and implement tested collision/pathing.
+1. **WPM pathing/collision — source data integrated; interactive play-testing remains.** The standard 0x02 no-walk mask is embedded in both browser entry points and used by player, infected, and vehicle movement. Orientation is corroborated against all 11 W3I player starts and matching type-2 MMP markers, plus seven walkable landmarks and four blocked boundary cells. Remaining work is interactive testing of doors, stairs, tight passages, infected navigation, and false-positive blocking.
 2. Resolve the 5,542 unmatched standard/custom object placements, recover original model assets, and implement destructible behavior; the 521 custom-matched placements currently use procedural silhouettes.
 3. Port the 97 remaining static item effects and resolve Tank weapon behavior; Flamethrower and Sniper Rifle are already selectable, with Sniper damage/cadence still provisional.
 4. Finish infected lifecycle/abilities, vehicle interactions, and buff/upgrade systems.
