@@ -96,6 +96,8 @@ def main():
         subprocess.run(["go", "build", "-o", str(decoder), "./cmd/decompress"], cwd=ROOT / "tools/mpqcodec", check=True)
         standard_decompress = extract_mpq.decompress_mpq
         def decompress_with_wave(data, expected):
+            if len(data) == expected:
+                return data
             if data and data[0] == 0x41:
                 result = subprocess.run([str(decoder), str(expected)], input=data[1:], capture_output=True)
                 if result.returncode:
@@ -231,7 +233,10 @@ def main():
                     if item.is_file():
                         bundle.write(item, Path("tools/mpqcodec") / item.relative_to(codec_root))
                 bundle.writestr("source_object_manifest.json", json.dumps(object_data, indent=2))
-        print(summary.strip()); print(f"report: {report_path}")
+        print(summary.strip())
+        if report["failed_anonymous_count"]:
+            print("Unresolved blocks:", [(r["block_index"], r.get("compression_mask"), r.get("error")) for r in block_rows if r["status"] != "decoded"])
+        print(f"report: {report_path}")
         if args.bundle: print(f"bundle: {args.bundle} ({args.bundle.stat().st_size} bytes)")
 
 if __name__ == "__main__":
