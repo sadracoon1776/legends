@@ -62,3 +62,8 @@ The historical extracted Python test suite previously reported **63 passed, 1 fa
 ## Source item art integration
 
 The game loads `BTNRifle Ammo.png` as the recovered original I00C Ammo Box icon and draws it above source-placed Ammo Box pickups when the image has loaded. CI checks the runtime asset reference and the tracked PNG dependency.
+
+
+## Static item placement integration
+
+CI verifies that the browser runtime embeds 164 additional fixed item placements parsed from `CreateAllItems` (excluding the 53 separately represented I00C Ammo Boxes), adds them to the world with the +16,384 coordinate translation, and labels unported items as inspectable rather than granting invented effects.
