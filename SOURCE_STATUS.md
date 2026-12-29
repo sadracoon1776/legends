@@ -43,7 +43,7 @@ The recovered JASS source is war3map.j (589,956 bytes; 13,789 lines; 1,128 funct
 - The source Shotgun trigger is represented with a 250-world-unit splash around the attacked infected and randomized 100–175 damage to each eligible nearby infected.
 - Both source Minigun triggers are represented: a 300-unit splash for randomized 3–7 damage and a 500-unit splash for fixed 3 damage. Both source callbacks are retained as separate effects.
 - For multi-pellet browser shotgun fire, the source attack-event splash is applied once per shot, not once per pellet. Direct projectile damage and the rest of the browser weapon timing remain provisional adaptations.
-- Source Tank (`h00B`) and Flamethrower (`N003`) area effects remain unported because those weapon systems are not yet represented in the active browser loadout.
+- Source Tank (`h00B`) behavior remains unported. Flamethrower (`N003`) is now represented in the browser loadout; its source-derived 300-unit area effect applies randomized 3–7 damage on projectile impact, a browser adaptation.
 
 ### House infected and stair portals
 
