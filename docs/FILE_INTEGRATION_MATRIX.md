@@ -18,7 +18,7 @@ The two HTML files intentionally have identical content but distinct deployment 
 | `I_Am_Legend_Source_Archive.html` | 162-record offline historical archive | Accessible from the game; source evidence is not executed | Keep as immutable historical reference |
 | `I_Am_Legend_Source_Workbench.zip` | Extracted source, parser/build tools, tests, original WPM and object data | Development source for pending conversion; includes the 1024×1024 pathing grid | Keep as canonical rebuild workbench |
 
-The workbench contains the original `war3map.wpm`, the parsed `source_data/pathing.json`, object-table extracts, parsers and tests. The pathing coordinate model is not yet fully verified against live map behavior, so its data must not be discarded or treated as collision truth yet.
+The workbench contains the original `war3map.wpm`, the parsed `source_data/pathing.json`, object-table extracts, parsers and tests. `tools/inspect_wpm.py` now validates the WPM header, opaque extension, grid size, and raw flag histogram in CI. The row/axis coordinate model is not yet verified against live map behavior, so its data must not be treated as collision truth yet.
 
 ## Source code and build tooling
 
@@ -61,7 +61,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `map_info.json` | Original map metadata | Used for source map identity and configuration | Keep |
 
 | `pathing_source_index.png` | Pathing visualization | Reference only; pathing/collision not yet ported | Keep |
-| `world_grid_alignment.json` | Terrain/pathing/placement coordinate alignment | Geometric candidate; axis orientation and raw flag semantics unverified | Keep |
+| `world_grid_alignment.json` | Terrain/pathing/placement coordinate alignment | Geometric candidate; standard MP3W flag bits documented and raw histogram CI-verified, but row/axis orientation remains unverified | Keep |
 | `world_grid_alignment_preview.png` | Alignment diagnostic image | Reference only | Keep |
 | `doodad_placement_index.png` | Placement diagnostic image | Reference only | Keep |
 | `terrain_source_index.png` | Terrain diagnostic image | Reference only | Keep |
