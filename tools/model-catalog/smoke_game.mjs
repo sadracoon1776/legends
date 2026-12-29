@@ -1,8 +1,8 @@
 import { chromium } from "playwright";
-import { pathToFileURL } from "node:url";
-import { resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
-const gameUrl = pathToFileURL(resolve("I_Am_Legend.html")).href;
+const gamePath = fileURLToPath(new URL("../../I_Am_Legend.html", import.meta.url));
+const gameUrl = pathToFileURL(gamePath).href;
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 
 try {
