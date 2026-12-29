@@ -85,13 +85,13 @@
     }
   ],
   "anonymous_block_count": 89,
-  "decoded_anonymous_count": 77,
-  "failed_anonymous_count": 12,
+  "decoded_anonymous_count": 89,
+  "failed_anonymous_count": 0,
   "decoded_magic_counts": {
     "\u0000\u0000\n\u0000": 3,
     "BLP1": 30,
     "MDLX": 35,
-    "RIFF": 8,
+    "RIFF": 20,
     "[Mis": 1
   },
   "object_manifest_asset_matches": [
@@ -2172,9 +2172,9 @@
       "unpacked_bytes": 34846,
       "flags_hex": "0x80000200",
       "encrypted": false,
-      "status": "failed",
-      "error": "unsupported MPQ compression mask 0x41",
-      "compression_mask": "41"
+      "status": "decoded",
+      "sha256": "132f2a8f9a43f3795683b8665f592e90a69edcec1b219fa899a6fc33a2efed3c",
+      "magic": "RIFF"
     },
     {
       "block_index": 48,
@@ -2182,9 +2182,9 @@
       "unpacked_bytes": 33908,
       "flags_hex": "0x80000200",
       "encrypted": false,
-      "status": "failed",
-      "error": "unsupported MPQ compression mask 0x41",
-      "compression_mask": "41"
+      "status": "decoded",
+      "sha256": "d4776a85a53e90e94728ff47192e136a73c9831346325bb5c16a5186cd85327b",
+      "magic": "RIFF"
     },
     {
       "block_index": 49,
@@ -2252,9 +2252,9 @@
       "unpacked_bytes": 68278,
       "flags_hex": "0x80000200",
       "encrypted": false,
-      "status": "failed",
-      "error": "unsupported MPQ compression mask 0x41",
-      "compression_mask": "41"
+      "status": "decoded",
+      "sha256": "58d4c5ed7a646bac4eeff1854411fcbe207f4f1ea3fddff6c19e88a53f8be944",
+      "magic": "RIFF"
     },
     {
       "block_index": 56,
@@ -2272,9 +2272,9 @@
       "unpacked_bytes": 51092,
       "flags_hex": "0x80000200",
       "encrypted": false,
-      "status": "failed",
-      "error": "unsupported MPQ compression mask 0x41",
-      "compression_mask": "41"
+      "status": "decoded",
+      "sha256": "1f88d36dffddc09119e5a9b567fbd3e73c2ee15697707f6ba43436088d721dfa",
+      "magic": "RIFF"
     },
     {
       "block_index": 58,
@@ -2282,9 +2282,9 @@
       "unpacked_bytes": 56068,
       "flags_hex": "0x80000200",
       "encrypted": false,
-      "status": "failed",
-      "error": "unsupported MPQ compression mask 0x41",
-      "compression_mask": "41"
+      "status": "decoded",
+      "sha256": "86dcd74e2ec2fac7f505f83ea809998ea762293cd2ad30aeee7aba004c19f9f6",
+      "magic": "RIFF"
     },
     {
       "block_index": 59,
@@ -2292,9 +2292,9 @@
       "unpacked_bytes": 40968,
       "flags_hex": "0x80000200",
       "encrypted": false,
-      "status": "failed",
-      "error": "unsupported MPQ compression mask 0x41",
-      "compression_mask": "41"
+      "status": "decoded",
+      "sha256": "5102eaf6d5cf4b343c591a0129855795c83a515e37d2f2dfe94ac9b5820bf493",
+      "magic": "RIFF"
     },
     {
       "block_index": 60,
@@ -2302,9 +2302,9 @@
       "unpacked_bytes": 22752,
       "flags_hex": "0x80000200",
       "encrypted": false,
-      "status": "failed",
-      "error": "unsupported MPQ compression mask 0x41",
-      "compression_mask": "41"
+      "status": "decoded",
+      "sha256": "eaafb02ea35643b3336ddc8db867a39ecdf1b1bbb02bb0d68f7f002fc5c89847",
+      "magic": "RIFF"
     },
     {
       "block_index": 61,
@@ -2312,9 +2312,9 @@
       "unpacked_bytes": 21826,
       "flags_hex": "0x80000200",
       "encrypted": false,
-      "status": "failed",
-      "error": "unsupported MPQ compression mask 0x41",
-      "compression_mask": "41"
+      "status": "decoded",
+      "sha256": "97e0c213c60cab9637e1ff4f36aa68391cbf288e1f7b92afca6eeb8aafbe1424",
+      "magic": "RIFF"
     },
     {
       "block_index": 62,
@@ -2322,9 +2322,9 @@
       "unpacked_bytes": 51128,
       "flags_hex": "0x80000200",
       "encrypted": false,
-      "status": "failed",
-      "error": "unsupported MPQ compression mask 0x41",
-      "compression_mask": "41"
+      "status": "decoded",
+      "sha256": "347e172dcdc26b6da6a6fa4b0f68dbfee59d29e826612b50892dfdcb8372bede",
+      "magic": "RIFF"
     },
     {
       "block_index": 63,
@@ -2342,9 +2342,9 @@
       "unpacked_bytes": 37508,
       "flags_hex": "0x80000200",
       "encrypted": false,
-      "status": "failed",
-      "error": "unsupported MPQ compression mask 0x41",
-      "compression_mask": "41"
+      "status": "decoded",
+      "sha256": "18f5a5f60777082f22bf0e0993f59e3ec3f51ba7640d03e9ff91cdf68f54af79",
+      "magic": "RIFF"
     },
     {
       "block_index": 65,
@@ -2392,9 +2392,9 @@
       "unpacked_bytes": 53458,
       "flags_hex": "0x80000200",
       "encrypted": false,
-      "status": "failed",
-      "error": "unsupported MPQ compression mask 0x41",
-      "compression_mask": "41"
+      "status": "decoded",
+      "sha256": "7ad36766c2fdd79efd758c4c914d879207b995ec103ebac6cfce1c100eea74bb",
+      "magic": "RIFF"
     },
     {
       "block_index": 70,
@@ -2542,9 +2542,9 @@
       "unpacked_bytes": 139836,
       "flags_hex": "0x80000200",
       "encrypted": false,
-      "status": "failed",
-      "error": "unsupported MPQ compression mask 0x41",
-      "compression_mask": "41"
+      "status": "decoded",
+      "sha256": "e1b59e575884013be91b81e54d9a360975795cf6f8416f6ab877f0ea154d8ecd",
+      "magic": "RIFF"
     },
     {
       "block_index": 85,
@@ -2759,7 +2759,8 @@
   ],
   "interpretation": {
     "path_resolution": "Filenames are assigned only after exact MPQ hash-table or object-manifest confirmation.",
-    "unresolved_blocks": "Twelve blocks using compression mask 0x41 remain undecoded; no filenames or payload types are guessed.",
-    "integration": "Recovered assets are preserved for conversion; their presence does not imply browser-runtime integration."
+    "unresolved_blocks": "0 blocks remain undecoded; exact failures are retained in the block ledger.",
+    "integration": "Recovered assets are preserved for conversion; their presence does not imply browser-runtime integration.",
+    "wave_codec": "MPQ mask 0x41 is decoded as Blizzard adaptive Huffman followed by mono IMA ADPCM."
   }
 }
