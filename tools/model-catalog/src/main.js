@@ -19,8 +19,9 @@ function status(message, isError = false) {
 }
 function initGL() {
     if (state.gl) return state.gl;
-    const gl = el.canvas.getContext("webgl2", { antialias: true, alpha: true }) ||
-               el.canvas.getContext("webgl", { antialias: true, alpha: true });
+    // Keep the rendered frame available for PNG and sprite-sheet readback.
+    const gl = el.canvas.getContext("webgl2", { antialias: true, alpha: true, preserveDrawingBuffer: true }) ||
+               el.canvas.getContext("webgl", { antialias: true, alpha: true, preserveDrawingBuffer: true });
     if (!gl) throw new Error("WebGL is unavailable in this browser.");
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
