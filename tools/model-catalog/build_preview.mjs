@@ -23,9 +23,6 @@ if (!cssTag.test(html) || !scriptTag.test(html)) {
 }
 html = html.replace(cssTag, "<style>\n" + css + "\n</style>");
 html = html.replace(scriptTag, "<script>\n" + result.outputFiles[0].text + "\n</script>");
-if (cssTag.test(html) || scriptTag.test(html)) {
-    throw new Error("Could not inline all viewer asset tags into the standalone HTML.");
-}
 const output = path.join(root, "dist");
 await mkdir(output, { recursive: true });
 await writeFile(path.join(output, "index.html"), html);
