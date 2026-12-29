@@ -1,0 +1,50 @@
+{
+  "source_file": "war3map.j",
+  "coordinate_transform": {
+    "browser_offset": [
+      16384,
+      16384
+    ],
+    "verified_mapping": "browser_x = source_x + 16384; browser_y = source_y + 16384"
+  },
+  "regions": [
+    {
+      "key": "dropZone",
+      "jass_id": "gg_rct_Drop_Zone",
+      "source_bounds": [
+        -8032,
+        -896,
+        -7200,
+        64
+      ],
+      "browser_bounds": [
+        8352,
+        15488,
+        9184,
+        16448
+      ],
+      "jass_line": 3219,
+      "trigger": "InitTrig_Mission__1"
+    },
+    {
+      "key": "robert",
+      "jass_id": "gg_rct_Robert",
+      "source_bounds": [
+        -5312,
+        -6432,
+        -4800,
+        -5856
+      ],
+      "browser_bounds": [
+        11072,
+        9952,
+        11584,
+        10528
+      ],
+      "jass_line": 3218,
+      "trigger": "InitTrig_Mission_2"
+    }
+  ],
+  "source_status": "Coordinates transcribed from original war3map.j; mission event and entity references cross-checked against mission_trigger_catalog.json.",
+  "runtime_status": "First two mission region events are active in Story mode. Robert and dog unit actions, XP, protection, and later campaign logic are not yet implemented."
+}

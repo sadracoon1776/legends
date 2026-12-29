@@ -90,7 +90,7 @@ Coordinates are the original JASS rectangle bounds in Warcraft world coordinates
 
 **Not yet verified:** complete runtime activation path for action-only Trigger 1; exact full chain ordering where triggers are enabled externally; every condition/action inside the later trigger bodies; all NPC/hostile unit placements and stats; source timer durations and death conditions not represented in the compact catalog; faithful single-player squad/ownership semantics.
 
-**Browser status:** the Quest Journal exposes the 16 original trigger records as a reference. The active three-step quest loop is placeholder free-roam content. No Story campaign is playable yet. This document is a source-backed dependency map, not a claim of implementation.
+**Browser status (2026-12-29):** a dedicated Story mode now implements the first two source-region checkpoints: entering `Drop_Zone` starts the 10.3-second source command delay, then enables the `Find Robert Neville` objective; entering `Robert` records the source trigger checkpoint. The unrelated three-step free-roam quest is disabled in Story mode. This is a partial playable conversion, not full mission parity: the Robert and dog unit orders, 200 XP award, Robert survival check, dawn event, and subsequent campaign systems remain pending. The browser runtime and its region data are checked against the source-derived catalog by `tools/validate_story_conversion.py`.
 
 ## Primary source files
 

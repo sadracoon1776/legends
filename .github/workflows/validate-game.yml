@@ -183,6 +183,9 @@ jobs:
           print(f"Validated {len(missions)} source Story trigger records and consolidated source audit summary.")
           PY
 
+      - name: Verify Story mode against source mission catalog
+        run: python3 tools/validate_story_conversion.py
+
       - name: Verify original WPM pathing payload
         run: python3 tools/inspect_wpm.py
       - name: Verify WPM orientation against original player starts

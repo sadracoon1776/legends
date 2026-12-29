@@ -74,3 +74,7 @@ A new standard-library inspection tool, `tools/inspect_wpm.py`, reads the WPM di
 - Keep source-derived facts separate from browser adaptations and provisional values.
 - Do not delete a source file until its unique information is integrated into the runtime or another canonical structured source, all consumers are updated, and CI verifies the change.
 - Keep all work on `main`; do not create branches or pull requests.
+
+## Story mode conversion increment — 2026-12-29
+
+A dedicated `STORY · ORIGINAL CAMPAIGN` mode now uses the original JASS `Drop_Zone` and `Robert` entry rectangles, translated by the verified +16,384 world-coordinate offset. Entering the Drop Zone starts the source-backed 10.3-second command delay before the Robert objective becomes active; entering Robert's region records the next source trigger checkpoint. The unrelated police-station / fuel-stop / clinic prototype is disabled while Story mode is active. Robert and dog unit orders, the 200 XP award, and the protect-Robert night phase remain explicitly pending because their source unit placements, browser entity behavior, and progression model have not yet been converted. `tools/validate_story_conversion.py` checks the runtime regions against the source-derived region catalog and the 16-trigger mission catalog.
