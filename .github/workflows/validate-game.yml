@@ -69,6 +69,13 @@ jobs:
           assert "6 FLAME" in game and "7 SNIPER" in game
           assert "{'1':'m16','2':'smg','3':'shotgun','4':'minigun','5':'laser','6':'flame','7':'sniper'}" in game
           assert source_weapon_counts["I000"] == 1 and source_weapon_counts["I001"] == 5
+          assert source_weapon_counts["I006"] == 6, source_weapon_counts["I006"]
+          assert "stimpackTimer:0" in game
+          assert "function sourceUseStimpack(){player.stimpackTimer=15" in game
+          assert "player.stimpackTimer=Math.max(0,player.stimpackTimer-dt)" in game
+          assert "player.stimpackTimer>0?1.35:1" in game
+          assert "sourceUseStimpack();return" in game
+          assert "E — USE STIMPACK" in game
           assert sum(source_weapon_counts[k] for k in ("I000","I001","I002","I003","I00B","I00F","I00J")) == 49
           assert "E — EQUIP " in game
           assert game.count("sourceRawcode:'I00C'") == 2
