@@ -1421,6 +1421,74 @@
       "method": "exact_mpq_hash_lookup"
     }
   ],
+  "candidate_model_basename_matches": [
+    {
+      "object_path": "IronFence.mdl",
+      "recovered_path": "IronFence.mdx",
+      "block_index": 65,
+      "match_basis": "same_basename_only_path_or_extension_mismatch"
+    },
+    {
+      "object_path": "IronFenceCorner.mdl",
+      "recovered_path": "IronFenceCorner.mdx",
+      "block_index": 66,
+      "match_basis": "same_basename_only_path_or_extension_mismatch"
+    },
+    {
+      "object_path": "war3mapImported\\blood.mdl",
+      "recovered_path": "war3mapImported\\Blood.mdx",
+      "block_index": 35,
+      "match_basis": "same_basename_only_path_or_extension_mismatch"
+    },
+    {
+      "object_path": "war3mapImported\\Etagere.mdl",
+      "recovered_path": "war3mapImported\\Etagere.mdx",
+      "block_index": 33,
+      "match_basis": "same_basename_only_path_or_extension_mismatch"
+    },
+    {
+      "object_path": "war3mapImported\\Ford Falcon.mdl",
+      "recovered_path": "war3mapImported\\Ford Falcon.mdx",
+      "block_index": 79,
+      "match_basis": "same_basename_only_path_or_extension_mismatch"
+    },
+    {
+      "object_path": "war3mapImported\\Jeep.mdl",
+      "recovered_path": "war3mapImported\\jeep.mdx",
+      "block_index": 77,
+      "match_basis": "same_basename_only_path_or_extension_mismatch"
+    },
+    {
+      "object_path": "war3mapImported\\NewMassiveEX.mdl",
+      "recovered_path": "war3mapImported\\NewMassiveEX.mdx",
+      "block_index": 23,
+      "match_basis": "same_basename_only_path_or_extension_mismatch"
+    },
+    {
+      "object_path": "war3mapImported\\Police car.mdl",
+      "recovered_path": "war3mapImported\\Police car.mdx",
+      "block_index": 78,
+      "match_basis": "same_basename_only_path_or_extension_mismatch"
+    },
+    {
+      "object_path": "war3mapImported\\PTR-5SniperRifle-Attachment.mdl",
+      "recovered_path": "war3mapImported\\PTR-5SniperRifle-Attachment.mdx",
+      "block_index": 19,
+      "match_basis": "same_basename_only_path_or_extension_mismatch"
+    },
+    {
+      "object_path": "war3mapImported\\Vette.mdl",
+      "recovered_path": "war3mapImported\\Vette.mdx",
+      "block_index": 32,
+      "match_basis": "same_basename_only_path_or_extension_mismatch"
+    },
+    {
+      "object_path": "war3mapImported\\Wall01.mdl",
+      "recovered_path": "war3mapImported\\Wall01.mdx",
+      "block_index": 36,
+      "match_basis": "same_basename_only_path_or_extension_mismatch"
+    }
+  ],
   "textures": [
     {
       "block_index": 25,
@@ -3044,6 +3112,7 @@
     "unresolved_blocks": "0 blocks remain undecoded; exact failures are retained in the block ledger.",
     "integration": "Recovered assets are preserved for conversion; their presence does not imply browser-runtime integration.",
     "wave_codec": "MPQ mask 0x41 is decoded as Blizzard adaptive Huffman followed by mono IMA ADPCM.",
-    "audio_names": "Recovered RIFF/WAVE files retain anonymous numeric block IDs; original filenames are not inferred."
+    "audio_names": "Recovered RIFF/WAVE files retain anonymous numeric block IDs; original filenames are not inferred.",
+    "candidate_model_matches": "Same-basename object/model links are candidates only; path and/or extension differs, so they are not treated as exact asset resolutions."
   }
 }
