@@ -94,3 +94,8 @@ Important unresolved areas:
 
 
 - **Ammo Box presentation merge:** source manifest record `war3map.w3t.json` identifies `I00C` as custom item `Ammo Box`, based on `pghe`, with original icon asset `war3mapImported\\BTNRifle Ammo.blp`. The runtime now tags source boxes with that identity, renders them distinctly, and uses a dedicated pickup prompt. Their +18 reserve value remains provisional pending item charge verification.
+
+
+### Original Ammo Box icon
+
+`BTNRifle Ammo.png` is no longer reference-only: the standalone runtime loads it and renders it as the item badge for the 53 source-placed I00C Ammo Boxes. The world crate remains a browser placeholder, not a recovered Warcraft model. Pickup quantity (+18 reserve) remains provisional.
