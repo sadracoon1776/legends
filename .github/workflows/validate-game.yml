@@ -32,6 +32,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, pathlib, re
+          from collections import Counter
           game = pathlib.Path("I_Am_Legend.html").read_text(encoding="utf-8")
           archive = pathlib.Path("I_Am_Legend_Source_Archive.html")
           workbench = pathlib.Path("I_Am_Legend_Source_Workbench.zip")
@@ -44,6 +45,9 @@ jobs:
           source_items = json.loads(match_items.group(1))
           assert len(source_items) == 164, len(source_items)
           assert all(item[0] != "I00C" for item in source_items)
+          source_weapon_counts = Counter(item[0] for item in source_items)
+          assert {k: source_weapon_counts[k] for k in ("I002","I003","I00B","I00F","I00J")} == {"I002":8,"I003":7,"I00B":7,"I00F":10,"I00J":11}
+          assert sum(source_weapon_counts[k] for k in ("I002","I003","I00B","I00F","I00J")) == 43
           assert "const SOURCE_ITEM_NAMES=" in game
           assert "type:'source-item',sourceRawcode:rawcode" in game
           assert "E — INSPECT '+nearLoot().sourceName.toUpperCase()" in game
