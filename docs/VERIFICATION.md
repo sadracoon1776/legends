@@ -90,3 +90,10 @@ CI verifies that the browser runtime embeds 164 additional fixed item placements
 - CI checks that all 12 fixed I00E placements are represented by the source item array and that interacting with I00E deploys nine I00C Ammo Boxes.
 - The Q action spends exactly 50 reserve and creates one Ammo Box, matching source ability A00B's cost and one-item creation. The browser action is a keyboard adaptation of the source spell.
 - Ammo Box reserve yield remains provisional at +18 because source item charges remain unresolved.
+
+
+## Source item description catalog
+
+- The active runtime embeds a compact catalog derived from custom item records in `source_object_manifest.json`, including rawcodes, base-item IDs, and recovered descriptions.
+- Inspecting an unported fixed item displays its source description and base-item ID when available. Items without a recovered description are labeled explicitly.
+- This integration does not grant unverified pickup effects: the remaining 97 non-ammo fixed placements remain inspect-only pending source behavior verification. CI checks the catalog and its use in the inspection path.

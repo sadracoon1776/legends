@@ -55,7 +55,7 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `doodads.json` | Original W3D placement records | 6,063 placements embedded in the game | Keep as editable source |
 | `resolved_doodad_placements.json` | Resolved placement data | Placement set embedded; unresolved models remain | Keep |
 
-| `source_object_manifest.json` | Custom object definitions | Only a subset resolves to custom definitions; unresolved objects remain | Keep |
+| `source_object_manifest.json` | Custom object definitions | Runtime embeds a compact item catalog (rawcode, base-item ID, and recovered descriptions) for in-game inspection; unresolved object definitions remain | Keep; canonical source for item metadata |
 | `map_info.json` | Original map metadata | Used for source map identity and configuration | Keep |
 
 | `pathing_source_index.png` | Pathing visualization | Reference only; pathing/collision not yet ported | Keep |
