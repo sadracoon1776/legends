@@ -28,7 +28,7 @@ The original WPM grid is retained but not yet used as collision truth: axis orie
 
 ## Consolidation and deletion record
 
-Earlier cleanup removed generated HTML report views when structured counterparts were retained, superseded ZIP snapshots, duplicate placement exports, the flattened 433-row object catalog after its records were verified in the richer manifest, a duplicate status file, a byte-identical duplicate PNG, an unrelated arcade artifact, and the redundant project-layout document.
+Earlier cleanup removed generated HTML report views when structured counterparts were retained, superseded ZIP snapshots, duplicate placement exports, the flattened 433-row object catalog after its records were verified in the richer manifest, a duplicate status file, a byte-identical duplicate PNG, an unrelated arcade artifact, and the redundant project-layout document. This pass merged `pathing_summary.json`, `resolved_doodad_summary.json`, `shadow_map_audit.json`, and `aux_object_tables_summary.json` into `source_audit_summary.json` with all original fields preserved, then removed the four standalone summary files.
 
 The two active HTML files are intentionally retained as identical copies: `index.html` is the GitHub Pages entry point and `I_Am_Legend.html` is the standalone entry point.
 

@@ -99,5 +99,13 @@ jobs:
           assert archive.exists() and archive.stat().st_size > 6_000_000
           assert workbench.exists() and workbench.stat().st_size > 1_000_000
           assert not pathlib.Path("source_object_catalog.csv").exists()
-          print(f"Validated {len(missions)} source Story trigger records.")
+          audit = json.loads(pathlib.Path("source_audit_summary.json").read_text(encoding="utf-8"))
+          assert audit["pathing_summary"]["width"] == 1024 and audit["pathing_summary"]["height"] == 1024
+          assert audit["resolved_doodad_summary"]["placement_count"] == 6063
+          assert audit["resolved_doodad_summary"]["resolved_placement_count"] == 521
+          assert audit["shadow_map_audit"]["all_zero"] is True
+          assert audit["aux_object_tables_summary"]["total_records"] == 13
+          for obsolete in ("pathing_summary.json", "resolved_doodad_summary.json", "shadow_map_audit.json", "aux_object_tables_summary.json"):
+              assert not pathlib.Path(obsolete).exists(), f"Superseded summary remains: {obsolete}"
+          print(f"Validated {len(missions)} source Story trigger records and consolidated source audit summary.")
           PY
