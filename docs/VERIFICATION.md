@@ -92,6 +92,12 @@ CI verifies that the browser runtime embeds 164 additional fixed item placements
 - Ammo Box reserve yield remains provisional at +18 because source item charges remain unresolved.
 
 
+## Periodic source supply-drop integration
+
+- `Trig_Death_Actions` / `InitTrig_Death` creates a fixed 34-item batch every 130 seconds. The runtime mirrors the item counts and starts the timer at the beginning of each run.
+- CI checks the complete batch and its counts: I006×3, I007×3, I009×3, I00C×5, I003×2, I00B×2, I002×2, I000×2, I001×2, I00H×6, and I00L×4.
+- Browser random positions are sampled from the 32,768 × 32,768 world bounds; this approximates the source playable-map rectangle. Unverified item effects are not granted by the drop integration.
+
 ## Source item description catalog
 
 - The active runtime embeds a compact catalog derived from custom item records in `source_object_manifest.json`, including rawcodes, base-item IDs, and recovered descriptions.
