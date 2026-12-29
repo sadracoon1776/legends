@@ -4,7 +4,7 @@ This file records what has been merged into the standalone game, what remains as
 
 ## Merged into the active game
 
-- **Original ammunition boxes:** all 53 original `I00C` Ammo Box map placements recovered from `war3map.j` are now placed at their source coordinates (raw map coordinates translated by +16,384). The object manifest resolves `I00C` as custom item `Ammo Box`, based on `pghe`, with the original rifle-ammo button asset `BTNRifle Ammo.blp`. The browser now distinguishes these source boxes visually and labels their pickup prompt. The browser currently awards +18 reserve per box as a clearly provisional pickup value; the extracted item charge count is not yet verified, so `sourceCharges` remains null.
+- **Original ammunition boxes:** all 53 original `I00C` Ammo Box map placements recovered from `war3map.j` are now placed at their source coordinates (raw map coordinates translated by +16,384). The object manifest resolves `I00C` as custom item `Ammo Box`, based on `pghe`, with the original rifle-ammo button asset `BTNRifle Ammo.blp`. The browser now distinguishes these source boxes visually, displays the recovered original `BTNRifle Ammo.png` item icon above each box, and labels their pickup prompt. The browser currently awards +18 reserve per box as a clearly provisional pickup value; the extracted item charge count is not yet verified, so `sourceCharges` remains null.
 - **Original survivor start:** the controlled browser player now initializes from Player 0 in recovered `map_info.json`: raw W3I coordinates `(-2,752, 640)` translated by the verified terrain-origin offset `+16,384` to browser coordinates `(13,632, 17,024)`. The runtime stores this as `SOURCE_PLAYER_START`; CI asserts both the source record and runtime binding. Other original player slots remain source metadata, not selectable browser characters yet.
 
 | Source evidence | Active-game integration | Boundary |
@@ -26,7 +26,7 @@ These files are not safe to delete because their information is not fully repres
 
 - war3map.j, jass_source_audit.json, all_trigger_catalog.json, gameplay_source_spec.json, trigger_dependency_graph.json, and trigger_recovery_audit.json.
 - mission_trigger_catalog.json, weapon_ammo_audit.json, and infected combat/lifecycle/roster/systems audits.
-- source_object_manifest.json, auxiliary object tables, and custom-skin asset audit.
+- source_object_manifest.json, auxiliary object tables, and custom-skin asset audit. The Ammo Box button icon is now a live runtime asset; other imported models and unresolved object art remain pending.
 - terrain.json, doodads.json, resolved placement JSON, and world-grid alignment data. The active payload uses a compact subset; unresolved semantics and fields remain.
 - Map metadata, player/force records, minimap markers, pathing summaries, and diagnostic previews.
 - The canonical source workbench ZIP retains full WPM pathing, object-table payloads, parser tools, and test files. These have not been fully integrated into runtime collision or object rendering.
