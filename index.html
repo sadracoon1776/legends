@@ -171,7 +171,35 @@ function resize(){dpr=Math.min(devicePixelRatio||1,2);vw=innerWidth;vh=innerHeig
 function toast(s){$('message').textContent=s;$('message').classList.remove('hidden');msgTimer=2.6}
 function isNight(){let t=(elapsed%DAY)/DAY;return t>=.75||t<=.25}
 function addBuilding(x,y,w,h,kind='house',name=''){buildings.push({x,y,w,h,kind,name})}
-function makeWorld(){
+ // Exact destructible gate placements recovered from CreateAllDestructables in war3map.j.
+ // Coordinates are shifted into browser world space; HP is populated only where the
+ // custom object table supplies an explicit value. Unknown standard-gate HP stays unknown.
+ const SOURCE_GATE_PLACEMENTS=[
+  {id:'DTg3_2747',rawcode:'DTg3',x:-5056,y:-5504,angle:270,open:true},
+  {id:'DTg5_0001',rawcode:'DTg5',x:-5056,y:-6784,angle:270,open:true},
+  {id:'DTg5_1136',rawcode:'DTg5',x:-1664,y:-13312,angle:0,invulnerable:true},
+  {id:'DTg5_1405',rawcode:'DTg5',x:10496,y:4736,angle:0,invulnerable:true},
+  {id:'DTg5_0576',rawcode:'DTg5',x:1856,y:-6016,angle:90,invulnerable:true},
+  {id:'DTg5_1404',rawcode:'DTg5',x:10240,y:3456,angle:90,invulnerable:true},
+  {id:'DTg6_0895',rawcode:'DTg6',x:-9888,y:-3744,angle:0,invulnerable:true},
+  {id:'DTg7_1138',rawcode:'DTg7',x:-2944,y:6784,angle:90,invulnerable:true},
+  {id:'DTg7_1137',rawcode:'DTg7',x:-1536,y:5504,angle:90,invulnerable:true},
+  {id:'DTg7_0577',rawcode:'DTg7',x:3712,y:-8064,angle:180,invulnerable:true},
+  {id:'DTg7_1403',rawcode:'DTg7',x:-3072,y:9536,angle:0,invulnerable:true},
+  {id:'DTg7_0810',rawcode:'DTg7',x:1280,y:-8320,angle:180,invulnerable:true},
+  {id:'DTg7_3460',rawcode:'DTg7',x:-5312,y:-4480,angle:270,scale:.75,invulnerable:true},
+  {id:'B002_6876',rawcode:'B002',x:8832,y:13440,angle:90,hp:2000},
+  {id:'B002_6188',rawcode:'B002',x:11392,y:12992,angle:0,hp:2000,open:true},
+  {id:'B002_6877',rawcode:'B002',x:8320,y:14080,angle:180,hp:2000},
+  {id:'B005_0894',rawcode:'B005',x:-9408,y:-5760,angle:270,hp:350,invulnerable:true},
+  {id:'LTe1_2280',rawcode:'LTe1',x:14592,y:11520,angle:90},
+  {id:'LTg1_1796',rawcode:'LTg1',x:2176,y:-896,angle:0,open:true},
+  {id:'LTg3_6687',rawcode:'LTg3',x:10432,y:14080,angle:90,invulnerable:true},
+  {id:'LTg3_1336',rawcode:'LTg3',x:1984,y:-3584,angle:90,open:true},
+  {id:'LTg3_6676',rawcode:'LTg3',x:9728,y:14592,angle:90,invulnerable:true}
+ ];
+ function makeWorld(){
+ gates=SOURCE_GATE_PLACEMENTS.map(g=>({ ...g,x:g.x+16384,y:g.y+16384,angle:(g.angle||0)*Math.PI/180,scale:g.scale||1,maxHp:g.hp??null,hp:g.hp??null,open:!!g.open,invulnerable:!!g.invulnerable,destroyed:false,source:true }));
  // Source terrain and placements are authoritative. These four quest structures are
  // explicitly provisional interaction placeholders until their JASS/object links are ported.
  for(const s of sites)addBuilding(s.x,s.y,s.w,s.h,s.kind,s.name);
@@ -190,7 +218,7 @@ function decodeSourcePathingNoWalk(){
 const SOURCE_PATHING_NO_WALK=decodeSourcePathingNoWalk();
 function sourcePathingCellBlocked(x,y){const col=Math.floor(x/32),row=1023-Math.floor(y/32);if(col<0||col>=1024||row<0||row>=1024)return true;return SOURCE_PATHING_NO_WALK[row*1024+col]===1}
 function sourcePathingBlocked(x,y,r){const d=r*.70710678118;return sourcePathingCellBlocked(x,y)||sourcePathingCellBlocked(x+r,y)||sourcePathingCellBlocked(x-r,y)||sourcePathingCellBlocked(x,y+r)||sourcePathingCellBlocked(x,y-r)||sourcePathingCellBlocked(x+d,y+d)||sourcePathingCellBlocked(x+d,y-d)||sourcePathingCellBlocked(x-d,y+d)||sourcePathingCellBlocked(x-d,y-d)}
-function blocked(x,y,r){return sourcePathingBlocked(x,y,r)||buildings.some(b=>x+r>b.x&&x-r<b.x+b.w&&y+r>b.y&&y-r<b.y+b.h)||gates.some(g=>g.hp>0&&x+r>g.x-60&&x-r<g.x+60&&y+r>g.y-22&&y-r<g.y+22)}
+function blocked(x,y,r){return sourcePathingBlocked(x,y,r)||buildings.some(b=>x+r>b.x&&x-r<b.x+b.w&&y+r>b.y&&y-r<b.y+b.h)||gates.some(g=>!g.destroyed&&!g.open&&(g.hp===null||g.hp>0)&&x+r>g.x-60*g.scale&&x-r<g.x+60*g.scale&&y+r>g.y-22*g.scale&&y-r<g.y+22*g.scale)}
 function move(e,dx,dy){let nx=clamp(e.x+dx,e.r,W-e.r),ny=clamp(e.y+dy,e.r,H-e.r);if(!blocked(nx,e.y,e.r))e.x=nx;if(!blocked(e.x,ny,e.r))e.y=ny}
 function nearSite(){return sites.find(s=>Math.hypot(player.x-(s.x+s.w/2),player.y-(s.y+s.h/2))<Math.max(s.w,s.h)*.68)}
 function sourceSpawnAmmoBox(x,y){loot.push({x,y,type:'ammo',sourceRawcode:'I00C',sourceName:'Ammo Box',sourceBaseRawcode:'pghe',sourceIcon:'BTNRifle Ammo.png',sourceCharges:null,amount:18,taken:false})}
@@ -257,7 +285,7 @@ function drawBuilding(b){
  if(b.name){ctx.fillStyle='#e2e5ce';ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.fillText(b.name.toUpperCase(),(a.x+cc.x)/2,(a.y+cc.y)/2-depth-10)}
 }
 function drawVehicle(v){const p=iso(v.x,v.y);ctx.save();ctx.translate(p.x,p.y-5);ctx.rotate(v.angle-Math.PI/4);ctx.fillStyle='#111712';ctx.beginPath();ctx.ellipse(0,5,v.w*.52,v.h*.72,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=v.color;ctx.fillRect(-v.w/2,-v.h/2-7,v.w,v.h);ctx.fillStyle='#293d40';ctx.fillRect(-v.w*.13,-v.h*.39-7,v.w*.35,v.h*.78);ctx.fillStyle='#c4c4a4';ctx.fillRect(v.w*.34,-v.h*.34-7,5,6);ctx.fillRect(v.w*.34,v.h*.2-7,5,6);ctx.fillStyle='#20251f';ctx.fillRect(-v.w*.34,-v.h*.56-7,11,5);ctx.fillRect(v.w*.23,-v.h*.56-7,11,5);ctx.restore()}
-function drawGate(g){const p=iso(g.x,g.y);ctx.save();ctx.translate(p.x,p.y);ctx.fillStyle='#1a211b';ctx.fillRect(-58,0,116,8);ctx.fillStyle='#4d3928';ctx.fillRect(-52,-30,10,36);ctx.fillRect(42,-30,10,36);ctx.fillStyle='#806444';ctx.fillRect(-42,-27,84,29);ctx.strokeStyle='#302719';ctx.lineWidth=3;for(let x=-32;x<=32;x+=16){ctx.beginPath();ctx.moveTo(x,-25);ctx.lineTo(x,-1);ctx.stroke()}ctx.fillStyle='#c6b27c';ctx.fillRect(-58,-38,116,3);ctx.fillStyle='#20251e';ctx.fillRect(-35,-48,70,5);ctx.fillStyle='#a8b78c';ctx.fillRect(-35,-48,70*clamp(g.hp/g.maxHp,0,1),5);ctx.restore()}
+function drawGate(g){if(g.destroyed)return;const p=iso(g.x,g.y),s=g.scale||1;ctx.save();ctx.translate(p.x,p.y);ctx.rotate((g.angle||0)-Math.PI/4);ctx.scale(s,s);ctx.fillStyle='#1a211b';ctx.fillRect(-58,0,116,8);ctx.fillStyle='#4d3928';ctx.fillRect(-52,-30,10,36);ctx.fillRect(42,-30,10,36);if(g.open){ctx.fillStyle='#806444';ctx.save();ctx.translate(-42,-27);ctx.rotate(-.82);ctx.fillRect(0,-2,84,7);ctx.restore();ctx.fillStyle='#806444';ctx.save();ctx.translate(42,-27);ctx.rotate(.82);ctx.fillRect(-84,-2,84,7);ctx.restore()}else{ctx.fillStyle='#806444';ctx.fillRect(-42,-27,84,29);ctx.strokeStyle='#302719';ctx.lineWidth=3;for(let x=-32;x<=32;x+=16){ctx.beginPath();ctx.moveTo(x,-25);ctx.lineTo(x,-1);ctx.stroke()}}ctx.fillStyle='#c6b27c';ctx.fillRect(-58,-38,116,3);if(g.maxHp!==null){ctx.fillStyle='#20251e';ctx.fillRect(-35,-48,70,5);ctx.fillStyle=g.invulnerable?'#9ba7a0':'#a8b78c';ctx.fillRect(-35,-48,70*clamp(g.hp/g.maxHp,0,1),5)}ctx.restore()}
 function draw(){
  const focus=player.vehicle||player,fp=iso(focus.x,focus.y),camX=fp.x,camY=fp.y;
  ctx.clearRect(0,0,vw,vh);ctx.fillStyle='#111a16';ctx.fillRect(0,0,vw,vh);ctx.save();ctx.translate(vw/2-camX*ISO_SCALE,vh/2-camY*ISO_SCALE);ctx.scale(ISO_SCALE,ISO_SCALE);
@@ -296,6 +324,7 @@ function draw(){
   const p=iso(o.x,o.y),meta=SOURCE_CUSTOM_DOODADS[o.id],destructible=SOURCE_CUSTOM_DESTRUCTIBLES[o.id];
   p.y-=o.z*.35;
   if(destructible){
+   if(o.id==='B002'||o.id==='B005')return;
    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(o.a-Math.PI/4);
    if(o.id==='B000'){
     ctx.fillStyle='#514b3c';ctx.fillRect(-28,-5,56,10);ctx.fillStyle='#82765b';
