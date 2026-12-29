@@ -586,13 +586,13 @@ def source_function(name):
     marker = f"function {name} takes"
     start = next(i for i, line in enumerate(jass_lines) if line.startswith(marker))
     end = next(i for i in range(start + 1, len(jass_lines)) if jass_lines[i].strip() == "endfunction")
-    return "\\n".join(jass_lines[start:end + 1])
+    return "\n".join(jass_lines[start:end + 1])
 
 mission7_condition_jass = source_function("Trig_Mission_7_Func037C")
-mission7_jass_refs = re.findall(r"GetUnitStateSwap\\(UNIT_STATE_LIFE,(gg_unit_emtg_\\d+)\\)==0\\.00", mission7_condition_jass)
+mission7_jass_refs = re.findall(r"GetUnitStateSwap\(UNIT_STATE_LIFE,(gg_unit_emtg_\d+)\)==0\.00", mission7_condition_jass)
 assert mission7_jass_refs == mission7["condition_unit_refs"], "Mission 7 all-dead JASS predicate differs from the 22-handle catalog"
 mission8_condition_jass = source_function("Trig_Mission_8_Conditions")
-mission8_jass_refs = re.findall(r"GetUnitStateSwap\\(UNIT_STATE_LIFE,(gg_unit_h003_\\d+)\\)==0\\.00", mission8_condition_jass)
+mission8_jass_refs = re.findall(r"GetUnitStateSwap\(UNIT_STATE_LIFE,(gg_unit_h003_\d+)\)==0\.00", mission8_condition_jass)
 assert mission8_jass_refs == mission8["condition_unit_refs"], "Mission 8 all-dead JASS predicate differs from the six-handle catalog"
 mission8_lights_condition_jass = source_function("Trig_Mission_8New_Conditions")
 assert "GetSpellAbilityId()=='A00Y'" in mission8_lights_condition_jass
@@ -605,11 +605,11 @@ assert "GetRectCenter(gg_rct_Region_083)" in mission8_lights_actions_jass
 mission9_init_jass = source_function("InitTrig_Mission_9")
 assert "TriggerRegisterUnitEvent(gg_trg_Mission_9,gg_unit_h006_0137,EVENT_UNIT_DEATH)" in mission9_init_jass
 sample_condition_jass = source_function("Trig_Mission__9_Func013C")
-sample_jass_slots = re.findall(r"UnitItemInSlotBJ\\(GetEnteringUnit\\(\\),(\\d+)\\)=='I00A'", sample_condition_jass)
+sample_jass_slots = re.findall(r"UnitItemInSlotBJ\(GetEnteringUnit\(\),(\d+)\)=='I00A'", sample_condition_jass)
 assert sample_jass_slots == ["1", "2", "3", "4", "5", "6"]
 assert "RemoveItem(GetItemOfTypeFromUnitBJ(GetEnteringUnit(),'I00A'))" in source_function("Trig_Mission__9_Actions")
 cure_condition_jass = source_function("Trig_Mission___9_Func024C")
-cure_jass_slots = re.findall(r"UnitItemInSlotBJ\\(GetEnteringUnit\\(\\),(\\d+)\\)=='I00D'", cure_condition_jass)
+cure_jass_slots = re.findall(r"UnitItemInSlotBJ\(GetEnteringUnit\(\),(\d+)\)=='I00D'", cure_condition_jass)
 assert cure_jass_slots == ["1", "2", "3", "4", "5", "6"]
 cure_actions_jass = source_function("Trig_Mission___9_Actions")
 assert "StartTimerBJ(udg_CureTimer,false,300.00)" in cure_actions_jass
