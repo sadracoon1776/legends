@@ -12,6 +12,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EXISTS, ENCRYPTED = 0x80000000, 0x00010000
 
+def write_zip_bytes(bundle: zipfile.ZipFile, arcname: str | Path, data: bytes):
+    """Write a reproducible ZIP entry independent of filesystem timestamps."""
+    info = zipfile.ZipInfo(Path(arcname).as_posix(), date_time=(1980, 1, 1, 0, 0, 0))
+    info.compress_type = zipfile.ZIP_DEFLATED
+    info.create_system = 3
+    info.external_attr = 0o100644 << 16
+    bundle.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+
+def write_zip_file(bundle: zipfile.ZipFile, path: Path, arcname: str | Path):
+    write_zip_bytes(bundle, arcname, path.read_bytes())
+
 
 def load_records(path: Path):
     html = path.read_text(encoding="utf-8")
@@ -312,20 +323,20 @@ def main():
             args.bundle.parent.mkdir(parents=True, exist_ok=True)
             with zipfile.ZipFile(args.bundle, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as bundle:
                 for item in sorted(out.rglob("*")):
-                    if item.is_file(): bundle.write(item, Path("recovered") / item.relative_to(out))
-                bundle.write(Path(__file__), "tools/recover_anonymous_mpq_assets.py")
+                    if item.is_file(): write_zip_file(bundle, item, Path("recovered") / item.relative_to(out))
+                write_zip_file(bundle, Path(__file__), "tools/recover_anonymous_mpq_assets.py")
                 for name in ("extract_mpq.py", "inspect_mpq.py", "pkware.py"):
-                    bundle.write(tools_dir / name, f"tools/{name}")
+                    write_zip_file(bundle, tools_dir / name, f"tools/{name}")
                 codec_root = ROOT / "tools/mpqcodec"
-                for item in codec_root.rglob("*"):
+                for item in sorted(codec_root.rglob("*")):
                     if item.is_file():
-                        bundle.write(item, Path("tools/mpqcodec") / item.relative_to(codec_root))
+                        write_zip_file(bundle, item, Path("tools/mpqcodec") / item.relative_to(codec_root))
                 catalog_root = ROOT / "tools/model-catalog"
                 for name in ("catalog_models.mjs", "package.json", "package-lock.json", "NOTICE.md", "war3-model.LICENSE", ".gitignore", "preview.html", "build_preview.mjs", "src/main.js", "src/style.css", "dist/index.html"):
                     item = catalog_root / name
                     if item.exists():
-                        bundle.write(item, Path("tools/model-catalog") / name)
-                bundle.writestr("source_object_manifest.json", json.dumps(object_data, indent=2))
+                        write_zip_file(bundle, item, Path("tools/model-catalog") / name)
+                write_zip_bytes(bundle, "source_object_manifest.json", json.dumps(object_data, indent=2).encode("utf-8"))
         print(summary.strip())
         if report["failed_anonymous_count"]:
             print("Unresolved blocks:", [(r["block_index"], r.get("compression_mask"), r.get("error")) for r in block_rows if r["status"] != "decoded"])
