@@ -73,3 +73,5 @@ The playable scene, object placements, building functions, vehicles, infected be
 - Easy/Medium map to ModeX 1; Hard/Legendary map to ModeX 2. The two u000 groups therefore scale to 5 or 10 units each.
 - `uabo` and `ugho` inherit base Warcraft object values not resolved in the custom object audit. Their browser stat profiles remain provisional and are flagged on spawned units.
 - The earlier interpretation that Night's six groups of `6 * ModeX` nzom represented Survival was superseded by this mode-selection trace and is not used by the active Survival implementation.
+
+- Browser Survival now preserves the source trigger's one-second pauses between its six sequential region groups by queueing one group per second after the first immediate group.

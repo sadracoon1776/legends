@@ -49,3 +49,5 @@ The suite also contains environment-specific absolute paths for the original map
 - Level 4 group counts: `5 * ModeX`, `5 * ModeX`, 6/6/6/12 for `u000/u000/e001/e001/u004/uabo`.
 - Easy/Medium use ModeX 1; Hard/Legendary use ModeX 2.
 - `uabo` and `ugho` inherited stats remain provisional; the game marks these spawns accordingly.
+
+- Implemented the source trigger's one-second delay between the six region groups using a browser spawn queue; first group spawns immediately, subsequent groups one second apart.
