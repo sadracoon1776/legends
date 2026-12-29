@@ -621,9 +621,9 @@ assert "GetUnitStateSwap(UNIT_STATE_LIFE,gg_unit_nenf_0009)>0.00" in mission10_c
 mission10_init_jass = source_function("InitTrig_Mission_10")
 assert "TriggerRegisterTimerExpireEventBJ(gg_trg_Mission_10,udg_CureTimer)" in mission10_init_jass
 mission10_actions_jass = source_function("Trig_Mission_10_Actions")
+assert "SetUnitInvulnerable(GetEnumUnit(),true)" in source_function("Trig_Mission_10_Func002Func009002")
 for required in [
     "CreateNUnitsAtLoc(12,'nzom',Player(11)",
-    "SetUnitInvulnerable(GetEnumUnit(),true)",
     "ModifyGateBJ(bj_GATEOPERATION_CLOSE,gg_dest_DTg3_2747)",
     "CreateNUnitsAtLoc(1,'h007',Player(8)",
     "ModifyGateBJ(bj_GATEOPERATION_DESTROY,gg_dest_DTg3_2747)",
