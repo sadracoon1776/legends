@@ -54,7 +54,7 @@ jobs:
           assert "const SOURCE_CUSTOM_DESTRUCTIBLES={" in game
           assert "function drawSourceObject(o)" in game
           assert "for(const o of sourceVisible)drawSourceObject(o)" in game
-          gate_match = re.search(r"const SOURCE_GATE_PLACEMENTS=(\\[.*?\\]);", game, re.S)
+          gate_match = re.search(r"const SOURCE_GATE_PLACEMENTS=(\[.*?\]);", game, re.S)
           assert gate_match, "Source gate placement catalog missing"
           gate_block = gate_match.group(1)
           gate_ids = re.findall(r"id:'([^']+)'", gate_block)
