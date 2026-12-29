@@ -19,6 +19,8 @@ jobs:
           go-version: '1.23'
       - name: Test bundled MPQ wave codecs
         run: cd tools/mpqcodec && go test ./...
+      - name: Vet bundled MPQ codecs
+        run: cd tools/mpqcodec && go vet ./...
       - name: Install BLP conversion dependency
         run: python3 -m pip install Pillow
       - name: Recover anonymous MPQ assets from preserved W3X
