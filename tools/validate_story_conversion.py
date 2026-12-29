@@ -2,6 +2,7 @@
 """Validate the browser Story slice against the recovered source mission catalog."""
 import json
 import pathlib
+import re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 game = (ROOT / "I_Am_Legend.html").read_text(encoding="utf-8")
@@ -521,3 +522,37 @@ assert _night_at(_game_minutes(6, 0))           # Non-Story start is 06:00.
 assert _night_at(_game_minutes(6, 150))         # Non-Story reaches 18:00.
 assert runtime_units == source_units, "Runtime Story unit catalog differs from source catalog"
 print("Validated Story 08:00 clock, source 18:00–06:00 night window, initial Night trigger, Mission 3 transition to Lvl_2, 60-second tier timer, and six-group campaign wave queue.")
+
+# Mission 7 source roster: distinguish its 22 all-dead gate references from every
+# additional emtg created by CreateUnitsForPlayer11.
+mission7 = source_units["mission_7"]
+assert mission7["source_unit_placements_lines"] == [2931, 2966]
+assert mission7["source_function_lines"] == [2925, 3146]
+assert mission7["total_emtg_created_in_function"] == 38
+targets7 = mission7["condition_target_placements"]
+extras7 = mission7["additional_unreferenced_placements"]
+assert len(targets7) == 22 and len(extras7) == 16
+assert [item["source_ref"] for item in targets7] == mission7["condition_unit_refs"]
+assert all(item["rawcode"] == "emtg" and item["owner_player_slot"] == 11 for item in targets7 + extras7)
+assert all(item["source_ref"] is None for item in extras7)
+jass_lines = (ROOT / "war3map.j").read_text(encoding="utf-8").splitlines()
+jass_start = next(i for i, line in enumerate(jass_lines) if "function CreateUnitsForPlayer11 takes" in line)
+jass_end = next(i for i in range(jass_start + 1, len(jass_lines)) if jass_lines[i].strip() == "endfunction")
+jass_function = jass_lines[jass_start:jass_end + 1]
+assert "local player p=Player(11)" in jass_function
+pattern7 = re.compile(r"set (gg_unit_emtg_\\d+|u)=CreateUnit\\(p,'emtg',(-?\\d+(?:\\.\\d+)?),(-?\\d+(?:\\.\\d+)?),(-?\\d+(?:\\.\\d+)?)\\)")
+parsed7 = []
+for offset, line in enumerate(jass_function, start=jass_start + 1):
+    match = pattern7.search(line)
+    if match:
+        x, y, facing = map(float, match.groups()[1:])
+        parsed7.append({"source_ref": None if match.group(1) == "u" else match.group(1), "source_position": [x, y], "browser_position": [round(x + 16384, 1), round(y + 16384, 1)], "facing_degrees": facing, "source_line": offset})
+assert len(parsed7) == 38
+parsed_targets7 = [item for item in parsed7 if item["source_ref"] is not None]
+parsed_extras7 = [item for item in parsed7 if item["source_ref"] is None]
+assert [item["source_ref"] for item in parsed_targets7] == [item["source_ref"] for item in targets7]
+for actual, expected in zip(parsed_targets7, targets7):
+    assert actual == {key: expected[key] for key in ("source_ref", "source_position", "browser_position", "facing_degrees", "source_line")}
+for actual, expected in zip(parsed_extras7, extras7):
+    assert actual == {key: expected[key] for key in ("source_ref", "source_position", "browser_position", "facing_degrees", "source_line")}
+print("Validated all 38 Player(11) emtg placements: 22 Mission 7 gate targets plus 16 additional unreferenced units.")
