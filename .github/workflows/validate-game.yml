@@ -11,7 +11,7 @@ on:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -25,7 +25,7 @@ jobs:
         run: node --check tools/model-catalog/catalog_models.mjs
       - name: Build standalone MDX viewer with literal-safe inlining
         run: npm run --prefix tools/model-catalog build:preview
-      - name: Install Chromium for offline viewer smoke test
+      - name: Install Chromium on supported Ubuntu 24.04 runner
         run: ./tools/model-catalog/node_modules/.bin/playwright install chromium
       - name: Install BLP conversion dependency
         run: python3 -m pip install Pillow
