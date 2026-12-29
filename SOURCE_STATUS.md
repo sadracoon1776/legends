@@ -84,3 +84,10 @@ Important unresolved areas:
 - **Original Day/Night infected cycle:** the non-wave game modes now use the recovered `gg_trg_Night` / `gg_trg_Day` behavior. The browser day is 300 seconds; night spans 18:00–06:00 (`t >= 0.75` or `t <= 0.25`). Every 60 seconds during night, six groups of `nzom` spawn at the six recovered region centers, with `6 × ModeX` units per region. Region centers are read from `war3map.j` rect definitions and translated by +16,384 into browser world coordinates. At daybreak, the exact eight rawcodes killed by `Trig_Day_Actions` are cleared. `u002` and `u003` are excluded because the source Day trigger does not list them. Original sound effects and full Warcraft order semantics remain unported.
 
 - **Prototype spawn cleanup:** removed the obsolete random-near-player `spawn()` routine, its unused timer, and its unused day/night cap. The source-derived six-region Night trigger is now the non-wave mode spawn path; there is no second generic spawn stream.
+
+## Latest source merge — original ammunition box placements
+
+- Recovered all 53 `CreateItem('I00C', x, y)` placements from `war3map.j` and embedded them in the active runtime as `SOURCE_AMMO_BOXES_RAW`.
+- Browser world positions use the established +16,384 translation. The prior random ammunition loot stream was removed; medical supply loot remains a browser-side provisional system.
+- Each source box currently awards +18 reserve as a provisional browser pickup amount. The JASS pickup trigger transfers the item's charge count, but the exact source charge value has not yet been recovered from the item table. Runtime records `sourceCharges:null` rather than claiming the amount is source-authentic.
+- CI now asserts the source placement payload and single I00C runtime integration point. Both HTML launch files must remain byte-identical.
