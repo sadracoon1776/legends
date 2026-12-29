@@ -743,11 +743,11 @@ assert post_mission_10["trigger"] == "gg_trg_Untitled_Trigger_003"
 assert post_mission_10["initial_state"] == "disabled"
 assert post_mission_10["event"] == "Any unit enters Region_055"
 assert post_mission_10["condition"] == "Entering unit is a hero"
-assert post_mission_10["teleport_region"] == "gg_rct_Region_056"
-assert post_mission_10["camera"] == "gg_cam_Camera_009"
-assert post_mission_10["gate_opened"] == "gg_dest_LTe1_2280"
-assert post_mission_10["wait_seconds"] == 2
-assert post_mission_10["move_order_region"] == "gg_rct_Region_057"
+assert "Move entering hero to center of Region_056" in post_mission_10["actions"]
+assert "Camera_009" in post_mission_10["actions"][1]
+assert "LTe1_2280" in post_mission_10["actions"][2]
+assert "Wait 2 seconds" in post_mission_10["actions"][3]
+assert "Region_057" in post_mission_10["actions"][4]
 assert "sourceStoryMission10FollowupUpdate(dt)" in game
 assert "heroEntryRegion:'gg_rct_Region_055'" in game
 assert "teleportRegion:'gg_rct_Region_056'" in game
