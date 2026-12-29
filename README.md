@@ -25,13 +25,15 @@ Generated HTML report duplicates and superseded ZIP snapshots were removed durin
 - Partially ported Last Stand mode.
 - Source-grounded Survival Level 3/4 waves: six original regions, night-only 60-second checks, one-second group sequencing, and the 860-second Level 4 transition.
 - Five source weapon slots and ammunition/reload handling.
+- Source shotgun and minigun area-damage triggers: 250-unit shotgun splash (100–175 damage), plus minigun 300-unit (3–7) and 500-unit (3) splash effects.
+- House/Lab/Rooms stair portals with source stair counters and night House infected spawns.
 - Source-derived gate destructibles and infected data.
 - Source-confirmed +1 score for each qualifying infected death. The original custom skin remaps GOLD to **Zombies Killed**, so the game displays one kill-score counter.
 - In-game Quest Journal containing the 16 recovered Story trigger records, with original objective/dialogue text and JASS line references. This is a source index, not a claim that Story gameplay is complete.
 
 ## Remaining conversion work
 
-Story mission mechanics, Death Match, original pathing/collision, many object definitions and imported models, infected ability/lifecycle behavior, and buff/upgrade systems still require conversion. The uabo/ugho inherited stats and browser movement/targeting remain provisional; firing damage/timing and several world interactions are not yet source-verified. The source workbench preserves pathing and object data while those systems are unfinished.
+Story mission mechanics, Death Match, original pathing/collision, many object definitions and imported models, infected ability/lifecycle behavior, and buff/upgrade systems still require conversion. The uabo/ugho inherited stats and browser movement/targeting remain provisional; direct projectile damage/timing and several world interactions are not yet source-verified. Tank and Flamethrower area effects remain unported because those weapons are not in the current browser loadout. The source workbench preserves pathing and object data while those systems are unfinished.
 
 The +1 kill score is per run; persistent progression/save-load behavior is not yet ported.
 
