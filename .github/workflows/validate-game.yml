@@ -41,7 +41,7 @@ jobs:
         run: |
           cp /tmp/iamlegend-anonymous-assets/model_catalog.csv model_catalog.csv
           cp /tmp/iamlegend-anonymous-assets/candidate_model_basename_matches.csv candidate_model_basename_matches.csv
-      - name: Report model-load state and verify static and animated MDX rendering
+      - name: Render MDX models with explicit missing-texture fallbacks
         run: npm run --prefix tools/model-catalog test:viewer
       - name: Verify clean MDX geometry names and structural classification
         run: python3 tests/test_anonymous_asset_recovery.py

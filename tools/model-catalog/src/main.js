@@ -88,29 +88,38 @@ async function loadModel(item) {
     const sequences = Array.isArray(model.Sequences) ? model.Sequences.filter(sequence => Array.isArray(sequence.Interval) && sequence.Interval.length >= 2) : [];
     state.sequences = sequences;
     model.Sequences = sequences.length ? sequences : [{ Name: "Static", Interval: [0, 1], NonLooping: false, MoveSpeed: 0, Rarity: 0, SyncPoint: 0 }];
+    const textures = Array.isArray(model.Textures) ? model.Textures : [];
+    model.Textures = textures;
+    const fallbackTexturePath = "__iamlegend_missing_white.blp";
+    const fallbackTextureId = textures.length;
+    textures.push({ Image: fallbackTexturePath, ReplaceableId: 0, Flags: 0 });
+    for (const material of model.Materials || []) {
+        for (const layer of material.Layers || []) {
+            const textureId = layer.TextureID;
+            if (typeof textureId !== "number" || !Number.isInteger(textureId) || textureId < 0 || textureId >= fallbackTextureId) {
+                layer.TextureID = fallbackTextureId;
+            }
+        }
+    }
     const gl = initGL();
     const renderer = new ModelRenderer(model);
-    // war3-model 4.0.1 destroy() calls this helper for optional environment
-    // shader programs even when they were never initialized. Guard those absent
-    // programs so switching models still releases every resource that exists.
-    const destroyShaderProgramObject = renderer.destroyShaderProgramObject?.bind(renderer);
-    if (destroyShaderProgramObject) {
-        renderer.destroyShaderProgramObject = program => {
-            if (program?.program) destroyShaderProgramObject(program);
-        };
-    }
     renderer.initGL(gl);
-    renderer.update(0);
     const missing = [];
     const loaded = [];
     const seen = new Set();
-    for (const texture of model.Textures || []) {
+    for (let textureIndex = 0; textureIndex < fallbackTextureId; textureIndex++) {
+        const texture = textures[textureIndex];
         const imagePath = clean(texture.Image);
-        if (!imagePath || seen.has(imagePath)) continue;
+        if (!imagePath) {
+            if (!texture.ReplaceableId) texture.Image = fallbackTexturePath;
+            continue;
+        }
+        if (seen.has(imagePath)) continue;
         seen.add(imagePath);
         const textureEntry = textureLookup(imagePath);
         if (!textureEntry) {
             missing.push(imagePath);
+            texture.Image = fallbackTexturePath;
             continue;
         }
         try {
@@ -123,8 +132,12 @@ async function loadModel(item) {
             loaded.push(imagePath);
         } catch (error) {
             missing.push(imagePath + " (decode: " + clean(error?.message || error) + ")");
+            texture.Image = fallbackTexturePath;
         }
     }
+    const whitePixel = new ImageData(new Uint8ClampedArray([255, 255, 255, 255]), 1, 1);
+    renderer.setTextureImageData(fallbackTexturePath, [whitePixel]);
+    renderer.update(0);
     state.model = model;
     state.renderer = renderer;
     renderer.setTeamColor(parseTeamColor(el.team.value));
