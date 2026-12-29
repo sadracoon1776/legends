@@ -3,6 +3,10 @@ name: Validate standalone game
 permissions:
   contents: write
 
+concurrency:
+  group: validate-game-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main]
