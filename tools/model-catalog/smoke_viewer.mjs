@@ -22,11 +22,16 @@ try {
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(pathToFileURL(viewerPath).href);
     await page.locator("#bundle").setInputFiles(bundlePath);
-    await page.waitForFunction(
-        () => document.getElementById("status")?.textContent?.startsWith("Loaded "),
-        null,
-        { timeout: 60000 }
-    );
+    await page.waitForTimeout(8000);
+    const loadState = await page.evaluate(() => ({
+        status: document.getElementById("status")?.textContent || "",
+        fileCount: document.getElementById("bundle")?.files?.length || 0,
+        modelOptions: document.getElementById("model")?.options?.length || 0
+    }));
+    if (!loadState.status.startsWith("Loaded ")) {
+        throw new Error("Viewer did not load a model. State: " + JSON.stringify(loadState) +
+            "; page errors: " + pageErrors.join("; "));
+    }
     const policeValue = await page.locator("#model").evaluate(select =>
         Array.from(select.options).find(option => option.textContent.includes("Police car"))?.value || null
     );
@@ -35,7 +40,7 @@ try {
     await page.waitForFunction(
         () => document.getElementById("status")?.textContent?.includes("Loaded Police car"),
         null,
-        { timeout: 60000 }
+        { timeout: 30000 }
     );
     await page.waitForTimeout(1000);
     const stats = await page.evaluate(() => {
