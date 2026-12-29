@@ -22,6 +22,7 @@ async function walk(dir) {
     }
     return result;
 }
+const cleanString = value => typeof value === "string" ? value.split("\\0", 1)[0].trim() : value;
 const files = (await walk(modelsRoot)).sort();
 const catalog = [];
 for (const file of files) {
@@ -38,14 +39,14 @@ for (const file of files) {
         const model = parseMDX(arrayBuffer);
         const geosets = model.Geosets || [];
         const sequences = (model.Sequences || []).map(sequence => ({
-            name: sequence.Name,
+            name: cleanString(sequence.Name),
             start: sequence.Interval?.[0] ?? null,
             end: sequence.Interval?.[1] ?? null,
             non_looping: Boolean(sequence.NonLooping),
             move_speed: sequence.MoveSpeed ?? 0
         }));
         record.parse_status = "ok";
-        record.internal_name = model.Info?.Name || "";
+        record.internal_name = cleanString(model.Info?.Name || "");
         record.version = model.Version;
         record.sequence_count = sequences.length;
         record.sequences = sequences;
@@ -53,10 +54,11 @@ for (const file of files) {
         record.vertex_count = geosets.reduce((sum, geoset) => sum + Math.floor((geoset.Vertices?.length || 0) / 3), 0);
         record.triangle_count = geosets.reduce((sum, geoset) => sum + Math.floor((geoset.Faces?.length || 0) / 3), 0);
         record.material_count = (model.Materials || []).length;
-        record.texture_paths = [...new Set((model.Textures || []).map(texture => texture.Image).filter(Boolean))];
+        record.texture_paths = [...new Set((model.Textures || []).map(texture => cleanString(texture.Image)).filter(Boolean))];
         record.bone_count = (model.Bones || []).length;
         record.attachment_count = (model.Attachments || []).length;
         record.particle_emitter_count = (model.ParticleEmitters || []).length + (model.ParticleEmitters2 || []).length;
+        record.structural_class = geosets.length === 0 && record.particle_emitter_count > 0 ? "particle_effect" : geosets.length === 0 ? "non_geometry" : sequences.length === 0 ? "static_geometry" : "animated_geometry";
         record.camera_count = (model.Cameras || []).length;
         record.ribbon_emitter_count = (model.RibbonEmitters || []).length;
     } catch (error) {
@@ -65,7 +67,7 @@ for (const file of files) {
     catalog.push(record);
 }
 await fs.writeFile(jsonOutArg, JSON.stringify(catalog, null, 2) + "\n");
-const fields = ["path","block_index","sha256","parse_status","internal_name","version","sequence_count","geoset_count","vertex_count","triangle_count","material_count","bone_count","attachment_count","particle_emitter_count","camera_count","ribbon_emitter_count","texture_paths","error"];
+const fields = ["path","block_index","sha256","parse_status","internal_name","version","sequence_count","geoset_count","vertex_count","triangle_count","material_count","bone_count","attachment_count","particle_emitter_count","camera_count","ribbon_emitter_count","structural_class","texture_paths","error"];
 const quote = value => {
     const text = Array.isArray(value) ? JSON.stringify(value) : value == null ? "" : String(value);
     return '"' + text.replace(/"/g, '""') + '"';

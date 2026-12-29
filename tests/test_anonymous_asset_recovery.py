@@ -22,6 +22,14 @@ assert len(report["candidate_model_basename_matches"]) == 11
 assert len(report["model_catalog"]) == 22
 assert report["model_catalog_summary"]["parsed"] == 22
 assert report["model_catalog_summary"]["errors"] == 0
+assert report["model_catalog_summary"]["static_geometry"] == 3
+assert report["model_catalog_summary"]["animated_geometry"] == 17
+assert report["model_catalog_summary"]["particle_effects"] == 2
+assert report["model_catalog_summary"]["non_geometry"] == 0
+assert report["model_catalog_summary"]["total_vertices"] == 5660
+assert report["model_catalog_summary"]["total_triangles"] == 3659
+assert all("\\x00" not in item.get("internal_name", "") for item in report["model_catalog"])
+assert all("\\x00" not in seq.get("name", "") for item in report["model_catalog"] for seq in item.get("sequences", []))
 assert all(item["parse_status"] == "ok" and item["block_index"] is not None for item in report["model_catalog"])
 assert all(item["match_basis"] == "same_basename_only_path_or_extension_mismatch" for item in report["candidate_model_basename_matches"])
 assert len(report["textures"]) == 30

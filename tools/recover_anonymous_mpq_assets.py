@@ -244,6 +244,10 @@ def main():
             "parsed": sum(item["parse_status"] == "ok" for item in model_catalog),
             "errors": sum(item["parse_status"] != "ok" for item in model_catalog),
             "animated": sum(bool(item.get("sequences")) for item in model_catalog),
+            "static_geometry": sum(item.get("structural_class") == "static_geometry" for item in model_catalog),
+            "animated_geometry": sum(item.get("structural_class") == "animated_geometry" for item in model_catalog),
+            "particle_effects": sum(item.get("structural_class") == "particle_effect" for item in model_catalog),
+            "non_geometry": sum(item.get("structural_class") == "non_geometry" for item in model_catalog),
             "total_vertices": sum(item.get("vertex_count", 0) for item in model_catalog),
             "total_triangles": sum(item.get("triangle_count", 0) for item in model_catalog)
         }

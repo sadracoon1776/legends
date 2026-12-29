@@ -33,7 +33,11 @@ jobs:
             --out /tmp/iamlegend-anonymous-assets \
             --report-out anonymous_asset_recovery.json \
             --bundle I_Am_Legend_Anonymous_Asset_Recovery.zip
-      - name: Verify anonymous MPQ recovery bundle and model crosswalk
+      - name: Preserve model catalog and candidate crosswalk CSVs
+        run: |
+          cp /tmp/iamlegend-anonymous-assets/model_catalog.csv model_catalog.csv
+          cp /tmp/iamlegend-anonymous-assets/candidate_model_basename_matches.csv candidate_model_basename_matches.csv
+      - name: Verify MDX geometry catalog, anonymous MPQ recovery bundle, and model crosswalk
         run: python3 tests/test_anonymous_asset_recovery.py
       - name: Generate verified source pathing payload
         run: python3 tools/build_pathing_payload.py
@@ -226,7 +230,7 @@ jobs:
       - name: Commit generated source payloads directly to main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          git add I_Am_Legend.html index.html anonymous_asset_recovery.json I_Am_Legend_Anonymous_Asset_Recovery.zip tools/model-catalog/package-lock.json
+          git add I_Am_Legend.html index.html anonymous_asset_recovery.json I_Am_Legend_Anonymous_Asset_Recovery.zip model_catalog.csv candidate_model_basename_matches.csv tools/model-catalog/package-lock.json
           if git diff --cached --quiet; then
             echo "Generated game and source-recovery payloads are already current."
             exit 0
