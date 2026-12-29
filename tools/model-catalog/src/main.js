@@ -2,7 +2,7 @@ import JSZip from "jszip";
 import { mat4, vec3, quat } from "gl-matrix";
 import { ModelRenderer, parseMDX, decodeBLP, getBLPImageData } from "war3-model";
 
-const el = Object.fromEntries(["bundle","status","bundle-info","model","sequence","play","frame","zoom","team","wire","export","canvas","placeholder","metadata","texture-status"].map(id => [id, document.getElementById(id)]));
+const el = Object.fromEntries(["bundle","status","bundle-info","model","sequence","play","frame","zoom","team","wire","export","export-sheet","canvas","placeholder","metadata","texture-status"].map(id => [id, document.getElementById(id)]));
 const state = {
     zip: null, catalog: [], modelEntries: new Map(), textureEntries: new Map(),
     model: null, sequences: [], renderer: null, gl: null, lastTime: 0,
@@ -19,8 +19,8 @@ function status(message, isError = false) {
 }
 function initGL() {
     if (state.gl) return state.gl;
-    const gl = el.canvas.getContext("webgl2", { antialias: true, alpha: false }) ||
-               el.canvas.getContext("webgl", { antialias: true, alpha: false });
+    const gl = el.canvas.getContext("webgl2", { antialias: true, alpha: true }) ||
+               el.canvas.getContext("webgl", { antialias: true, alpha: true });
     if (!gl) throw new Error("WebGL is unavailable in this browser.");
     gl.enable(gl.DEPTH_TEST);
     gl.depthFunc(gl.LEQUAL);
@@ -178,6 +178,7 @@ async function loadModel(item) {
         "Loaded " + loaded.length + "/" + seen.size + " textures.\n" +
         (missing.length ? "Missing/unavailable:\n" + missing.join("\n") : "All referenced imported textures found.");
     el.export.disabled = false;
+    el["export-sheet"].disabled = false;
     status("Loaded " + (clean(item.internal_name) || item.path) + ".");
     draw();
 }
@@ -212,7 +213,7 @@ function draw() {
         el.canvas.width = width; el.canvas.height = height;
     }
     gl.viewport(0, 0, width, height);
-    gl.clearColor(0.035, 0.055, 0.075, 1);
+    gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (!state.renderer || !state.model) return;
     const info = state.model.Info || {};
@@ -274,6 +275,43 @@ el.export.addEventListener("click", () => {
     anchor.href = el.canvas.toDataURL("image/png");
     anchor.click();
 });
+
+el["export-sheet"].addEventListener("click", async () => {
+    if (!state.model || !state.renderer || !state.gl) return;
+    const originalPhi = state.cameraPhi;
+    const wasPlaying = el.play.checked;
+    const frameValue = Number(el.frame.value);
+    el.play.checked = false;
+    if (state.sequences.length) state.renderer.setFrame(frameValue);
+    const cellWidth = 320;
+    const cellHeight = Math.max(1, Math.round(cellWidth * el.canvas.height / el.canvas.width));
+    const sheet = document.createElement("canvas");
+    sheet.width = cellWidth * 4;
+    sheet.height = cellHeight * 2;
+    const context = sheet.getContext("2d");
+    for (let direction = 0; direction < 8; direction++) {
+        state.cameraPhi = originalPhi + direction * Math.PI / 4;
+        draw();
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        state.gl.finish();
+        context.drawImage(
+            el.canvas, 0, 0, el.canvas.width, el.canvas.height,
+            (direction % 4) * cellWidth, Math.floor(direction / 4) * cellHeight,
+            cellWidth, cellHeight
+        );
+    }
+    state.cameraPhi = originalPhi;
+    if (state.sequences.length) state.renderer.setFrame(frameValue);
+    el.play.checked = wasPlaying;
+    draw();
+    const item = state.catalog.find(entry => entry.path === el.model.value);
+    const safeName = clean(item?.internal_name || "warcraft-model").replace(/[^a-z0-9_-]+/gi, "_");
+    const anchor = document.createElement("a");
+    anchor.download = safeName + "_8dir.png";
+    anchor.href = sheet.toDataURL("image/png");
+    anchor.click();
+});
+
 el.canvas.addEventListener("pointerdown", event => {
     state.drag = { x: event.clientX, y: event.clientY };
     el.canvas.setPointerCapture(event.pointerId);

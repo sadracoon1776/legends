@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import path from "node:path";
+import { readFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -60,7 +61,7 @@ try {
         gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
         let changedPixels = 0;
         for (let i = 0; i < pixels.length; i += 16) {
-            if (Math.abs(pixels[i] - 9) > 8 || Math.abs(pixels[i + 1] - 14) > 8 || Math.abs(pixels[i + 2] - 19) > 8) {
+            if (pixels[i + 3] > 10) {
                 changedPixels++;
             }
         }
@@ -68,6 +69,18 @@ try {
     });
     if (!stats.webgl || stats.changedPixels < 10) {
         throw new Error("The recovered Police car model did not visibly render: " + JSON.stringify(stats));
+    }
+    const downloadPromise = page.waitForEvent("download");
+    await page.locator("#export-sheet").click();
+    const download = await downloadPromise;
+    if (!download.suggestedFilename().endsWith("_8dir.png")) {
+        throw new Error("Unexpected sprite sheet filename: " + download.suggestedFilename());
+    }
+    const png = await readFile(await download.path());
+    const sheetWidth = png.readUInt32BE(16);
+    const sheetHeight = png.readUInt32BE(20);
+    if (sheetWidth !== 1280 || sheetHeight < 500 || png.length < 1000) {
+        throw new Error("Invalid 8-direction sprite sheet: " + JSON.stringify({ sheetWidth, sheetHeight, bytes: png.length }));
     }
     if (pageErrors.length) throw new Error("Browser runtime errors: " + pageErrors.join("; "));
     console.log("Offline model viewer smoke test passed: " + JSON.stringify(stats));
