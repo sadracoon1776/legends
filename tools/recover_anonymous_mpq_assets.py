@@ -5,7 +5,7 @@ Filenames are assigned only after an exact MPQ hash-table or original object-
 manifest match. Unresolved blocks retain numeric IDs and explicit failures.
 """
 from __future__ import annotations
-import argparse, base64, csv, gzip, hashlib, io, json, re, shutil, struct, sys, tempfile, zipfile
+import argparse, base64, csv, gzip, hashlib, io, json, re, shutil, struct, subprocess, sys, tempfile, zipfile
 from collections import Counter
 from pathlib import Path
 
@@ -90,8 +90,22 @@ def main():
         for name in ("extract_mpq.py", "inspect_mpq.py", "pkware.py"):
             tools_dir.joinpath(name).write_text(records[f"tools/{name}"]["content"], encoding="utf-8")
         sys.path.insert(0, str(tools_dir))
-        from extract_mpq import MPQ
+        import extract_mpq
         from inspect_mpq import STANDARD_NAMES
+        decoder = temp / "mpq_wave_decompress"
+        subprocess.run(["go", "build", "-o", str(decoder), "./cmd/decompress"], cwd=ROOT / "tools/mpqcodec", check=True)
+        standard_decompress = extract_mpq.decompress_mpq
+        def decompress_with_wave(data, expected):
+            if data and data[0] == 0x41:
+                result = subprocess.run([str(decoder), str(expected)], input=data[1:], capture_output=True)
+                if result.returncode:
+                    raise ValueError("Huffman+ADPCM decode failed: " + result.stderr.decode("utf-8", "replace"))
+                if len(result.stdout) != expected:
+                    raise ValueError(f"Huffman+ADPCM output size {len(result.stdout)} != expected {expected}")
+                return result.stdout
+            return standard_decompress(data, expected)
+        extract_mpq.decompress_mpq = decompress_with_wave
+        MPQ = extract_mpq.MPQ
         mpq = MPQ(map_path)
 
         named = {}
@@ -190,8 +204,8 @@ def main():
             "models": models, "named_model_files": named_models, "textures": blps, "named_texture_files": named_textures,
             "blocks": block_rows,
             "interpretation": {"path_resolution": "Filenames are assigned only after exact MPQ hash-table or object-manifest confirmation.",
-                "unresolved_blocks": "Twelve blocks using compression mask 0x41 remain undecoded; no filenames or payload types are guessed.",
-                "integration": "Recovered assets are preserved for conversion; their presence does not imply browser-runtime integration."}}
+                "unresolved_blocks": f"{report['failed_anonymous_count']} blocks remain undecoded; exact failures are retained in the block ledger.",
+                "integration": "Recovered assets are preserved for conversion; their presence does not imply browser-runtime integration.", "wave_codec": "MPQ mask 0x41 is decoded as Blizzard adaptive Huffman followed by mono IMA ADPCM."}}
         out.mkdir(parents=True, exist_ok=True)
         report_path = out / "anonymous_asset_recovery.json"
         report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
@@ -212,6 +226,10 @@ def main():
                 bundle.write(Path(__file__), "tools/recover_anonymous_mpq_assets.py")
                 for name in ("extract_mpq.py", "inspect_mpq.py", "pkware.py"):
                     bundle.write(tools_dir / name, f"tools/{name}")
+                codec_root = ROOT / "tools/mpqcodec"
+                for item in codec_root.rglob("*"):
+                    if item.is_file():
+                        bundle.write(item, Path("tools/mpqcodec") / item.relative_to(codec_root))
                 bundle.writestr("source_object_manifest.json", json.dumps(object_data, indent=2))
         print(summary.strip()); print(f"report: {report_path}")
         if args.bundle: print(f"bundle: {args.bundle} ({args.bundle.stat().st_size} bytes)")
