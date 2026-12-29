@@ -28,7 +28,7 @@ Generated HTML report duplicates and superseded ZIP snapshots were removed durin
 - Seven browser weapons: M16, SMG, Shotgun, Minigun, Laser Gun, Flamethrower, and Sniper Rifle. The two added weapons use source-confirmed item mappings and magazine/reload values; Flamethrower area damage is source-derived. Sniper damage/cadence remain explicitly provisional.
 - 49 fixed weapon pickups now equip the matching browser weapon, including 1 Flamethrower and 5 Sniper Rifle placements, plus the existing M16, SMG, Shotgun, Minigun, and Laser pickups. This adapts source item-use triggers to browser interaction; it does not reproduce Warcraft inventory or unit morphing.
 - All 53 original I00C Ammo Box placements are restored with source-derived identity and icon. The +18 reserve pickup amount remains provisional.
-- All 217 fixed source item placements are restored. The other 115 non-ammo placements remain inspectable pending their effects; these include mines, medical items, grenades, barricades, revive kits, turrets, and ammo drops.
+- All 217 fixed source item placements are restored. The other 103 non-ammo placements remain inspectable pending their effects; these include mines, medical items, grenades, barricades, revive kits, and turrets. The 12 original I00E Ammo Drop items now deploy nine Ammo Boxes each when used.
 - House/Lab/Rooms portals with source stair counters and night House infected behavior.
 - Source-derived gate destructibles, infected data, and +1 score for each qualifying infected death, displayed as Zombies Killed.
 - In-game Quest Journal containing 16 recovered Story trigger records. This is a source index, not a complete Story simulation.
@@ -41,7 +41,7 @@ Persistent progression/save-load and multiplayer behavior are not yet ported.
 
 ## Controls
 
-WASD move/drive · Mouse aim · Click fire · R reload · Shift sprint · E interact/search/equip · F enter/exit vehicle · J Quest Journal · Esc pause.
+WASD move/drive · Mouse aim · Click fire · R reload · Q drop one Ammo Box for 50 reserve · Shift sprint · E interact/search/equip/deploy Ammo Drop · F enter/exit vehicle · J Quest Journal · Esc pause.
 
 ## Conversion rules
 
