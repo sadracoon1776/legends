@@ -111,7 +111,7 @@ def main() -> None:
         crosswalk = list(csv.DictReader(stream))
     result = build(audit, crosswalk)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(result, indent=2) + "\\n", encoding="utf-8")
+    args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print("Texture dependency triage:", json.dumps(result["summary"], sort_keys=True))
 
 
