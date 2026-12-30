@@ -1,0 +1,402 @@
+{
+  "schema": "iamlegend.mdx-sprite-conversion.v1",
+  "source_bundle": "I_Am_Legend_Anonymous_Asset_Recovery.zip",
+  "method": "war3-model WebGL render, eight azimuths, fixed source animation frame, magenta-keyed transparent PNG",
+  "cell_layout": "4 columns × 2 rows",
+  "excluded": [
+    {
+      "source_path": "LoadingScreen.mdx",
+      "source_block_index": 70,
+      "internal_name": "LoadingScreen",
+      "structural_class": "animated_geometry",
+      "reason": "UI loading-screen model; not a world-space asset, and its source texture is unresolved. Preserved in the original model catalog."
+    },
+    {
+      "source_path": "war3mapImported/LaserRay.mdx",
+      "source_block_index": 68,
+      "internal_name": "LaserRay",
+      "structural_class": "non_geometry",
+      "reason": "Non-world geometry or non-geometric effect asset; preserved in the original model catalog for effect-specific conversion."
+    },
+    {
+      "source_path": "war3mapImported/NewMassiveEX.mdx",
+      "source_block_index": 23,
+      "internal_name": "MassiveExplosion",
+      "structural_class": "particle_effect",
+      "reason": "Non-world geometry or non-geometric effect asset; preserved in the original model catalog for effect-specific conversion."
+    }
+  ],
+  "models": [
+    {
+      "source_path": "IronFence.mdx",
+      "source_block_index": 65,
+      "source_sha256": "7ba1725ac4b4e30f575d378b2ce10e3f6b48bf6eb22aa2b4ffe9c6cb5f5f6091",
+      "internal_name": "IronFence",
+      "structural_class": "static_geometry",
+      "vertices": 168,
+      "triangles": 56,
+      "texture_paths": [
+        "Textures\\Doodads0.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_065_IronFence_8dir.png",
+      "sprite_sha256": "54f58fcd26e85d64aceff9e341c8f88b59ff8e9d8f9e65a448860cf2ec0f1124",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 661727,
+      "opaque_pixels": 6433,
+      "texture_diagnostics": "Loaded 0/1 textures.\nMissing/unavailable:\nTextures\\Doodads0.blp"
+    },
+    {
+      "source_path": "IronFenceCorner.mdx",
+      "source_block_index": 66,
+      "source_sha256": "f20273602feed1e83dc8944d51a23ca491a5b15a4b52779f8d95f99a09bccd61",
+      "internal_name": "IronFenceCorner",
+      "structural_class": "static_geometry",
+      "vertices": 306,
+      "triangles": 102,
+      "texture_paths": [
+        "Textures\\Doodads0.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_066_IronFenceCorner_8dir.png",
+      "sprite_sha256": "5a127ab270f5885248ee9df1f58a0506d2bd42d27e04d7ec054d2b646ac714a5",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 660019,
+      "opaque_pixels": 8141,
+      "texture_diagnostics": "Loaded 0/1 textures.\nMissing/unavailable:\nTextures\\Doodads0.blp"
+    },
+    {
+      "source_path": "Konstrukt_FlameThrowerAttachment.MDX",
+      "source_block_index": 21,
+      "source_sha256": "3f608861795f83aa1ddbb21b299f596461a7499a922b0e8951b5076a05685efc",
+      "internal_name": "Konstrukt_FlameThrowerAttachment",
+      "structural_class": "animated_geometry",
+      "vertices": 190,
+      "triangles": 128,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp",
+        "Textures\\clouds_anim1_bw.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_021_Konstrukt_FlameThrowerAttachment_8dir.png",
+      "sprite_sha256": "bb213f772acf33f2e13e1e59047b7f237999a150d4555e3fde4ae71a0c4ecb21",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 632139,
+      "opaque_pixels": 36021,
+      "texture_diagnostics": "Loaded 0/2 textures.\nMissing/unavailable:\nUnits\\Critters\\Marine\\SpaceMarine.blp\nTextures\\clouds_anim1_bw.blp"
+    },
+    {
+      "source_path": "war3mapImported/Blood.mdx",
+      "source_block_index": 35,
+      "source_sha256": "cfa7bf8d9e6d68d59048dda11e49990a224bb1935cf3615c3ff316a8969dcd4e",
+      "internal_name": "Blood",
+      "structural_class": "animated_geometry",
+      "vertices": 4,
+      "triangles": 2,
+      "texture_paths": [
+        "textures\\BloodSplash.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_035_Blood_8dir.png",
+      "sprite_sha256": "407ed48880c6cc2feacd015963fdc0b88479ed577ae8b6ab342fc8f3af188c72",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 571552,
+      "opaque_pixels": 96608,
+      "texture_diagnostics": "Loaded 0/1 textures.\nMissing/unavailable:\ntextures\\BloodSplash.blp"
+    },
+    {
+      "source_path": "war3mapImported/Etagere.mdx",
+      "source_block_index": 33,
+      "source_sha256": "65ac8456dfabd1d42210dae19d04eef13dfa9e823e9b7dbc1b15b3d75c59a1b6",
+      "internal_name": "Etagere",
+      "structural_class": "animated_geometry",
+      "vertices": 56,
+      "triangles": 84,
+      "texture_paths": [
+        "etagereenbois.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_033_Etagere_8dir.png",
+      "sprite_sha256": "fcd89a0bc9ddab251e9e8db9a8a9e4836945892703aff5b8f8cb1a0e6cd84b15",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 659156,
+      "opaque_pixels": 9004,
+      "texture_diagnostics": "Loaded 0/1 textures.\nMissing/unavailable:\netagereenbois.blp"
+    },
+    {
+      "source_path": "war3mapImported/Ford Falcon.mdx",
+      "source_block_index": 79,
+      "source_sha256": "08bd4ed0114a38f2911d777dde1d4748ca4aefe9025b57e2bfee0fafb747e714",
+      "internal_name": "Ford Falcon",
+      "structural_class": "animated_geometry",
+      "vertices": 668,
+      "triangles": 440,
+      "texture_paths": [
+        "Textures\\Ford Falcon.blp",
+        "Abilities\\Weapons\\FlamingArrow\\fire10022.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_079_Ford_Falcon_8dir.png",
+      "sprite_sha256": "5fbbe3ed85afdf7b498fb875192d64b76b5194574e40385c8eeefaa227163401",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 529109,
+      "opaque_pixels": 139051,
+      "texture_diagnostics": "Loaded 1/2 textures.\nMissing/unavailable:\nAbilities\\Weapons\\FlamingArrow\\fire10022.blp"
+    },
+    {
+      "source_path": "war3mapImported/Konstrukt_AssaultRifleAttachment.mdx",
+      "source_block_index": 54,
+      "source_sha256": "3b6618ce4f07976dfc6d76f317eafe52d208fc37278662b50ce13f1db1fe0bea",
+      "internal_name": "Konstrukt_AssaultRifleAttachment",
+      "structural_class": "animated_geometry",
+      "vertices": 161,
+      "triangles": 84,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_054_Konstrukt_AssaultRifleAttachment_8dir.png",
+      "sprite_sha256": "41bd11c8bf7e0520e7c8e96eda8b9ac4f7415b8b180120c79def2b87d7410039",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 640480,
+      "opaque_pixels": 27680,
+      "texture_diagnostics": "Loaded 0/1 textures.\nMissing/unavailable:\nUnits\\Critters\\Marine\\SpaceMarine.blp"
+    },
+    {
+      "source_path": "war3mapImported/Konstrukt_MinigunAttachment.mdx",
+      "source_block_index": 22,
+      "source_sha256": "42bb8cac5f8538431f424561a0bec2767d21f46d0597cdd76aaa6c10ae3d4d1e",
+      "internal_name": "Konstrukt_MinigunAttachment",
+      "structural_class": "animated_geometry",
+      "vertices": 218,
+      "triangles": 140,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_022_Konstrukt_MinigunAttachment_8dir.png",
+      "sprite_sha256": "79022121e23eff0c3123002ae9a9a6def2474a8e66f6287aeeeb990dbde7d2e8",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 639863,
+      "opaque_pixels": 28297,
+      "texture_diagnostics": "Loaded 0/1 textures.\nMissing/unavailable:\nUnits\\Critters\\Marine\\SpaceMarine.blp"
+    },
+    {
+      "source_path": "war3mapImported/Konstrukt_MinigunMissile.mdx",
+      "source_block_index": 27,
+      "source_sha256": "56c53a8c9e572924b12e02b956a4ad2e9565a1fe13d3f13ef19d2e9c2f0c055d",
+      "internal_name": "Konstrukt_MinigunMissile",
+      "structural_class": "animated_geometry",
+      "vertices": 4,
+      "triangles": 2,
+      "texture_paths": [
+        "Textures\\Yellow_Star_Dim.blp",
+        "Textures\\GenericGlowX.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_027_Konstrukt_MinigunMissile_8dir.png",
+      "sprite_sha256": "b2a330cc07c89a9053b51f5beb4adde06fc86e208c1a29b3661bad3fea5ac382",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 667708,
+      "opaque_pixels": 452,
+      "texture_diagnostics": "Loaded 0/2 textures.\nMissing/unavailable:\nTextures\\Yellow_Star_Dim.blp\nTextures\\GenericGlowX.blp"
+    },
+    {
+      "source_path": "war3mapImported/Konstrukt_ShotgunAttachment.mdx",
+      "source_block_index": 53,
+      "source_sha256": "6ad7d620948b1953017ab749c99f61916ca99885fcec3a693c25cba57c590463",
+      "internal_name": "Konstrukt_ShotgunAttachment",
+      "structural_class": "animated_geometry",
+      "vertices": 111,
+      "triangles": 68,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_053_Konstrukt_ShotgunAttachment_8dir.png",
+      "sprite_sha256": "29bc7a4aacf74b0f044b5e755521554f6cad474195bbd4e6951a452c9ae0c13e",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 643983,
+      "opaque_pixels": 24177,
+      "texture_diagnostics": "Loaded 0/1 textures.\nMissing/unavailable:\nUnits\\Critters\\Marine\\SpaceMarine.blp"
+    },
+    {
+      "source_path": "war3mapImported/Konstrukt_ShotgunMissile.mdx",
+      "source_block_index": 28,
+      "source_sha256": "4d91d9879d2a41229fce66833e8e400120e134b88837ab38625c789667fb0383",
+      "internal_name": "Konstrukt_ShotgunMissile",
+      "structural_class": "animated_geometry",
+      "vertices": 20,
+      "triangles": 10,
+      "texture_paths": [
+        "Textures\\Yellow_Star_Dim.blp",
+        "Textures\\GenericGlowX.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_028_Konstrukt_ShotgunMissile_8dir.png",
+      "sprite_sha256": "8b7abd23e4af4042ba19050c108ea2ad39cfe8a97f2d94c8000977b54aae05e7",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 668048,
+      "opaque_pixels": 112,
+      "texture_diagnostics": "Loaded 0/2 textures.\nMissing/unavailable:\nTextures\\Yellow_Star_Dim.blp\nTextures\\GenericGlowX.blp"
+    },
+    {
+      "source_path": "war3mapImported/Konstrukt_SniperAttachment.mdx",
+      "source_block_index": 67,
+      "source_sha256": "3800278c5b49979e8b76b293a5682a5489042b194611b144d529cb24acf51a87",
+      "internal_name": "Konstrukt_SniperAttachment",
+      "structural_class": "animated_geometry",
+      "vertices": 333,
+      "triangles": 180,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_067_Konstrukt_SniperAttachment_8dir.png",
+      "sprite_sha256": "3725bdce17898b49420dfe85d1c94c6a713fdcf288eeb220d8e9815e2b91f48c",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 660531,
+      "opaque_pixels": 7629,
+      "texture_diagnostics": "Loaded 0/1 textures.\nMissing/unavailable:\nUnits\\Critters\\Marine\\SpaceMarine.blp"
+    },
+    {
+      "source_path": "war3mapImported/Konstrukt_SniperMissile01.mdx",
+      "source_block_index": 29,
+      "source_sha256": "9787d4546f396b9f28b7f7e7549e89b326d301da6c2db16931d7321a36e36fd1",
+      "internal_name": "Konstrukt_SniperMissile01",
+      "structural_class": "animated_geometry",
+      "vertices": 22,
+      "triangles": 32,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp",
+        "Textures\\clouds_anim1_bw.blp",
+        "Textures\\Yellow_Star_Dim.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_029_Konstrukt_SniperMissile01_8dir.png",
+      "sprite_sha256": "e89c80c0df2077eac4bd450e43b2193d4117c11f7118c33b9b0fe10b97ce0e18",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 667857,
+      "opaque_pixels": 303,
+      "texture_diagnostics": "Loaded 0/3 textures.\nMissing/unavailable:\nUnits\\Critters\\Marine\\SpaceMarine.blp\nTextures\\clouds_anim1_bw.blp\nTextures\\Yellow_Star_Dim.blp"
+    },
+    {
+      "source_path": "war3mapImported/Konstrukt_SubmachinegunAttachment.mdx",
+      "source_block_index": 76,
+      "source_sha256": "c1cde04151d3554d3903e0848e87474d48433c2416d4ec13a6f992cf8602b79e",
+      "internal_name": "Konstrukt_SubmachinegunAttachment",
+      "structural_class": "animated_geometry",
+      "vertices": 146,
+      "triangles": 74,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_076_Konstrukt_SubmachinegunAttachment_8dir.png",
+      "sprite_sha256": "12367507eee040f7e66b0f502ab91f70b3015128bb6a8d4fe44dbe3de5a8f13a",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 632187,
+      "opaque_pixels": 35973,
+      "texture_diagnostics": "Loaded 0/1 textures.\nMissing/unavailable:\nUnits\\Critters\\Marine\\SpaceMarine.blp"
+    },
+    {
+      "source_path": "war3mapImported/PTR-5SniperRifle-Attachment.mdx",
+      "source_block_index": 19,
+      "source_sha256": "4ab4dc1486151f9eb8b2250e8032f538c00e35a8d4beff52b4a07df40498a1f8",
+      "internal_name": "Konstrukt_SniperAttachment",
+      "structural_class": "animated_geometry",
+      "vertices": 333,
+      "triangles": 180,
+      "texture_paths": [
+        "Units\\Critters\\Marine\\SpaceMarine.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_019_Konstrukt_SniperAttachment_8dir.png",
+      "sprite_sha256": "a558bc354bcb753fe5de6bcce4988b68ef49cbda20b6296fd1eeddaf7da3a0d9",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 660566,
+      "opaque_pixels": 7594,
+      "texture_diagnostics": "Loaded 0/1 textures.\nMissing/unavailable:\nUnits\\Critters\\Marine\\SpaceMarine.blp"
+    },
+    {
+      "source_path": "war3mapImported/Police car.mdx",
+      "source_block_index": 78,
+      "source_sha256": "93b72f55837f6f622ffab6f79ae7bdefa06438df95b586539044fe0cb6441866",
+      "internal_name": "Police car",
+      "structural_class": "animated_geometry",
+      "vertices": 965,
+      "triangles": 775,
+      "texture_paths": [
+        "Textures\\policecar.blp",
+        "Textures\\GenericGlow64.blp",
+        "Abilities\\Weapons\\FlamingArrow\\fire10022.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_078_Police_car_8dir.png",
+      "sprite_sha256": "abfff80af66a85a4caa25839ea1c1fd7b39afe25fc3cb2d6db7ba37497ca4ff0",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 39302,
+      "opaque_pixels": 628858,
+      "texture_diagnostics": "Loaded 1/3 textures.\nMissing/unavailable:\nTextures\\GenericGlow64.blp\nAbilities\\Weapons\\FlamingArrow\\fire10022.blp"
+    },
+    {
+      "source_path": "war3mapImported/Vette.mdx",
+      "source_block_index": 32,
+      "source_sha256": "997085707f1471c88e009d4d92e0076e141f3b458b5c1ac7b91d6613c8c068b2",
+      "internal_name": "Vette",
+      "structural_class": "animated_geometry",
+      "vertices": 561,
+      "triangles": 667,
+      "texture_paths": [
+        "Vette.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_032_Vette_8dir.png",
+      "sprite_sha256": "718f7ef8d73dab8798cedb6a5d553352833485dfe80065910cea95557b63669b",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 616822,
+      "opaque_pixels": 51230,
+      "texture_diagnostics": "Loaded 1/1 textures.\nAll referenced imported textures found."
+    },
+    {
+      "source_path": "war3mapImported/Wall01.mdx",
+      "source_block_index": 36,
+      "source_sha256": "38661f27ded32772afcb721236038b2b52ce4f5137dfabba438b5318f2f76a3f",
+      "internal_name": "Wall01",
+      "structural_class": "static_geometry",
+      "vertices": 174,
+      "triangles": 58,
+      "texture_paths": [
+        "Textures\\HumanTower.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_036_Wall01_8dir.png",
+      "sprite_sha256": "653e227dc7fbf8fcaab7fd2ab1c50943f4c8eb18be0f8ee4424c0e2c67be95f5",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 626741,
+      "opaque_pixels": 41419,
+      "texture_diagnostics": "Loaded 0/1 textures.\nMissing/unavailable:\nTextures\\HumanTower.blp"
+    },
+    {
+      "source_path": "war3mapImported/jeep.mdx",
+      "source_block_index": 77,
+      "source_sha256": "8aa30e051406c3fca3d94f58a5850d588b7ba911a6941e5b51c53d82f3479bae",
+      "internal_name": "jeep",
+      "structural_class": "animated_geometry",
+      "vertices": 1216,
+      "triangles": 575,
+      "texture_paths": [
+        "jeep.blp",
+        "Textures\\Clouds8x8.blp",
+        "Textures\\Flame4.blp"
+      ],
+      "sprite_sheet": "assets/models/spritesheets/block_077_jeep_8dir.png",
+      "sprite_sha256": "24e78a04a3839707494bf5c4ce604f0e90f75c38d1e176fe705efd1507c4ffa3",
+      "width": 1280,
+      "height": 522,
+      "transparent_pixels": 439063,
+      "opaque_pixels": 228761,
+      "texture_diagnostics": "Loaded 1/3 textures.\nMissing/unavailable:\nTextures\\Clouds8x8.blp\nTextures\\Flame4.blp"
+    }
+  ]
+}
