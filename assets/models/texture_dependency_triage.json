@@ -14,8 +14,8 @@
     "unique_texture_paths": 51,
     "unresolved_references": 77,
     "unique_unresolved_paths": 37,
-    "standard_path_candidates": 0,
-    "custom_or_ambiguous_candidates": 77,
+    "standard_path_candidates": 75,
+    "custom_or_ambiguous_candidates": 2,
     "confirmed_object_linked_unresolved_references": 13,
     "candidate_linked_unresolved_references": 10
   },
@@ -26,12 +26,12 @@
       "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 19,
@@ -39,7 +39,7 @@
       "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "confirmed_source_object_reference",
       "priority": "high",
       "exact_object_references": [
@@ -49,7 +49,7 @@
       "unverified_candidate_object_paths": [
         "war3mapImported\\PTR-5SniperRifle-Attachment.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 20,
@@ -57,12 +57,12 @@
       "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 21,
@@ -70,14 +70,14 @@
       "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "confirmed_source_object_reference",
       "priority": "high",
       "exact_object_references": [
         "war3map.w3a.json:Asph.atat"
       ],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 21,
@@ -85,14 +85,14 @@
       "texture_path": "Textures\\clouds_anim1_bw.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "confirmed_source_object_reference",
       "priority": "high",
       "exact_object_references": [
         "war3map.w3a.json:Asph.atat"
       ],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 22,
@@ -100,12 +100,12 @@
       "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 23,
@@ -113,7 +113,7 @@
       "texture_path": "Textures\\Clouds8x8Fire.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "confirmed_source_object_reference",
       "priority": "high",
       "exact_object_references": [
@@ -126,7 +126,7 @@
       "unverified_candidate_object_paths": [
         "war3mapImported\\NewMassiveEX.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 23,
@@ -134,7 +134,7 @@
       "texture_path": "Textures\\Clouds8x8.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "confirmed_source_object_reference",
       "priority": "high",
       "exact_object_references": [
@@ -147,7 +147,7 @@
       "unverified_candidate_object_paths": [
         "war3mapImported\\NewMassiveEX.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 23,
@@ -155,7 +155,7 @@
       "texture_path": "Textures\\GenericGlow64.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "confirmed_source_object_reference",
       "priority": "high",
       "exact_object_references": [
@@ -168,7 +168,7 @@
       "unverified_candidate_object_paths": [
         "war3mapImported\\NewMassiveEX.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 23,
@@ -176,7 +176,7 @@
       "texture_path": "Textures\\Shockwave10.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "confirmed_source_object_reference",
       "priority": "high",
       "exact_object_references": [
@@ -189,7 +189,7 @@
       "unverified_candidate_object_paths": [
         "war3mapImported\\NewMassiveEX.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 23,
@@ -197,7 +197,7 @@
       "texture_path": "Textures\\Shockwave1White.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "confirmed_source_object_reference",
       "priority": "high",
       "exact_object_references": [
@@ -210,7 +210,7 @@
       "unverified_candidate_object_paths": [
         "war3mapImported\\NewMassiveEX.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 23,
@@ -218,7 +218,7 @@
       "texture_path": "Textures\\Star7b.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "confirmed_source_object_reference",
       "priority": "high",
       "exact_object_references": [
@@ -231,7 +231,7 @@
       "unverified_candidate_object_paths": [
         "war3mapImported\\NewMassiveEX.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 23,
@@ -239,7 +239,7 @@
       "texture_path": "Textures\\White_64_Foam1.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "confirmed_source_object_reference",
       "priority": "high",
       "exact_object_references": [
@@ -252,7 +252,7 @@
       "unverified_candidate_object_paths": [
         "war3mapImported\\NewMassiveEX.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 23,
@@ -260,7 +260,7 @@
       "texture_path": "Textures\\Flare.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "confirmed_source_object_reference",
       "priority": "high",
       "exact_object_references": [
@@ -273,7 +273,7 @@
       "unverified_candidate_object_paths": [
         "war3mapImported\\NewMassiveEX.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 23,
@@ -281,7 +281,7 @@
       "texture_path": "Textures\\Flame4.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "confirmed_source_object_reference",
       "priority": "high",
       "exact_object_references": [
@@ -294,7 +294,7 @@
       "unverified_candidate_object_paths": [
         "war3mapImported\\NewMassiveEX.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 24,
@@ -315,12 +315,12 @@
       "texture_path": "Textures\\Smoke.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 24,
@@ -328,12 +328,12 @@
       "texture_path": "Textures\\Clouds8x8Fire.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 24,
@@ -341,12 +341,12 @@
       "texture_path": "Textures\\DungeonDoodad0.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 24,
@@ -354,12 +354,12 @@
       "texture_path": "Textures\\LavaLump2.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 24,
@@ -367,12 +367,12 @@
       "texture_path": "Textures\\Clouds8x8.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 24,
@@ -380,12 +380,12 @@
       "texture_path": "Textures\\GenericGlow64.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 24,
@@ -393,12 +393,12 @@
       "texture_path": "Textures\\Shockwave10.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 24,
@@ -406,12 +406,12 @@
       "texture_path": "Textures\\Shockwave1White.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 24,
@@ -419,12 +419,12 @@
       "texture_path": "Textures\\Star7b.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 24,
@@ -432,12 +432,12 @@
       "texture_path": "Textures\\White_64_Foam1.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 24,
@@ -445,12 +445,12 @@
       "texture_path": "Textures\\Flare.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 24,
@@ -458,12 +458,12 @@
       "texture_path": "units\\Human\\GyroCopter\\CopterBladeBlur.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 26,
@@ -484,12 +484,12 @@
       "texture_path": "Textures\\CloudSingleBlend.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 27,
@@ -497,12 +497,12 @@
       "texture_path": "Textures\\Yellow_Star_Dim.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 27,
@@ -510,12 +510,12 @@
       "texture_path": "Textures\\GenericGlowX.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 28,
@@ -523,12 +523,12 @@
       "texture_path": "Textures\\Yellow_Star_Dim.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 28,
@@ -536,12 +536,12 @@
       "texture_path": "Textures\\GenericGlowX.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 29,
@@ -549,12 +549,12 @@
       "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 29,
@@ -562,12 +562,12 @@
       "texture_path": "Textures\\clouds_anim1_bw.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 29,
@@ -575,12 +575,12 @@
       "texture_path": "Textures\\Yellow_Star_Dim.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 30,
@@ -588,12 +588,12 @@
       "texture_path": "Textures\\DungeonDoodad0.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 30,
@@ -601,12 +601,12 @@
       "texture_path": "Textures\\gutz.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 32,
@@ -644,12 +644,12 @@
       "texture_path": "Buildings\\Human\\Farm\\House.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 35,
@@ -657,14 +657,14 @@
       "texture_path": "textures\\BloodSplash.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "unverified_same_basename_candidate",
       "priority": "medium",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [
         "war3mapImported\\blood.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 36,
@@ -672,14 +672,14 @@
       "texture_path": "Textures\\HumanTower.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "unverified_same_basename_candidate",
       "priority": "medium",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [
         "war3mapImported\\Wall01.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 37,
@@ -700,12 +700,12 @@
       "texture_path": "Textures\\Clouds8x8.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 44,
@@ -713,12 +713,12 @@
       "texture_path": "Textures\\GenericGlow64.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 44,
@@ -726,12 +726,12 @@
       "texture_path": "Textures\\Shockwave10.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 44,
@@ -739,12 +739,12 @@
       "texture_path": "Textures\\Clouds8x8Fire.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 44,
@@ -752,12 +752,12 @@
       "texture_path": "Textures\\Flare.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 53,
@@ -765,12 +765,12 @@
       "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 54,
@@ -778,12 +778,12 @@
       "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 65,
@@ -791,14 +791,14 @@
       "texture_path": "Textures\\Doodads0.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "unverified_same_basename_candidate",
       "priority": "medium",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [
         "IronFence.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 66,
@@ -806,14 +806,14 @@
       "texture_path": "Textures\\Doodads0.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "unverified_same_basename_candidate",
       "priority": "medium",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [
         "IronFenceCorner.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 67,
@@ -821,12 +821,12 @@
       "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 68,
@@ -834,14 +834,14 @@
       "texture_path": "Textures\\GenericGlow64.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "confirmed_source_object_reference",
       "priority": "high",
       "exact_object_references": [
         "war3map.w3a.json:AOsh.amat"
       ],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 70,
@@ -862,12 +862,12 @@
       "texture_path": "Units\\Creeps\\HeroTinkerFactory\\TinkerBuilding.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 72,
@@ -875,12 +875,12 @@
       "texture_path": "Textures\\Clouds8x8.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 72,
@@ -888,12 +888,12 @@
       "texture_path": "Textures\\LavaLump2.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 72,
@@ -901,12 +901,12 @@
       "texture_path": "Textures\\Flame4.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 72,
@@ -914,12 +914,12 @@
       "texture_path": "Textures\\gyrocopter.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 73,
@@ -927,12 +927,12 @@
       "texture_path": "Units\\Creeps\\HeroTinker\\HeroTinkerTank.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 73,
@@ -940,12 +940,12 @@
       "texture_path": "Textures\\Clouds8x8Fire.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 73,
@@ -953,12 +953,12 @@
       "texture_path": "Textures\\Clouds8x8Fade.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 73,
@@ -966,12 +966,12 @@
       "texture_path": "Textures\\Flame4.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 73,
@@ -979,12 +979,12 @@
       "texture_path": "Textures\\Shockwave1.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 73,
@@ -992,12 +992,12 @@
       "texture_path": "Textures\\Sun.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 75,
@@ -1018,12 +1018,12 @@
       "texture_path": "ReplaceableTextures\\Weather\\Clouds8x8.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 76,
@@ -1031,12 +1031,12 @@
       "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 77,
@@ -1059,14 +1059,14 @@
       "texture_path": "Textures\\Clouds8x8.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "unverified_same_basename_candidate",
       "priority": "medium",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [
         "war3mapImported\\Jeep.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 77,
@@ -1074,14 +1074,14 @@
       "texture_path": "Textures\\Flame4.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "unverified_same_basename_candidate",
       "priority": "medium",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [
         "war3mapImported\\Jeep.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 78,
@@ -1104,14 +1104,14 @@
       "texture_path": "Textures\\GenericGlow64.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "unverified_same_basename_candidate",
       "priority": "medium",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [
         "war3mapImported\\Police car.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 78,
@@ -1119,14 +1119,14 @@
       "texture_path": "Abilities\\Weapons\\FlamingArrow\\fire10022.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "unverified_same_basename_candidate",
       "priority": "medium",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [
         "war3mapImported\\Police car.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 79,
@@ -1149,14 +1149,14 @@
       "texture_path": "Abilities\\Weapons\\FlamingArrow\\fire10022.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "unverified_same_basename_candidate",
       "priority": "medium",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [
         "war3mapImported\\Ford Falcon.mdl"
       ],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 90,
@@ -1177,12 +1177,12 @@
       "texture_path": "Textures\\GenericGlowX.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 90,
@@ -1190,12 +1190,12 @@
       "texture_path": "Textures\\lensflare1Ax.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 90,
@@ -1203,12 +1203,12 @@
       "texture_path": "ReplaceableTextures\\TeamColor\\TeamColor08.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 90,
@@ -1216,12 +1216,12 @@
       "texture_path": "Textures\\star2.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 90,
@@ -1242,12 +1242,12 @@
       "texture_path": "Textures\\Abomination.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 90,
@@ -1294,12 +1294,12 @@
       "texture_path": "Textures\\gutz.blp",
       "texture_status": "not_found_in_source_mpq",
       "texture_block_index": null,
-      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "origin_candidate": "warcraft_standard_path_candidate",
       "object_linkage": "no_direct_object_manifest_match",
       "priority": "unassigned",
       "exact_object_references": [],
       "unverified_candidate_object_paths": [],
-      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+      "evidence_limit": "Path convention is a triage hint only; it does not prove the file exists in a Warcraft III installation."
     },
     {
       "source_model_block_index": 91,
