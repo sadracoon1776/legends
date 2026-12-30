@@ -16,12 +16,24 @@ const zip = await JSZip.loadAsync(await readFile(bundlePath));
 const catalogEntry = zip.file("recovered/model_catalog.json");
 if (!catalogEntry) throw new Error("Recovery bundle is missing recovered/model_catalog.json.");
 const catalog = JSON.parse(await catalogEntry.async("string"));
-const models = catalog.filter(item =>
+const worldGeometry = catalog.filter(item =>
     item.parse_status === "ok" &&
     ["static_geometry", "animated_geometry"].includes(item.structural_class) &&
     item.vertex_count > 0 && item.triangle_count > 0
 );
-if (!models.length) throw new Error("No parsed geometry models are available for sprite conversion.");
+// LoadingScreen is a UI backdrop, not a world-space model. Its source texture
+// is not recovered, so its four-vertex plane cannot produce a meaningful sprite.
+const models = worldGeometry.filter(item => item.path.toLowerCase() !== "loadingscreen.mdx");
+const excluded = catalog.filter(item => !models.includes(item)).map(item => ({
+    source_path: item.path,
+    source_block_index: item.block_index,
+    internal_name: item.internal_name,
+    structural_class: item.structural_class,
+    reason: item.path.toLowerCase() === "loadingscreen.mdx"
+        ? "UI loading-screen model; not a world-space asset, and its source texture is unresolved. Preserved in the original model catalog."
+        : "Non-world geometry or non-geometric effect asset; preserved in the original model catalog for effect-specific conversion."
+}));
+if (!models.length) throw new Error("No parsed world geometry models are available for sprite conversion.");
 
 await mkdir(spritesDir, { recursive: true });
 const browser = await chromium.launch({
@@ -40,6 +52,7 @@ const manifest = {
     source_bundle: path.basename(bundlePath),
     method: "war3-model WebGL render, eight azimuths, fixed source animation frame, magenta-keyed transparent PNG",
     cell_layout: "4 columns × 2 rows",
+    excluded,
     models: []
 };
 try {
