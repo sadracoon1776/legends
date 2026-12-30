@@ -46,3 +46,6 @@ No remaining source file is removable merely because a portion of it has been us
 4. Finish infected lifecycle/abilities, vehicle interactions, and buff/upgrade systems.
 5. Continue Story mission conversion; complete the remaining Death Match multiplayer scoring/match rules beyond the now-integrated single-player respawn adaptation.
 6. Add persistent progression/save-load only after the source rules are corroborated.
+
+
+- **Blood asset audit:** [docs/BLOOD_ASSET_AUDIT.md](BLOOD_ASSET_AUDIT.md) records the D00C placement evidence, recovered MDX metadata, missing `textures\\BloodSplash.blp` dependency, and the decision to retain the procedural fallback until exact source artwork is recovered.
