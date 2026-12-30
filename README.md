@@ -7,7 +7,7 @@ A browser-playable, independent 2.5D conversion of **I Am Legend Beta 4.3c**. Wa
 - **GitHub Pages entry point:** [index.html](./index.html)
 - **Standalone game:** [I_Am_Legend.html](./I_Am_Legend.html)
 
-The two active HTML files are byte-identical and self-contained. The active build embeds the original 257 × 257 terrain grid and all 6,063 source doodad placements. The recovered Vette model is now embedded as an eight-direction sprite and used for its source custom doodad placement; its Vette.blp texture is hash-confirmed. Other recovered model sheets remain unused until their object mappings and texture dependencies are sufficiently verified.
+The two active HTML files are byte-identical and self-contained. The active build embeds the original 257 × 257 terrain grid and all 6,063 source doodad placements. The recovered Vette and Jeep models are now embedded as eight-direction sprites and used for their matching source custom doodad placements. Vette.blp and jeep.blp are hash-confirmed; the Jeep model's two auxiliary cloud/flame textures remain unavailable, so this is a partial visual recovery rather than full material parity. Other recovered model sheets remain unused until their object mappings and texture dependencies are sufficiently verified.
 
 ## Preserved source material
 
