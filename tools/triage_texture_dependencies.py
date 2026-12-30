@@ -9,11 +9,11 @@ from pathlib import Path
 
 
 STANDARD_ROOTS = (
-    "abilities\\\\",
-    "buildings\\\\",
-    "replaceabletextures\\\\",
-    "units\\\\",
-    "textures\\\\",
+    "abilities\\",
+    "buildings\\",
+    "replaceabletextures\\",
+    "units\\",
+    "textures\\",
 )
 
 
