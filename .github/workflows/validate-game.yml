@@ -76,6 +76,9 @@ jobs:
       - name: Render MDX models with explicit missing-texture fallbacks
         run: npm run --prefix tools/model-catalog test:viewer
 
+      - name: Convert parsed MDX geometry to verified eight-direction PNG sheets
+        run: npm run --prefix tools/model-catalog convert:sprites
+
       - name: Check executable inline JavaScript
         shell: bash
         run: |
