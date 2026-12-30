@@ -67,8 +67,9 @@ try {
         const downloadPromise = page.waitForEvent("download");
         await page.locator("#export-sheet").click();
         const download = await downloadPromise;
-        const safeName = String(item.internal_name || path.basename(item.path, path.extname(item.path)))
-            .replace(/[^a-z0-9_-]+/gi, "_");
+        const safeName = "block_" + String(item.block_index).padStart(3, "0") + "_" +
+            String(item.internal_name || path.basename(item.path, path.extname(item.path)))
+                .replace(/[^a-z0-9_-]+/gi, "_");
         const relative = path.posix.join("assets/models/spritesheets", safeName + "_8dir.png");
         const destination = path.join(repoRoot, relative);
         await download.saveAs(destination);
