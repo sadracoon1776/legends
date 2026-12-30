@@ -33,8 +33,8 @@ for source, item in zip(audit["dependencies"], triage["dependencies"]):
 
     if source["status"] == "recovered_exact":
         assert item["origin_candidate"] == "recovered_from_source_mpq"
-    elif (source.get("texture_path") or "").replace("/", "\\\\").lower().startswith((
-        "abilities\\\\", "buildings\\\\", "replaceabletextures\\\\", "units\\\\", "textures\\\\"
+    elif (source.get("texture_path") or "").replace("/", "\\").lower().startswith((
+        "abilities\\", "buildings\\", "replaceabletextures\\", "units\\", "textures\\"
     )):
         assert item["origin_candidate"] == "warcraft_standard_path_candidate"
         assert item["evidence_limit"].startswith("Path convention is a triage hint only")
