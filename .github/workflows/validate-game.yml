@@ -79,6 +79,12 @@ jobs:
       - name: Verify MDX texture dependency provenance
         run: python3 tests/test_texture_dependency_audit.py
 
+      - name: Publish recovered BLP preview images with provenance
+        run: python3 tools/export_blp_previews.py --bundle I_Am_Legend_Anonymous_Asset_Recovery.zip --report anonymous_asset_recovery.json --out assets/textures/recovered --manifest assets/textures/manifest.json
+
+      - name: Verify recovered BLP preview assets
+        run: python3 tests/test_blp_preview_assets.py
+
       - name: Render MDX models with explicit missing-texture fallbacks
         run: npm run --prefix tools/model-catalog test:viewer
 
