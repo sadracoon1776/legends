@@ -280,7 +280,7 @@ jobs:
       - name: Commit generated source payloads directly to main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          git add I_Am_Legend.html index.html anonymous_asset_recovery.json I_Am_Legend_Anonymous_Asset_Recovery.zip model_catalog.csv candidate_model_basename_matches.csv source_model_asset_inventory.csv recovered_model_usage_crosswalk.csv tools/model-catalog/package-lock.json tools/model-catalog/dist/index.html
+          git add I_Am_Legend.html index.html anonymous_asset_recovery.json I_Am_Legend_Anonymous_Asset_Recovery.zip model_catalog.csv candidate_model_basename_matches.csv source_model_asset_inventory.csv recovered_model_usage_crosswalk.csv tools/model-catalog/package-lock.json tools/model-catalog/dist/index.html assets/models/
           if git diff --cached --quiet; then
             echo "Generated game and source-recovery payloads are already current."
             exit 0
