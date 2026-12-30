@@ -46,6 +46,12 @@ This audit deliberately reports the three states separately:
 - A missing path is not automatically treated as a broken source asset: it may be a dependency supplied by the Warcraft III base installation rather than the map archive. Such paths remain unresolved until independently recovered or deliberately replaced.
 - The audit preserves raw source paths and block indices. Basename similarity is never sufficient to resolve a texture. Sprite sheets continue to use explicit fallback materials where dependencies are unavailable; they are not described as texture-faithful.
 
+## Recovered BLP preview assets
+
+- All 30 decoded BLP1 textures now have reproducible PNG preview outputs under `assets/textures/recovered/`, with source MPQ block SHA-256 and PNG SHA-256 recorded in `assets/textures/manifest.json`.
+- Twenty previews have exact MPQ hash-confirmed texture paths; ten remain numeric-block-only because their original names are not resolved. The previews are visual inspection assets, not automatically assigned to models or gameplay UI.
+- CI verifies each preview's source block hash, PNG signature, dimensions and output hash. Unnamed images remain unnamed; no visual guess is promoted to a source filename.
+
 ## Current crosswalk and unresolved counts
 
 - The original map has 108 occupied MPQ blocks: 19 named entries and 89 anonymous entries. All 89 anonymous entries decode; three decoded payloads remain opaque.
