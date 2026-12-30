@@ -6,7 +6,6 @@ import csv
 import hashlib
 import json
 import struct
-import zlib
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
