@@ -26,7 +26,7 @@ def build(audit: dict, crosswalk_rows: list[dict]) -> dict:
         candidate_paths = [x for x in usage.get("candidate_object_paths", "").split(";") if x]
         candidate_count = int(usage.get("candidate_match_count") or 0)
         path = dep.get("texture_path") or ""
-        normalized = path.replace("/", "\\\\").lower()
+        normalized = path.replace("/", "\\").lower()
         if dep["status"] == "recovered_exact":
             origin = "recovered_from_source_mpq"
         elif dep["status"] == "source_mpq_reference_not_exported":
