@@ -39,6 +39,13 @@ This audit deliberately reports the three states separately:
 - The generated sheets are geometry previews, not proof of full visual fidelity. Multiple models have missing source BLP dependencies and therefore use the viewer's explicit fallback texture/material. Missing textures must be recovered or intentionally approximated before claiming texture-accurate rendering.
 - `tests/test_model_sprite_manifest.py` verifies each sheet's PNG format, source model identity/hash, sprite hash, and separation of exact object references from candidate-only basename matches.
 
+## MDX texture dependency audit
+
+- The source recovery report records 30 decoded BLP1 textures; 20 have exact MPQ hash-confirmed names and 10 remain unnamed. All 30 have PNG previews.
+- Each texture reference in each recovered MDX model is exported to `assets/models/texture_dependencies.json`. The audit distinguishes exact recovered BLP dependencies, paths not found in the source MPQ, and source MPQ references without a decoded export.
+- A missing path is not automatically treated as a broken source asset: it may be a dependency supplied by the Warcraft III base installation rather than the map archive. Such paths remain unresolved until independently recovered or deliberately replaced.
+- The audit preserves raw source paths and block indices. Basename similarity is never sufficient to resolve a texture. Sprite sheets continue to use explicit fallback materials where dependencies are unavailable; they are not described as texture-faithful.
+
 ## Current crosswalk and unresolved counts
 
 - The original map has 108 occupied MPQ blocks: 19 named entries and 89 anonymous entries. All 89 anonymous entries decode; three decoded payloads remain opaque.
