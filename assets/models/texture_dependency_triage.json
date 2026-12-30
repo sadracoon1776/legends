@@ -1,0 +1,1357 @@
+{
+  "schema": "iamlegend.texture-dependency-triage.v1",
+  "source_audit": "assets/models/texture_dependencies.json",
+  "source_crosswalk": "recovered_model_usage_crosswalk.csv",
+  "classification_policy": {
+    "warcraft_standard_path_candidate": "A conventional Warcraft III asset-directory prefix was observed. This is not proof the file exists in a particular game installation.",
+    "custom_or_ambiguous_external_candidate": "The unresolved path does not use one of the recognized standard directory prefixes; it may be custom, renamed, or otherwise external.",
+    "confirmed_source_object_reference": "The model block has an exact source-object-manifest relationship in the model usage crosswalk.",
+    "unverified_same_basename_candidate": "The crosswalk reports only a same-basename or path/extension candidate; this is not a confirmed assignment.",
+    "no_direct_object_manifest_match": "No direct source-object-manifest model path match is recorded."
+  },
+  "summary": {
+    "texture_references": 94,
+    "unique_texture_paths": 51,
+    "unresolved_references": 77,
+    "unique_unresolved_paths": 37,
+    "standard_path_candidates": 0,
+    "custom_or_ambiguous_candidates": 77,
+    "confirmed_object_linked_unresolved_references": 13,
+    "candidate_linked_unresolved_references": 10
+  },
+  "dependencies": [
+    {
+      "source_model_block_index": 18,
+      "source_model_internal_name": "ItemWeaponSniperRilfe",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 19,
+      "source_model_internal_name": "Konstrukt_SniperAttachment",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "confirmed_source_object_reference",
+      "priority": "high",
+      "exact_object_references": [
+        "war3map.w3a.json:AId1.asat",
+        "war3map.w3a.json:AId1.atat"
+      ],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\PTR-5SniperRifle-Attachment.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 20,
+      "source_model_internal_name": "Adwanced Marine Light",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 21,
+      "source_model_internal_name": "Konstrukt_FlameThrowerAttachment",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "confirmed_source_object_reference",
+      "priority": "high",
+      "exact_object_references": [
+        "war3map.w3a.json:Asph.atat"
+      ],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 21,
+      "source_model_internal_name": "Konstrukt_FlameThrowerAttachment",
+      "texture_path": "Textures\\clouds_anim1_bw.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "confirmed_source_object_reference",
+      "priority": "high",
+      "exact_object_references": [
+        "war3map.w3a.json:Asph.atat"
+      ],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 22,
+      "source_model_internal_name": "Konstrukt_MinigunAttachment",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\Clouds8x8Fire.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "confirmed_source_object_reference",
+      "priority": "high",
+      "exact_object_references": [
+        "war3map.w3a.json:Afsh.atat",
+        "war3map.w3a.json:Amin.asat",
+        "war3map.w3a.json:Amnx.amat",
+        "war3map.w3a.json:Amnx.asat",
+        "war3map.w3a.json:Amnx.atat"
+      ],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\NewMassiveEX.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\Clouds8x8.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "confirmed_source_object_reference",
+      "priority": "high",
+      "exact_object_references": [
+        "war3map.w3a.json:Afsh.atat",
+        "war3map.w3a.json:Amin.asat",
+        "war3map.w3a.json:Amnx.amat",
+        "war3map.w3a.json:Amnx.asat",
+        "war3map.w3a.json:Amnx.atat"
+      ],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\NewMassiveEX.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\GenericGlow64.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "confirmed_source_object_reference",
+      "priority": "high",
+      "exact_object_references": [
+        "war3map.w3a.json:Afsh.atat",
+        "war3map.w3a.json:Amin.asat",
+        "war3map.w3a.json:Amnx.amat",
+        "war3map.w3a.json:Amnx.asat",
+        "war3map.w3a.json:Amnx.atat"
+      ],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\NewMassiveEX.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\Shockwave10.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "confirmed_source_object_reference",
+      "priority": "high",
+      "exact_object_references": [
+        "war3map.w3a.json:Afsh.atat",
+        "war3map.w3a.json:Amin.asat",
+        "war3map.w3a.json:Amnx.amat",
+        "war3map.w3a.json:Amnx.asat",
+        "war3map.w3a.json:Amnx.atat"
+      ],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\NewMassiveEX.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\Shockwave1White.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "confirmed_source_object_reference",
+      "priority": "high",
+      "exact_object_references": [
+        "war3map.w3a.json:Afsh.atat",
+        "war3map.w3a.json:Amin.asat",
+        "war3map.w3a.json:Amnx.amat",
+        "war3map.w3a.json:Amnx.asat",
+        "war3map.w3a.json:Amnx.atat"
+      ],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\NewMassiveEX.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\Star7b.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "confirmed_source_object_reference",
+      "priority": "high",
+      "exact_object_references": [
+        "war3map.w3a.json:Afsh.atat",
+        "war3map.w3a.json:Amin.asat",
+        "war3map.w3a.json:Amnx.amat",
+        "war3map.w3a.json:Amnx.asat",
+        "war3map.w3a.json:Amnx.atat"
+      ],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\NewMassiveEX.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\White_64_Foam1.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "confirmed_source_object_reference",
+      "priority": "high",
+      "exact_object_references": [
+        "war3map.w3a.json:Afsh.atat",
+        "war3map.w3a.json:Amin.asat",
+        "war3map.w3a.json:Amnx.amat",
+        "war3map.w3a.json:Amnx.asat",
+        "war3map.w3a.json:Amnx.atat"
+      ],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\NewMassiveEX.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\Flare.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "confirmed_source_object_reference",
+      "priority": "high",
+      "exact_object_references": [
+        "war3map.w3a.json:Afsh.atat",
+        "war3map.w3a.json:Amin.asat",
+        "war3map.w3a.json:Amnx.amat",
+        "war3map.w3a.json:Amnx.asat",
+        "war3map.w3a.json:Amnx.atat"
+      ],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\NewMassiveEX.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\Flame4.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "confirmed_source_object_reference",
+      "priority": "high",
+      "exact_object_references": [
+        "war3map.w3a.json:Afsh.atat",
+        "war3map.w3a.json:Amin.asat",
+        "war3map.w3a.json:Amnx.amat",
+        "war3map.w3a.json:Amnx.asat",
+        "war3map.w3a.json:Amnx.atat"
+      ],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\NewMassiveEX.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_internal_name": "Apache",
+      "texture_path": "UsUnits.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 88,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\Smoke.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\Clouds8x8Fire.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\DungeonDoodad0.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\LavaLump2.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\Clouds8x8.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\GenericGlow64.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\Shockwave10.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\Shockwave1White.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\Star7b.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\White_64_Foam1.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\Flare.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_internal_name": "Apache",
+      "texture_path": "units\\Human\\GyroCopter\\CopterBladeBlur.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 26,
+      "source_model_internal_name": "Humvee",
+      "texture_path": "humvee.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 25,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 26,
+      "source_model_internal_name": "Humvee",
+      "texture_path": "Textures\\CloudSingleBlend.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 27,
+      "source_model_internal_name": "Konstrukt_MinigunMissile",
+      "texture_path": "Textures\\Yellow_Star_Dim.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 27,
+      "source_model_internal_name": "Konstrukt_MinigunMissile",
+      "texture_path": "Textures\\GenericGlowX.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 28,
+      "source_model_internal_name": "Konstrukt_ShotgunMissile",
+      "texture_path": "Textures\\Yellow_Star_Dim.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 28,
+      "source_model_internal_name": "Konstrukt_ShotgunMissile",
+      "texture_path": "Textures\\GenericGlowX.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 29,
+      "source_model_internal_name": "Konstrukt_SniperMissile01",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 29,
+      "source_model_internal_name": "Konstrukt_SniperMissile01",
+      "texture_path": "Textures\\clouds_anim1_bw.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 29,
+      "source_model_internal_name": "Konstrukt_SniperMissile01",
+      "texture_path": "Textures\\Yellow_Star_Dim.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 30,
+      "source_model_internal_name": "TortureTable",
+      "texture_path": "Textures\\DungeonDoodad0.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 30,
+      "source_model_internal_name": "TortureTable",
+      "texture_path": "Textures\\gutz.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 32,
+      "source_model_internal_name": "Vette",
+      "texture_path": "Vette.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 31,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "unverified_same_basename_candidate",
+      "priority": "medium",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\Vette.mdl"
+      ],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 33,
+      "source_model_internal_name": "Etagere",
+      "texture_path": "etagereenbois.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "unverified_same_basename_candidate",
+      "priority": "medium",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\Etagere.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 34,
+      "source_model_internal_name": "Farm",
+      "texture_path": "Buildings\\Human\\Farm\\House.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 35,
+      "source_model_internal_name": "Blood",
+      "texture_path": "textures\\BloodSplash.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "unverified_same_basename_candidate",
+      "priority": "medium",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\blood.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 36,
+      "source_model_internal_name": "Wall01",
+      "texture_path": "Textures\\HumanTower.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "unverified_same_basename_candidate",
+      "priority": "medium",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\Wall01.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 37,
+      "source_model_internal_name": "Untitled_recover",
+      "texture_path": "desk.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 44,
+      "source_model_internal_name": "Shrapnel Shards Missile",
+      "texture_path": "Textures\\Clouds8x8.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 44,
+      "source_model_internal_name": "Shrapnel Shards Missile",
+      "texture_path": "Textures\\GenericGlow64.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 44,
+      "source_model_internal_name": "Shrapnel Shards Missile",
+      "texture_path": "Textures\\Shockwave10.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 44,
+      "source_model_internal_name": "Shrapnel Shards Missile",
+      "texture_path": "Textures\\Clouds8x8Fire.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 44,
+      "source_model_internal_name": "Shrapnel Shards Missile",
+      "texture_path": "Textures\\Flare.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 53,
+      "source_model_internal_name": "Konstrukt_ShotgunAttachment",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 54,
+      "source_model_internal_name": "Konstrukt_AssaultRifleAttachment",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 65,
+      "source_model_internal_name": "IronFence",
+      "texture_path": "Textures\\Doodads0.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "unverified_same_basename_candidate",
+      "priority": "medium",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [
+        "IronFence.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 66,
+      "source_model_internal_name": "IronFenceCorner",
+      "texture_path": "Textures\\Doodads0.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "unverified_same_basename_candidate",
+      "priority": "medium",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [
+        "IronFenceCorner.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 67,
+      "source_model_internal_name": "Konstrukt_SniperAttachment",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 68,
+      "source_model_internal_name": "LaserRay",
+      "texture_path": "Textures\\GenericGlow64.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "confirmed_source_object_reference",
+      "priority": "high",
+      "exact_object_references": [
+        "war3map.w3a.json:AOsh.amat"
+      ],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 70,
+      "source_model_internal_name": "LoadingScreen",
+      "texture_path": "IAL512x512.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 71,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 72,
+      "source_model_internal_name": "Vulcan",
+      "texture_path": "Units\\Creeps\\HeroTinkerFactory\\TinkerBuilding.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 72,
+      "source_model_internal_name": "Vulcan",
+      "texture_path": "Textures\\Clouds8x8.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 72,
+      "source_model_internal_name": "Vulcan",
+      "texture_path": "Textures\\LavaLump2.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 72,
+      "source_model_internal_name": "Vulcan",
+      "texture_path": "Textures\\Flame4.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 72,
+      "source_model_internal_name": "Vulcan",
+      "texture_path": "Textures\\gyrocopter.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 73,
+      "source_model_internal_name": "WWII Tank1",
+      "texture_path": "Units\\Creeps\\HeroTinker\\HeroTinkerTank.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 73,
+      "source_model_internal_name": "WWII Tank1",
+      "texture_path": "Textures\\Clouds8x8Fire.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 73,
+      "source_model_internal_name": "WWII Tank1",
+      "texture_path": "Textures\\Clouds8x8Fade.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 73,
+      "source_model_internal_name": "WWII Tank1",
+      "texture_path": "Textures\\Flame4.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 73,
+      "source_model_internal_name": "WWII Tank1",
+      "texture_path": "Textures\\Shockwave1.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 73,
+      "source_model_internal_name": "WWII Tank1",
+      "texture_path": "Textures\\Sun.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 75,
+      "source_model_internal_name": "APC4",
+      "texture_path": "apc.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 74,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 75,
+      "source_model_internal_name": "APC4",
+      "texture_path": "ReplaceableTextures\\Weather\\Clouds8x8.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 76,
+      "source_model_internal_name": "Konstrukt_SubmachinegunAttachment",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 77,
+      "source_model_internal_name": "jeep",
+      "texture_path": "jeep.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 83,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "unverified_same_basename_candidate",
+      "priority": "medium",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\Jeep.mdl"
+      ],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 77,
+      "source_model_internal_name": "jeep",
+      "texture_path": "Textures\\Clouds8x8.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "unverified_same_basename_candidate",
+      "priority": "medium",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\Jeep.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 77,
+      "source_model_internal_name": "jeep",
+      "texture_path": "Textures\\Flame4.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "unverified_same_basename_candidate",
+      "priority": "medium",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\Jeep.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 78,
+      "source_model_internal_name": "Police car",
+      "texture_path": "Textures\\policecar.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 81,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "unverified_same_basename_candidate",
+      "priority": "medium",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\Police car.mdl"
+      ],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 78,
+      "source_model_internal_name": "Police car",
+      "texture_path": "Textures\\GenericGlow64.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "unverified_same_basename_candidate",
+      "priority": "medium",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\Police car.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 78,
+      "source_model_internal_name": "Police car",
+      "texture_path": "Abilities\\Weapons\\FlamingArrow\\fire10022.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "unverified_same_basename_candidate",
+      "priority": "medium",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\Police car.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 79,
+      "source_model_internal_name": "Ford Falcon",
+      "texture_path": "Textures\\Ford Falcon.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 80,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "unverified_same_basename_candidate",
+      "priority": "medium",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\Ford Falcon.mdl"
+      ],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 79,
+      "source_model_internal_name": "Ford Falcon",
+      "texture_path": "Abilities\\Weapons\\FlamingArrow\\fire10022.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "unverified_same_basename_candidate",
+      "priority": "medium",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [
+        "war3mapImported\\Ford Falcon.mdl"
+      ],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_internal_name": "Marine",
+      "texture_path": "ZombieMarine2.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 89,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_internal_name": "Marine",
+      "texture_path": "Textures\\GenericGlowX.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_internal_name": "Marine",
+      "texture_path": "Textures\\lensflare1Ax.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_internal_name": "Marine",
+      "texture_path": "ReplaceableTextures\\TeamColor\\TeamColor08.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_internal_name": "Marine",
+      "texture_path": "Textures\\star2.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_internal_name": "Marine",
+      "texture_path": "BloodySkeleton.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 95,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_internal_name": "Marine",
+      "texture_path": "Textures\\Abomination.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_internal_name": "Marine",
+      "texture_path": "Brains.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 96,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_internal_name": "Marine",
+      "texture_path": "Heart.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 40,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_internal_name": "Marine",
+      "texture_path": "BloodySkeleton.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 95,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_internal_name": "Marine",
+      "texture_path": "Textures\\gutz.blp",
+      "texture_status": "not_found_in_source_mpq",
+      "texture_block_index": null,
+      "origin_candidate": "custom_or_ambiguous_external_candidate",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "No exact source-MPQ match; do not replace or assign without additional source evidence."
+    },
+    {
+      "source_model_block_index": 91,
+      "source_model_internal_name": "undeadwarlord",
+      "texture_path": "undeadwarlord.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 92,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 91,
+      "source_model_internal_name": "undeadwarlord",
+      "texture_path": "SkeletonSkinGreen.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 97,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 91,
+      "source_model_internal_name": "undeadwarlord",
+      "texture_path": "SkeletonSkinGreen.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 97,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    },
+    {
+      "source_model_block_index": 91,
+      "source_model_internal_name": "undeadwarlord",
+      "texture_path": "SkeletonSkinGreen.blp",
+      "texture_status": "recovered_exact",
+      "texture_block_index": 97,
+      "origin_candidate": "recovered_from_source_mpq",
+      "object_linkage": "no_direct_object_manifest_match",
+      "priority": "unassigned",
+      "exact_object_references": [],
+      "unverified_candidate_object_paths": [],
+      "evidence_limit": "Classification follows the exact MPQ recovery report."
+    }
+  ]
+}
