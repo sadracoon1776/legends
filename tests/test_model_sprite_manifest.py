@@ -22,7 +22,7 @@ assert len({item["source_block_index"] for item in manifest["models"]}) == len(m
 
 def verify_png(path: Path) -> tuple[int, int]:
     data = path.read_bytes()
-    assert data[:8] == b"\\x89PNG\\r\\n\\x1a\\n", f"Invalid PNG signature: {path}"
+    assert data[:8] == b"\x89PNG\r\n\x1a\n", f"Invalid PNG signature: {path}"
     width, height = struct.unpack(">II", data[16:24])
     assert width == 1280 and height >= 400, f"Unexpected sprite dimensions: {path} {width}x{height}"
     assert data[25] == 6, f"Sprite must preserve RGBA transparency: {path}"
