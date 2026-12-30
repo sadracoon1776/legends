@@ -11,7 +11,8 @@
   "scripts": {
     "build:preview": "node build_preview.mjs",
     "test:viewer": "node smoke_viewer.mjs",
-    "test:game": "node smoke_game.mjs"
+    "test:game": "node smoke_game.mjs",
+    "convert:sprites": "node export_sprite_sheets.mjs"
   },
   "devDependencies": {
     "esbuild": "0.25.5",
