@@ -1,3 +1,4 @@
+# Keep standard Warcraft path detection aligned with the exporter's normalized single-separator prefixes.
 #!/usr/bin/env python3
 """Validate conservative texture dependency triage and its evidence boundaries."""
 import csv
