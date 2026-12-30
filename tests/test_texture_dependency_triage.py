@@ -14,6 +14,8 @@ assert triage["schema"] == "iamlegend.texture-dependency-triage.v1"
 assert len(triage["dependencies"]) == len(audit["dependencies"])
 assert triage["summary"]["texture_references"] == 94
 assert triage["summary"]["unresolved_references"] == 77
+assert triage["summary"]["standard_path_candidates"] == 75
+assert triage["summary"]["custom_or_ambiguous_candidates"] == 2
 
 for source, item in zip(audit["dependencies"], triage["dependencies"]):
     assert item["source_model_block_index"] == source["source_model_block_index"]
@@ -31,6 +33,11 @@ for source, item in zip(audit["dependencies"], triage["dependencies"]):
 
     if source["status"] == "recovered_exact":
         assert item["origin_candidate"] == "recovered_from_source_mpq"
+    elif (source.get("texture_path") or "").replace("/", "\\\\").lower().startswith((
+        "abilities\\\\", "buildings\\\\", "replaceabletextures\\\\", "units\\\\", "textures\\\\"
+    )):
+        assert item["origin_candidate"] == "warcraft_standard_path_candidate"
+        assert item["evidence_limit"].startswith("Path convention is a triage hint only")
     elif item["origin_candidate"] == "warcraft_standard_path_candidate":
         assert item["evidence_limit"].startswith("Path convention is a triage hint only")
     else:
