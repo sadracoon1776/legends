@@ -73,6 +73,12 @@ jobs:
                   if target not in existing:
                       archive.writestr(ZipInfo(target, date_time=(1980, 1, 1, 0, 0, 0)), Path(source).read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
           PY
+      - name: Export exact-path MDX texture dependency audit
+        run: python3 tools/export_texture_dependency_audit.py --report anonymous_asset_recovery.json --out assets/models/texture_dependencies.json
+
+      - name: Verify MDX texture dependency provenance
+        run: python3 tests/test_texture_dependency_audit.py
+
       - name: Render MDX models with explicit missing-texture fallbacks
         run: npm run --prefix tools/model-catalog test:viewer
 
