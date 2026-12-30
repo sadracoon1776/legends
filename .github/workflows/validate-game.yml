@@ -79,6 +79,9 @@ jobs:
       - name: Convert parsed MDX geometry to verified eight-direction PNG sheets
         run: npm run --prefix tools/model-catalog convert:sprites
 
+      - name: Verify generated MDX sprite sheets and source provenance
+        run: python3 tests/test_model_sprite_manifest.py
+
       - name: Check executable inline JavaScript
         shell: bash
         run: |
