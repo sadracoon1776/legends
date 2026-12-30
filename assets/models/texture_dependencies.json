@@ -1,0 +1,1433 @@
+{
+  "schema": "iamlegend.mdx-texture-dependencies.v1",
+  "source_report": "anonymous_asset_recovery.json",
+  "interpretation": {
+    "recovered_exact": "The source MDX path resolved to a source MPQ block and that BLP block was decoded and converted to PNG.",
+    "not_found_in_source_mpq": "The MDX texture path did not resolve in the original map MPQ; this may be a Warcraft III base-game dependency or an unavailable external asset.",
+    "source_mpq_reference_not_exported": "The MDX path resolved to an MPQ block, but no decoded BLP output is recorded for that block.",
+    "name_resolution": "Texture paths are retained only when established by exact MPQ hash lookup. Similar filenames are never treated as a match."
+  },
+  "summary": {
+    "model_records": 35,
+    "texture_references": 94,
+    "exactly_recovered_references": 17,
+    "not_found_in_source_mpq": 77,
+    "source_mpq_references_not_exported": 0,
+    "decoded_blp1_textures": 30,
+    "textures_with_exact_names": 20,
+    "textures_without_recovered_names": 10,
+    "successful_png_previews": 30
+  },
+  "dependencies": [
+    {
+      "source_model_block_index": 18,
+      "source_model_path": null,
+      "source_model_internal_name": "ItemWeaponSniperRilfe",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 19,
+      "source_model_path": "war3mapImported\\PTR-5SniperRifle-Attachment.mdx",
+      "source_model_internal_name": "Konstrukt_SniperAttachment",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 20,
+      "source_model_path": null,
+      "source_model_internal_name": "Adwanced Marine Light",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 21,
+      "source_model_path": "Konstrukt_FlameThrowerAttachment.MDX",
+      "source_model_internal_name": "Konstrukt_FlameThrowerAttachment",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 21,
+      "source_model_path": "Konstrukt_FlameThrowerAttachment.MDX",
+      "source_model_internal_name": "Konstrukt_FlameThrowerAttachment",
+      "texture_path": "Textures\\clouds_anim1_bw.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 22,
+      "source_model_path": "war3mapImported\\Konstrukt_MinigunAttachment.mdx",
+      "source_model_internal_name": "Konstrukt_MinigunAttachment",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_path": "war3mapImported\\NewMassiveEX.mdx",
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\Clouds8x8Fire.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_path": "war3mapImported\\NewMassiveEX.mdx",
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\Clouds8x8.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_path": "war3mapImported\\NewMassiveEX.mdx",
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\GenericGlow64.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_path": "war3mapImported\\NewMassiveEX.mdx",
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\Shockwave10.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_path": "war3mapImported\\NewMassiveEX.mdx",
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\Shockwave1White.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_path": "war3mapImported\\NewMassiveEX.mdx",
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\Star7b.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_path": "war3mapImported\\NewMassiveEX.mdx",
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\White_64_Foam1.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_path": "war3mapImported\\NewMassiveEX.mdx",
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\Flare.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 23,
+      "source_model_path": "war3mapImported\\NewMassiveEX.mdx",
+      "source_model_internal_name": "MassiveExplosion",
+      "texture_path": "Textures\\Flame4.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_path": null,
+      "source_model_internal_name": "Apache",
+      "texture_path": "UsUnits.blp",
+      "texture_block_index": 88,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "UsUnits.blp"
+      ],
+      "png_preview": "block_088.png"
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_path": null,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\Smoke.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_path": null,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\Clouds8x8Fire.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_path": null,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\DungeonDoodad0.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_path": null,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\LavaLump2.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_path": null,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\Clouds8x8.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_path": null,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\GenericGlow64.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_path": null,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\Shockwave10.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_path": null,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\Shockwave1White.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_path": null,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\Star7b.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_path": null,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\White_64_Foam1.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_path": null,
+      "source_model_internal_name": "Apache",
+      "texture_path": "Textures\\Flare.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 24,
+      "source_model_path": null,
+      "source_model_internal_name": "Apache",
+      "texture_path": "units\\Human\\GyroCopter\\CopterBladeBlur.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 26,
+      "source_model_path": null,
+      "source_model_internal_name": "Humvee",
+      "texture_path": "humvee.blp",
+      "texture_block_index": 25,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "humvee.blp"
+      ],
+      "png_preview": "block_025.png"
+    },
+    {
+      "source_model_block_index": 26,
+      "source_model_path": null,
+      "source_model_internal_name": "Humvee",
+      "texture_path": "Textures\\CloudSingleBlend.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 27,
+      "source_model_path": "war3mapImported\\Konstrukt_MinigunMissile.mdx",
+      "source_model_internal_name": "Konstrukt_MinigunMissile",
+      "texture_path": "Textures\\Yellow_Star_Dim.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 27,
+      "source_model_path": "war3mapImported\\Konstrukt_MinigunMissile.mdx",
+      "source_model_internal_name": "Konstrukt_MinigunMissile",
+      "texture_path": "Textures\\GenericGlowX.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 28,
+      "source_model_path": "war3mapImported\\Konstrukt_ShotgunMissile.mdx",
+      "source_model_internal_name": "Konstrukt_ShotgunMissile",
+      "texture_path": "Textures\\Yellow_Star_Dim.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 28,
+      "source_model_path": "war3mapImported\\Konstrukt_ShotgunMissile.mdx",
+      "source_model_internal_name": "Konstrukt_ShotgunMissile",
+      "texture_path": "Textures\\GenericGlowX.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 29,
+      "source_model_path": "war3mapImported\\Konstrukt_SniperMissile01.mdx",
+      "source_model_internal_name": "Konstrukt_SniperMissile01",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 29,
+      "source_model_path": "war3mapImported\\Konstrukt_SniperMissile01.mdx",
+      "source_model_internal_name": "Konstrukt_SniperMissile01",
+      "texture_path": "Textures\\clouds_anim1_bw.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 29,
+      "source_model_path": "war3mapImported\\Konstrukt_SniperMissile01.mdx",
+      "source_model_internal_name": "Konstrukt_SniperMissile01",
+      "texture_path": "Textures\\Yellow_Star_Dim.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 30,
+      "source_model_path": null,
+      "source_model_internal_name": "TortureTable",
+      "texture_path": "Textures\\DungeonDoodad0.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 30,
+      "source_model_path": null,
+      "source_model_internal_name": "TortureTable",
+      "texture_path": "Textures\\gutz.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 32,
+      "source_model_path": "war3mapImported\\Vette.mdx",
+      "source_model_internal_name": "Vette",
+      "texture_path": "Vette.blp",
+      "texture_block_index": 31,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "Vette.blp"
+      ],
+      "png_preview": "block_031.png"
+    },
+    {
+      "source_model_block_index": 33,
+      "source_model_path": "war3mapImported\\Etagere.mdx",
+      "source_model_internal_name": "Etagere",
+      "texture_path": "etagereenbois.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 34,
+      "source_model_path": null,
+      "source_model_internal_name": "Farm",
+      "texture_path": "Buildings\\Human\\Farm\\House.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 35,
+      "source_model_path": "war3mapImported\\Blood.mdx",
+      "source_model_internal_name": "Blood",
+      "texture_path": "textures\\BloodSplash.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 36,
+      "source_model_path": "war3mapImported\\Wall01.mdx",
+      "source_model_internal_name": "Wall01",
+      "texture_path": "Textures\\HumanTower.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 37,
+      "source_model_path": null,
+      "source_model_internal_name": "Untitled_recover",
+      "texture_path": "desk.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 44,
+      "source_model_path": null,
+      "source_model_internal_name": "Shrapnel Shards Missile",
+      "texture_path": "Textures\\Clouds8x8.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 44,
+      "source_model_path": null,
+      "source_model_internal_name": "Shrapnel Shards Missile",
+      "texture_path": "Textures\\GenericGlow64.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 44,
+      "source_model_path": null,
+      "source_model_internal_name": "Shrapnel Shards Missile",
+      "texture_path": "Textures\\Shockwave10.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 44,
+      "source_model_path": null,
+      "source_model_internal_name": "Shrapnel Shards Missile",
+      "texture_path": "Textures\\Clouds8x8Fire.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 44,
+      "source_model_path": null,
+      "source_model_internal_name": "Shrapnel Shards Missile",
+      "texture_path": "Textures\\Flare.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 53,
+      "source_model_path": "war3mapImported\\Konstrukt_ShotgunAttachment.mdx",
+      "source_model_internal_name": "Konstrukt_ShotgunAttachment",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 54,
+      "source_model_path": "war3mapImported\\Konstrukt_AssaultRifleAttachment.mdx",
+      "source_model_internal_name": "Konstrukt_AssaultRifleAttachment",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 65,
+      "source_model_path": "IronFence.mdx",
+      "source_model_internal_name": "IronFence",
+      "texture_path": "Textures\\Doodads0.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 66,
+      "source_model_path": "IronFenceCorner.mdx",
+      "source_model_internal_name": "IronFenceCorner",
+      "texture_path": "Textures\\Doodads0.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 67,
+      "source_model_path": "war3mapImported\\Konstrukt_SniperAttachment.mdx",
+      "source_model_internal_name": "Konstrukt_SniperAttachment",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 68,
+      "source_model_path": "war3mapImported\\LaserRay.mdx",
+      "source_model_internal_name": "LaserRay",
+      "texture_path": "Textures\\GenericGlow64.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 70,
+      "source_model_path": "LoadingScreen.mdx",
+      "source_model_internal_name": "LoadingScreen",
+      "texture_path": "IAL512x512.blp",
+      "texture_block_index": 71,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "IAL512x512.blp"
+      ],
+      "png_preview": "block_071.png"
+    },
+    {
+      "source_model_block_index": 72,
+      "source_model_path": null,
+      "source_model_internal_name": "Vulcan",
+      "texture_path": "Units\\Creeps\\HeroTinkerFactory\\TinkerBuilding.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 72,
+      "source_model_path": null,
+      "source_model_internal_name": "Vulcan",
+      "texture_path": "Textures\\Clouds8x8.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 72,
+      "source_model_path": null,
+      "source_model_internal_name": "Vulcan",
+      "texture_path": "Textures\\LavaLump2.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 72,
+      "source_model_path": null,
+      "source_model_internal_name": "Vulcan",
+      "texture_path": "Textures\\Flame4.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 72,
+      "source_model_path": null,
+      "source_model_internal_name": "Vulcan",
+      "texture_path": "Textures\\gyrocopter.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 73,
+      "source_model_path": null,
+      "source_model_internal_name": "WWII Tank1",
+      "texture_path": "Units\\Creeps\\HeroTinker\\HeroTinkerTank.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 73,
+      "source_model_path": null,
+      "source_model_internal_name": "WWII Tank1",
+      "texture_path": "Textures\\Clouds8x8Fire.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 73,
+      "source_model_path": null,
+      "source_model_internal_name": "WWII Tank1",
+      "texture_path": "Textures\\Clouds8x8Fade.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 73,
+      "source_model_path": null,
+      "source_model_internal_name": "WWII Tank1",
+      "texture_path": "Textures\\Flame4.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 73,
+      "source_model_path": null,
+      "source_model_internal_name": "WWII Tank1",
+      "texture_path": "Textures\\Shockwave1.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 73,
+      "source_model_path": null,
+      "source_model_internal_name": "WWII Tank1",
+      "texture_path": "Textures\\Sun.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 75,
+      "source_model_path": null,
+      "source_model_internal_name": "APC4",
+      "texture_path": "apc.blp",
+      "texture_block_index": 74,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "apc.blp"
+      ],
+      "png_preview": "block_074.png"
+    },
+    {
+      "source_model_block_index": 75,
+      "source_model_path": null,
+      "source_model_internal_name": "APC4",
+      "texture_path": "ReplaceableTextures\\Weather\\Clouds8x8.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 76,
+      "source_model_path": "war3mapImported\\Konstrukt_SubmachinegunAttachment.mdx",
+      "source_model_internal_name": "Konstrukt_SubmachinegunAttachment",
+      "texture_path": "Units\\Critters\\Marine\\SpaceMarine.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 77,
+      "source_model_path": "war3mapImported\\jeep.mdx",
+      "source_model_internal_name": "jeep",
+      "texture_path": "jeep.blp",
+      "texture_block_index": 83,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "jeep.blp"
+      ],
+      "png_preview": "block_083.png"
+    },
+    {
+      "source_model_block_index": 77,
+      "source_model_path": "war3mapImported\\jeep.mdx",
+      "source_model_internal_name": "jeep",
+      "texture_path": "Textures\\Clouds8x8.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 77,
+      "source_model_path": "war3mapImported\\jeep.mdx",
+      "source_model_internal_name": "jeep",
+      "texture_path": "Textures\\Flame4.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 78,
+      "source_model_path": "war3mapImported\\Police car.mdx",
+      "source_model_internal_name": "Police car",
+      "texture_path": "Textures\\policecar.blp",
+      "texture_block_index": 81,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "Textures/policecar.blp"
+      ],
+      "png_preview": "block_081.png"
+    },
+    {
+      "source_model_block_index": 78,
+      "source_model_path": "war3mapImported\\Police car.mdx",
+      "source_model_internal_name": "Police car",
+      "texture_path": "Textures\\GenericGlow64.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 78,
+      "source_model_path": "war3mapImported\\Police car.mdx",
+      "source_model_internal_name": "Police car",
+      "texture_path": "Abilities\\Weapons\\FlamingArrow\\fire10022.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 79,
+      "source_model_path": "war3mapImported\\Ford Falcon.mdx",
+      "source_model_internal_name": "Ford Falcon",
+      "texture_path": "Textures\\Ford Falcon.blp",
+      "texture_block_index": 80,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "Textures/Ford Falcon.blp"
+      ],
+      "png_preview": "block_080.png"
+    },
+    {
+      "source_model_block_index": 79,
+      "source_model_path": "war3mapImported\\Ford Falcon.mdx",
+      "source_model_internal_name": "Ford Falcon",
+      "texture_path": "Abilities\\Weapons\\FlamingArrow\\fire10022.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_path": null,
+      "source_model_internal_name": "Marine",
+      "texture_path": "ZombieMarine2.blp",
+      "texture_block_index": 89,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "ZombieMarine2.blp"
+      ],
+      "png_preview": "block_089.png"
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_path": null,
+      "source_model_internal_name": "Marine",
+      "texture_path": "Textures\\GenericGlowX.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_path": null,
+      "source_model_internal_name": "Marine",
+      "texture_path": "Textures\\lensflare1Ax.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_path": null,
+      "source_model_internal_name": "Marine",
+      "texture_path": "ReplaceableTextures\\TeamColor\\TeamColor08.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_path": null,
+      "source_model_internal_name": "Marine",
+      "texture_path": "Textures\\star2.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_path": null,
+      "source_model_internal_name": "Marine",
+      "texture_path": "BloodySkeleton.blp",
+      "texture_block_index": 95,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "BloodySkeleton.blp"
+      ],
+      "png_preview": "block_095.png"
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_path": null,
+      "source_model_internal_name": "Marine",
+      "texture_path": "Textures\\Abomination.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_path": null,
+      "source_model_internal_name": "Marine",
+      "texture_path": "Brains.blp",
+      "texture_block_index": 96,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "Brains.blp"
+      ],
+      "png_preview": "block_096.png"
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_path": null,
+      "source_model_internal_name": "Marine",
+      "texture_path": "Heart.blp",
+      "texture_block_index": 40,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "Heart.blp"
+      ],
+      "png_preview": "block_040.png"
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_path": null,
+      "source_model_internal_name": "Marine",
+      "texture_path": "BloodySkeleton.blp",
+      "texture_block_index": 95,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "BloodySkeleton.blp"
+      ],
+      "png_preview": "block_095.png"
+    },
+    {
+      "source_model_block_index": 90,
+      "source_model_path": null,
+      "source_model_internal_name": "Marine",
+      "texture_path": "Textures\\gutz.blp",
+      "texture_block_index": null,
+      "status": "not_found_in_source_mpq",
+      "name_resolution": null,
+      "recovered_texture_paths": [],
+      "png_preview": null
+    },
+    {
+      "source_model_block_index": 91,
+      "source_model_path": null,
+      "source_model_internal_name": "undeadwarlord",
+      "texture_path": "undeadwarlord.blp",
+      "texture_block_index": 92,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "undeadwarlord.blp"
+      ],
+      "png_preview": "block_092.png"
+    },
+    {
+      "source_model_block_index": 91,
+      "source_model_path": null,
+      "source_model_internal_name": "undeadwarlord",
+      "texture_path": "SkeletonSkinGreen.blp",
+      "texture_block_index": 97,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "SkeletonSkinGreen.blp"
+      ],
+      "png_preview": "block_097.png"
+    },
+    {
+      "source_model_block_index": 91,
+      "source_model_path": null,
+      "source_model_internal_name": "undeadwarlord",
+      "texture_path": "SkeletonSkinGreen.blp",
+      "texture_block_index": 97,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "SkeletonSkinGreen.blp"
+      ],
+      "png_preview": "block_097.png"
+    },
+    {
+      "source_model_block_index": 91,
+      "source_model_path": null,
+      "source_model_internal_name": "undeadwarlord",
+      "texture_path": "SkeletonSkinGreen.blp",
+      "texture_block_index": 97,
+      "status": "recovered_exact",
+      "name_resolution": "exact_mpq_hash_lookup",
+      "recovered_texture_paths": [
+        "SkeletonSkinGreen.blp"
+      ],
+      "png_preview": "block_097.png"
+    }
+  ],
+  "texture_inventory": [
+    {
+      "block_index": 25,
+      "resolved_texture_paths": [
+        "humvee.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_025.png"
+      }
+    },
+    {
+      "block_index": 31,
+      "resolved_texture_paths": [
+        "Vette.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_031.png"
+      }
+    },
+    {
+      "block_index": 38,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_038.png"
+      }
+    },
+    {
+      "block_index": 39,
+      "resolved_texture_paths": [
+        "ReplaceableTextures\\CommandButtons\\BTNmarine.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_039.png"
+      }
+    },
+    {
+      "block_index": 40,
+      "resolved_texture_paths": [
+        "Heart.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 128,
+        "height": 128,
+        "png": "block_040.png"
+      }
+    },
+    {
+      "block_index": 41,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 512,
+        "height": 256,
+        "png": "block_041.png"
+      }
+    },
+    {
+      "block_index": 42,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_042.png"
+      }
+    },
+    {
+      "block_index": 43,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_043.png"
+      }
+    },
+    {
+      "block_index": 45,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_045.png"
+      }
+    },
+    {
+      "block_index": 71,
+      "resolved_texture_paths": [
+        "IAL512x512.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 512,
+        "height": 512,
+        "png": "block_071.png"
+      }
+    },
+    {
+      "block_index": 74,
+      "resolved_texture_paths": [
+        "apc.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_074.png"
+      }
+    },
+    {
+      "block_index": 80,
+      "resolved_texture_paths": [
+        "Textures\\Ford Falcon.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_080.png"
+      }
+    },
+    {
+      "block_index": 81,
+      "resolved_texture_paths": [
+        "Textures\\policecar.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_081.png"
+      }
+    },
+    {
+      "block_index": 82,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_082.png"
+      }
+    },
+    {
+      "block_index": 83,
+      "resolved_texture_paths": [
+        "jeep.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_083.png"
+      }
+    },
+    {
+      "block_index": 88,
+      "resolved_texture_paths": [
+        "UsUnits.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 32,
+        "png": "block_088.png"
+      }
+    },
+    {
+      "block_index": 89,
+      "resolved_texture_paths": [
+        "ZombieMarine2.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_089.png"
+      }
+    },
+    {
+      "block_index": 92,
+      "resolved_texture_paths": [
+        "undeadwarlord.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 256,
+        "height": 256,
+        "png": "block_092.png"
+      }
+    },
+    {
+      "block_index": 93,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_093.png"
+      }
+    },
+    {
+      "block_index": 94,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_094.png"
+      }
+    },
+    {
+      "block_index": 95,
+      "resolved_texture_paths": [
+        "BloodySkeleton.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_095.png"
+      }
+    },
+    {
+      "block_index": 96,
+      "resolved_texture_paths": [
+        "Brains.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_096.png"
+      }
+    },
+    {
+      "block_index": 97,
+      "resolved_texture_paths": [
+        "SkeletonSkinGreen.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_097.png"
+      }
+    },
+    {
+      "block_index": 100,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_100.png"
+      }
+    },
+    {
+      "block_index": 101,
+      "resolved_texture_paths": [
+        "war3mapImported\\BTNM4A1.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_101.png"
+      }
+    },
+    {
+      "block_index": 102,
+      "resolved_texture_paths": [
+        "war3mapImported\\BTNMinigun.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_102.png"
+      }
+    },
+    {
+      "block_index": 103,
+      "resolved_texture_paths": [
+        "war3mapImported\\BTNPump-Action Shotgun.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_103.png"
+      }
+    },
+    {
+      "block_index": 104,
+      "resolved_texture_paths": [
+        "war3mapImported\\BTNRifle Ammo.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_104.png"
+      }
+    },
+    {
+      "block_index": 105,
+      "resolved_texture_paths": [
+        "war3mapImported\\BTNSniper Rifle.blp"
+      ],
+      "name_resolution": "exact_hash_lookup",
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_105.png"
+      }
+    },
+    {
+      "block_index": 106,
+      "resolved_texture_paths": [],
+      "name_resolution": null,
+      "png_conversion": {
+        "width": 64,
+        "height": 64,
+        "png": "block_106.png"
+      }
+    }
+  ]
+}
