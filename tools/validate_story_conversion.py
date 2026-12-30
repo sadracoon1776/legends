@@ -775,5 +775,5 @@ assert "TRIGSTR_801 · ROBERT NEVILLE IS A HERO" in game
 assert "TRIGSTR_802 · AND THIS IS HIS LEGEND" in game
 assert "TRIGSTR_803 · STORY MODE COMPLETE" in game
 assert "sourceStoryMission10ChooseEnding(k==='y'?'yes':'no')" in game
-assert "heroReturnRegion:'gg_rct_Region_055'" in game
+assert "storyMission10Followup.heroReturnRegion='gg_rct_Region_055'" in game
 print("Validated Mission 10 final hero-entry success, 30,000+boost XP award, closing text sequence, and Player(0) Yes/No ending branches.")
