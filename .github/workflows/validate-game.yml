@@ -79,6 +79,27 @@ jobs:
       - name: Verify MDX texture dependency provenance
         run: python3 tests/test_texture_dependency_audit.py
 
+      - name: Export texture dependency triage
+        run: |
+          python3 tools/triage_texture_dependencies.py --audit assets/models/texture_dependencies.json --crosswalk recovered_model_usage_crosswalk.csv --out assets/models/texture_dependency_triage.json
+          python3 tests/test_texture_dependency_triage.py
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+          bundle = Path("I_Am_Legend_Anonymous_Asset_Recovery.zip")
+          additions = [
+              ("tools/triage_texture_dependencies.py", "tools/triage_texture_dependencies.py"),
+              ("tests/test_texture_dependency_triage.py", "tests/test_texture_dependency_triage.py"),
+              ("assets/models/texture_dependency_triage.json", "recovered/texture_dependency_triage.json"),
+          ]
+          with ZipFile(bundle, "a", compression=ZIP_DEFLATED) as archive:
+              existing = set(archive.namelist())
+              for source, target in additions:
+                  if target not in existing:
+                      archive.writestr(ZipInfo(target, date_time=(1980, 1, 1, 0, 0, 0)), Path(source).read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
+          PY
+
       - name: Publish recovered BLP preview images with provenance
         run: python3 tools/export_blp_previews.py --bundle I_Am_Legend_Anonymous_Asset_Recovery.zip --report anonymous_asset_recovery.json --out assets/textures/recovered --manifest assets/textures/manifest.json
 
