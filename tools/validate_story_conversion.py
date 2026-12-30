@@ -124,7 +124,7 @@ assert "storySchoolPinged=true" in game
 assert "if(gate)gate.open=true" in game
 assert "robert.invulnerable=true" in game
 assert "storyStage=5" in game
-assert "if(gameMode==='story'){const l=loot.find(o=>!o.taken&&o.sourceRawcode==='I00K'&&dist(player,o)<46)" in game
+assert "const l=loot.find(o=>!o.taken&&o.sourceRawcode==='I00K'&&dist(player,o)<46);if(l&&storyMission8BuildEnabled)" in game
 print("Validated Story mode against 16 source triggers, 3 mission rectangles, Robert/Sam placements, shared move order, 200 XP, Mission 3 dawn timing, difficulty XP, gates, and School_2 objective.")
 
 assert "if(gameMode==='story'){gates=sourceCreateGateInstances()}" in game
