@@ -1,6 +1,6 @@
 # Complete repository file integration matrix
 
-Audited against the complete `main` tree: 71 tracked files across 11 directories (82 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
+Audited against the complete `main` tree before this audit document was added: 84 tracked files across 13 directories (97 tree entries including directories). The active target is the standalone HTML5 I Am Legend game. Warcraft III files are source evidence only.
 
 ## Runtime and canonical launch files
 
@@ -18,7 +18,7 @@ The two HTML files intentionally have identical content but distinct deployment 
 | `I_Am_Legend_Source_Archive.html` | 162-record offline historical archive | Accessible from the game; source evidence is not executed | Keep as immutable historical reference |
 | `I_Am_Legend_Source_Workbench.zip` | Extracted source, parser/build tools, tests, original WPM and object data | Development source for pending conversion; includes the 1024×1024 pathing grid | Keep as canonical rebuild workbench |
 | `I_Am_Legend_Anonymous_Asset_Recovery.zip` | All 89 decoded anonymous MPQ blocks, 22 hash-confirmed MDX model paths, 20 hash-confirmed BLP texture paths, 30 PNG previews, 20 WAVE files, codec source, and recovery tools | Recovered source assets are preserved but not yet integrated into browser rendering or sound events | Keep as canonical recovered-asset bundle |
-| `anonymous_asset_recovery.json` | Block-level recovery report and source-map SHA-256 | All 89 anonymous blocks decoded; exact model/texture path evidence and 20 WAVE metadata records retained | Keep as machine-readable recovery ledger |
+| `anonymous_asset_recovery.json` | Block-level recovery report and source-map SHA-256 | All 89 anonymous blocks decoded; 22 model paths and 20 texture paths hash-resolved; 30 BLP-to-PNG previews and 20 WAVE metadata records retained | Keep as machine-readable recovery ledger |
 
 The workbench contains the original `war3map.wpm`, the parsed `source_data/pathing.json`, object-table extracts, parsers and tests. The separate anonymous asset bundle preserves all 89 anonymous blocks, 20 WAVE files, converted BLP previews, parsed model catalog, candidate crosswalk, and their provenance. `tools/inspect_wpm.py` now validates the WPM header, opaque extension, grid size, and raw flag histogram in CI. The row/axis coordinate model is not yet verified against live map behavior, so its data must not be treated as collision truth yet.
 
@@ -67,8 +67,8 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 | `source_object_manifest.json` | Custom object definitions | Runtime embeds a compact item catalog (rawcode, base-item ID, and recovered descriptions) for in-game inspection; unresolved object definitions remain | Keep; canonical source for item metadata |
 | `map_info.json` | Original map metadata | Used for source map identity and configuration | Keep |
 
-| `pathing_source_index.png` | Pathing visualization | Reference only; pathing/collision not yet ported | Keep |
-| `world_grid_alignment.json` | Terrain/pathing/placement coordinate alignment | Standard MP3W flag bits documented and raw histogram CI-verified; top-down Y orientation corroborated by 11 player-start/minimap-marker pairs; 0x02 no-walk mask embedded in game, pending interactive play-test | Keep |
+| `pathing_source_index.png` | Pathing visualization | Reference image; no runtime dependency | Keep |
+| `world_grid_alignment.json` | Terrain/pathing/placement coordinate alignment | Standard MP3W flag bits and raw histogram CI-verified; top-down Y orientation corroborated by 11 player-start/minimap-marker pairs; 0x02 no-walk mask embedded and used by shared movement collision; interactive play-test pending | Keep |
 | `world_grid_alignment_preview.png` | Alignment diagnostic image | Reference only | Keep |
 | `doodad_placement_index.png` | Placement diagnostic image | Reference only | Keep |
 | `terrain_source_index.png` | Terrain diagnostic image | Reference only | Keep |
@@ -88,8 +88,8 @@ The workbench contains the original `war3map.wpm`, the parsed `source_data/pathi
 |---|---|---|---|
 | `mpq_inventory.csv` | Extracted MPQ inventory | Source provenance and unresolved asset tracking | Keep |
 | `mpq_unmatched_blocks.csv` | Original unmatched MPQ inventory | Historical inventory before anonymous-block decompression and hash-based path recovery | Keep as prior audit evidence |
-| `anonymous_asset_recovery.json` | Current anonymous-block recovery report | Records 77 decoded / 12 unresolved blocks and exact model/texture name evidence | Keep; current recovery ledger |
-| `I_Am_Legend_Anonymous_Asset_Recovery.zip` | Raw recovered anonymous assets, named model/texture aliases, PNG previews, scripts, and manifest | Assets are extracted and converted but not yet integrated into the game runtime | Keep as canonical recovery bundle |
+| `anonymous_asset_recovery.json` | Current anonymous-block recovery report | Records 89/89 decoded anonymous blocks, including 35 MDX, 30 BLP1, 20 WAVE, one [Misc] and three opaque payloads; 22 model and 20 texture paths hash-resolved | Keep; current recovery ledger |
+| `I_Am_Legend_Anonymous_Asset_Recovery.zip` | Raw recovered anonymous assets, named model/texture aliases, PNG previews, scripts, and manifest | All anonymous blocks decoded; BLP textures converted to PNG; MDX models catalogued and inspectable offline; audio preserved with metadata; most model, texture and audio assets are not yet wired to gameplay | Keep as canonical recovery bundle |
 | `BTNRifle Ammo.png` | Recovered original I00C Ammo Box item icon | Loaded by the browser runtime and rendered as the source-item badge above each recovered Ammo Box pickup | Keep; active runtime dependency |
 
 ## Documentation and validation
@@ -141,3 +141,8 @@ No other current file is safe to delete merely because some of its contents have
 6. Convert buffs, upgrades, and progression only after source behavior is corroborated.
 
 A source record is considered removable only after its information has been merged into the runtime or a canonical machine-readable archive, its consumers/tests have been updated, and a validation pass proves the deletion does not remove an active dependency.
+
+
+## Current completeness audit
+
+See [`CONVERSION_COMPLETENESS.md`](./CONVERSION_COMPLETENESS.md) for the authoritative source-family ledger separating decoded/parsed data, browser-compatible conversion, runtime integration, and remaining work. Extraction counts are not treated as completion of gameplay or asset integration.
