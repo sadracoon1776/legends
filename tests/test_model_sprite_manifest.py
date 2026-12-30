@@ -50,9 +50,9 @@ for item in manifest["excluded"]:
 
 # Exact source-object references remain distinct from candidate-only basename matches.
 for row in crosswalk_rows:
-    if row["exact_object_reference_count"]:
+    if row["exact_object_reference_count"] != "0":
         assert row["usage_evidence"] == "exact_source_object_manifest_reference"
-    elif row["candidate_match_count"]:
+    elif row["candidate_match_count"] != "0":
         assert row["usage_evidence"] == "unverified_same_basename_candidate"
     else:
         assert row["usage_evidence"] == "no_direct_object_manifest_path_match"
