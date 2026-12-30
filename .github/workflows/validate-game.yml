@@ -76,17 +76,6 @@ jobs:
       - name: Render MDX models with explicit missing-texture fallbacks
         run: npm run --prefix tools/model-catalog test:viewer
 
-      - name: Smoke-test standalone game modes in Chromium
-        run: npm run --prefix tools/model-catalog test:game
-      - name: Verify clean MDX geometry names and structural classification
-        run: python3 tests/test_anonymous_asset_recovery.py
-
-      - name: Verify recovered asset bundle reproducibility
-        run: python3 tests/test_reproducible_asset_bundle.py
-      - name: Generate verified source pathing payload
-        run: python3 tools/build_pathing_payload.py
-      - name: Verify active entry points are identical
-        run: cmp --silent index.html I_Am_Legend.html
       - name: Check executable inline JavaScript
         shell: bash
         run: |
@@ -102,6 +91,17 @@ jobs:
               path.write_text(body, encoding="utf-8")
               subprocess.run(["node", "--check", str(path)], check=True)
           PY
+      - name: Smoke-test standalone game modes in Chromium
+        run: npm run --prefix tools/model-catalog test:game
+      - name: Verify clean MDX geometry names and structural classification
+        run: python3 tests/test_anonymous_asset_recovery.py
+
+      - name: Verify recovered asset bundle reproducibility
+        run: python3 tests/test_reproducible_asset_bundle.py
+      - name: Generate verified source pathing payload
+        run: python3 tools/build_pathing_payload.py
+      - name: Verify active entry points are identical
+        run: cmp --silent index.html I_Am_Legend.html
       - name: Verify embedded source integration
         run: |
           python3 - <<'PY'
