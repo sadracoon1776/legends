@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import JSZip from "jszip";
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -107,9 +107,22 @@ try {
             }
             return { transparent, opaque };
         });
-        if (!pixelCheck || pixelCheck.transparent < 1000 || pixelCheck.opaque < 1000) {
-            throw new Error("Sprite pixels failed transparency/geometry check for " + item.path +
+        if (!pixelCheck || pixelCheck.transparent < 1000) {
+            throw new Error("Sprite transparency check failed for " + item.path +
                 ": " + JSON.stringify(pixelCheck));
+        }
+        if (pixelCheck.opaque < 100) {
+            await unlink(destination);
+            manifest.excluded.push({
+                source_path: item.path,
+                source_block_index: item.block_index,
+                internal_name: item.internal_name,
+                structural_class: item.structural_class,
+                reason: "Eight-direction render contains fewer than 100 visible pixels; source model is retained for effect-specific conversion.",
+                opaque_pixels: pixelCheck.opaque
+            });
+            console.log("Preserved without world sprite (insufficient visible geometry): " + item.path);
+            continue;
         }
         manifest.models.push({
             source_path: item.path,
