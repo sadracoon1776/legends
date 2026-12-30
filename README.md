@@ -20,6 +20,7 @@ The two active HTML files are byte-identical and self-contained. The active buil
 - [Source integration index](./docs/SOURCE_INTEGRATION_INDEX.md) — integrated systems, remaining evidence, and conversion priorities.
 - [Consolidated source audit summary](./source_audit_summary.json) — combined pathing, object-resolution, shadow-payload, and auxiliary object-table summaries.
 - [Complete file integration matrix](./docs/FILE_INTEGRATION_MATRIX.md) — audit of every tracked file, its role, game-integration state, and retention decision.
+- [Conversion completeness audit](./docs/CONVERSION_COMPLETENESS.md) — separates decoded, browser-converted, integrated, and still-unresolved source data.
 - [Conversion status](./SOURCE_STATUS.md) and [verification record](./docs/VERIFICATION.md).
 - [Build progress](./docs/BUILD_PROGRESS.md) — current conversion estimate and the 8 remaining workstreams.
 
@@ -36,7 +37,7 @@ Generated HTML report duplicates and superseded ZIP snapshots were removed durin
 - All 217 fixed source item placements are restored. The 49 weapon pickups equip browser weapons, 12 Ammo Drop items deploy nine Ammo Boxes each, and six source I006 Stimpack pickups apply the source-documented 15-second movement-speed boost (the 1.35× multiplier is a provisional browser value). The remaining 97 non-ammo placements remain inspectable; their recovered object names, base-item IDs, and original descriptions are surfaced in-game without inventing unverified effects.
 - House/Lab/Rooms portals with source stair counters and night House infected behavior.
 - Source-derived gate destructibles, infected data, and +1 score for each qualifying infected death, displayed as Zombies Killed.
-- In-game Quest Journal containing 16 recovered Story trigger records. This is a source index, not a complete Story simulation.
+- Story mode uses the 16-trigger source catalog; mission sequences through Mission 10 and the ending are partially implemented, with documented browser adaptations and unresolved source behaviors. This is not full campaign parity.
 - Three source-backed, hero-only Story progression barriers with original entry regions and teleport destinations. Mission 3 releases the first barrier; Mission 7 and Mission 8 release logic is still pending.
 
 ## Remaining conversion work
