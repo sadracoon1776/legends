@@ -27,10 +27,17 @@ This audit deliberately reports the three states separately:
 | `war3map.shd` | Raw shadow payload audited and retained in `source_audit_summary.json` | Not rendered as source-accurate shadows | Decode semantics and browser shadow rendering |
 | Anonymous MPQ blocks | 89/89 decoded: 35 MDX, 30 BLP1, 20 RIFF/WAVE, one `[Misc]` payload and three opaque payloads | Recovery report and bundle preserve every decoded block | Opaque payload semantics and original filenames for unresolved blocks |
 | BLP1 textures | All 30 converted to PNG previews; 20 source texture paths are hash-confirmed | Only selected icon art is used in the game | Map textures to source models/objects and integrate relevant textures into rendering |
-| MDX models | 35 model payloads recovered; offline catalog parses 22 named models; 22 model paths have hash-confirmed names | Offline viewer can inspect and export sprite sheets; no general model-to-world renderer is integrated | Parse/catalog remaining model payloads where possible; resolve object mapping; convert required geometry/animations/materials to browser assets and wire to placements |
+| MDX models | 35 model payloads recovered; offline catalog parses 22 named models; 22 model paths have hash-confirmed names; 19 world-geometry models have reproducible eight-direction transparent PNG sprite sheets with source/output hashes in `assets/models/manifest.json`; three UI/effect models are explicitly excluded and preserved | Sprite sheets are validated and committed, but remain inspection/conversion outputs rather than a general model-to-world renderer; many source texture references are unavailable in the recovered bundle and use explicit fallback materials, so previews are not texture-faithful | Recover/map missing texture dependencies; implement effect-specific conversion for excluded models; resolve exact object mapping; wire only verified assets into placements and animations |
 | WAVE audio | All 20 files extracted and format/rate/duration metadata recorded | No source sound-event mapping is integrated | Identify source trigger/audio references and wire verified clips to browser events |
 | `war3mapPreview.tga` and diagnostic imagery | Source image and generated map/pathing/placement previews are preserved | Reference only | No runtime conversion required unless the chosen browser presentation needs them |
 | Historical archive / workbench ZIP | Preserved as canonical source evidence and rebuild tools | Not executed by the game | Intentionally retained; these are source/development artifacts, not browser assets |
+
+## MDX sprite conversion status
+
+- CI run `52825744543` completed successfully and generated 19 eight-direction PNG sprite sheets. The manifest records source block, MDX SHA-256, model structure, sprite SHA-256, dimensions, alpha/visible-pixel counts, and texture-load diagnostics for each export.
+- Three excluded models remain preserved in the source catalog: `LoadingScreen` is a UI backdrop with an unresolved texture; `LaserRay` is non-geometric; `MassiveExplosion` is a particle effect. They require separate conversion paths rather than being forced into static world sprites.
+- The generated sheets are geometry previews, not proof of full visual fidelity. Multiple models have missing source BLP dependencies and therefore use the viewer's explicit fallback texture/material. Missing textures must be recovered or intentionally approximated before claiming texture-accurate rendering.
+- `tests/test_model_sprite_manifest.py` verifies each sheet's PNG format, source model identity/hash, sprite hash, and separation of exact object references from candidate-only basename matches.
 
 ## Current crosswalk and unresolved counts
 
