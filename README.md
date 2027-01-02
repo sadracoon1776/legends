@@ -15,7 +15,11 @@ The two active HTML files are byte-identical and self-contained. The active buil
 
 ## New defense and supplies checkpoint
 
-[4.3c defense checkpoint](./checkpoints/4.3c-defense/README.md) — exact parent-bound reconstruction with six finite-charge supplies, buildable barricades and turrets, navigation collision, enemy damage and destruction, mine activation, and new HUD controls. All 45 controlled regression checks pass, including the prior mission suite and all five mode startups. Source parameters and browser approximations are separately recorded. Actual Chromium validation and standalone publication are gated by the dedicated defense workflow.
+[4.3c defense checkpoint](./checkpoints/4.3c-defense/README.md) — exact parent-bound reconstruction with six finite-charge supplies, buildable barricades and turrets, navigation collision, enemy damage and destruction, mine activation, and new HUD controls. All 45 controlled regression checks pass, including the prior mission suite and all five mode startups. Source parameters and browser approximations are separately recorded. Chromium validation passed; [I_Am_Legend_Defense.html](./I_Am_Legend_Defense.html) is published on main.
+
+## UV defenses and night vision checkpoint
+
+[4.3c utility checkpoint](./checkpoints/4.3c-utility/README.md) — source UV-light construction and combat, improved targeting-ray selection, and an explicitly provisional night-vision scope placement and numeric bonus. 47 controlled engine checks pass; the custom-item runtime ledger records remaining unresolved inherited mechanics and multiplayer revival. Rebuild with `python3 checkpoints/4.3c-utility/rebuild.py`; separate Chromium validation gates publication.
 
 ## Preserved source material
 

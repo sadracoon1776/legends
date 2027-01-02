@@ -1,0 +1,182 @@
+{
+  "scope": "22 recovered custom item records; original override records remain in the full object table and archive. This is a runtime audit, not a claim of complete source parity.",
+  "source": "archived source_data/object_data/war3map.w3t.json; archived trigger_strings.json and conversion/raw/block_003.bin",
+  "items": [
+    {
+      "rawcode": "I000",
+      "base": "pghe",
+      "name": "Flamethrower",
+      "ability": "A00C",
+      "explicit_charges": 50,
+      "runtime_status": "weapon equip, source attack/clip stats with browser combat adaptations"
+    },
+    {
+      "rawcode": "I001",
+      "base": "pghe",
+      "name": "TRIGSTR_017",
+      "ability": "A00C",
+      "explicit_charges": 10,
+      "runtime_status": "weapon equip, source attack/clip stats with browser combat adaptations"
+    },
+    {
+      "rawcode": "I002",
+      "base": "pghe",
+      "name": "Shotgun",
+      "ability": "A00C",
+      "explicit_charges": 5,
+      "runtime_status": "weapon equip, source attack/clip stats with browser combat adaptations"
+    },
+    {
+      "rawcode": "I003",
+      "base": "pghe",
+      "name": "Rifle",
+      "ability": "A00C",
+      "explicit_charges": 50,
+      "runtime_status": "weapon equip, source attack/clip stats with browser combat adaptations"
+    },
+    {
+      "rawcode": "I004",
+      "base": "gobm",
+      "name": "Land Mine",
+      "ability": null,
+      "explicit_charges": null,
+      "runtime_status": "functional mine, inherited charges/arming/range/damage repaired in browser"
+    },
+    {
+      "rawcode": "I005",
+      "base": "tels",
+      "name": "Night Vision Scope",
+      "ability": null,
+      "explicit_charges": null,
+      "runtime_status": "passive scope; free-roam pickup and exact numerical sight bonus are browser repairs"
+    },
+    {
+      "rawcode": "I006",
+      "base": "hbth",
+      "name": "Stimpack",
+      "ability": "AIxk",
+      "explicit_charges": 2,
+      "runtime_status": "two source charges, 15s source duration, browser speed factor"
+    },
+    {
+      "rawcode": "I007",
+      "base": "hslv",
+      "name": "Medkit",
+      "ability": null,
+      "explicit_charges": null,
+      "runtime_status": "immediate medkit +30 hp: inherited heal and charge values not recovered; browser fallback"
+    },
+    {
+      "rawcode": "I008",
+      "base": "tfar",
+      "name": "Spiked Barriacades",
+      "ability": "A003",
+      "explicit_charges": 5,
+      "runtime_status": "five source charges, 350 HP, 12s build; spike attack fallback, collision/damage live"
+    },
+    {
+      "rawcode": "I009",
+      "base": "rat9",
+      "name": "Grenade",
+      "ability": "AHfs",
+      "explicit_charges": 3,
+      "runtime_status": "three source charges; browser grenade area effect, inherited effect unavailable"
+    },
+    {
+      "rawcode": "I00A",
+      "base": "ratc",
+      "name": "Parasite Sludge",
+      "ability": "",
+      "explicit_charges": null,
+      "runtime_status": "source mission 9 sludge sample and return objective"
+    },
+    {
+      "rawcode": "I00B",
+      "base": "pghe",
+      "name": "Minigun",
+      "ability": "A00C",
+      "explicit_charges": 300,
+      "runtime_status": "weapon equip, source attack/clip stats with browser combat adaptations"
+    },
+    {
+      "rawcode": "I00C",
+      "base": "pghe",
+      "name": "Ammo Box",
+      "ability": "A00C",
+      "explicit_charges": 50,
+      "runtime_status": "50 source reserve per ammo box, pickup and drop conservation"
+    },
+    {
+      "rawcode": "I00D",
+      "base": "ratc",
+      "name": "Zombie DNA Sample",
+      "ability": "",
+      "explicit_charges": null,
+      "runtime_status": "source mission 9 DNA sample and return objective"
+    },
+    {
+      "rawcode": "I00E",
+      "base": "pghe",
+      "name": "Ammo Drop",
+      "ability": "A00C",
+      "explicit_charges": null,
+      "runtime_status": "source 9-box use trigger implemented; inherited item charge/cooldown not recovered"
+    },
+    {
+      "rawcode": "I00F",
+      "base": "pghe",
+      "name": "Laser Gun",
+      "ability": "A00C",
+      "explicit_charges": 150,
+      "runtime_status": "weapon equip, source attack/clip stats with browser combat adaptations"
+    },
+    {
+      "rawcode": "I00G",
+      "base": "pghe",
+      "name": "Revive Kit",
+      "ability": "A00G",
+      "explicit_charges": null,
+      "runtime_status": "unimplemented revive use: requires N000 fallen hero and multiplayer hero-state bridge; source item preserved, inspect only"
+    },
+    {
+      "rawcode": "I00H",
+      "base": "tfar",
+      "name": "Barriacades",
+      "ability": "A00J",
+      "explicit_charges": 5,
+      "runtime_status": "five source charges, 350 HP and 7s build, collision and destruction live"
+    },
+    {
+      "rawcode": "I00I",
+      "base": "tfar",
+      "name": "Turret",
+      "ability": "A00K",
+      "explicit_charges": null,
+      "runtime_status": "source turret stats and attack; inherited charge and rapid cooldown adapted; rank-gated drop pending"
+    },
+    {
+      "rawcode": "I00J",
+      "base": "pghe",
+      "name": "SMG",
+      "ability": "A00C",
+      "explicit_charges": 25,
+      "runtime_status": "weapon equip, source attack/clip stats with browser combat adaptations"
+    },
+    {
+      "rawcode": "I00K",
+      "base": "tfar",
+      "name": "Ultra-Voilet Light",
+      "ability": "A00Y",
+      "explicit_charges": null,
+      "runtime_status": "source 400 HP, 7s build and UV attack trigger; mission 8 sites and live damage"
+    },
+    {
+      "rawcode": "I00L",
+      "base": "fgun",
+      "name": null,
+      "ability": null,
+      "explicit_charges": null,
+      "runtime_status": "unresolved inherited fgun item: unnamed custom record, 4 periodic placements preserved; inspect only"
+    }
+  ]
+}

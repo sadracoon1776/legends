@@ -1,0 +1,26 @@
+{
+  "uv": {
+    "label": "Ultra-Violet Light",
+    "rawcode": "h00J",
+    "ability": "A00Y",
+    "charges": 1,
+    "chargeSource": "one placement per story item, inherited base charge not recovered",
+    "hp": 400,
+    "buildTime": 7,
+    "solid": true,
+    "half": 32,
+    "pathing": "PathTextures\\2x2Default.tga",
+    "range": 400,
+    "cooldown": 1.0,
+    "splashRange": 350.0,
+    "minDamage": 200.0,
+    "maxDamage": 250.0,
+    "sourceTrigger": "Trig_light_Actions"
+  },
+  "scope": {
+    "rawcode": "I005",
+    "base": "tels",
+    "sourceDescription": "TRIGSTR_670",
+    "status": "source passive carried night vision; browser 1.5x night gradient reach and optional free-roam-only pickup; no original placement or exact inherited numeric bonus recovered"
+  }
+}
