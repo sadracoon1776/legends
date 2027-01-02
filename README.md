@@ -35,7 +35,11 @@ The two active HTML files are byte-identical and self-contained. The active buil
 
 ## Hero progression and source vehicles checkpoint
 
-[4.3c vehicles checkpoint](./checkpoints/4.3c-vehicles/README.md) — source hero level cap, XP range and mission awards connected to an explicitly repaired level-cost/kill-XP curve. Three original Humvees and two tanks replace the provisional vehicles, with source locations, neutral ownership, dual level/gold gates, shared ownership slot and death reset; driving and target-centred tank siege combat are integrated. All 68 controlled checks pass, and all 108 raw blocks and 444 archive entries remain unchanged. Missing inherited XP, engine/cargo mechanics, tank textures and native missile/armor behavior are documented. Rebuild with `python3 checkpoints/4.3c-vehicles/rebuild.py`. A dedicated Chromium workflow gates separate standalone publication. Active entry points remain unchanged.
+[4.3c vehicles checkpoint](./checkpoints/4.3c-vehicles/README.md) — source hero level cap, XP range and mission awards connected to an explicitly repaired level-cost/kill-XP curve. Three original Humvees and two tanks replace the provisional vehicles, with source locations, neutral ownership, dual level/gold gates, shared ownership slot and death reset; driving and target-centred tank siege combat are integrated. All 68 controlled checks pass, and all 108 raw blocks and 444 archive entries remain unchanged. Missing inherited XP, engine/cargo mechanics, tank textures and native missile/armor behavior are documented. Rebuild with `python3 checkpoints/4.3c-vehicles/rebuild.py`. Chromium validation passed; [I_Am_Legend_Vehicles.html](./I_Am_Legend_Vehicles.html) is published on main. Active entry points remain unchanged.
+
+## Character persistence checkpoint
+
+[4.3c persistence checkpoint](./checkpoints/4.3c-persistence/README.md) — recovered source save-code bit layout, signed name hash, checksum, level/stat/gold fields, 140-second load cutoff, and original character spawn. Adds an explicit missing-symbol repair, character-only local browser persistence, exact portable XP/gold profile, and safe pre-start or live import. 75 controlled scenarios pass; all 108 raw blocks and 444 archive records remain unchanged. Rebuild with `python3 checkpoints/4.3c-persistence/rebuild.py`. Dedicated Chromium validation gates separate [standalone publication](./I_Am_Legend_Persistence.html); neither active entry point changes. Native client compatibility and full-world saves are not claimed.
 
 ## Preserved source material
 

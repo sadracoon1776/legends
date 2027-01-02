@@ -1,0 +1,77 @@
+{
+  "alphabet": "abcdefghkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ0123456789@#$&?!",
+  "repairSymbol": "~",
+  "hashAlphabet": "abcdefghijklmnopqrstuvwxyz0123456789[].(),<>_-",
+  "hashP": 29946,
+  "hashQ": 33214,
+  "hashRounds": 16,
+  "nameHashMod": 16384,
+  "checksumMod": 4096,
+  "fields": [
+    {
+      "name": "level",
+      "max": 100
+    },
+    {
+      "name": "str",
+      "max": 255
+    },
+    {
+      "name": "int",
+      "max": 255
+    },
+    {
+      "name": "agi",
+      "max": 255
+    },
+    {
+      "name": "gold",
+      "max": 20000
+    },
+    {
+      "name": "crappychecksum",
+      "max": 4095
+    },
+    {
+      "name": "namehash",
+      "max": 16383
+    }
+  ],
+  "widths": [
+    7,
+    8,
+    8,
+    8,
+    15,
+    12,
+    14
+  ],
+  "maxLevel": 100,
+  "maxStat": 255,
+  "maxGold": 20000,
+  "loadCutoff": 140.0,
+  "spawnBox": [
+    16800.0,
+    16992.0,
+    17120.0,
+    17280.0
+  ],
+  "sourceHero": "N008",
+  "hero": {
+    "browserBaseStats": {
+      "str": 20,
+      "int": 15,
+      "agi": 15
+    },
+    "growth": {
+      "str": 2,
+      "int": 1,
+      "agi": 1
+    },
+    "status": "Source N008 agility/growth fields; inherited base strength/intelligence missing, explicit browser baselines 20/15; stats saved and displayed, no invented combat modifier."
+  },
+  "browserVersion": 1,
+  "browserPrefix": "IALB1:",
+  "browserMaxGold": 1000000000,
+  "status": "Exact source field bit order, ASCII name hash with signed 32-bit wrapping, checksum, 140-second load gate. 63-symbol source alphabet repaired by ~ for index 63; missing legacy symbols recoverable only with unique validation. Browser profile preserves exact XP and higher gold; character-only, not world or inventory."
+}

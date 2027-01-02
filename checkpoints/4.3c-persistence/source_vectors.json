@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Godrick",
+    "level": 1,
+    "str": 20,
+    "int": 15,
+    "agi": 15,
+    "gold": 0,
+    "hash": 15694,
+    "checksum": 2164,
+    "code": "aubH9b-at93WF"
+  },
+  {
+    "name": "MOCHI",
+    "level": 60,
+    "str": 138,
+    "int": 74,
+    "agi": 74,
+    "gold": 8500,
+    "hash": 3978,
+    "checksum": 1408,
+    "code": "HMvnUe-3MgaJx"
+  },
+  {
+    "name": "Player_7",
+    "level": 100,
+    "str": 255,
+    "int": 255,
+    "agi": 255,
+    "gold": 20000,
+    "hash": 12701,
+    "checksum": 693,
+    "code": "w!~~~4-ua6#BZ"
+  },
+  {
+    "name": "Test.Name!",
+    "level": 23,
+    "str": 64,
+    "int": 37,
+    "agi": 37,
+    "gold": 1234,
+    "hash": 1315,
+    "checksum": 1033,
+    "code": "5fKxvL-XPamn2"
+  },
+  {
+    "name": "MochiTest",
+    "level": 21,
+    "str": 95,
+    "int": 246,
+    "agi": 164,
+    "gold": 2019,
+    "hash": 6515,
+    "checksum": 45,
+    "code": "x6~YvK-JptWU4"
+  }
+]
