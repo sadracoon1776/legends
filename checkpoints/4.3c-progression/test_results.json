@@ -1,0 +1,191 @@
+{
+  "test_type": "Node VM, native Canvas raster, simulated DOM/audio. Controlled scenario fixtures, not a real browser playthrough.",
+  "checks": [
+    {
+      "name": "mode laststand",
+      "detail": "startup, input, firing, drawing"
+    },
+    {
+      "name": "mode survival",
+      "detail": "startup, input, firing, drawing"
+    },
+    {
+      "name": "mode story",
+      "detail": "startup, input, firing, drawing"
+    },
+    {
+      "name": "mode deathmatch",
+      "detail": "startup, input, firing, drawing"
+    },
+    {
+      "name": "mode freeroam",
+      "detail": "startup, input, firing, drawing"
+    },
+    {
+      "name": "last stand original sector",
+      "detail": "Hum_Start; 200 reserve"
+    },
+    {
+      "name": "last stand supply trigger",
+      "detail": "22 reachable items every 180 s"
+    },
+    {
+      "name": "last stand initial wave",
+      "detail": "36 live, walkable source spawns"
+    },
+    {
+      "name": "last stand all 8 later wave tiers",
+      "detail": "source roster counts match"
+    },
+    {
+      "name": "last stand destroyed-gate retarget",
+      "detail": "primary → remaining gate → player"
+    },
+    {
+      "name": "last stand day cleanup disabled"
+    },
+    {
+      "name": "actual shot and source rank promotion",
+      "detail": "rifle projectile defeats infected and reaches Pfc"
+    },
+    {
+      "name": "all rank thresholds",
+      "detail": "17 source rank names"
+    },
+    {
+      "name": "kill attribution and gold whitelist",
+      "detail": "ally kills not credited, source boss excluded from rank"
+    },
+    {
+      "name": "splash attribution",
+      "detail": "two victims credited once each"
+    },
+    {
+      "name": "inherited enemy fallbacks",
+      "detail": "uabo and ugho no longer silently dropped across modes"
+    },
+    {
+      "name": "vehicle destruction / safe exit",
+      "detail": "actual infected attack and walkable dismount"
+    },
+    {
+      "name": "journal input isolation"
+    },
+    {
+      "name": "deathmatch source ten-second respawn",
+      "detail": "single scheduled revive; valid location"
+    },
+    {
+      "name": "survival initial full wave",
+      "detail": "66 units and reachable spawn cells"
+    },
+    {
+      "name": "survival level 4",
+      "detail": "40 units at 860 seconds on easy"
+    },
+    {
+      "name": "story ammo pickup",
+      "detail": 50
+    },
+    {
+      "name": "drop/pickup conservation",
+      "detail": 50
+    },
+    {
+      "name": "reload target switch",
+      "detail": "cancelled without consuming reserve"
+    },
+    {
+      "name": "source axis orientation",
+      "detail": "11/11 actors, 6/6 Parasites"
+    },
+    {
+      "name": "mission 1"
+    },
+    {
+      "name": "mission 2",
+      "detail": "Robert & Sam moved; source HP 5000 / 500"
+    },
+    {
+      "name": "mission 3",
+      "detail": "dawn and school gate progression"
+    },
+    {
+      "name": "mission 4",
+      "detail": "12 actual nvil units, transferred survivors, gate progression"
+    },
+    {
+      "name": "mission 5",
+      "detail": "physical survivor arrival"
+    },
+    {
+      "name": "mission 6",
+      "detail": "4 M113 + 8 marines, actual APC arrival, survivor removal"
+    },
+    {
+      "name": "mission 7",
+      "detail": "22 source target references, barrier disabled"
+    },
+    {
+      "name": "sewer entry",
+      "detail": "source portal reaches UV-light component"
+    },
+    {
+      "name": "mission 8",
+      "detail": "six source Parasites, pick-up four UV items, build both sites"
+    },
+    {
+      "name": "sewer exit",
+      "detail": "returned to main component"
+    },
+    {
+      "name": "mission 9",
+      "detail": "50000 HP source boss, two distinct samples, cure timer, final stage safe"
+    },
+    {
+      "name": "mission 10",
+      "detail": "final path, ending choice, return to city"
+    },
+    {
+      "name": "source effect runtime",
+      "detail": "bounded and expires, VFX toggle"
+    },
+    {
+      "name": "offline archive",
+      "detail": "444 source and conversion entries"
+    },
+    {
+      "name": "archive payload byte identical",
+      "detail": "444 entries, inherited 108 raw hashes unchanged"
+    }
+  ],
+  "modes": {
+    "laststand": {
+      "startup_update_draw": true,
+      "ammo": 50,
+      "health": 100
+    },
+    "survival": {
+      "startup_update_draw": true,
+      "ammo": 50,
+      "health": 100
+    },
+    "story": {
+      "startup_update_draw": true,
+      "ammo": 50,
+      "health": 100
+    },
+    "deathmatch": {
+      "startup_update_draw": true,
+      "ammo": 50,
+      "health": 100
+    },
+    "freeroam": {
+      "startup_update_draw": true,
+      "ammo": 50,
+      "health": 100
+    }
+  },
+  "status": "PASS_HEADLESS_SCENARIO",
+  "candidate_sha256": "805feabb9fc084e75ea6b9ec194513345088f6d3049284b6443a9a17ec77733f"
+}

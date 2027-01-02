@@ -9,6 +9,10 @@ A browser-playable, independent 2.5D conversion of **I Am Legend Beta 4.3c**. Wa
 
 The two active HTML files are byte-identical and self-contained. The active build embeds the original 257 × 257 terrain grid and all 6,063 source doodad placements. The recovered Vette and Jeep models are now embedded as eight-direction sprites and used for their matching source custom doodad placements. Vette.blp and jeep.blp are hash-confirmed; the Jeep model's two auxiliary cloud/flame textures remain unavailable, so this is a partial visual recovery rather than full material parity. Other recovered model sheets remain unused until their object mappings and texture dependencies are sufficiently verified.
 
+## New verified progression checkpoint
+
+[4.3c progression checkpoint](./checkpoints/4.3c-progression/README.md) — rebuild the standalone offline candidate with `python3 checkpoints/4.3c-progression/rebuild.py`. It retains all 108 recovered source blocks and 444 archive records, passes 40 controlled regression checks, and reaches all ten Story missions. The separate Chromium workflow will publish `I_Am_Legend_Progression.html` after browser smoke passes. The existing two active HTML entry points remain untouched until release promotion.
+
 ## Preserved source material
 
 - [Full offline source archive](./I_Am_Legend_Source_Archive.html) — the preserved 162-record archive, including the original W3X map, recovered source payloads, audits, assets, tools, and tests.

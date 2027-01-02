@@ -1,0 +1,51 @@
+start {
+  elapsed: 0,
+  alive: 36,
+  gateHP: 2000,
+  playerHP: 100,
+  dist: 2422.4927367427435,
+  near: 0,
+  secondary: 2000,
+  kills: 0
+}
+tick {
+  elapsed: 29.999999999999538,
+  alive: 36,
+  gateHP: 1965,
+  playerHP: 100,
+  dist: 200.55023120723456,
+  near: 21,
+  secondary: 2000,
+  kills: 0
+}
+tick {
+  elapsed: 59.9999999999989,
+  alive: 72,
+  gateHP: 756,
+  playerHP: 100,
+  dist: 119.84426887848427,
+  near: 56,
+  secondary: 2000,
+  kills: 0
+}
+tick {
+  elapsed: 90.00000000000287,
+  alive: 108,
+  gateHP: 0,
+  playerHP: 100,
+  dist: 760.8214710399824,
+  near: 0,
+  secondary: 975,
+  kills: 0
+}
+end {
+  elapsed: 119.24000000000744,
+  alive: 144,
+  gateHP: 0,
+  playerHP: 0,
+  dist: 892.2838060874061,
+  near: 0,
+  secondary: 0,
+  kills: 0
+}
+PASS sustained Last Stand attack and gate progression

@@ -1,0 +1,116 @@
+{
+  "source_sha256": "e179e2946062d4553d7d429ff87b7ef4ee49281d7722a2f8441cbd2bb9edd4c7",
+  "rank_thresholds": [
+    [
+      0,
+      "Pvt"
+    ],
+    [
+      50,
+      "Pfc"
+    ],
+    [
+      100,
+      "LCpl"
+    ],
+    [
+      200,
+      "Cpl"
+    ],
+    [
+      500,
+      "Sgt"
+    ],
+    [
+      1000,
+      "SSgt"
+    ],
+    [
+      1500,
+      "MSgt"
+    ],
+    [
+      2200,
+      "SgtMaj"
+    ],
+    [
+      3000,
+      "GySgt"
+    ],
+    [
+      3900,
+      "2nd Lt"
+    ],
+    [
+      4900,
+      "1st Lt"
+    ],
+    [
+      6000,
+      "Capt"
+    ],
+    [
+      7200,
+      "Maj"
+    ],
+    [
+      8500,
+      "Col"
+    ],
+    [
+      10000,
+      "General"
+    ],
+    [
+      15000,
+      "Gen. of Army"
+    ],
+    [
+      20000,
+      "Legendary"
+    ]
+  ],
+  "gold_types": [
+    "ugho",
+    "uabo",
+    "nzom",
+    "u001",
+    "u003",
+    "u002",
+    "u000",
+    "emtg",
+    "u004",
+    "e001",
+    "nvil",
+    "h00F",
+    "u006"
+  ],
+  "laststand_start": [
+    24736.0,
+    29920.0,
+    25664.0,
+    30912.0
+  ],
+  "laststand_drop_rect": [
+    24736.0,
+    29728.0,
+    28992.0,
+    32320.0
+  ],
+  "laststand_drops": {
+    "I00C": 6,
+    "I009": 2,
+    "I004": 2,
+    "I008": 4,
+    "I007": 2,
+    "I00E": 2,
+    "I00H": 4
+  },
+  "decisions": [
+    "Source rank minimums; carry Colonel across source gap 9900\u20139999; repair rifle GetLearningUnit attribution to killing player.",
+    "Walkable location selection inside source rectangles instead of inaccessible drops.",
+    "Retarget surviving secondary Last Stand gate if original primary is destroyed.",
+    "Vehicle damage uses existing browser-scale infected damage; safe exit fallback.",
+    "No fake inherited abilities or missing external assets."
+  ]
+}

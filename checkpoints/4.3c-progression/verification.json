@@ -1,0 +1,12 @@
+{
+  "candidate_sha256": "805feabb9fc084e75ea6b9ec194513345088f6d3049284b6443a9a17ec77733f",
+  "prior_candidate_sha256": "01ced7b4ad3b51e1ca687cf384a85f13440f3b72966936433926981403c19c0d",
+  "archive_payload_sha256": "b97d10c2e82474a4184be05d27189e7f29d929b1ba294b4878911ca3a8338435",
+  "archive_payload_byte_identical": true,
+  "raw_source_blocks_inherited": 108,
+  "archive_entries": 444,
+  "scenario_assertions": 40,
+  "laststand_stress": "PASS both gates, actual player death at 119.24 seconds with no input",
+  "real_browser": "NOT RUN; browser executable absent",
+  "github": "NOT COMMITTED"
+}
