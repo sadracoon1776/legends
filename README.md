@@ -19,7 +19,11 @@ The two active HTML files are byte-identical and self-contained. The active buil
 
 ## UV defenses and night vision checkpoint
 
-[4.3c utility checkpoint](./checkpoints/4.3c-utility/README.md) — source UV-light construction and combat, improved targeting-ray selection, and an explicitly provisional night-vision scope placement and numeric bonus. 47 controlled engine checks pass; the custom-item runtime ledger records remaining unresolved inherited mechanics and multiplayer revival. Rebuild with `python3 checkpoints/4.3c-utility/rebuild.py`; separate Chromium validation gates publication.
+[4.3c utility checkpoint](./checkpoints/4.3c-utility/README.md) — source UV-light construction and combat, improved targeting-ray selection, and an explicitly provisional night-vision scope placement and numeric bonus. 47 controlled engine checks pass; the custom-item runtime ledger records remaining unresolved inherited mechanics and multiplayer revival. Rebuild with `python3 checkpoints/4.3c-utility/rebuild.py`; Chromium validation passed; [I_Am_Legend_Utility.html](./I_Am_Legend_Utility.html) is published on main.
+
+## Rank supply checkpoint
+
+[4.3c rank supply checkpoint](./checkpoints/4.3c-rank-supply/README.md) — four recovered rank-gated periodic item timers, with source thresholds, counts and intervals; revive kits can now be collected but require a future teammate-body bridge to activate. All 51 controlled scenario checks pass. Rebuild with `python3 checkpoints/4.3c-rank-supply/rebuild.py`; a dedicated Chromium workflow gates separate standalone publication.
 
 ## Preserved source material
 
