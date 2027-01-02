@@ -1,0 +1,355 @@
+{
+  "test_type": "Node VM, native Canvas raster, simulated DOM/audio. Controlled scenario fixtures, not a real browser playthrough.",
+  "checks": [
+    {
+      "name": "base infected stats across both spawn paths",
+      "detail": "exact uabo and ugho base modifications independently asserted"
+    },
+    {
+      "name": "full source infected blink trigger",
+      "detail": "u003, ugho, exact named boss only; 300–1000 range, 2s cooldown, 25s trigger, safe landing and stun/death rejection"
+    },
+    {
+      "name": "source sewer lifecycle",
+      "detail": "separate enable rectangle, 60s global ticks, 5+5+5 exact source spawn regions, real movement and exit disable"
+    },
+    {
+      "name": "house infected blink repair",
+      "detail": "both original stair branches land on walkable source cells and retain delayed attack order"
+    },
+    {
+      "name": "infected marine ranged missile",
+      "detail": "source 1000 range, 100 base damage and 1000 speed; actual delayed hit, wall obstruction and tracer render"
+    },
+    {
+      "name": "evolved infected source regeneration",
+      "detail": "200 HP per second in live update, capped at 50,000 HP; no resurrection"
+    },
+    {
+      "name": "source save codec",
+      "detail": "five independently calculated signed-hash, checksum, byte-order and colored legacy vectors"
+    },
+    {
+      "name": "legacy truncated symbol and validation",
+      "detail": "uniquely recovered missing index 63; rejects wrong name, invalid checksum and malformed ranges"
+    },
+    {
+      "name": "versioned exact character profile",
+      "detail": "exact XP, gold above source cap, name binding and corruption checks"
+    },
+    {
+      "name": "queued imported character",
+      "detail": "source spawn, unarmed actual pickup unlock, no free weapon selection, stat growth"
+    },
+    {
+      "name": "local character persistence",
+      "detail": "fresh VM session, exact XP and high gold, Last Stand sector and starter rifle preserved"
+    },
+    {
+      "name": "storage unavailable fallback",
+      "detail": "portable exact code still produced"
+    },
+    {
+      "name": "live source load cutoff and replacement",
+      "detail": "139s replacement removes old owned units, preserves elapsed and excludes old mission XP; 140s rejects"
+    },
+    {
+      "name": "mode laststand",
+      "detail": "startup, input, firing, drawing"
+    },
+    {
+      "name": "mode survival",
+      "detail": "startup, input, firing, drawing"
+    },
+    {
+      "name": "mode story",
+      "detail": "startup, input, firing, drawing"
+    },
+    {
+      "name": "mode deathmatch",
+      "detail": "startup, input, firing, drawing"
+    },
+    {
+      "name": "mode freeroam",
+      "detail": "startup, input, firing, drawing"
+    },
+    {
+      "name": "last stand original sector",
+      "detail": "Hum_Start; 200 reserve"
+    },
+    {
+      "name": "last stand supply trigger",
+      "detail": "22 reachable items every 180 s"
+    },
+    {
+      "name": "last stand initial wave",
+      "detail": "36 live, walkable source spawns"
+    },
+    {
+      "name": "last stand all 8 later wave tiers",
+      "detail": "source roster counts match"
+    },
+    {
+      "name": "last stand destroyed-gate retarget",
+      "detail": "primary → remaining gate → player"
+    },
+    {
+      "name": "last stand day cleanup disabled"
+    },
+    {
+      "name": "actual shot and source rank promotion",
+      "detail": "rifle projectile defeats infected and reaches Pfc"
+    },
+    {
+      "name": "all rank thresholds",
+      "detail": "17 source rank names"
+    },
+    {
+      "name": "kill attribution and gold whitelist",
+      "detail": "ally kills not credited, source boss excluded from rank"
+    },
+    {
+      "name": "splash attribution",
+      "detail": "two victims credited once each"
+    },
+    {
+      "name": "recovered enemy object overrides",
+      "detail": "uabo and ugho both have source 400 HP and exact source speed and base attack"
+    },
+    {
+      "name": "vehicle destruction / safe exit",
+      "detail": "actual infected attack and walkable dismount"
+    },
+    {
+      "name": "journal input isolation"
+    },
+    {
+      "name": "deathmatch source ten-second respawn",
+      "detail": "single scheduled revive; valid location"
+    },
+    {
+      "name": "survival initial full wave",
+      "detail": "66 units and reachable spawn cells"
+    },
+    {
+      "name": "survival level 4",
+      "detail": "40 units at 860 seconds on easy"
+    },
+    {
+      "name": "night vision scope",
+      "detail": "passive carried equipment, free-roam repair pickup, increased night visibility"
+    },
+    {
+      "name": "barricade",
+      "detail": "source charges, health, construction, collision, rejection and dismantle"
+    },
+    {
+      "name": "spiked barricade",
+      "detail": "source health and build time, fallback damage, enemy target/destruction"
+    },
+    {
+      "name": "vulcan turret",
+      "detail": "source HP, build time, dice, range, projectile and rendering"
+    },
+    {
+      "name": "mine",
+      "detail": "fallback arming, trigger and blast; charge consumed"
+    },
+    {
+      "name": "grenade and stimpack",
+      "detail": "source charge counts and duration; active stim not consumed twice"
+    },
+    {
+      "name": "rank supply Cpl",
+      "detail": "source 200 gold; five spike kits each 100s; no backfill or duplicate"
+    },
+    {
+      "name": "rank supply Sgt",
+      "detail": "source 500 gold; 3 ammo drop kits every 100s"
+    },
+    {
+      "name": "rank supply SSgt",
+      "detail": "source 1000 gold; revive kit every 120s, collected but no fake solo resurrection"
+    },
+    {
+      "name": "rank supply MSgt",
+      "detail": "source 1500 gold; turret each 120s alongside other unlocked supply triggers"
+    },
+    {
+      "name": "source storm and forecast",
+      "detail": "GySgt unlock; 1000 s interval, 2 s warning, 42 units in exact six source rectangles, 90 s combat, day/night trigger flags"
+    },
+    {
+      "name": "Last Stand excludes storm",
+      "detail": "source mode trigger disables random storm"
+    },
+    {
+      "name": "rank Motivate",
+      "detail": "3900 gold, source 60s cooldown, explicit duration/speed repair, real firing delay"
+    },
+    {
+      "name": "Deadly Aim and Critical Strike",
+      "detail": "source rank gates; measured 40% interpreted and 15% repaired proc probabilities; live projectile 1.5x damage and timed stun"
+    },
+    {
+      "name": "orphan Road Flare repair",
+      "detail": "I00L collectible, source candidate 1000 range and 30 seconds; visual-only provisional flare expires and cannot duplicate charges"
+    },
+    {
+      "name": "hero experience bridge",
+      "detail": "real nearby qualifying deaths grant 10 repaired XP, distant kill only gold, no duplicate XP, source level cap 100"
+    },
+    {
+      "name": "exact source vehicle acquisition",
+      "detail": "all 3 Humvees/2 tanks from JASS, neutral ownership, both level and gold gate, actual entry, gold not spent"
+    },
+    {
+      "name": "Humvee driving and dismount",
+      "detail": "450 source speed, fuel pool/consumption, walkable exit and source-derived sprite"
+    },
+    {
+      "name": "source shared vehicle slot and death reset",
+      "detail": "parked car attacked and destroyed, permanent destruction, tank dual gate, one active owned vehicle"
+    },
+    {
+      "name": "tank siege event and cooldown",
+      "detail": "real mouse aim, source 1000 range, 400 radius and 400–500 splash plus 150+5d5 direct, excludes slots 0/7, four-second cadence, counted kills"
+    },
+    {
+      "name": "second tank and ownership recovery",
+      "detail": "destroyed tank releases slot, remaining original tank claimable, no respawn"
+    },
+    {
+      "name": "Captain reinforcement allocation",
+      "detail": "source 6000 gold, 2 distinct walkable z000 at Extraction; later ranks do not duplicate; HP 600/speed 300/cadence .4s"
+    },
+    {
+      "name": "marine combat and rank credit",
+      "detail": "real source cadence, bounded range/line-of-sight, fallback 45 damage, one player-owned kill credit"
+    },
+    {
+      "name": "marine follow and hold",
+      "detail": "real A* movement on source pathing, no teleport, hold clears route, drawn live squad"
+    },
+    {
+      "name": "marine death and depletion",
+      "detail": "infected target actual marine, damage and permanent loss, no duplicate replacements"
+    },
+    {
+      "name": "marine cross-mode rank jump",
+      "detail": "higher rank grants same one-time allocation in Last Stand, source gate targeting unchanged"
+    },
+    {
+      "name": "story ammo pickup",
+      "detail": 50
+    },
+    {
+      "name": "drop/pickup conservation",
+      "detail": 50
+    },
+    {
+      "name": "reload target switch",
+      "detail": "cancelled without consuming reserve"
+    },
+    {
+      "name": "source axis orientation",
+      "detail": "11/11 actors, 6/6 Parasites"
+    },
+    {
+      "name": "mission 1"
+    },
+    {
+      "name": "mission 2",
+      "detail": "Robert & Sam moved; source HP 5000 / 500"
+    },
+    {
+      "name": "mission 3",
+      "detail": "dawn and school gate progression"
+    },
+    {
+      "name": "mission 4",
+      "detail": "12 actual nvil units, transferred survivors, gate progression"
+    },
+    {
+      "name": "mission 5",
+      "detail": "physical survivor arrival"
+    },
+    {
+      "name": "mission 6",
+      "detail": "4 M113 + 8 marines, actual APC arrival, survivor removal"
+    },
+    {
+      "name": "mission 7",
+      "detail": "22 source target references, barrier disabled"
+    },
+    {
+      "name": "sewer entry",
+      "detail": "source portal reaches UV-light component"
+    },
+    {
+      "name": "mission 8",
+      "detail": "six source Parasites, pick-up four UV items, both source sites powered after 7s construction"
+    },
+    {
+      "name": "source UV light attack",
+      "detail": "400 range, target-centred 350 radius and source 200–250 damage, 1s attack cadence"
+    },
+    {
+      "name": "sewer exit",
+      "detail": "returned to main component"
+    },
+    {
+      "name": "mission 9",
+      "detail": "50000 HP source boss, two distinct samples, cure timer, final stage safe"
+    },
+    {
+      "name": "mission 10",
+      "detail": "final path, ending choice, return to city"
+    },
+    {
+      "name": "mission XP level bridge",
+      "detail": "existing source mission award ledger contributes once to hero level progression"
+    },
+    {
+      "name": "source effect runtime",
+      "detail": "bounded and expires, VFX toggle"
+    },
+    {
+      "name": "offline archive",
+      "detail": "444 source and conversion entries"
+    },
+    {
+      "name": "archive payload byte identical",
+      "detail": "444 entries, inherited 108 raw hashes unchanged"
+    }
+  ],
+  "modes": {
+    "laststand": {
+      "startup_update_draw": true,
+      "ammo": 50,
+      "health": 100
+    },
+    "survival": {
+      "startup_update_draw": true,
+      "ammo": 50,
+      "health": 100
+    },
+    "story": {
+      "startup_update_draw": true,
+      "ammo": 50,
+      "health": 100
+    },
+    "deathmatch": {
+      "startup_update_draw": true,
+      "ammo": 50,
+      "health": 100
+    },
+    "freeroam": {
+      "startup_update_draw": true,
+      "ammo": 50,
+      "health": 100
+    }
+  },
+  "status": "PASS_HEADLESS_SCENARIO",
+  "candidate_sha256": "36c21cfb91f42260d01e9109324fd56e845c170a2619762c8053ff598cdd825f"
+}

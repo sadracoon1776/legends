@@ -39,7 +39,11 @@ The two active HTML files are byte-identical and self-contained. The active buil
 
 ## Character persistence checkpoint
 
-[4.3c persistence checkpoint](./checkpoints/4.3c-persistence/README.md) — recovered source save-code bit layout, signed name hash, checksum, level/stat/gold fields, 140-second load cutoff, and original character spawn. Adds an explicit missing-symbol repair, character-only local browser persistence, exact portable XP/gold profile, and safe pre-start or live import. 75 controlled scenarios pass; all 108 raw blocks and 444 archive records remain unchanged. Rebuild with `python3 checkpoints/4.3c-persistence/rebuild.py`. Dedicated Chromium validation gates separate [standalone publication](./I_Am_Legend_Persistence.html); neither active entry point changes. Native client compatibility and full-world saves are not claimed.
+[4.3c persistence checkpoint](./checkpoints/4.3c-persistence/README.md) — recovered source save-code bit layout, signed name hash, checksum, level/stat/gold fields, 140-second load cutoff, and original character spawn. Adds an explicit missing-symbol repair, character-only local browser persistence, exact portable XP/gold profile, and safe pre-start or live import. 75 controlled scenarios pass; all 108 raw blocks and 444 archive records remain unchanged. Rebuild with `python3 checkpoints/4.3c-persistence/rebuild.py`. Chromium validation passed and [I_Am_Legend_Persistence.html](./I_Am_Legend_Persistence.html) is published on main; neither active entry point changes. Native client compatibility and full-world saves are not claimed.
+
+## Infected abilities and lifecycle checkpoint
+
+[4.3c infected checkpoint](./checkpoints/4.3c-infected/README.md) — recovered uabo/ugho object overrides, the complete trigger-selected blink roster, source sewer entrance/timer/exit and 15-unit waves, collision-safe house intrusions, u000 ranged homing missiles with real delayed hits, and h006 source regeneration. Six new controlled scenarios bring the suite to 81 checks; all 108 source blocks and 444 archived records are unchanged. Missing inherited spell/tech parameters and browser combat adaptations remain explicitly identified. Rebuild with `python3 checkpoints/4.3c-infected/rebuild.py`; dedicated Chromium validation gates separate [standalone publication](./I_Am_Legend_Infected.html). Active entry points remain unchanged.
 
 ## Preserved source material
 

@@ -1,0 +1,179 @@
+{
+  "base": {
+    "uabo": {
+      "hp": 400,
+      "speed": 325,
+      "attack": 50,
+      "abilities": "",
+      "regenType": "night"
+    },
+    "ugho": {
+      "hp": 400,
+      "speed": 300,
+      "attack": 35,
+      "abilities": "ACad,AEbl",
+      "regenType": "always"
+    }
+  },
+  "blink": {
+    "period": 25.0,
+    "range": 1000.0,
+    "minRange": 300.0,
+    "cooldown": 2.0,
+    "mana": 0,
+    "types": [
+      "u003",
+      "ugho"
+    ],
+    "refs": [
+      "gg_unit_h006_0137"
+    ],
+    "orders": "Source random hero, browser single controlled hero. Min range and collision-safe target ring enforced."
+  },
+  "sewer": {
+    "period": 60.0,
+    "start": [
+      29760.0,
+      22240.0,
+      30112.0,
+      22496.0
+    ],
+    "exit": [
+      29792.0,
+      23040.0,
+      30016.0,
+      23232.0
+    ],
+    "return": [
+      26496.0,
+      18912.0,
+      26560.0,
+      19072.0
+    ],
+    "groups": [
+      {
+        "region": "Rect_041",
+        "rawcode": "ugho",
+        "count": 5,
+        "box": [
+          31552.0,
+          23168.0,
+          31872.0,
+          23584.0
+        ]
+      },
+      {
+        "region": "Rect_039",
+        "rawcode": "nzom",
+        "count": 5,
+        "box": [
+          31456.0,
+          17600.0,
+          31840.0,
+          18016.0
+        ]
+      },
+      {
+        "region": "Rect_040",
+        "rawcode": "uabo",
+        "count": 5,
+        "box": [
+          31616.0,
+          15872.0,
+          31904.0,
+          16256.0
+        ]
+      }
+    ]
+  },
+  "marine": {
+    "rawcode": "u000",
+    "hp": 750,
+    "speed": 300,
+    "attack": 100,
+    "range": 1000,
+    "acquire": 600.0,
+    "projectileSpeed": 1000,
+    "homing": true,
+    "attackType": "pierce",
+    "missile": "war3mapImported\\Konstrukt_MinigunMissile.mdl",
+    "browserCooldown": 0.85,
+    "regen": 0.0
+  },
+  "boss": {
+    "ref": "gg_unit_h006_0137",
+    "hp": 50000,
+    "regen": 200.0,
+    "regenStatus": "Explicit source health per second; missing inherited regeneration mode, browser always while alive.",
+    "abilities": "Absk,A00M,AEbl",
+    "bashChance": 40.0,
+    "bashRequirement": "h00O",
+    "berserkMoveBonus": 0.5,
+    "berserkDuration": 20.0
+  },
+  "houses": {
+    "period": 10.0,
+    "attackDelay": 10,
+    "branches": [
+      {
+        "counter": "up",
+        "origin": [
+          2592.0,
+          2176.0,
+          2944.0,
+          2496.0
+        ],
+        "blink": [
+          2464.0,
+          1792.0,
+          3232.0,
+          1888.0
+        ],
+        "attack": [
+          1888.0,
+          480.0,
+          3456.0,
+          1952.0
+        ]
+      },
+      {
+        "counter": "down",
+        "origin": [
+          1344.0,
+          2144.0,
+          1632.0,
+          2528.0
+        ],
+        "blink": [
+          832.0,
+          1568.0,
+          1536.0,
+          1696.0
+        ],
+        "attack": [
+          736.0,
+          416.0,
+          1856.0,
+          1824.0
+        ]
+      }
+    ]
+  },
+  "dayCleanup": [
+    "nzom",
+    "e001",
+    "u004",
+    "u000",
+    "ugho",
+    "uabo",
+    "u001",
+    "u006"
+  ],
+  "unresolved": [
+    "ACad/Apts/Acn2/AUan inherited spell effects and autocast conditions",
+    "h006 bash requirement and inherited effects; berserk activation and attack-speed/damage modifiers",
+    "ugho/uabo regeneration rates missing; do not invent",
+    "u000 inherited attack cooldown/dice/armor, acquisition/order precedence; browser cooldown retained",
+    "Native visual/animation parity; projectile rendering is a browser tracer"
+  ]
+}
