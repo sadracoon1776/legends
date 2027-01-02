@@ -1,0 +1,54 @@
+{
+  "rawcode": "z000",
+  "ownerPlayerSlot": 0,
+  "minimumGold": 6000,
+  "rankTriggers": [
+    {
+      "trigger": "Trig_Capt",
+      "gold": 6000
+    },
+    {
+      "trigger": "Trig_Maj",
+      "gold": 7200
+    },
+    {
+      "trigger": "Trig_Col",
+      "gold": 8500
+    },
+    {
+      "trigger": "Trig_General",
+      "gold": 10000
+    },
+    {
+      "trigger": "Trig_General_Copy",
+      "gold": 15000
+    },
+    {
+      "trigger": "Trig_General_Copy_Copy",
+      "gold": 20000
+    }
+  ],
+  "count": 2,
+  "extraction": [
+    31296.0,
+    544.0,
+    31904.0,
+    1024.0
+  ],
+  "hp": 600,
+  "speed": 300,
+  "attackCooldown": 0.4,
+  "spellbook": "A00L",
+  "spellbookMembers": [
+    "A00B",
+    "A001",
+    "A00I",
+    "A00E",
+    "A005",
+    "A00M",
+    "A00N"
+  ],
+  "browserDamage": 45,
+  "browserRange": 500,
+  "status": "Source count, source gold gate, source owner, source region, HP/speed/cadence. Browser hold/follow, line of sight, damage/range from existing zmar fallback, procedural sprite; inherited rank spellbook and individual marine selection pending."
+}

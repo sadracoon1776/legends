@@ -27,7 +27,11 @@ The two active HTML files are byte-identical and self-contained. The active buil
 
 ## Source weather and rank abilities checkpoint
 
-[4.3c rank rewards checkpoint](./checkpoints/4.3c-rank-rewards/README.md) — restores the periodic 42-infected weather event, forecast, cumulative rank-unlocked Motivate, Deadly Aim and Critical Strike, and an explicitly provisional road-flare repair for I00L. All 56 controlled engine checks pass; all 108 raw blocks and 444 embedded archive records remain unchanged. Rebuild with `python3 checkpoints/4.3c-rank-rewards/rebuild.py`; standalone publication is gated by a dedicated Chromium workflow. Inherited spell effects, level gates and the unproven flare linkage are documented separately. Active entry points remain unchanged.
+[4.3c rank rewards checkpoint](./checkpoints/4.3c-rank-rewards/README.md) — restores the periodic 42-infected weather event, forecast, cumulative rank-unlocked Motivate, Deadly Aim and Critical Strike, and an explicitly provisional road-flare repair for I00L. All 56 controlled engine checks pass; all 108 raw blocks and 444 embedded archive records remain unchanged. Rebuild with `python3 checkpoints/4.3c-rank-rewards/rebuild.py`; Chromium validation passed; [I_Am_Legend_Rank_Rewards.html](./I_Am_Legend_Rank_Rewards.html) is published on main. Inherited spell effects, level gates and the unproven flare linkage are documented separately. Active entry points remain unchanged.
+
+## Captain's marine reinforcements checkpoint
+
+[4.3c reinforcements checkpoint](./checkpoints/4.3c-reinforcements/README.md) — source 6,000-gold Captain reward, two player-owned z000 allies at Extraction, source health/speed/attack cadence, shared allocation across subsequent officer ranks, real hold/follow pathing, combat, and permanent unit losses. Inherited damage/range and the single-avatar squad interface are explicit browser adaptations. All 61 controlled checks pass; the 108 raw blocks and 444 archived records are unchanged. Rebuild with `python3 checkpoints/4.3c-reinforcements/rebuild.py`. A dedicated Chromium workflow gates standalone publication; active entry points remain unchanged.
 
 ## Preserved source material
 
