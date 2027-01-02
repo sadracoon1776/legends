@@ -23,7 +23,11 @@ The two active HTML files are byte-identical and self-contained. The active buil
 
 ## Rank supply checkpoint
 
-[4.3c rank supply checkpoint](./checkpoints/4.3c-rank-supply/README.md) — four recovered rank-gated periodic item timers, with source thresholds, counts and intervals; revive kits can now be collected but require a future teammate-body bridge to activate. All 51 controlled scenario checks pass. Rebuild with `python3 checkpoints/4.3c-rank-supply/rebuild.py`; a dedicated Chromium workflow gates separate standalone publication.
+[4.3c rank supply checkpoint](./checkpoints/4.3c-rank-supply/README.md) — four recovered rank-gated periodic item timers, with source thresholds, counts and intervals; revive kits can now be collected but require a future teammate-body bridge to activate. All 51 controlled scenario checks pass. Rebuild with `python3 checkpoints/4.3c-rank-supply/rebuild.py`; Chromium validation passed; [I_Am_Legend_Rank_Supply.html](./I_Am_Legend_Rank_Supply.html) is published on main.
+
+## Source weather and rank abilities checkpoint
+
+[4.3c rank rewards checkpoint](./checkpoints/4.3c-rank-rewards/README.md) — restores the periodic 42-infected weather event, forecast, cumulative rank-unlocked Motivate, Deadly Aim and Critical Strike, and an explicitly provisional road-flare repair for I00L. All 56 controlled engine checks pass; all 108 raw blocks and 444 embedded archive records remain unchanged. Rebuild with `python3 checkpoints/4.3c-rank-rewards/rebuild.py`; standalone publication is gated by a dedicated Chromium workflow. Inherited spell effects, level gates and the unproven flare linkage are documented separately. Active entry points remain unchanged.
 
 ## Preserved source material
 

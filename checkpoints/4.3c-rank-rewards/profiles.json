@@ -1,0 +1,124 @@
+{
+  "weather": {
+    "trigger": "Trig_Random",
+    "interval": 1000.0,
+    "warning": 2.0,
+    "duration": 90.0,
+    "rawcode": "RAhr",
+    "disabledMode": "laststand",
+    "genericNightAfterStorm": "disabled by source trigger",
+    "groups": [
+      {
+        "region": "Zombie_Spawn3",
+        "count": 8,
+        "rawcode": "u001",
+        "box": [
+          4832.0,
+          7904.0,
+          5344.0,
+          8544.0
+        ]
+      },
+      {
+        "region": "In_Building",
+        "count": 8,
+        "rawcode": "u001",
+        "box": [
+          21824.0,
+          12896.0,
+          22432.0,
+          13632.0
+        ]
+      },
+      {
+        "region": "Street_Corner",
+        "count": 8,
+        "rawcode": "uabo",
+        "box": [
+          16640.0,
+          25248.0,
+          17120.0,
+          25920.0
+        ]
+      },
+      {
+        "region": "Church",
+        "count": 8,
+        "rawcode": "ugho",
+        "box": [
+          1824.0,
+          10176.0,
+          2400.0,
+          10912.0
+        ]
+      },
+      {
+        "region": "Zombies_Spawn1",
+        "count": 5,
+        "rawcode": "ugho",
+        "box": [
+          7392.0,
+          27392.0,
+          7968.0,
+          28128.0
+        ]
+      },
+      {
+        "region": "Zombie_Spawn_4",
+        "count": 5,
+        "rawcode": "nzom",
+        "box": [
+          896.0,
+          16512.0,
+          1312.0,
+          17120.0
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "forecast": {
+      "minimumGold": 3000,
+      "source": "TimerDialogDisplayForPlayerBJ, udg_Rain"
+    },
+    "motivate": {
+      "minimumGold": 3900,
+      "ability": "A005",
+      "requirement": "h00N",
+      "cooldown": 60.0,
+      "browserDuration": 15,
+      "browserMovementFactor": 1.2,
+      "browserAttackFactor": 1.2,
+      "status": "source cooldown and rank; missing inherited speed/duration repaired"
+    },
+    "deadlyAim": {
+      "minimumGold": 4900,
+      "ability": "A00M",
+      "requirement": "h00O",
+      "sourceHbh1": 40.0,
+      "browserChance": 0.4,
+      "browserStun": 0.75,
+      "sourceRequiredLevelField": 80,
+      "status": "interprets Hbh1 as percent proc; stun duration and extra damage inherited, browser uses .75s and no bonus damage"
+    },
+    "critical": {
+      "minimumGold": 8500,
+      "ability": "A00N",
+      "requirement": "h00P",
+      "multiplier": 1.5,
+      "browserChance": 0.15,
+      "sourceRequiredLevelField": 90,
+      "status": "source 1.5 multiplier; chance inherited and unavailable; browser repair 15%"
+    }
+  },
+  "flare": {
+    "rawcode": "I00L",
+    "abilityCandidate": "A010",
+    "range": 1000.0,
+    "duration": 30.0,
+    "browserCharges": 1,
+    "browserActiveCap": 8,
+    "browserGlowRadius": 240,
+    "status": "orphan Road Flare ability in source; no explicit I00L linkage or base fgun ability. Provisional browser repair, no damage."
+  }
+}
