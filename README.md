@@ -11,7 +11,11 @@ The two active HTML files are byte-identical and self-contained. The active buil
 
 ## New verified progression checkpoint
 
-[4.3c progression checkpoint](./checkpoints/4.3c-progression/README.md) — rebuild the standalone offline candidate with `python3 checkpoints/4.3c-progression/rebuild.py`. It retains all 108 recovered source blocks and 444 archive records, passes 40 controlled regression checks, and reaches all ten Story missions. The separate Chromium workflow will publish `I_Am_Legend_Progression.html` after browser smoke passes. The existing two active HTML entry points remain untouched until release promotion.
+[4.3c progression checkpoint](./checkpoints/4.3c-progression/README.md) — rebuild the standalone offline candidate with `python3 checkpoints/4.3c-progression/rebuild.py`. It retains all 108 recovered source blocks and 444 archive records, passes 40 controlled regression checks, and reaches all ten Story missions. Chromium smoke passed and [I_Am_Legend_Progression.html](./I_Am_Legend_Progression.html) is published on main. The existing two active HTML entry points remain untouched until release promotion.
+
+## New defense and supplies checkpoint
+
+[4.3c defense checkpoint](./checkpoints/4.3c-defense/README.md) — exact parent-bound reconstruction with six finite-charge supplies, buildable barricades and turrets, navigation collision, enemy damage and destruction, mine activation, and new HUD controls. All 45 controlled regression checks pass, including the prior mission suite and all five mode startups. Source parameters and browser approximations are separately recorded. Actual Chromium validation and standalone publication are gated by the dedicated defense workflow.
 
 ## Preserved source material
 

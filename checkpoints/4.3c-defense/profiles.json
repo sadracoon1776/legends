@@ -1,0 +1,77 @@
+{
+  "I00H": {
+    "label": "Barricade",
+    "ability": "A00J",
+    "rawcode": "h002",
+    "charges": 5,
+    "chargeSource": "explicit iuse",
+    "hp": 350,
+    "buildTime": 7,
+    "solid": true,
+    "half": 32,
+    "pathing": "PathTextures\\2x2Default.tga"
+  },
+  "I008": {
+    "label": "Spiked barricade",
+    "ability": "A003",
+    "rawcode": "h008",
+    "charges": 5,
+    "chargeSource": "explicit iuse",
+    "hp": 350,
+    "buildTime": 12,
+    "solid": true,
+    "half": 32,
+    "pathing": "PathTextures\\2x2Default.tga",
+    "damage": 8,
+    "attackRange": 24,
+    "cooldown": 1,
+    "damageStatus": "Original browser repair: source attack enabled but inherited damage/cooldown/range unavailable"
+  },
+  "I00I": {
+    "label": "Vulcan turret",
+    "ability": "A00K",
+    "rawcode": "h00A",
+    "charges": 1,
+    "chargeSource": "browser fallback: inherited tfar charge not recovered",
+    "hp": 300,
+    "buildTime": 12,
+    "solid": true,
+    "half": 32,
+    "pathing": "PathTextures\\2x2Default.tga",
+    "damage": 75,
+    "dice": 9,
+    "sides": 9,
+    "range": 750,
+    "projectileSpeed": 1000,
+    "sourceCooldown": 0.009999999776482582,
+    "cooldown": 0.075,
+    "sprite": "block_072"
+  },
+  "I004": {
+    "label": "Land mine",
+    "rawcode": "browser-mine",
+    "charges": 1,
+    "chargeSource": "browser fallback; source inherited gobm charges/effect not present",
+    "hp": 1,
+    "buildTime": 1,
+    "solid": false,
+    "half": 8,
+    "triggerRange": 60,
+    "blastRange": 180,
+    "minDamage": 150,
+    "maxDamage": 250,
+    "status": "original browser approximation using prior grenade damage range, not recovered source values"
+  },
+  "I009": {
+    "label": "Grenade",
+    "charges": 3,
+    "ability": "AHfs",
+    "status": "source charges, prior browser area effect retained; base AHfs effect not recovered"
+  },
+  "I006": {
+    "label": "Stimpack",
+    "charges": 2,
+    "ability": "AIxk",
+    "status": "source charges and 15-second duration; prior browser speed multiplier retained"
+  }
+}

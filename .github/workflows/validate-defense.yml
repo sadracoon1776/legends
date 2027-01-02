@@ -1,0 +1,54 @@
+name: Validate defense checkpoint
+permissions:
+  contents: write
+concurrency:
+  group: defense-checkpoint-${{ github.ref }}
+  cancel-in-progress: true
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'checkpoints/4.3c-defense/**'
+      - 'tools/model-catalog/smoke_defense.mjs'
+      - '.github/workflows/validate-defense.yml'
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild exact single-file checkpoint and verify source hashes
+        run: python3 checkpoints/4.3c-defense/rebuild.py
+      - name: Install pinned browser dependencies
+        run: npm ci --prefix tools/model-catalog --no-audit --no-fund
+      - name: Install Chromium
+        run: tools/model-catalog/node_modules/.bin/playwright install chromium --with-deps
+      - name: Verify playable browser startup, controls, archive and offline mode
+        run: node tools/model-catalog/smoke_defense.mjs
+      - name: Preserve verified standalone HTML
+        uses: actions/upload-artifact@v4
+        with:
+          name: I_Am_Legend_Defense
+          path: I_Am_Legend_Defense.html
+      - name: Publish tested candidate on main without replacing active entry points
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp I_Am_Legend_Defense.html /tmp/legends-defense.html
+          parent_sha=$(sha256sum checkpoints/4.3c-progression/manifest.json | cut -d' ' -f1)
+          manifest_sha=$(sha256sum checkpoints/4.3c-defense/manifest.json | cut -d' ' -f1)
+          git fetch origin main
+          git checkout --detach origin/main
+          test "$manifest_sha" = "$(sha256sum checkpoints/4.3c-defense/manifest.json | cut -d' ' -f1)"
+          test "$parent_sha" = "$(sha256sum checkpoints/4.3c-progression/manifest.json | cut -d' ' -f1)"
+          cp /tmp/legends-defense.html I_Am_Legend_Defense.html
+          git add -- I_Am_Legend_Defense.html
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish Chromium-tested defense checkpoint"
+          git push origin HEAD:main
