@@ -31,7 +31,11 @@ The two active HTML files are byte-identical and self-contained. The active buil
 
 ## Captain's marine reinforcements checkpoint
 
-[4.3c reinforcements checkpoint](./checkpoints/4.3c-reinforcements/README.md) — source 6,000-gold Captain reward, two player-owned z000 allies at Extraction, source health/speed/attack cadence, shared allocation across subsequent officer ranks, real hold/follow pathing, combat, and permanent unit losses. Inherited damage/range and the single-avatar squad interface are explicit browser adaptations. All 61 controlled checks pass; the 108 raw blocks and 444 archived records are unchanged. Rebuild with `python3 checkpoints/4.3c-reinforcements/rebuild.py`. A dedicated Chromium workflow gates standalone publication; active entry points remain unchanged.
+[4.3c reinforcements checkpoint](./checkpoints/4.3c-reinforcements/README.md) — source 6,000-gold Captain reward, two player-owned z000 allies at Extraction, source health/speed/attack cadence, shared allocation across subsequent officer ranks, real hold/follow pathing, combat, and permanent unit losses. Inherited damage/range and the single-avatar squad interface are explicit browser adaptations. All 61 controlled checks pass; the 108 raw blocks and 444 archived records are unchanged. Rebuild with `python3 checkpoints/4.3c-reinforcements/rebuild.py`. Chromium validation passed; [I_Am_Legend_Reinforcements.html](./I_Am_Legend_Reinforcements.html) is published on main; active entry points remain unchanged.
+
+## Hero progression and source vehicles checkpoint
+
+[4.3c vehicles checkpoint](./checkpoints/4.3c-vehicles/README.md) — source hero level cap, XP range and mission awards connected to an explicitly repaired level-cost/kill-XP curve. Three original Humvees and two tanks replace the provisional vehicles, with source locations, neutral ownership, dual level/gold gates, shared ownership slot and death reset; driving and target-centred tank siege combat are integrated. All 68 controlled checks pass, and all 108 raw blocks and 444 archive entries remain unchanged. Missing inherited XP, engine/cargo mechanics, tank textures and native missile/armor behavior are documented. Rebuild with `python3 checkpoints/4.3c-vehicles/rebuild.py`. A dedicated Chromium workflow gates separate standalone publication. Active entry points remain unchanged.
 
 ## Preserved source material
 

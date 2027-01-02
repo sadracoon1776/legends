@@ -1,0 +1,213 @@
+{
+  "hero": {
+    "maxLevel": 100,
+    "expRange": 2800.0,
+    "grantNormalXp": 10,
+    "browserInitialLevelCost": 50,
+    "browserIncrement": 20,
+    "status": "Source cap/range/GrantNormalXP field; no native level-cost/normal-unit XP formula or inherited enemy unit levels; flat 10 XP per qualifying nearby kill plus existing source Story award; escalating original browser curve."
+  },
+  "placements": [
+    {
+      "ref": "gg_unit_o000_0133",
+      "trigger": "Trig_Car",
+      "region": "Region_044",
+      "box": [
+        15104.0,
+        10016.0,
+        15776.0,
+        10880.0
+      ],
+      "rawcode": "o000",
+      "x": 15362.6,
+      "y": 10502.9,
+      "facing": 21.97,
+      "level": 10,
+      "gold": 50
+    },
+    {
+      "ref": "gg_unit_o000_0351",
+      "trigger": "Trig_Car_Copy_2",
+      "region": "Region_084",
+      "box": [
+        8800.0,
+        10464.0,
+        9248.0,
+        11104.0
+      ],
+      "rawcode": "o000",
+      "x": 8986.2,
+      "y": 10839.2,
+      "facing": 249.83,
+      "level": 10,
+      "gold": 50
+    },
+    {
+      "ref": "gg_unit_o000_0131",
+      "trigger": "Trig_Car_Copy",
+      "region": "Rect_045",
+      "box": [
+        8768.0,
+        22432.0,
+        9312.0,
+        22880.0
+      ],
+      "rawcode": "o000",
+      "x": 8999.4,
+      "y": 22706.5,
+      "facing": 209.1,
+      "level": 10,
+      "gold": 50
+    },
+    {
+      "ref": "gg_unit_h00B_0356",
+      "trigger": "Trig_Tankk",
+      "region": "Region_089",
+      "box": [
+        2240.0,
+        22784.0,
+        2816.0,
+        23296.0
+      ],
+      "rawcode": "h00B",
+      "x": 2485.0,
+      "y": 22945.9,
+      "facing": 0.0,
+      "level": 60,
+      "gold": 7200
+    },
+    {
+      "ref": "gg_unit_h00B_0357",
+      "trigger": "Trig_Tankk_Copy",
+      "region": "Region_090",
+      "box": [
+        2240.0,
+        22144.0,
+        2848.0,
+        22528.0
+      ],
+      "rawcode": "h00B",
+      "x": 2529.0,
+      "y": 22337.2,
+      "facing": 0.0,
+      "level": 60,
+      "gold": 7200
+    }
+  ],
+  "types": {
+    "o000": {
+      "type": "humvee",
+      "hp": 1000,
+      "speed": 450,
+      "mana": 1000,
+      "manaRegen": 0.1,
+      "cargoCapacity": 8,
+      "model": "war3mapImported\\HumveeV.2.mdl",
+      "sprite": "block_026",
+      "textures": [
+        {
+          "path": "humvee.blp",
+          "replaceable_id": 0,
+          "flags": 0,
+          "block_index": 25
+        },
+        {
+          "path": "Textures\\CloudSingleBlend.blp",
+          "replaceable_id": 0,
+          "flags": 0,
+          "block_index": null
+        }
+      ]
+    },
+    "h00B": {
+      "type": "tank",
+      "hp": 2000,
+      "speed": 250,
+      "mana": 2000,
+      "manaRegen": 0.1,
+      "cargoCapacity": 8,
+      "model": "war3mapImported\\TankT34.mdl",
+      "sprite": "block_073",
+      "textures": [
+        {
+          "path": "Units\\Creeps\\HeroTinker\\HeroTinkerTank.blp",
+          "replaceable_id": 0,
+          "flags": 0,
+          "block_index": null
+        },
+        {
+          "path": "",
+          "replaceable_id": 1,
+          "flags": 0,
+          "block_index": null
+        },
+        {
+          "path": "",
+          "replaceable_id": 2,
+          "flags": 0,
+          "block_index": null
+        },
+        {
+          "path": "Textures\\Clouds8x8Fire.blp",
+          "replaceable_id": 0,
+          "flags": 0,
+          "block_index": null
+        },
+        {
+          "path": "Textures\\Clouds8x8Fade.blp",
+          "replaceable_id": 0,
+          "flags": 0,
+          "block_index": null
+        },
+        {
+          "path": "Textures\\Flame4.blp",
+          "replaceable_id": 0,
+          "flags": 0,
+          "block_index": null
+        },
+        {
+          "path": "Textures\\Shockwave1.blp",
+          "replaceable_id": 0,
+          "flags": 0,
+          "block_index": null
+        },
+        {
+          "path": "Textures\\Sun.blp",
+          "replaceable_id": 0,
+          "flags": 0,
+          "block_index": null
+        }
+      ]
+    }
+  },
+  "tank": {
+    "range": 1000,
+    "cooldown": 4.0,
+    "baseDamage": 150,
+    "dice": 5,
+    "sides": 5,
+    "radius": 400.0,
+    "minSplash": 400.0,
+    "maxSplash": 500.0,
+    "excludedPlayerSlots": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "status": "Source damage dice/cadence/range and target-centred attack-event area; browser aiming ray/hitscan and no inherited armor or missile timing."
+  },
+  "engineAbility": {
+    "rawcode": "A002",
+    "manaCost": 1,
+    "Eim1": 500.0,
+    "Eim2": 1.0,
+    "Eim3": 0.0,
+    "status": "Source Engine On / Four Wheel Drive. Browser automatic moving fuel drain, native toggled buff/ram damage and cargo not implemented."
+  },
+  "browserFuelPerSecond": 1
+}
